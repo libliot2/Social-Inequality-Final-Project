@@ -20,6 +20,7 @@
 | NUS、Erasmus+、Turing [E99–E102](../evidence/evidence-master.md#e99) | 家庭需求定向、额外费用加成及旅行准备支持有现成设计；Turing 首年评估记录受助人数与资金不足/延迟经验，[E113](../evidence/evidence-master.md#e113) 区分 2024–25 年计划与实际流动 | 支付构成和时点可直接观察，参与人数不证明公平效果；不同国家和流动类型 |
 | 意大利 Erasmus [E103](../evidence/evidence-master.md#e103)；美国 Pell [E107](../evidence/evidence-master.md#e107) | Erasmus 观察到主要差距形成在提出申请。Pell 受助者整体参与少，Pell 组内额外需要资助关联为正 | 针对申请与可负担性收集分层数据；分解和观察回归尚非政策效果 |
 | 美国本科随机实验 [E104–E106](../evidence/evidence-master.md#e104)；[OECD 综述](../evidence/evidence-master.md#e108) | ECO 信息与费用豁免组合有效，全国宣传实验总体入学无效，密歇根前置学费保证显著影响申请和入学。其他比较包括 [FAFSA 提醒](../evidence/evidence-master.md#e110)、[持续辅导](../evidence/evidence-master.md#e111) 和 [确定性对照](../evidence/evidence-master.md#e112) | 在各自设置有因果证据，效果依赖对象/实施与支持设计，中国精英高校海外 PG 的效应另待验证 |
+| **资助结构与轻量辅导反差（SR16 整合）** [E119](../evidence/evidence-master.md#e119) [E120](../evidence/evidence-master.md#e120) [E123](../evidence/evidence-master.md#e123) | 绑定州内公立校的择优学费减免引发质量替代并降低完成率（E119）；德州需求型 Pell 额外资助提高毕业与收入（E120）；加拿大高校在线/短信辅导改善非学业结果但对成绩/学分零效应（E123） | 强化政策设计核心启示：制度支持能否真正促进公平，取决于是否**需求定向、前置确定、不绑定次优质量，且超越轻量信息提醒**；同样不能直接外推中国海外硕博效应量 |
 
 ## Real-life Cases
 

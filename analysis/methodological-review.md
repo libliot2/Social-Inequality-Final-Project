@@ -69,3 +69,36 @@ E01–E48 共 39 Verified、5 Partially Verified、4 Unverified，状态继承 R
 | 意大利、美国结果 [E103–E107](../evidence/evidence-master.md#e103) [E110–E112](../evidence/evidence-master.md#e110) | Granato & Schnepf 约 90% 为弱势组在总体、申请者和参加者构成差的阶段分解。Bell 的 +1 pp 限已经获 Pell 子样本、Table 4 的边际估计。对照放入 ECO/HAIL/承诺实验、全国信息与 FAFSA 零结果、持续支持实验。 | 只有随机分派的干预在其样本/设置支持因果推断。不可把分解或 Pell 关联作随机资助效果；亦不可把 US 本科干预中的作用量转用至中国海外硕博。 |
 | 资金、能力与测量 | 家庭总收入、主观经济档位、净资产、流动资金、家庭可转移资源和综合 SES 分别记录。技能、凭证、推荐以及院校评价也需分列。 | 进入精英校、选择申请、获 offer、接受资助和最终参加均可能是共同后果。分阶段报告有条件与无条件结果及非进入原因；优先时间排序、比较组和敏感性分析。 |
 | 课程页码 [S091](../evidence/source-registry.md#s091) [S092](../evidence/source-registry.md#s092) | 文件名为 lect 3 的 PDF 封面实际标 Lecture 4。Blau–Duncan 在 pp.3–5、Wisconsin 在 pp.8–9、Lin 在 pp.18–23、文化三形式 p.29、MMI/EMI 在 pp.35–39；财富存量／收入流量见 Lecture 5 p.5。 | 理论提供路径与待检验指标。避免把精英校内横截面差异当充分的 MMI/EMI 证据。 |
+
+## SR16 逐项核查与核心缺口复核
+
+2026-11-30 对 Member 4 英文扩展报告 [SR16](../evidence/source-registry.md#sr16) 所引全部 **19 篇参考文献**完成逐项去重与公开元数据/摘要核查，同时复核 BCSPS 跨论文队列重叠、2024 届高校分母及五校资助公开规模线索。
+
+### SR16 19 篇参考文献去重与归类
+
+| SR16 文献 | 核查与去重处理 | 证据编号 / 归属 | 适用边界（严防跨总体混淆） |
+| --- | --- | --- | --- |
+| Hoxby & Turner (2013) *Education Next* | **已有同源**；归入既有 ECO 随机实验作品，补记 *Education Next* 摘要版链接与 SR16 反链 | [S121](../evidence/source-registry.md#s121) / [E104](../evidence/evidence-master.md#e104) | 美国高成就低收入本科申请，非中国海外硕博 |
+| Dynarski et al. (2021) *AER* | **已有同源**；归入既有 HAIL 学费保障实验，补记 SR16 反链（68% vs 26%、27% vs 12% 一致） | [S123](../evidence/source-registry.md#s123) / [E106](../evidence/evidence-master.md#e106) | 美国密歇根本科学费保障，非跨国现金流 |
+| Jia, Li & Meng (2025) *EDCC* | **新登记（Verified）**；核出版商摘要确认中国精英大学 2.3 倍入学梯度及断点近 20 百分位成年收入提升 | [S131](../evidence/source-registry.md#s131) / [E114](../evidence/evidence-master.md#e114) | 中国精英大学上游入学与国内成年回报；SR16 提及的“精英职业无明显改善”待订阅全文原表核验 |
+| Li, Meng, Mu & Wang (2024) *JDE* | **新登记（Verified）**；核 NBER w32162 确认 1,600 万考生与英语听力测试使城乡大学入学差距相对扩约 30% | [S132](../evidence/source-registry.md#s132) / [E115](../evidence/evidence-master.md#e115) | 1999–2003 高考入口阶段；作为英语技能前置分层的上游机制参照 |
+| Loyalka et al. (2017) *China Quarterly* | **新登记（Verified）**；核 Cambridge 摘要确认宁夏 30 万+ 记录与贫困县约 60% 参加中考 | [S133](../evidence/source-registry.md#s133) / [E116](../evidence/evidence-master.md#e116) | 初中升高中的上游分流；用于界定精英大学样本的前置幸存者选择 |
+| Chetty, Deming & Friedman (2026) *QJE* | **新登记（Verified）**；核 Opportunity Insights / NBER 确认同分下前 1% 入学率 2 倍+、三分之二归因于录取率、公立旗舰无类似梯度 | [S134](../evidence/source-registry.md#s134) / [E117](../evidence/evidence-master.md#e117) | 美国私立/公立本科招生机制对比；SR16 精确“58%”待核 *QJE* 出版原表 |
+| Goodman, Gurantz & Smith (2020) *AEJ: Policy* | **新登记（Verified）**；核 AEA 确认约半数重考、低收入重考率低，消除重考差可缩小高达 ~10% 收入入学差距 | [S135](../evidence/source-registry.md#s135) / [E118](../evidence/evidence-master.md#e118) | 美国 SAT 重考机制；启发检视托福/雅思/GRE 多次刷分成本 |
+| Cohodes & Goodman (2014) *AEJ: Applied* | **新登记（Verified）**；核 AEA 确认绑定州内公立校的择优学费减免引发质量替代并降低完成率 | [S136](../evidence/source-registry.md#s136) / [E119](../evidence/evidence-master.md#e119) | 美国本科择优资助设计反例，与 E120 并列对照 |
+| Denning, Marx & Turner (2019) *AEJ: Applied* | **新登记（Verified）**；核 AEA 确认德州四年制公立校额外 Pell 需求资助提升毕业率与后续收入 | [S137](../evidence/source-registry.md#s137) / [E120](../evidence/evidence-master.md#e120) | 美国本科需求资助对照，不能直接外推中国海外硕博 |
+| OECD (2023) *PISA 2022 Vol. I* | **新登记（Verified）**；核 OECD 页面确认 93 分数学差距、15% 变异解释度与 10% 数学学业韧性 | [S138](../evidence/source-registry.md#s138) / [E121](../evidence/evidence-master.md#e121) | 15 岁基础教育参照；47% vs 14% 与 11% 待核附表页码 |
+| Chetty et al. (2020) *QJE* | **新登记（Verified）**；核 *QJE* 摘要确认同校内收入差距小于跨校总体差距 | [S139](../evidence/source-registry.md#s139) / [E122](../evidence/evidence-master.md#e122) | 美国高校描述性比较，用作“同校均衡 vs 校内残留差异”框架参照 |
+| Oreopoulos et al. (2020) *JEBO* | **新登记（Verified）**；核摘要及多伦多大学页确认加拿大高校 3,000+ 生在线/短信辅导改善非学业结果、成绩学分零效应 | [S140](../evidence/source-registry.md#s140) / [E123](../evidence/evidence-master.md#e123) | 与 E105/E110/E111 形成“轻量助推 vs 深度持续辅导”对照 |
+| Dahl & Lochner (2012, 2017) *AER*（2 篇） | **已核背景，不单列 E 号**；AEA 确认 EITC 收入提升儿童成绩及 2017 Reply 修正约 30% 后仍显著 | 泛背景（SR16） | 美国儿童阶段家庭收入效应，离中国精英高校海外硕博较远 |
+| Lai et al. (2013) *JDE* / Banerjee et al. (2007) *QJE* | **已核背景，不单列 E 号**；公开论文确认陕西农村寄宿校 CAL +0.12 SD、印度城市补习 +0.28 SD / CAL +0.47 SD | 泛背景（SR16） | 基础教育补救教学 RCT，仅支撑“成绩可经教学改善”的一般原理 |
+| Jackson, Johnson & Persico (2016) *QJE* | **已核背景，不单列 E 号**；OUP 确认美国校费改革生均投入 +10% 增 0.31 受教育年与约 7% 工资 | 泛背景（SR16） | 美国 K–12 长期财政投入背景，不纳入核心海外读研证据库 |
+| Levitt et al. (2016) *AEJ: Policy* / Yeager et al. (2019) *Nature* | **已核背景，不单列 E 号**；AEA/Nature 确认即时激励提升低利害测验表现、成长心态在支持性同伴规范下增 9 年级低分生约 0.10 GPA | 泛背景（SR16） | 中小学测验努力与心态干预，仅用于区分“单次努力”与“长期资源” |
+
+### BCSPS 跨论文队列重叠与核心缺口复核
+
+| 核查项目 | 2026-11-30 复核结论 | 对跨模块综合的约束 |
+| --- | --- | --- |
+| **BCSPS 四篇研究重叠**（[S051](../evidence/source-registry.md#s051)） | Hu 等（[E76–E79](../evidence/evidence-master.md#e76)）用 **2006 级入学队列**（15 校 N=1,926）；李忠路（[E61/E68](../evidence/evidence-master.md#e61)）用 **2010、2012 届毕业队列**（即 2006、2008 级，N=4,177）；李丁（[S059](../evidence/source-registry.md#s059)）用 **2006、2008 级**（N=4,271，文艺资本限 2008 级）；Liu 等（[E18](../evidence/evidence-master.md#e18)）为北京高校纵向 N=2,255，具体入学波次受全文订阅限制待核。 | `E76–E79`、`E61/E68` 与 `S059` **确定在 2006 级（及后两者在 2008 级）高度重叠**，`E18` 亦极可能重叠。小组综合必须将其视为**同一调查体系下不同结局/阶段的互补分析**，严禁计为 4 项独立样本复制。 |
+| **2024 届高校去向分母**（[E81](../evidence/evidence-master.md#e81) / [S099](../evidence/source-registry.md#s099)） | 上交质量报告公开摘录确认升学 3,097 人（占落实毕业去向总人数 81.95%）、总体就业率 95.19%，与实际毕业 3,970 人相乘约得 3,779 名落实去向毕业生（838 ÷ 3,778 ≈ 22.18%）；因未直读 PDF 分母表，E81 保持 `Partially Verified`。北大 641 人（18.38%）有媒体转述但校方 `dean.pku.edu.cn` PDF 仍未取回，暂不建 Verified 条目。 | 展示背景数据优先使用分母最清晰的清华 18.4%（[E80](../evidence/evidence-master.md#e80)）与北交大 625/3,840（[E82](../evidence/evidence-master.md#e82)）；引用上交或北大 2024 届须注明口径或待核限制。 |
+| **五校资助实际受助规模与 E83/E86 边界** | 公开校网确认清华鸿雁计划自 2017 年累计支持千余人、上交菁莪单期约数十人（如 2026 赴牛津 36 人，本科限 1 次）、浙大求是雏鹰按项目团组（常 ≥10 人/团）立项；**但五校均未公开合资格困难生总分母、申请转化率及后续海外读研结果**。E83（31 人已核，12/19 分组待全文）与 E86（15 人已核，分层待全文）因出版商付费墙保留 `Partially Verified`。 | 制度支持对精英高校海外硕博公平的实际缩小幅度仍为**结构性证据缺口**，展示中须将“制度供给与设计逻辑”与“因果缩差效果”严格分开。 |

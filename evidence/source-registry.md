@@ -806,65 +806,6 @@
 - **本地与可得性**　— · 校方列有报告，下载入口未能取回原件。
 - **证据与报告**　— · [SR12](#sr12)
 
-
-## Member 5 制度支持专题来源
-
-### S100
-
-**Need-Based Aid, Participation in Education Abroad, and Program Type Choice** · Angela D. Bell; Leslie E. Hodges; Donald L. Rubin; Coryn Shiflet · 2022 · 原始论文
-
-- **出版标识与原址**　DOI 10.55504/0884-9153.1797 · https://files.eric.ed.gov/fulltext/EJ1369179.pdf
-- **本地与可得性**　未新增原件副本。2026-11-26核全文与Table 4；本次沿用核验，不重新提取。
-- **证据与报告**　[E83](evidence-master.md#e83) · [SR13](#sr13)
-
-### S101
-
-**The role of information in the application for highly selective scholarships: Evidence from a randomized field experiment** · Stefanie P. Herber · 2018 · 原始论文
-
-- **出版标识与原址**　DOI 10.1016/j.econedurev.2017.12.001 · https://doi.org/10.1016/j.econedurev.2017.12.001
-- **本地与可得性**　未新增原件副本。2026-11-26核出版摘要、预览及2015工作稿。出版版原表未完成复核，不登记精确效应；工作稿与出版版共用本ID。
-- **证据与报告**　[E84](evidence-master.md#e84) · [SR13](#sr13)
-
-### S102
-
-**What Works to Reduce Inequalities in Higher Education? A Systematic Review of the (Quasi-)Experimental Literature on Outreach and Financial Aid** · Estelle Herbaut; Koen Geven · 2019 · 世界银行工作论文8802
-
-- **出版标识与原址**　DOI — · https://documents1.worldbank.org/curated/en/650601554221255443/pdf/What-Works-to-Reduce-Inequalities-in-Higher-Education-A-Systematic-Review-of-the-Quasi-Experimental-Literature-on-Outreach-and-Financial-Aid.pdf
-- **本地与可得性**　未新增原件副本。2026-11-26核工作论文摘要与正文相关范围；75项研究为本工作论文版本，不混用后续期刊版数量。
-- **证据与报告**　[E85](evidence-master.md#e85) · [SR13](#sr13)
-
-### S103
-
-**2026年国家建设高水平大学公派研究生项目指南** · 国家留学基金管理委员会 · 2026-01-04 · 政策文件
-
-- **出版标识与原址**　DOI — · https://ice.ecust.edu.cn/upload/file/20260105/20260105130759_3714.pdf
-- **本地与可得性**　未新增原件副本。2026-11-26核高校官网保存文本第八、十三条；原页https://www.csc.edu.cn/article/4034访问受限。本次未复核现行更新。
-- **证据与报告**　[E86](evidence-master.md#e86) · [SR13](#sr13)
-
-### S104
-
-**智能学院2026—2027学年家庭经济情况申报通知** · 北京大学智能学院 · 2026-09-07 · 校方通知
-
-- **出版标识与原址**　DOI — · https://www.cis.pku.edu.cn/info/1083/10915.htm
-- **本地与可得性**　未新增原件副本。2026-11-26核项目说明及注意事项，面向学院研究生；不证明全校本科生参与或政策效果。
-- **证据与报告**　[E87](evidence-master.md#e87) · [SR13](#sr13)
-
-### S105
-
-**莫天池：奋斗的青春无终点** · 洪克非／中国青年报；人民政协网转载 · 2018-03-05 · 新闻人物报道
-
-- **出版标识与原址**　DOI — · https://www.rmzxw.com.cn/c/2018-03-05/1980013.shtml?n2m=1
-- **本地与可得性**　未新增原件副本。2026-11-26核转载全文的家庭历史、教育、资助录取与支持记录。后续入学、毕业及职业结果unknown。
-- **证据与报告**　[E88](evidence-master.md#e88) · [C030](case-bank.md#c030) · [SR13](#sr13)
-
-### S106
-
-**UCUG3801_lect 3_2026Fall.pdf** · UCUG3801教学团队；具体作者unknown · 2026 · 课程课件
-
-- **出版标识与原址**　DOI — · unknown
-- **本地与可得性**　未新增原件副本。来自用户此前提供的课件；沿用前期文本核验定位：PDF第18、23、28—30、38—40页。未复制原件，不用于经验效果推断。
-- **证据与报告**　课堂理论应用；无新增经验Evidence ID · [SR13](#sr13)
-
 ## 仓库内二次材料与贡献记录
 
 | Source ID | 材料 | 作者或贡献 | 归属与用途 |
@@ -881,4 +822,3 @@
 | SR10 | [Member 2 专项综合](contributions/member-2-economic-capital.md) | Member 2 研究；仓库核查与综合 | 二次综合，逐项回链 E/S/C；见 [方法核查](../analysis/methodological-review.md#member-2-专项核查)。 |
 | SR11 | [Member 2 补充材料](contributions/member-2-abandoned-study-abroad-source-note.md) | 用户提供，归入 Member 2 专项 | 保留收到的 16 号交接说明。说明所指向的会话附件在当前环境不可访问。E74/E75 和 C028/C029 依据两份原始来源整合。 |
 | <a name="sr12"></a>SR12 | [背景与现象调研原稿](contributions/精英大学海外深造机会-背景与现象原稿.md) | 用户提供，原稿署名 unknown | 本地原文；[核查与展示稿](../modules/elite-university-overseas-access.md)列出核查范围与待办；外部原址 unknown |
-| <a name="sr13"></a>SR13 | [Member 5 制度支持资料综合](../modules/member-5-equalizing-opportunities.md) | Member 5；个人姓名unknown；AI辅助整理 | 按用户要求存于modules；整合2026-11-26会话研究，2026-11-30整理；E83–E88、S100–S106、C030；前期口播与对话措辞不纳入正文。 |

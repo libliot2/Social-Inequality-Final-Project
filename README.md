@@ -31,7 +31,7 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 | Member 2 | Economic Capital | 申请与就读成本、家庭支付能力和路径选择 |
 | Member 3 | Social & Cultural Capital | 家庭网络、父母教育、申请知识和国际经历 |
 | Member 4 | Academic Merit vs. Family Advantage | 学业、努力与家庭优势如何共同影响机会 |
-| Member 5 | [Equalizing Opportunities](modules/member-5-equalizing-opportunities.md) | 资助与校内支持能否缩小差距，以及支持如何分配 |
+| Member 5 | Equalizing Opportunities | 资助与校内支持能否缩小差距，以及支持如何分配 |
 
 [分工细则与统一研究框架](research-plan.md#五人分工)
 

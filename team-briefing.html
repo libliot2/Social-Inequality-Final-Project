@@ -345,13 +345,95 @@ details.qa[open] .chev { transform: rotate(180deg); }
 footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 12.5px; color: var(--ink-3); }
 
 .print-only { display: none; }
+
+/* ---------- Beginner-friendly Layer (Plain-language + Term Popover + Glossary Drawer) ---------- */
+.guide-strip {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px;
+  background: var(--surface); border: 1px solid var(--accent-line); border-radius: 16px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+@media (max-width: 820px) { .guide-strip { grid-template-columns: minmax(0, 1fr); } }
+.code-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .code-legend { grid-template-columns: minmax(0, 1fr); } }
+.code-pill { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; }
+.code-pill b { font-family: ui-monospace, Menlo, monospace; color: var(--accent); margin-right: 4px; }
+.plain-tip {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--bg-subtle); border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0; padding: 9px 12px; font-size: 13px; color: var(--ink-2); line-height: 1.6;
+}
+.plain-tip b { color: var(--gold); white-space: nowrap; }
+
+/* Inline clickable terms */
+.term {
+  appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; margin: 0;
+  font: inherit; color: inherit; cursor: help; display: inline;
+  border-bottom: 1.5px dotted var(--accent-line);
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.term:hover, .term:focus-visible, .term[aria-expanded="true"] {
+  background: var(--accent-soft); border-bottom-color: var(--accent); color: var(--accent); border-radius: 3px;
+}
+
+/* Term Popover */
+.term-pop {
+  position: fixed; z-index: 90; width: min(340px, calc(100vw - 24px));
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border-strong); border-radius: 14px;
+  padding: 14px 16px; box-shadow: 0 18px 44px -14px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.08);
+  font-size: 13.5px; line-height: 1.65;
+}
+.term-pop[hidden] { display: none; }
+.term-pop .tp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+.term-pop .tp-title { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+.term-pop .tp-en { font-size: 12px; color: var(--ink-3); font-family: ui-monospace, Menlo, monospace; margin-top: 2px; }
+.term-pop .tp-close {
+  border: 0; background: var(--bg-subtle); color: var(--ink-2); width: 26px; height: 26px;
+  border-radius: 7px; cursor: pointer; flex: none; display: grid; place-items: center; font-size: 15px; line-height: 1;
+}
+.term-pop .tp-close:hover { background: var(--accent-soft); color: var(--accent); }
+.term-pop .tp-plain { color: var(--ink); margin-top: 6px; }
+.term-pop .tp-use {
+  margin-top: 8px; padding: 8px 10px; border-radius: 9px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line); font-size: 12.5px; color: var(--ink-2);
+}
+.term-pop .tp-foot { margin-top: 9px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.term-pop .tp-more { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-weight: 600; font-size: 12px; }
+.term-pop .tp-more:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .term-pop { left: 12px !important; right: 12px !important; top: auto !important; bottom: 14px !important; width: auto; }
+}
+
+/* Glossary Slide-over Drawer */
+.drawer-mask {
+  position: fixed; inset: 0; z-index: 95; background: rgba(14,17,22,.46);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.drawer-mask[hidden] { display: none; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
+  width: min(460px, 100vw); background: var(--surface); border-left: 1px solid var(--border);
+  box-shadow: -14px 0 40px rgba(0,0,0,.22);
+  display: flex; flex-direction: column;
+}
+.drawer[hidden] { display: none; }
+.drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 10px; }
+.g-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg-subtle); }
+.g-item .gt { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.g-item .gn { font-weight: 700; font-size: 14px; }
+.g-item .ge { font-size: 12px; color: var(--ink-3); font-family: ui-monospace, Menlo, monospace; }
+.g-item .gp { font-size: 13px; color: var(--ink); margin-top: 6px; line-height: 1.65; }
+.g-item .gu { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong); }
+
 @media print {
   @page { margin: 14mm; }
   body { background: #fff; color: #000; font-size: 11.5pt; }
-  .tabs-bar, .icon-btn, .no-print, .seg, .chips, .timer { display: none !important; }
+  .tabs-bar, .icon-btn, .no-print, .seg, .chips, .timer, .term-pop, .drawer, .drawer-mask { display: none !important; }
+  .term { border-bottom: 0 !important; }
   .panel, .panel[hidden] { display: flex !important; animation: none !important; break-before: page; }
   #panel-overview { break-before: auto; }
-  .card, .hero, .sub, .item, .layer, details.qa { box-shadow: none; break-inside: avoid; }
+  .card, .hero, .sub, .item, .layer, details.qa, .guide-strip { box-shadow: none; break-inside: avoid; }
   .print-only { display: block; }
   .screen-only { display: none !important; }
 }
@@ -368,9 +450,14 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
         <span class="brand-sub" style="display:block;">HKUST(GZ) · Social Inequality &amp; Social Mobility · 数据截至 2026-11-30</span>
       </span>
     </a>
-    <button class="icon-btn" id="theme-btn" type="button" aria-label="切换浅色或深色主题">
-      <span aria-hidden="true">◐</span><span id="theme-label">主题</span>
-    </button>
+    <div class="row" style="gap:8px;flex-wrap:nowrap;">
+      <button class="icon-btn" id="glossary-btn" type="button" aria-label="打开大白话术语速查字典">
+        <span aria-hidden="true">📖</span><span>术语速查</span>
+      </button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="切换浅色或深色主题">
+        <span aria-hidden="true">◐</span><span id="theme-label">主题</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -416,6 +503,34 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
     </ol>
   </div>
 
+  <!-- Beginner-friendly 30-second guide for freshmen/sophomores -->
+  <section class="guide-strip" aria-labelledby="h-guide">
+    <div class="stack" style="gap:8px;">
+      <div class="row" style="gap:8px;">
+        <span class="tag accent">给组员的 30 秒速懂导读</span>
+        <span class="xs muted">带虚线下划线的专业词均可直接点击看白话解释</span>
+      </div>
+      <h3 id="h-guide">用一句话听懂我们整个项目在讲什么</h3>
+      <p class="small ink2" style="line-height:1.75;">
+        考进北大、清华这类名校，确实能帮普通家庭的同学迈出一大步；但<strong>进了同一所名校，并不代表大家出国读研的机会就完全一样了</strong>。我们的数据发现：差距主要卡在<strong>「敢不敢去申、能不能拿到录取」</strong>（家庭存款/现金流、信息与人脉、隐性申请规则都在起作用），而不是只看 GPA 高不高；学校虽然有不少奖学金，但如果门槛高或者要“先自己垫钱、回国再报销”，就很难真正帮到最缺钱的同学。
+      </p>
+      <div class="row no-print" style="gap:8px;margin-top:2px;">
+        <button class="btn" type="button" id="open-glossary-inline">📖 查看全部 30+ 术语白话字典</button>
+        <span class="xs muted">如 OR、logit、SES、EMI、BCSPS、RCT 都能一键秒懂</span>
+      </div>
+    </div>
+    <div class="stack" style="gap:8px;">
+      <div class="xs muted" style="font-weight:650;">页面里的字母编号分别代表什么？</div>
+      <div class="code-legend">
+        <div class="code-pill"><b>E01–E123</b>核实过的<strong>证据条目</strong>（论文数据或官网政策）</div>
+        <div class="code-pill"><b>C001–C032</b>真实<strong>人物案例</strong>（新闻报道或论文匿名访谈）</div>
+        <div class="code-pill"><b>S001–S140</b>原始<strong>文献/官网来源</strong>（方便查原文和引用）</div>
+        <div class="code-pill"><b>SR01–SR16</b>组员提交的<strong>研究原稿</strong>（如 SR16 为 M4 英文稿）</div>
+      </div>
+      <p class="xs muted">读图和看结论时，凡是看不懂的缩写直接点一下带点状下划线的词，就会弹出大白话说明。</p>
+    </div>
+  </section>
+
   <section class="card stack" aria-labelledby="h-decide">
     <div class="between">
       <div>
@@ -439,7 +554,8 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
       </div>
       <div class="row">
         <div class="seg" role="group" aria-label="论点语言">
-          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="plain" aria-pressed="false">大白话版</button>
+          <button type="button" data-lang="zh" aria-pressed="true">中文正式版</button>
           <button type="button" data-lang="en" aria-pressed="false">English</button>
         </div>
         <button class="btn" type="button" id="copy-thesis">复制</button>
@@ -574,6 +690,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
           <button type="button" data-pku="detail" aria-pressed="false">细分</button>
         </div>
       </div>
+      <div class="plain-tip"><b>怎么看：</b>对比灰条（全校受访者占比）和彩色条（拿到海外 offer 占比）。条变长 = 在拿到 offer 的人里更集中；条变短 = 占比被明显压缩。</div>
       <div class="row xs muted"><span class="row" style="gap:5px;"><i class="dot" style="color:var(--ink-3);opacity:.5;"></i>全体受访者</span><span class="row" style="gap:5px;"><i class="dot" style="color:var(--accent);"></i>获至少一个海外 offer 者</span></div>
       <div class="bars" id="chart-pku"></div>
       <div class="callout accent between small">
@@ -595,6 +712,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
           <button type="button" data-fbase="app" aria-pressed="false">以申请者为基准</button>
         </div>
       </div>
+      <div class="plain-tip"><b>怎么看：</b>把留学拆成 4 步，看哪一步“家境好的同学优势最明显”。结论是卡在第 2 步（谁去申）和第 3 步（谁能录），点下方任意一步看详细原因。</div>
       <div class="funnel" id="chart-funnel"></div>
       <div class="sub small" id="funnel-note" aria-live="polite"></div>
       <div class="sub stack" style="gap:8px;">
@@ -614,6 +732,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
         <div class="chart-no">图 3 · Member 2 · <span class="eid">E06/E07</span> <span class="eid">E10</span> <span class="eid">E70–E73</span></div>
         <h3 id="h-c3" class="serif">经济门槛、排名价差与家庭出资</h3>
       </div>
+      <div class="plain-tip"><b>怎么看：</b>把“普通家庭一年赚多少”和“出国学费/签证存款门槛”摆一起对比，就能直观明白为什么 9 成以上出国同学要靠父母亲友出钱。</div>
       <div class="stack" style="gap:10px;">
         <div class="xs muted" style="font-weight:600;">英国国际授课型硕士年均学费（HESA 2021/22 · <span class="eid">E72</span>）</div>
         <div>
@@ -651,6 +770,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
         <div class="chart-no">图 4 · Member 4 · <span class="eid">E20</span> <span class="eid">E61</span> <span class="eid">E115</span> <span class="eid">E117</span></div>
         <h3 id="h-c4" class="serif">学业与家庭并存，海外路径梯度更强</h3>
       </div>
+      <div class="plain-tip"><b>怎么看：</b>上面 3 个数都大于 1，说明成绩、海外交流、家境<strong>同时</strong>有帮助（单位不同不能比谁更大）。下面图看横线：整条线在 0 右边 = 家境越好越倾向出国读研；横线跨过 0 = 跟国内读研没明显差别。</div>
       <div class="stack" style="gap:8px;">
         <div class="between small"><strong class="ink2">北大 Model 5：获海外 offer 的条件优势比（<span class="eid">E20</span>，N=1,367）</strong><span class="t-gold xs" style="font-weight:600;">单位不同，不能比大小</span></div>
         <div class="or-grid">
@@ -700,6 +820,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
       </div>
       <span class="tag gold">外部机制对照 · 不外推效应量</span>
     </div>
+      <div class="plain-tip"><b>怎么看：</b>左边看国内五所名校奖学金的真实门槛（常要高绩点/高雅思，且先自己垫钱回国再发）；右边看欧美随机实验对照——提前承诺给钱真管用，只发提醒短信几乎没用。</div>
     <div class="grid split">
       <div class="stack">
         <div class="table-wrap">
@@ -870,6 +991,46 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
 
 </main>
 
+<!-- Term Popover (Click/Tap any dotted-underlined jargon) -->
+<div class="term-pop" id="term-pop" role="dialog" aria-modal="false" aria-labelledby="tp-title" hidden>
+  <div class="tp-head">
+    <div>
+      <div class="tp-title" id="tp-title"></div>
+      <div class="tp-en" id="tp-en"></div>
+    </div>
+    <button class="tp-close" id="tp-close" type="button" aria-label="关闭术语解释">×</button>
+  </div>
+  <div class="tp-plain" id="tp-plain"></div>
+  <div class="tp-use" id="tp-use"></div>
+  <div class="tp-foot">
+    <span class="tag" id="tp-cat"></span>
+    <button class="tp-more" id="tp-more" type="button">打开完整术语字典 →</button>
+  </div>
+</div>
+
+<!-- Searchable Glossary Slide-over Drawer -->
+<div class="drawer-mask" id="drawer-mask" hidden></div>
+<aside class="drawer" id="glossary-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <div class="between" style="align-items:center;">
+      <div>
+        <div class="eyebrow">大一大二零门槛速查</div>
+        <h3 id="drawer-title">专有名词与统计白话字典</h3>
+      </div>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭术语字典">关闭 ×</button>
+    </div>
+    <input class="field" id="glossary-search" type="search" placeholder="输入关键词搜索，如：OR、logit、EMI、BCSPS、自选择…" aria-label="搜索术语" />
+    <div class="chips" id="glossary-cats" role="group" aria-label="按术语分类筛选">
+      <button class="chip" type="button" data-gc="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-gc="stat" aria-pressed="false">统计与方法</button>
+      <button class="chip" type="button" data-gc="theory" aria-pressed="false">课程与社会学</button>
+      <button class="chip" type="button" data-gc="study" aria-pressed="false">调研与国外项目</button>
+      <button class="chip" type="button" data-gc="repo" aria-pressed="false">项目编号与术语</button>
+    </div>
+  </div>
+  <div class="drawer-body" id="glossary-list"></div>
+</aside>
+
 <footer>
   <div class="wrap between">
     <span>HKUST(GZ) UCUG3801 · 单文件离线版。编号释义查 evidence/evidence-master.md、evidence/source-registry.md、evidence/case-bank.md。</span>
@@ -883,6 +1044,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
 
   /* ---------------- Data ---------------- */
   const THESIS = {
+    plain: '<strong>【大白话版 · 给组员秒懂】</strong>考上中国顶尖大学，确实能帮普通家庭的同学迈出一大步，但<strong>进了同一所名校，大家出国读研的机会依然不平等</strong>。差距主要卡在<strong>「敢不敢去申请」和「能不能拿到录取」</strong>这两关：成绩好当然有用，但并不会让家庭条件失去作用——相比主要拼笔试分数的国内考研，海外申请看重语言刷分、科研实习、短期交流和推荐信，家境好的同学更有钱也有人脉去准备。至于学校的奖学金，如果门槛很高或者要“先自己垫钱、回国再报销”，就很难真正帮到最缺钱的同学；而且即便都出国，有钱和没钱的同学去的学校排名、自费还是全奖也可能拉开差距。',
     zh: '考入中国精英大学缩小了校际起跑差距，但并未彻底拉平海外深造的起跑线：现有最直接的证据表明，家庭社会经济背景仍与<strong>申请进入与录取阶段</strong>的机会差异显著相关，并与学业表现并存——相较考试主导的国内路径，依赖多维履历与前置资源的海外申请路径更易保留阶层梯度。这一分化由经济支付/流动性约束与社会文化资本的差异化动员共同推动，说明高校支持若停留在名义供给、轻量提醒或事后报销，难以自动转化为均等机会，其公平潜力高度依赖<strong>前置确定性资助与持续深度指导</strong>；而海外路径内部的质量与资助层级分化（EMI）则是亟待同队列检验的关键延伸。',
     en: 'Entering an elite Chinese university narrows between-school gaps, yet it does not level the playing field for overseas postgraduate education: socioeconomic disparities persist most clearly at the <strong>application and admission stages</strong>, where family resources operate alongside—rather than being replaced by—academic merit, especially in holistic overseas tracks compared with exam-based domestic routes. Driven by financial/liquidity constraints and unequal mobilization of social and cultural capital, these patterns suggest that institutional support cannot equalize access through provision, light-touch nudges, or post-hoc reimbursement alone, while horizontal differentiation in program quality and funding (EMI) remains a critical frontier for cohort-level testing.'
   };
@@ -946,13 +1108,16 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
   };
 
   const CONCEPTS = [
-    { n: '1', name: 'Status Attainment Model', role: '纵轴骨架', cls: 't-accent', src: 'Lecture 4 pp.3–12',
+    { n: '1', name: 'Status Attainment Model（地位获得模型）', role: '纵轴骨架', cls: 't-accent', src: 'Lecture 4 pp.3–12',
+      plain: '大白话：像接力赛一样，拆开看“家庭出身 → 成绩/想法 → 申请 → 录取 → 就业”，找准家庭背景在哪一棒又把人拉开了。',
       body: '用 Blau–Duncan 与 Wisconsin 模型拆解“入名校 → 抱负 → 申请 → 录取 → 入学”的转折链，追问先赋与成就在同校内哪一关重新分叉。',
       map: 'M1 漏斗定位 → M2/M3 抱负与可行集收缩 → M4 先赋/成就并存 → M5 节点干预' },
-    { n: '2', name: 'Human, Social & Cultural Capital', role: '微观引擎', cls: 't-green', src: 'Lecture 4 &amp; Lecture 5 p.5',
+    { n: '2', name: 'Human, Social & Cultural Capital（人力/社会/文化资本）', role: '微观引擎', cls: 't-green', src: 'Lecture 4 &amp; Lecture 5 p.5',
+      plain: '大白话：钱（经济）、认识且真能帮上忙的人（社会）、懂申请潜规则和英语学术表达（文化）、成绩技能（人力）——看这四样如何互相转换。',
       body: '结合收入流量与财富存量、Nan Lin“可接触 ≠ 实际动员”和 Bourdieu 三种文化资本，拆解家庭背景跨过校门继续运作的机制。',
       map: 'M2 流量/资产转换 → M3 网络动员与惯习 → M4 成绩中的前置资本 → M5 补齐流动性与辅导' },
-    { n: '3', name: 'Educational Inequality (EMI)', role: '宏观标尺', cls: 't-gold', src: 'Lecture 4 pp.38–40',
+    { n: '3', name: 'Educational Inequality · EMI（有效维持不平等）', role: '宏观标尺', cls: 't-gold', src: 'Lecture 4 pp.38–40',
+      plain: '大白话：当大家都考上大学甚至名校后，优势家庭不会停步，而是靠去更好的学校、更贵的海外项目或更稳的轨道继续保持领先。',
       body: '用 Lucas 的 EMI 检视不平等是否从“能否上名校”横向转向“国内保研 / 自费高排名海外硕 / 全奖博”，同时声明本土长期 EMI 待检验。',
       map: 'M1 同校不同轨 → M2 2.83 倍价差 → M3 声望区隔 → M4 评审轨差异 → M5 警示质量替代' }
   ];
@@ -1139,6 +1304,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
   const TAB_IDS = TABS.map(t => t.dataset.tab);
   TABS.forEach(t => { t.id = t.dataset.tab; });
   function showTab(id) {
+    if (typeof closePop === 'function') closePop();
     if (TAB_IDS.indexOf(id) < 0) id = 'overview';
     TABS.forEach(t => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     $$('main .panel').forEach(p => { p.hidden = p.id !== 'panel-' + id; });
@@ -1166,8 +1332,9 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
   /* ---------------- Overview ---------------- */
   function renderThesis() {
     $('#thesis').innerHTML = THESIS[state.lang];
-    $('#thesis').setAttribute('lang', state.lang === 'zh' ? 'zh-CN' : 'en');
+    $('#thesis').setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-CN');
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === state.lang));
+    if (typeof annotateIn === 'function') annotateIn($('#thesis'));
   }
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => { state.lang = b.dataset.lang; renderThesis(); }));
   $('#copy-thesis').addEventListener('click', () => {
@@ -1225,12 +1392,14 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
         </div>
       </div>`;
     }).join('');
+    if (typeof annotateIn === 'function') annotateIn($('#tiers'));
   }
   $$('#tier-chips .chip').forEach(b => b.addEventListener('click', () => { state.tier = b.dataset.tier; renderTiers(); }));
 
   $('#concepts').innerHTML = CONCEPTS.map(c => `
-    <div class="sub stack" style="gap:6px;">
+    <div class="sub stack" style="gap:7px;">
       <div class="between"><h4>${c.n}. ${c.name}</h4><span class="xs ${c.cls}" style="font-weight:650;">${c.role} · ${c.src}</span></div>
+      <div class="plain-tip" style="padding:7px 10px;font-size:12.5px;"><b>通俗懂：</b>${c.plain.replace(/^大白话：/, '')}</div>
       <p class="small ink2">${c.body}</p>
       <p class="xs muted">${c.map}</p>
     </div>`).join('');
@@ -1273,6 +1442,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
     }).join('');
     const cur = FUNNEL[state.fsel];
     $('#funnel-note').innerHTML = `<span class="eid">${cur.id}</span>　${cur.note}`;
+    if (typeof annotateIn === 'function') annotateIn($('#funnel-note'));
     $$('#chart-funnel .stage').forEach(b => b.addEventListener('click', () => { state.fsel = Number(b.dataset.fi); renderFunnel(); }));
   }
   $$('[data-fbase]').forEach(b => b.addEventListener('click', () => { state.fbase = b.dataset.fbase; renderFunnel(); }));
@@ -1298,6 +1468,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
   function renderMember() {
     $$('#timeline .tl').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.m) === state.member));
     $('#member-detail').innerHTML = memberHTML(MEMBERS[state.member - 1]);
+    if (typeof annotateIn === 'function') annotateIn($('#member-detail'));
   }
   $$('#timeline .tl').forEach(b => b.addEventListener('click', () => { state.member = Number(b.dataset.m); renderMember(); }));
   $('#member-print').innerHTML = MEMBERS.map(m => `<div class="sub stack" style="margin-bottom:12px;">${memberHTML(m)}</div>`).join('');
@@ -1342,6 +1513,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
         </div>
       </details>`).join('');
     $$('#qa-list [data-timer]').forEach(b => b.addEventListener('click', () => startTimer(b)));
+    if (typeof annotateIn === 'function') annotateIn($('#qa-list'));
     $('#qa-toggle-all').textContent = '全部展开';
   }
   $$('#qa-chips .chip').forEach(b => b.addEventListener('click', () => { state.qa = b.dataset.o; renderQA(); }));
@@ -1420,9 +1592,270 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
     printSnapshot = null;
   });
 
+  /* ---------------- Glossary & Inline Term Popover (Freshman/Sophomore Friendly) ---------------- */
+  const CAT_LABELS = { stat: '统计与研究方法', theory: '课程与社会学概念', study: '调研与国外项目', repo: '项目编号与术语' };
+  const GLOSSARY = [
+    // 统计与研究方法
+    { id: 'ses', cat: 'stat', term: 'SES（社会经济地位）', en: 'Socioeconomic Status', keys: ['SES', '社会经济背景'],
+      plain: '衡量一个家庭“综合家境”的指标，通常看三样东西：家里赚多少钱（收入/资产）、父母学历多高、父母做什么职业。',
+      use: '我们说“存在 SES 梯度”，就是指：家庭收入越高、父母学历或职业阶层越高，孩子获得海外深造机会的倾向越明显。' },
+    { id: 'or', cat: 'stat', term: 'OR / 条件优势比', en: 'Odds Ratio (Conditional)', keys: ['条件优势比', '优势比', 'OR', 'odds'],
+      plain: '统计学里衡量“某因素有没有帮助”的倍数：OR > 1 说明有正向帮助，OR = 1 说明没影响。注意它是“成功与失败的比值（赔率）之比”，<strong>不等于直接的概率倍数</strong>！',
+      use: '北大研究里经济档位每升 1 档 OR = 1.755，说明在成绩相同的情况下，家境更好确实更有优势；但千万不能说“概率提高了 75.5%”，也不能拿 GPA 的 4.014 和 1.755 直接比谁更重要（因为单位不同）。' },
+    { id: 'logit', cat: 'stat', term: '多分类 logit 系数（β）', en: 'Multinomial Logit Coefficient', keys: ['多分类 logit', 'logit'],
+      plain: '当学生面临 3 个以上选择（直接工作 / 国内读研 / 出国读研）时，用来比较“某因素是否让人更倾向选 A 而不是 B”的统计模型。β > 0 表示更倾向选该路径，β ≈ 0 表示没明显差别。',
+      use: '在图 4 森林图里，以「国内读研」作基准：出国读研的收入系数 β = +0.498***，说明越有钱越倾向出国读研而非国内读研；直接工作的系数接近 0，说明它和国内读研差异不显著。' },
+    { id: 'ci', cat: 'stat', term: '95% CI（置信区间）与 n.s.', en: '95% Confidence Interval / Not Significant', keys: ['95% CI', 'n.s.', 'p<0.01'],
+      plain: '统计估计会有抽样误差，95% CI 就是图上圆点左右那条小横线，代表“真实值大概率落在这个区间里”。如果横线跨过了 0，就说明不确定有没有效果，标记为 n.s.（不显著）；星号 *** 或 p<0.01 说明极不太可能是巧合。',
+      use: '看图 4 森林图只需一眼：整条横线都在 0 右边 = 显著正向关联；横线压在 0 上（n.s.）= 统计上看不出明显差异。' },
+    { id: 'comp', cat: 'stat', term: '构成比 vs 获录率', en: 'Composition Share vs. Admission Rate', keys: ['构成比', '分母'],
+      plain: '两者分母完全不同！“构成比”问的是：在<strong>拿到 offer 的所有人里</strong>，干管家庭占了 86.5%；“获录率”问的是：在<strong>干管家庭的同学里</strong>，有百分之多少拿到了 offer。',
+      use: '图 1 北大数据是构成比，所以绝对不能口误说成“86.5% 的精英家庭北大学生拿到了海外 offer”！' },
+    { id: 'pp', cat: 'stat', term: 'pp（百分点）', en: 'Percentage Points', keys: ['pp'],
+      plain: '两个百分比直接相减的差值。比如占比从 69.7% 升到 86.5%，上升了 16.8 个百分点（+16.8 pp），而不是“上升了 16.8%”。',
+      use: '图 1 用来精准表达各类家庭在“全体受访者”与“获 offer 者”之间占比拉开了多少。' },
+    { id: 'quintile', cat: 'stat', term: '五等份（收入五分位）', en: 'Income Quintiles', keys: ['五等份', '五分位'],
+      plain: '把全国所有家庭按收入从低到高排成一队，平均切成 5 组（最低 20%、中下、中等、中上、最高 20%）。',
+      use: '北大研究和国家统计局数据都用五等份来区分家庭收入档次，每升一档就是往上一个 20% 阶梯。' },
+    { id: 'rct', cat: 'stat', term: 'RCT（随机对照实验）', en: 'Randomized Controlled Trial', keys: ['RCT'],
+      plain: '像医学临床试验一样，用抽签把相似的学生随机分成“实验组（给资助/给信息）”和“对照组（不给）”，最后对比两组结果，是最能证明“因果关系”的研究方法。',
+      use: 'Member 5 引用的密歇根 HAIL、ECO、全国轻量宣传等美国研究都是 RCT，因果可信度很高，但毕竟是美国本科场景，只能借鉴机制不能照搬数字。' },
+    { id: 'rd', cat: 'stat', term: '断点回归（分数线断点）', en: 'Regression Discontinuity (RD)', keys: ['断点'],
+      plain: '一种很聪明的准实验方法：对比“刚过名校分数线 1 分”和“差 1 分没过线”的两批学生。这两批人实力几乎一模一样，唯一差别就是有没有进名校，由此测出进名校的真实回报。',
+      use: 'E114 用中国高考精英大学分数线断点，测出进精英大学能把成年后收入排名提高近 20 个百分位。' },
+    { id: 'selfsel', cat: 'stat', term: '预期性自选择', en: 'Anticipatory Self-Selection', keys: ['预期性自选择', '自选择'],
+      plain: '还没走到淘汰环节，自己先提前退出了。比如觉得“家里肯定掏不起一年 50 万学费”，大三就干脆不考雅思、不递申请，直接转去国内保研。',
+      use: '这是回答 Q2 的神级武器：为什么拿到 offer 后入学反而看不出贫富差距（E79）？因为付不起钱的人早在申请前（E77）就已经自己退出赛道了！' },
+    { id: 'surv', cat: 'stat', term: '幸存者选择与应答率', en: 'Survivorship Selection & Response Rate', keys: ['幸存者选择', '应答率'],
+      plain: '幸存者选择：能考进北大的寒门学子，其实已经闯过了中考、高考层层淘汰，本身就是万里挑一的“幸存者”。应答率（46.1%）：发出去的问卷里有多少人真正填了回复。',
+      use: '提醒我们保持严谨：单看北大一份 46.1% 应答率的问卷，只能说明校内仍有梯度，不能说“进名校完全没用”。' },
+    { id: 'counter', cat: 'stat', term: '反事实', en: 'Counterfactual', keys: ['反事实'],
+      plain: '“如果当时没发生这件事，结果会怎样？”——比如“如果这位寒门学生没考上北大，他原本会怎样？”现实里同一个人无法同时体验两种人生。',
+      use: 'Q1 会被教授追问反事实：承认我们没否定精英大学相对普通大学的巨大提升，我们研究的是“进了同一所精英大学之后”的下一程。' },
+    { id: 'rep', cat: 'stat', term: '独立复制与样本重叠', en: 'Independent Replication vs. Sample Overlap', keys: ['独立复制', '样本重叠'],
+      plain: '如果两篇论文调查的是<strong>完全不同的人群</strong>却得出一样结论，叫“独立复制”，说服力翻倍；如果它们用的是<strong>同一批调查数据</strong>，就不能吹成“多家机构反复证实”。',
+      use: '我们核查发现 E76–E79、E61/E68 与 S059 都用了同一套北京高校调查（2006/2008 级），所以答辩时要主动诚实说明它们是“同一数据的不同切面”。' },
+    { id: 'extrap', cat: 'stat', term: '效应量与跨国/跨阶段外推', en: 'Effect Size & Extrapolation', keys: ['效应量'],
+      plain: '“效应量”就是具体涨了多少（比如申请率从 26% 涨到 68%）。“外推”就是把美国高中生申本科的数据直接套到中国大学生申海外硕士上——这在学术上是犯忌讳的。',
+      use: '口播红线第 6 条：欧美实验只用来证明“提前给确定承诺比发短信提醒更管用”这个<strong>道理（机制）</strong>，绝不把 68% 直接套到中国。' },
+    { id: 'inter', cat: 'stat', term: '负交互（调节效应）', en: 'Negative Interaction', keys: ['负交互'],
+      plain: '两个因素互相影响彼此的效果。“收入 × 成绩负交互”意思是：在统计模型里，高成绩对低收入学生带来的提升幅度比高收入学生更大（有点像成绩弥补了穷）。',
+      use: 'E68 确实有负交互，但它是把「国内读研 + 出国读研」合在一起跟「直接工作」比的结果，不能直接说成“高 GPA 抵消了出国留学的家庭劣势”。' },
+    // 课程与社会学概念
+    { id: 'sam', cat: 'theory', term: 'Status Attainment Model（地位获得模型）', en: 'Blau–Duncan & Wisconsin Model', keys: ['Status Attainment Model', '地位获得', 'Blau–Duncan', 'Wisconsin'],
+      plain: '社会学最经典的“人生阶梯”模型：Blau–Duncan 看「父母出身 → 子女学历 → 子女职业」；Wisconsin 模型又加上了「成绩、老师/同学等重要他人、个人志向」。',
+      use: '我们锁定的 3 个课程核心概念之①（纵轴骨架），用来一关关拆解家庭出身在哪一步影响海外深造。' },
+    { id: 'ascrip', cat: 'theory', term: '先赋 vs 成就', en: 'Ascription vs. Achievement', keys: ['先赋'],
+      plain: '“先赋”是你生下来就带着、没法自己选的条件（父母收入、学历、城乡户籍）；“成就”是靠个人努力考出来的东西（高考分、大学 GPA、科研成果）。',
+      use: '我们的 Extensions 批判二指出：先赋和成就并不是井水不犯河水的——英语听力、标化刷分、短期交流让“成就信号”里早就混进了先赋资源。' },
+    { id: 'emi', cat: 'theory', term: 'EMI（有效维持不平等）', en: 'Effectively Maintained Inequality (Lucas)', keys: ['EMI', '横向分化'],
+      plain: '社会学家 Lucas 提出：当某个学历变得普遍（比如大家都上大学甚至名校）后，优势家庭不会失去优势，而是转向抢占<strong>质量更高、更稀缺的赛道</strong>（如名校、海外顶尖项目）来维持领先。',
+      use: '我们锁定的 3 个课程核心概念之③（宏观标尺），用来解释“进了同一所精英大学后，为什么在自费名校硕、全奖博与国内保研之间继续分化”。' },
+    { id: 'mmi', cat: 'theory', term: 'MMI（最大限度维持不平等）', en: 'Maximally Maintained Inequality', keys: ['MMI'],
+      plain: '当教育扩招时，优势群体总是先把新增名额占满，直到他们自己基本饱和了（几乎人人都上了），弱势群体的参与差距才会开始缩小。',
+      use: '和 EMI 是一对姐妹概念；验证 MMI 需要多年的扩张饱和数据，目前仓库尚缺，所以不冒充已验证。' },
+    { id: 'mob', cat: 'theory', term: '可接触资源 vs 有效动员（Nan Lin）', en: 'Accessed vs. Mobilized Social Capital', keys: ['有效动员', '可接触', 'Nan Lin'],
+      plain: '社会学家林南（Nan Lin）强调：你微信里躺着大佬、学校里开了交流项目，这只叫“可接触”；真正能问到靠谱建议、拿到强推推荐信并用进申请里，才叫“实际动员”。',
+      use: 'Member 3 的核心利器！用 C005（家人熟人中介不靠谱，反而是语言班同学给了真信息）一眼讲透。' },
+    { id: 'habitus', cat: 'theory', term: '制度惯习与文化资本（Bourdieu）', en: 'Institutional Habitus & Cultural Capital', keys: ['制度惯习', 'Bourdieu', '文化资本'],
+      plain: '布尔迪厄提出：“文化资本”包括骨子里的英语表达和懂申请潜规则（具身）、文凭证书（制度化）、书籍资料（客体化）；“制度惯习”就是一所名校/院系里默认大家“毕业就该出国读博”的氛围与默契。',
+      use: 'Member 3 用来解释北大化学系为何形成集体出国读博脚本（E83），以及为什么不同出身学生对这套隐性规则的熟悉度不同。' },
+    { id: 'merit', cat: 'theory', term: 'Meritocracy（唯才主义 / 绩优主义）', en: 'Meritocracy', keys: ['Meritocracy', '唯成绩论'],
+      plain: '一种“按个人能力和成绩分配机会、不看出身”的理想原则。现实中常用来反问：“人家出国多难道不是因为成绩更好吗？”',
+      use: 'Member 4 和 Q4 正面回应这一观点：成绩确实很重要，但成绩与家境并存，且成绩指标本身也会被前置资源影响。' },
+    { id: 'holistic', cat: 'theory', term: '整体评估 vs 统一笔试（GSEE）', en: 'Holistic Review vs. Standardized Exam', keys: ['整体评估', 'GSEE'],
+      plain: 'GSEE 指国内研究生统一招生考试（主要看笔试分数）；“整体评估”指欧美研究生招生模式——除了 GPA，还要综合看托福/雅思、科研论文、实习、海外交换、文书和教授推荐信。',
+      use: '支柱 2 的核心机制：相比主要拼笔试的国内考研，多维履历的海外整体评估更容易让拥有经济、社会与文化资本的家庭占据优势。' },
+    { id: 'adapt', cat: 'theory', term: '适应性偏好', en: 'Adaptive Preferences', keys: ['适应性偏好'],
+      plain: '人们往往会不知不觉调整自己的愿望，去适应自己负担得起的现实（就像“吃不到葡萄说葡萄酸”的温和理性版——“反正国内保研也挺稳，我本来就不想出国”）。',
+      use: 'Q3 用来回应“低收入同学不出国是不是纯属个人偏好”：偏好并非凭空产生，而是被预算和风险承受能力塑形的结果。' },
+    { id: 'resil', cat: 'theory', term: '学业韧性', en: 'Academic Resilience', keys: ['学业韧性', '韧性'],
+      plain: '国际测评 PISA 的指标：在家庭条件最差的后 25% 学生里，有多少人能冲进本国成绩最好的前 25%？如果完全不受家境影响，这个比例应该是 25%；但 OECD 均值只有 10%。',
+      use: 'Member 4 用来给“寒门出贵子”定个客观标尺：确实存在（10%），但实现难度远高于公平基准（25%）。' },
+    // 调研与国外项目缩写
+    { id: 'bcsps', cat: 'study', term: 'BCSPS（首都大学生成长追踪调查）', en: 'Beijing College Student Panel Survey', keys: ['BCSPS'],
+      plain: '由中国人民大学等机构发起的大型长期问卷调查，持续追踪北京 15 所高校的本科生从入学到毕业的去向。',
+      use: '我们最核心的中国多校定量证据（E18、E61、E68、E76–E79）都来自它；正因同源，所以绝对不能吹成 4 项独立研究！' },
+    { id: 'hail', cat: 'study', term: 'HAIL 与 ECO（美国高校随机实验）', en: 'HAIL Scholarship / Expanding College Opportunities', keys: ['HAIL', 'ECO'],
+      plain: '两项著名的美国教育公平实验：HAIL 是密歇根大学在申请前就给低收入高分生发“保底免费学费承诺书”，让申请率从 26% 暴涨到 68%；ECO 是给学生寄定制选校净价包 + 自动免申请费（每生仅 $6），同样显著提升升学。',
+      use: 'Member 5 用它们对照国内“先垫钱后报销”和美国“只发提醒短信零效果（E105/FAFSA）”，证明“确定性前置”有多关键。' },
+    { id: 'pell', cat: 'study', term: 'Pell Grant 与 FAFSA', en: 'Federal Need-Based Aid & Application Form', keys: ['Pell', 'FAFSA'],
+      plain: 'Pell Grant 是美国联邦政府专门发给低收入大学生的需求型助学金（不用还）；FAFSA 是申请这类助学金要填的家庭财务申报表。',
+      use: 'E120 证明真金白银的需求型 Pell 助学金能显著提高毕业率和收入；而 E110 证明光靠发短信提醒填 FAFSA 几乎没有总体效果。' },
+    { id: 'turing', cat: 'study', term: 'Turing Scheme 与 Erasmus', en: 'UK & EU International Mobility Programs', keys: ['Turing', 'Erasmus'],
+      plain: 'Erasmus 是欧盟著名的高校跨国交换项目；Turing Scheme 是英国脱欧后新设的全国学生海外交流资助计划（特意提高困难生补贴并设签证/准备费）。',
+      use: '即使英国 Turing 已经很有诚意，首年评估仍有 96% 受访高校学生因资金不足或延迟到账动用计划外资金（E102），给国内五校的事后报销敲响警钟。' },
+    { id: 'ivy', cat: 'study', term: 'Ivy-Plus（常春藤+顶尖私立校）', en: 'Ivy League + Stanford, MIT, Duke, Chicago', keys: ['Ivy-Plus'],
+      plain: '指美国 8 所常春藤名校加上斯坦福、MIT、杜克、芝加哥大学共 12 所顶尖私立高校。',
+      use: 'Chetty 等（E117）发现同等 SAT 分数下，收入前 1% 家庭孩子进 Ivy-Plus 概率是中产 2 倍以上，且 2/3 来自非学术评分与关系偏好，而公立旗舰大学无此现象。' },
+    // 项目编号与工作流
+    { id: 'codes', cat: 'repo', term: 'E / S / SR / C 编号规则', en: 'Evidence / Source / Secondary Report / Case IDs', keys: ['SR16', 'SR14', 'E01–E123', 'C001–C032'],
+      plain: '我们研究库的统一档案号：<b>E</b> = 核实后的单条证据（E01–E123）；<b>S</b> = 原始论文或官网出处（S001–S140）；<b>SR</b> = 组员交上来的原始研究稿（如 SR16 是 M4 英文扩展报告）；<b>C</b> = 真实人物案例（C001–C032）。',
+      use: '写 PPT 页脚引用或查原件时，直接按编号去仓库 `evidence/` 文件夹就能秒定位，不会张冠李戴。' },
+    { id: 'verif', cat: 'repo', term: 'Verified / Partially Verified / Unverified', en: 'Verification Status', keys: ['Verified', 'Partially'],
+      plain: '<b>Verified</b> = 核对过原文/官网，表述和数字站得住脚；<b>Partially Verified</b> = 只核到了摘要或部分数据（比如受论文付费墙限制），没核到的细节不能乱说；<b>Unverified</b> = 还没找到一手出处，禁止上主干 PPT。',
+      use: '全组 123 条证据里有 105 条 Verified，展示主干只用最稳的 Verified 证据！' },
+    { id: 'ext', cat: 'repo', term: 'Extensions 与 Backup Slides', en: 'Grading Rubric Extensions & Q&A Backup Slides', keys: ['Extensions', 'Backup Slides'],
+      plain: '<b>Extensions</b> 是课程评分表里 40% 大项中的拉分亮点，指“超出课本的延伸阅读、反思和对社会结构/理论的批判”；<b>Backup Slides</b> 是放在 PPT 结尾（不占 15 分钟演讲时间）、专等评委提问时翻出来亮肌肉的备用页。',
+      use: '我们把 100 多条次要数据放进 Backup Slides，主干只留 14–16 页，保证不超时、不密密麻麻念稿！' },
+    { id: 'pr', cat: 'repo', term: '分支与 PR（Pull Request）', en: 'Git Branch & Merge Review', keys: ['PR'],
+      plain: 'GitHub 协作流程：大家先在草稿分支上改完并互相检查，确认没问题后再发起“合并请求（PR）”正式合进主版本 `main`，防止误删别人的成果。',
+      use: '签核清单第 5 项就是提醒大家确认没问题后，把现在这个整合分支合回 `main`。' }
+  ];
+
+  // Build lookup index + longest-first safe matcher
+  const TERM_BY_ID = Object.create(null);
+  const KEY_TO_ID = Object.create(null);
+  const ALL_KEYS = [];
+  GLOSSARY.forEach(item => {
+    TERM_BY_ID[item.id] = item;
+    item.keys.forEach(k => {
+      if (!KEY_TO_ID[k]) { KEY_TO_ID[k] = item.id; ALL_KEYS.push(k); }
+    });
+  });
+  ALL_KEYS.sort((a, b) => b.length - a.length);
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const TERM_RE = new RegExp(ALL_KEYS.map(escRe).join('|'), 'g');
+  const isAsciiWord = ch => !!ch && /[A-Za-z0-9]/.test(ch);
+
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'A', 'H1', 'H2', 'H3', 'TITLE', 'DESC', 'CODE']);
+  function annotateIn(container, seen) {
+    if (!container) return;
+    const localSeen = seen || new Set();
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        let p = node.parentElement;
+        while (p && p !== container.parentElement) {
+          if (SKIP_TAGS.has(p.tagName) || p.classList.contains('term') || p.classList.contains('eid') || p.classList.contains('no-gloss')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          p = p.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let cur;
+    while ((cur = walker.nextNode())) nodes.push(cur);
+    nodes.forEach(node => {
+      const txt = node.nodeValue;
+      TERM_RE.lastIndex = 0;
+      let m, last = 0, changed = false;
+      const frag = document.createDocumentFragment();
+      while ((m = TERM_RE.exec(txt)) !== null) {
+        const hit = m[0];
+        if (isAsciiWord(hit[0]) && isAsciiWord(txt[m.index - 1])) continue;
+        if (isAsciiWord(hit[hit.length - 1]) && isAsciiWord(txt[m.index + hit.length])) continue;
+        const tid = KEY_TO_ID[hit];
+        if (!tid || localSeen.has(tid)) continue;
+        localSeen.add(tid);
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'term';
+        btn.dataset.tid = tid;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = hit;
+        frag.appendChild(btn);
+        last = m.index + hit.length;
+        changed = true;
+      }
+      if (changed) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+  }
+
+  function annotateAllCards() {
+    $$('main .card, main .hero').forEach(el => annotateIn(el, new Set()));
+  }
+
+  // Term Popover controller
+  const pop = $('#term-pop');
+  let activeTermBtn = null;
+  function closePop() {
+    if (activeTermBtn) activeTermBtn.setAttribute('aria-expanded', 'false');
+    activeTermBtn = null;
+    pop.hidden = true;
+  }
+  function openPop(btn) {
+    const item = TERM_BY_ID[btn.dataset.tid];
+    if (!item) return;
+    if (activeTermBtn === btn && !pop.hidden) { closePop(); return; }
+    if (activeTermBtn) activeTermBtn.setAttribute('aria-expanded', 'false');
+    activeTermBtn = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    $('#tp-title').textContent = item.term;
+    $('#tp-en').textContent = item.en;
+    $('#tp-plain').innerHTML = item.plain;
+    $('#tp-use').innerHTML = '<strong>在我们的项目里：</strong>' + item.use;
+    $('#tp-cat').textContent = CAT_LABELS[item.cat];
+    pop.hidden = false;
+    // Position cleanly on desktop
+    if (window.innerWidth > 640) {
+      const r = btn.getBoundingClientRect();
+      const pw = pop.offsetWidth || 340, ph = pop.offsetHeight || 200;
+      let left = Math.min(Math.max(12, r.left), window.innerWidth - pw - 12);
+      let top = r.bottom + 8;
+      if (top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 8);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+  }
+  document.addEventListener('click', e => {
+    const tbtn = e.target.closest && e.target.closest('button.term');
+    if (tbtn) { e.stopPropagation(); openPop(tbtn); return; }
+    if (!pop.hidden && !pop.contains(e.target)) closePop();
+  });
+  $('#tp-close').addEventListener('click', closePop);
+  $('#tp-more').addEventListener('click', () => { const kw = activeTermBtn ? activeTermBtn.textContent : ''; closePop(); openDrawer(kw); });
+
+  // Glossary Slide-over Drawer controller
+  const drawer = $('#glossary-drawer'), mask = $('#drawer-mask'), gSearch = $('#glossary-search');
+  let gCat = 'all';
+  function renderGlossary() {
+    const q = gSearch.value.trim().toLowerCase();
+    $$('#glossary-cats .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.gc === gCat));
+    const list = GLOSSARY.filter(it => {
+      if (gCat !== 'all' && it.cat !== gCat) return false;
+      if (!q) return true;
+      return (it.term + ' ' + it.en + ' ' + it.plain + ' ' + it.use + ' ' + it.keys.join(' ')).toLowerCase().indexOf(q) >= 0;
+    });
+    $('#glossary-list').innerHTML = list.length ? list.map(it => `
+      <article class="g-item">
+        <div class="gt"><span class="gn">${it.term}</span><span class="tag">${CAT_LABELS[it.cat]}</span></div>
+        <div class="ge">${it.en}</div>
+        <div class="gp">${it.plain}</div>
+        <div class="gu"><strong>项目用法：</strong>${it.use}</div>
+      </article>`).join('') : '<p class="small muted" style="padding:12px 0;">没有找到匹配术语，试试换个关键词（如 OR、SES、EMI、BCSPS）。</p>';
+  }
+  function openDrawer(prefill) {
+    closePop();
+    gCat = 'all';
+    gSearch.value = typeof prefill === 'string' ? prefill : '';
+    renderGlossary();
+    mask.hidden = false;
+    drawer.hidden = false;
+    gSearch.focus();
+  }
+  function closeDrawer() { mask.hidden = true; drawer.hidden = true; }
+  $('#glossary-btn').addEventListener('click', () => openDrawer(''));
+  $('#open-glossary-inline').addEventListener('click', () => openDrawer(''));
+  $('#drawer-close').addEventListener('click', closeDrawer);
+  mask.addEventListener('click', closeDrawer);
+  gSearch.addEventListener('input', renderGlossary);
+  $$('#glossary-cats .chip').forEach(b => b.addEventListener('click', () => { gCat = b.dataset.gc; renderGlossary(); }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closePop(); closeDrawer(); }
+  });
+  window.addEventListener('scroll', () => { if (!pop.hidden && window.innerWidth > 640) closePop(); }, { passive: true });
+
   /* ---------------- Init ---------------- */
   renderThesis(); renderBoard(); renderTiers(); renderPKU(); renderFunnel(); renderMember();
   renderQA(); renderChecklist(); renderDOL();
+  annotateAllCards();
   route();
 })();
 </script>

@@ -19,7 +19,7 @@
 | Research Question Definition | 已完成 |
 | Division of Labor | 已完成 |
 
-Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E82。E01–E48 继承 R14 状态，E49–E63 包含 12 Verified、1 Partially Verified、2 Unverified；Member 2 新增 E64–E75 中有 9 Verified、3 Partially Verified。Member 1 新增 E76–E82 中有 6 Verified、1 Partially Verified。各条目保留核查状态与原件定位。 [证据库](evidence/evidence-master.md) · [来源登记](evidence/source-registry.md) · [案例库](evidence/case-bank.md)
+Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E113。E01–E48 继承 R14 状态，E49–E63 包含 12 Verified、1 Partially Verified、2 Unverified；Member 2 新增 E64–E75 中有 9 Verified、3 Partially Verified。Member 1 新增 E76–E82 中有 6 Verified、1 Partially Verified。Member 3–5 整合新增 E83–E113，其中 29 Verified、2 Partially Verified。各条目保留核查状态与原件定位。 [证据库](evidence/evidence-master.md) · [来源登记](evidence/source-registry.md) · [案例库](evidence/case-bank.md)
 
 ## Member 1 专项进度
 
@@ -33,6 +33,16 @@ Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E82�
 - 当前可支持北大该届内部家庭经济资源与海外 offer 的条件关联，以及北京多校的国内与海外读研路径差异。准备投入、融资与目的地差异有模型、案例和制度资料支持，适用边界见[专项结论](evidence/contributions/member-2-economic-capital.md#专项结论与证据支持程度)。
 - 下一步优先查精英高校同队列的阶段分母、家庭流动资金与净支出，以及获 offer 后的放弃原因。同期围绕成绩、既往海外经历和资助时点与其他专项对齐样本与结局。 [待查事项](analysis/evidence-gaps.md#member-2-复核后的优先缺口) · [跨成员衔接](evidence/contributions/member-2-economic-capital.md#与小组其他专项衔接)
 
+## Member 3–5 专项进度
+
+| 成员 | 现有材料与综合 | 当前边界与交接 |
+| --- | --- | --- |
+| Member 3 | [原稿 SR13](evidence/source-registry.md#sr13)和[社会及文化资本](modules/social-cultural-capital.md)已接入。E83–E86、C030–C032。 | 校园供给、信息动员及文化适配有质性材料，家庭与校内资本独立作用仍缺实证。与 Member 2 对接前期投入，Member 4 对接履历，Member 5 对接校内导师与资源使用。 |
+| Member 4 | [原稿 SR14](evidence/source-registry.md#sr14)和[学业与家庭](modules/academic-merit-family-advantage.md)已接入。复核 E20/E60/E61/E68/E76–E79，增加比较 E87。 | 保留学业和家庭背景并存的条件关联；国内/海外路径不同，未识别哪一种评审能够缩小因果差距。 |
+| Member 5 | [原稿 SR15](evidence/source-registry.md#sr15)和[制度支持](modules/equalizing-opportunities.md)已接入。E88–E113 记录规则、行政数据、国际评估与实验。 | 核实资助门槛、支付时点和指定参与数，缺中国同校家庭背景分层及政策效果。与 Member 1 接分母，Member 2 接净价和现金流，Member 3/4 接资格与动员。 |
+
+跨模块初步综合已完成，四个竞争性论点供下一轮小组讨论。正文、证据及原稿的映射见[整合审计](analysis/targeted-research-integration.md)、[跨模块综合](analysis/cross-module-synthesis.md)和[方法复核](analysis/methodological-review.md#member-35-专项核查)。
+
 ## 已确定的研究决策
 
 - 最终主题聚焦进入中国精英高校之后的海外深造机会。核心问题是家庭社会经济背景如何影响这些机会。 [最终主题与核心问题](README.md#最终研究主题)
@@ -43,10 +53,10 @@ Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E82�
 
 | 阶段 | 项目层面的下一步 |
 | --- | --- |
-| Focused Research & Targeted Research（当前） | 按五项分工复用已有材料，围绕[当前核心证据缺口](analysis/evidence-gaps.md#当前核心证据缺口)补齐证据 |
-| Evidence Verification & Integration | 核查新证据与案例，更新 E/S/C 对应关系与局限 |
-| Sub-topic Research Synthesis | 分别综合各项发现、机制解释、反例与未决问题 |
-| Group Research Synthesis | 汇总五项成果，处理重叠、竞争解释与冲突，共同确定 **Central Argument** 和 **Research Conclusions** |
+| Focused Research & Targeted Research（当前） | 按五项分工优先查同校队列的背景与继续深造多阶段分母，接入[合并后的优先缺口](analysis/evidence-gaps.md#五个专项合并后的优先检验) |
+| Evidence Verification & Integration | 第一轮整合已入库；补取受限全文与政策实际结果，更新对应 E/S/C 和局限 |
+| Sub-topic Research Synthesis | 现有五项内容已接入；待成员审阅适用范围、反例和衔接 |
+| Group Research Synthesis | 复核初步汇总和竞争解释，共同确定 **Central Argument** 和 **Research Conclusions** |
 | Presentation Production | 根据研究成果筛选内容，制作 PPT、图表、讲稿并排练 |
 
 **待小组或人工确认**　除最终论点和结论外，继续确认贡献署名及公开归档许可，尤其是课程 PDF 和网站快照。受限论文全文经授权入口获取。 [资料审计](analysis/repository-audit.md#公开范围与权利复核)

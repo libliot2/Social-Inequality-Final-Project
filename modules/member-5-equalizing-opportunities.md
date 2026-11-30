@@ -1,9 +1,13 @@
 # Member 5｜Equalizing Opportunities：制度支持与海外深造机会
 
-**项目：** UCUG3801 Social Inequality and Social Mobility — Final Project  
-**研究主题：** Does Getting into an Elite University Level the Playing Field? — Family Background and Access to Overseas Postgraduate Education  
-**专项问题：** 奖学金、大学国际交流、申请指导及其他制度支持，能否缓解进入精英大学之后的海外深造机会差距？这些支持的接触、申请、获得和使用是否也存在分层？  
-**整理日期：** 2026-11-30。**来源核验基准：** 2026-11-26的前期研究记录；本次整理未重新抓取最新政策、执行结果或新增调查。  
+**项目：** UCUG3801 Social Inequality and Social Mobility — Final Project
+
+**研究主题：** Does Getting into an Elite University Level the Playing Field? — Family Background and Access to Overseas Postgraduate Education
+
+**专项问题：** 奖学金、大学国际交流、申请指导及其他制度支持，能否缓解进入精英大学之后的海外深造机会差距？这些支持的接触、申请、获得和使用是否也存在分层？
+
+**整理日期：** 2026-11-30。**来源核验基准：** 2026-11-26的前期研究记录；本次整理未重新抓取最新政策、执行结果或新增调查。
+
 **资料性质：** Member 5专项资料综合；AI辅助整理，个人署名unknown。政策事实、研究发现、分析推论与待检验机制分别标注；专项判断不替代小组最终Central Argument。
 
 [研究计划](../research-plan.md) · [研究状态](../research-status.md) · [Access模块](access.md) · [来源登记](../evidence/source-registry.md#s100)

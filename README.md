@@ -19,7 +19,7 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 ## 从这里开始
 
 1. 读[研究状态](research-status.md)和[研究计划](research-plan.md)，确认当前阶段、所负责的子问题及交付方式。
-2. 直接审阅 **[小组综合决策包](analysis/group-research-synthesis.md)**（主推论点、三层结论、Q&A 防御与展示蓝图），并可从下方五个专项与[跨模块综合](analysis/cross-module-synthesis.md)、[证据缺口](analysis/evidence-gaps.md)回溯细节。
+2. 直接审阅 **[小组综合决策包](analysis/group-research-synthesis.md)**（主推论点、三层结论、Q&A 防御与展示蓝图）；同步会可直接用浏览器打开单文件版 [团队汇报页](team-briefing.html)（待拍板事项、五张图表母版、Q&A 计时演练与实名分工表）；也可从下方五个专项与[跨模块综合](analysis/cross-module-synthesis.md)、[证据缺口](analysis/evidence-gaps.md)回溯细节。
 3. 用 [Evidence Master](evidence/evidence-master.md) 核对已有发现与分母，经 [Source Registry](evidence/source-registry.md) 回查原件，并在[真实案例库](evidence/case-bank.md)确认人物轨迹及其观察边界。
 4. 读[维护规则](AGENTS.md)，查看最近提交与开放 PR，按[专项研究交接](research-plan.md#专项研究交接)提交结果。
 
@@ -60,6 +60,7 @@ Focused Research & Targeted Research → Evidence Verification & Integration →
 | 位置 | 用途 |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) · [research-status.md](research-status.md) · [research-plan.md](research-plan.md) | 维护规则、项目状态和分工 |
+| [team-briefing.html](team-briefing.html) | 同步会用单文件汇报页，内容取自小组综合决策包，数据截至 2026-11-30 |
 | [evidence/](evidence/) | 统一证据、来源登记、案例、研究贡献和原件 |
 | [modules/](modules/) | 专项综合、既有证据主题与历史研究模块 |
 | [analysis/](analysis/) | [研究问题](analysis/research-questions.md)、[证据缺口](analysis/evidence-gaps.md)、[跨研究矩阵](analysis/cross-study-matrix.md)、[理论图谱](analysis/theory-evidence-map.md)、[方法审查](analysis/methodological-review.md)、[前期洞见](analysis/preliminary-insights.md)和[资料审计](analysis/repository-audit.md) |

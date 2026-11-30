@@ -19,7 +19,7 @@
 | Research Question Definition | 已完成 |
 | Division of Labor | 已完成 |
 
-Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E82。E01–E48 继承 R14 状态，E49–E63 包含 12 Verified、1 Partially Verified、2 Unverified；Member 2 新增 E64–E75 中有 9 Verified、3 Partially Verified。Member 1 新增 E76–E82 中有 6 Verified、1 Partially Verified。各条目保留核查状态与原件定位。 [证据库](evidence/evidence-master.md) · [来源登记](evidence/source-registry.md) · [案例库](evidence/case-bank.md)
+Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E88。E01–E48 继承 R14 状态，E49–E63 包含 12 Verified、1 Partially Verified、2 Unverified；Member 2 新增 E64–E75 中有 9 Verified、3 Partially Verified。Member 1 新增 E76–E82 中有 6 Verified、1 Partially Verified。各条目保留核查状态与原件定位。 [证据库](evidence/evidence-master.md) · [来源登记](evidence/source-registry.md) · [案例库](evidence/case-bank.md)
 
 ## Member 1 专项进度
 
@@ -32,6 +32,12 @@ Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E82�
 - 补充材料 SR11 已接入。E74/E75、S093/S094、C028/C029 记录两种不同阶段的计划改变。已核准备后获得国内推免，以及当事人所述的获海外录取后搁置。缺少两类情形的队列分母。 [案例对照](evidence/contributions/member-2-economic-capital.md#真实案例)
 - 当前可支持北大该届内部家庭经济资源与海外 offer 的条件关联，以及北京多校的国内与海外读研路径差异。准备投入、融资与目的地差异有模型、案例和制度资料支持，适用边界见[专项结论](evidence/contributions/member-2-economic-capital.md#专项结论与证据支持程度)。
 - 下一步优先查精英高校同队列的阶段分母、家庭流动资金与净支出，以及获 offer 后的放弃原因。同期围绕成绩、既往海外经历和资助时点与其他专项对齐样本与结局。 [待查事项](analysis/evidence-gaps.md#member-2-复核后的优先缺口) · [跨成员衔接](evidence/contributions/member-2-economic-capital.md#与小组其他专项衔接)
+
+## Member 5 专项进度
+
+- 已按“相关学术研究与数据／政策分析／真实案例／课堂理论应用／研究局限”完成[专项资料综合](modules/member-5-equalizing-opportunities.md)。本轮整理2026-11-26前期核验，未新增实证调查或实时政策抓取；2026-11-30新增S100–S106、E83–E88及C030，综合登记SR13。E83、E85–E88为对应主张Verified，E84为Partially Verified，出版版原表待核。Verified不等同因果成立。
+- Herber出版版与2015工作稿共用S101；Herbaut与Geven采用2019工作论文75项研究口径。中国政策仅证明对应年度与对象的条款，个案结果限已核录取与资助。未确定全组最终结论。
+- 下一步：补Herber出版版原表；取得中国同校支持使用的分阶段分母、获offer未入学原因和资助净缺口；核莫天池后续教育结果。本专项通过独立分支提交，合并状态以仓库合并请求为准。
 
 ## 已确定的研究决策
 

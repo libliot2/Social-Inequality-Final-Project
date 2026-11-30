@@ -1,6 +1,6 @@
 # UCUG3801 海外留学、社会不平等与社会流动
 
-HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研究库。小组已确定最终主题、核心研究问题和五人分工，现进入 **Focused Research & Targeted Research**。最终 Central Argument 和 Research Conclusions 将在五项专项研究完成后由小组共同形成。 [研究状态](research-status.md)
+HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研究库。小组已完成五项专项研究、证据核查（E01–E123 / S001–S140 / C001–C032）与跨模块综合，现已形成 **[小组综合与展示前置决策包](analysis/group-research-synthesis.md)**，待五人小组签核最终 Central Argument、Research Conclusions 与实名分工后进入 **Presentation Production**。 [研究状态](research-status.md)
 
 ## 最终研究主题
 
@@ -19,7 +19,7 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 ## 从这里开始
 
 1. 读[研究状态](research-status.md)和[研究计划](research-plan.md)，确认当前阶段、所负责的子问题及交付方式。
-2. 从下方五个专项进入，读[跨模块综合和候选论点](analysis/cross-module-synthesis.md)及[当前优先缺口](analysis/evidence-gaps.md#五个专项合并后的优先检验)。
+2. 直接审阅 **[小组综合决策包](analysis/group-research-synthesis.md)**（主推论点、三层结论、Q&A 防御与展示蓝图），并可从下方五个专项与[跨模块综合](analysis/cross-module-synthesis.md)、[证据缺口](analysis/evidence-gaps.md)回溯细节。
 3. 用 [Evidence Master](evidence/evidence-master.md) 核对已有发现与分母，经 [Source Registry](evidence/source-registry.md) 回查原件，并在[真实案例库](evidence/case-bank.md)确认人物轨迹及其观察边界。
 4. 读[维护规则](AGENTS.md)，查看最近提交与开放 PR，按[专项研究交接](research-plan.md#专项研究交接)提交结果。
 
@@ -39,7 +39,7 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 
 [分工细则与统一研究框架](research-plan.md#五人分工)
 
-**五个模块的现有材料已接入。** Member 1 已进入背景与现象模块，Member 2 仍维护经济资本第一轮综合，Member 3–5 的原稿与正式专项已接入统一证据库。现有直接材料最一致地支持部分海外申请、offer 阶段的家庭梯度；院校制度的补偿效应、offer 后现金流与机会质量仍需验证。项目处于 Focused Research，最终论点及结论待小组讨论。[整合审计](analysis/targeted-research-integration.md) · [研究状态](research-status.md)
+**五个专项及 SR16 英文扩展报告已全部核查对齐并完成小组综合决策包。** 现有直接材料最一致地支持海外申请与录取阶段的家庭梯度以及学业与家庭并存的机制；项目质量分化（EMI）与国内高校资助的因果缩差效应仍作为结构性边界保留。请全组先审阅 [小组综合决策包](analysis/group-research-synthesis.md) 中的 Go/No-Go 清单，拍板最终论点与实名分工后启动 PPT 制作。[整合审计](analysis/targeted-research-integration.md) · [研究状态](research-status.md)
 
 ## 后续研究工作流
 

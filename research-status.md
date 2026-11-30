@@ -2,24 +2,19 @@
 
 [首页](README.md) · [研究计划与分工](research-plan.md) · [维护规则](AGENTS.md) · [原核查](evidence/contributions/四份留学研究报告的证据审计.md#verification-table)
 
-**当前阶段为 Focused Research & Targeted Research。** 五项专项研究以最终选题为共同起点。已整合的专项成果从本页进入，详细核查和交接见各专项文档及 PR。
+**当前阶段为 Group Research Synthesis（决策包已完成，待小组签核后进入 Presentation Production）。** 五项专项研究、SR16 全部 19 篇文献核查、BCSPS 队列重叠复核及多视角综合红队审计均已完成，主推整合论点、三层结论建议稿与展示前置蓝图见 [小组综合决策包](analysis/group-research-synthesis.md)。
 
 ## 已完成阶段
 
 | 阶段 | 状态 |
 | --- | --- |
-| Data Brainstorming | 已完成 |
-| Parallel Deep Research | 已完成 |
-| Fact Verification | 已完成 |
-| Methodological Review & Evidence Synthesis | 已完成 |
-| Research Repository Consolidation | 已完成 |
-| Preliminary Insights | 已完成 |
-| Candidate Topic Exploration | 已完成 |
-| Focus Topic Selection | 已完成 |
-| Research Question Definition | 已完成 |
-| Division of Labor | 已完成 |
+| Data Brainstorming → Division of Labor（前期 10 阶段） | 已完成 |
+| Focused Research & Targeted Research | 已完成（结构性数据边界已固化） |
+| Evidence Verification & Integration | 已完成（SR16 19 篇与核心缺口已复核闭环） |
+| Sub-topic Research Synthesis | 已完成（五项专项已对齐口径与衔接） |
+| Group Research Synthesis（研究综合与决策包） | 已完成决策包，待五人小组签核最终 Central Argument 与实名分工 |
 
-Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E113。E01–E48 继承 R14 状态，E49–E63 包含 12 Verified、1 Partially Verified、2 Unverified；Member 2 新增 E64–E75 中有 9 Verified、3 Partially Verified。Member 1 新增 E76–E82 中有 6 Verified、1 Partially Verified。Member 3–5 整合新增 E83–E113，其中 29 Verified、2 Partially Verified。各条目保留核查状态与原件定位。 [证据库](evidence/evidence-master.md) · [来源登记](evidence/source-registry.md) · [案例库](evidence/case-bank.md)
+证据库现维护 **E01–E123**（共 123 条：**105 Verified、12 Partially Verified、6 Unverified、0 Incorrect**）、外部来源 **S001–S140**、内部报告 **SR01–SR16** 及去重案例 **C001–C032**。其中 E01–E48 继承 R14 状态，E49–E63 含 12 Verified / 1 Partially Verified / 2 Unverified；Member 2 新增 E64–E75 含 9 Verified / 3 Partially Verified；Member 1 新增 E76–E82 含 6 Verified / 1 Partially Verified；Member 3–5 整合新增 E83–E113 含 29 Verified / 2 Partially Verified；2026-11-30 SR16 核查新增 E114–E123（10 Verified，2 篇同源回链 S121/S123，7 篇泛背景留档于[方法审查](analysis/methodological-review.md#sr16-逐项核查与核心缺口复核)）。各条目保留核查状态与原件定位。 [证据库](evidence/evidence-master.md) · [来源登记](evidence/source-registry.md) · [案例库](evidence/case-bank.md)
 
 ## Member 1 专项进度
 
@@ -43,11 +38,11 @@ Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E113
 
 跨模块初步综合已完成，四个竞争性论点供下一轮小组讨论。正文、证据及原稿的映射见[整合审计](analysis/targeted-research-integration.md)、[跨模块综合](analysis/cross-module-synthesis.md)和[方法复核](analysis/methodological-review.md#member-35-专项核查)。
 
-## 整理与交接（2026-11-30）
+## 整理与综合推进（2026-11-30）
 
-- 首页汇总课程交付、五项专项和原稿入口。Member 4 的中文原稿与英文扩展报告分别登记。英文原件按上传版本归档，已检查两份报告的标题、研究问题和覆盖范围。
-- 已记录 [PR #6 的历史编号与现行索引](evidence/historical-identifiers.md)，并核对现行 E/S 双向链接与案例出处。历史分支中尚未纳入现行证据库的材料保留原位置与核查边界。
-- 下一项可执行检查是逐项核对 Member 4 英文报告中关于学业表现、教育机会和长期回报的来源，将同源内容回链至既有条目，并把不同总体与不同结局分别记录。受限全文见[待补出处](analysis/targeted-research-integration.md#待补出处与停用的精确主张)，课程平台讲义的定位见 [S091](evidence/source-registry.md#s091)。
+- **SR16 全部 19 篇文献核查闭环**：2 篇同源回链 [S121](evidence/source-registry.md#s121)/[S123](evidence/source-registry.md#s123)，10 篇上游筛选与机制对照研究新登记为 [S131–S140](evidence/source-registry.md#s131) / [E114–E123](evidence/evidence-master.md#e114)，7 篇一般 K–12/行为背景留档于[方法审查](analysis/methodological-review.md#sr16-逐项核查与核心缺口复核)。
+- **核心缺口复核与五专项对齐**：明晰 BCSPS 样本重叠（`E76–E79`、`E61/E68`、`S059` 在 2006/2008 级重叠，非独立复制）、复核上交 `E81`（22.18% 疑以落实去向约 3,779 人为分母，保持 Partially Verified）与北大 `S099` 媒体线索边界，并对齐五份专项综合文档。
+- **Group Research Synthesis 决策包完成**：经理论叙事与方法红队双视角综合，形成 [小组综合决策包](analysis/group-research-synthesis.md)，包含主推整合 Central Argument、三层 Research Conclusions 建议稿、三大课程概念锁定与 Extensions 批判设计、8 条表述红线、7 题 Q&A 防御预案及 15.5 分钟展示前置蓝图（5 张核心图表 + 五人案例排布）。
 
 ## 已确定的研究决策
 
@@ -59,10 +54,7 @@ Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E113
 
 | 阶段 | 项目层面的下一步 |
 | --- | --- |
-| Focused Research & Targeted Research（当前） | 按五项分工优先查同校队列的背景与继续深造多阶段分母，接入[合并后的优先缺口](analysis/evidence-gaps.md#五个专项合并后的优先检验) |
-| Evidence Verification & Integration | 第一轮整合已入库；补取受限全文与政策实际结果，更新对应 E/S/C 和局限 |
-| Sub-topic Research Synthesis | 现有五项内容已接入；待成员审阅适用范围、反例和衔接 |
-| Group Research Synthesis | 复核初步汇总和竞争解释，共同确定 **Central Argument** 和 **Research Conclusions** |
-| Presentation Production | 根据研究成果筛选内容，制作 PPT、图表、讲稿并排练 |
+| Group Research Synthesis 人工签核（当前节点） | 五人小组复核 [小组综合决策包](analysis/group-research-synthesis.md#六进入-presentation-production-前的人工签核清单)，正式拍板唯一 **Central Argument** 与 **Research Conclusions**，补齐五人实名分工表（占 20% 个人得分）并确认 Member 1 开篇案例归属 |
+| Presentation Production（下一阶段） | 依据前置蓝图制作 14–16 页主干 PPT（+ Backup Slides）、绘制 5 张统一风格图表、分派 Q1–Q7 主答人并完成 2 次掐表全真彩排（控制在 15.5–16.0 分钟） |
 
-**待小组或人工确认**　除最终论点和结论外，继续确认贡献署名及公开归档许可，尤其是课程 PDF 和网站快照。受限论文全文经授权入口获取。 [资料审计](analysis/repository-audit.md#公开范围与权利复核)
+**待小组或人工确认**　除最终论点、结论与实名分工外，继续确认公开仓库归档许可（尤其是课程 PDF 和网站快照），并决定将分支 `research/group-synthesis-pre-presentation` 通过 PR 合并回 `main`。 [资料审计](analysis/repository-audit.md#公开范围与权利复核)

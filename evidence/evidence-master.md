@@ -1,6 +1,6 @@
 # Evidence Master
 
-[返回项目首页](../README.md) · [来源登记](source-registry.md) · [核查与维护规则](../AGENTS.md)
+[返回项目首页](../README.md) · [来源登记](source-registry.md) · [核查与维护规则](../AGENTS.md) · [历史编号对照](historical-identifiers.md)
 
 每个标题是稳定的 Evidence ID。E01–E48 保持 R14 的统计含义与核查状态。E49 起是整合新增的**不同结局、口径或机制**。同源记录可补充内容，独立性须按 Source ID、样本和设计另行判断。局部复核不自动改变旧条目整体状态。核查标识描述来源支持程度，研究类型描述能做的推断。
 

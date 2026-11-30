@@ -1,6 +1,6 @@
 # Member 5 · Institutional Support & Equalizing Opportunities
 
-[研究计划](../research-plan.md) · [Member 5 原稿](../evidence/source-registry.md#sr15) · [跨模块综合](../analysis/cross-module-synthesis.md)
+[研究计划](../research-plan.md) · [Member 5 原稿](../evidence/source-registry.md#sr15) · [跨模块综合](../analysis/cross-module-synthesis.md) · [早期综合与历史编号](../evidence/historical-identifiers.md)
 
 ## Research Question
 

@@ -1,6 +1,6 @@
 # Member 4 · Academic Merit vs. Family Advantage
 
-[研究计划](../research-plan.md) · [Member 4 原稿](../evidence/source-registry.md#sr14) · [跨模块综合](../analysis/cross-module-synthesis.md)
+[研究计划](../research-plan.md) · [中文研究原稿](../evidence/source-registry.md#sr14) · [英文扩展报告](../evidence/source-registry.md#sr16) · [跨模块综合](../analysis/cross-module-synthesis.md)
 
 ## Research Question
 

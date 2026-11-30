@@ -38,10 +38,16 @@ Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E113
 | 成员 | 现有材料与综合 | 当前边界与交接 |
 | --- | --- | --- |
 | Member 3 | [原稿 SR13](evidence/source-registry.md#sr13)和[社会及文化资本](modules/social-cultural-capital.md)已接入。E83–E86、C030–C032。 | 校园供给、信息动员及文化适配有质性材料，家庭与校内资本独立作用仍缺实证。与 Member 2 对接前期投入，Member 4 对接履历，Member 5 对接校内导师与资源使用。 |
-| Member 4 | [原稿 SR14](evidence/source-registry.md#sr14)和[学业与家庭](modules/academic-merit-family-advantage.md)已接入。复核 E20/E60/E61/E68/E76–E79，增加比较 E87。 | 保留学业和家庭背景并存的条件关联；国内/海外路径不同，未识别哪一种评审能够缩小因果差距。 |
+| Member 4 | [中文原稿 SR14](evidence/source-registry.md#sr14)和[学业与家庭](modules/academic-merit-family-advantage.md)已接入。[英文扩展报告 SR16](evidence/source-registry.md#sr16)已归档，待逐项与现有证据对照。复核 E20/E60/E61/E68/E76–E79，增加比较 E87。 | 保留学业和家庭背景并存的条件关联；国内/海外路径不同，未识别哪一种评审能够缩小因果差距。 |
 | Member 5 | [原稿 SR15](evidence/source-registry.md#sr15)和[制度支持](modules/equalizing-opportunities.md)已接入。E88–E113 记录规则、行政数据、国际评估与实验。 | 核实资助门槛、支付时点和指定参与数，缺中国同校家庭背景分层及政策效果。与 Member 1 接分母，Member 2 接净价和现金流，Member 3/4 接资格与动员。 |
 
 跨模块初步综合已完成，四个竞争性论点供下一轮小组讨论。正文、证据及原稿的映射见[整合审计](analysis/targeted-research-integration.md)、[跨模块综合](analysis/cross-module-synthesis.md)和[方法复核](analysis/methodological-review.md#member-35-专项核查)。
+
+## 整理与交接（2026-11-30）
+
+- 首页汇总课程交付、五项专项和原稿入口。Member 4 的中文原稿与英文扩展报告分别登记。英文原件按上传版本归档，已检查两份报告的标题、研究问题和覆盖范围。
+- 已记录 [PR #6 的历史编号与现行索引](evidence/historical-identifiers.md)，并核对现行 E/S 双向链接与案例出处。历史分支中尚未纳入现行证据库的材料保留原位置与核查边界。
+- 下一项可执行检查是逐项核对 Member 4 英文报告中关于学业表现、教育机会和长期回报的来源，将同源内容回链至既有条目，并把不同总体与不同结局分别记录。受限全文见[待补出处](analysis/targeted-research-integration.md#待补出处与停用的精确主张)，课程平台讲义的定位见 [S091](evidence/source-registry.md#s091)。
 
 ## 已确定的研究决策
 

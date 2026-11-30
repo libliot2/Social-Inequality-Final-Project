@@ -19,7 +19,7 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 ## 从这里开始
 
 1. 读[研究状态](research-status.md)和[研究计划](research-plan.md)，确认当前阶段、所负责的子问题及交付方式。
-2. 从 [Access 模块](modules/access.md)、[当前核心证据缺口](analysis/evidence-gaps.md#当前核心证据缺口)进入，按分工定位待核的样本、结局和机制。
+2. 从下方五个专项进入，读[跨模块综合和候选论点](analysis/cross-module-synthesis.md)及[当前优先缺口](analysis/evidence-gaps.md#五个专项合并后的优先检验)。
 3. 用 [Evidence Master](evidence/evidence-master.md) 核对已有发现与分母，经 [Source Registry](evidence/source-registry.md) 回查原件，并在[真实案例库](evidence/case-bank.md)确认人物轨迹及其观察边界。
 4. 读[维护规则](AGENTS.md)，查看最近提交与开放 PR，按[专项研究交接](research-plan.md#专项研究交接)提交结果。
 
@@ -28,14 +28,14 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 | 成员 | 专项 | 研究重点 |
 | --- | --- | --- |
 | Member 1 | [Phenomenon & Context](modules/elite-university-overseas-access.md) | 北大及其他高校的阶层差异与研究背景 |
-| Member 2 | Economic Capital | 申请与就读成本、家庭支付能力和路径选择 |
-| Member 3 | Social & Cultural Capital | 家庭网络、父母教育、申请知识和国际经历 |
-| Member 4 | Academic Merit vs. Family Advantage | 学业、努力与家庭优势如何共同影响机会 |
-| Member 5 | Equalizing Opportunities | 资助与校内支持能否缩小差距，以及支持如何分配 |
+| Member 2 | [Economic Capital](evidence/contributions/member-2-economic-capital.md) | 申请与就读成本、家庭支付能力和路径选择 |
+| Member 3 | [Social & Cultural Capital](modules/social-cultural-capital.md) | 家庭网络、父母教育、申请知识和国际经历 |
+| Member 4 | [Academic Merit vs. Family Advantage](modules/academic-merit-family-advantage.md) | 学业、努力与家庭优势如何共同影响机会 |
+| Member 5 | [Equalizing Opportunities](modules/equalizing-opportunities.md) | 资助与校内支持能否缩小差距，以及支持如何分配 |
 
 [分工细则与统一研究框架](research-plan.md#五人分工)
 
-**Member 2 第一轮已完成。** 原报告已归档，证据已分级核查并形成专项综合。北大样本内的经济资源与海外 offer 有条件关联，家庭流动资产和获 offer 后因费用放弃的比例仍缺直接数据。 [专项综合及跨成员衔接](evidence/contributions/member-2-economic-capital.md) · [核查状态](research-status.md#member-2-专项进度)
+**五个模块的现有材料已接入。** Member 1 已进入背景与现象模块，Member 2 仍维护经济资本第一轮综合，Member 3–5 的原稿与正式专项已接入统一证据库。现有直接材料最一致地支持部分海外申请、offer 阶段的家庭梯度；院校制度的补偿效应、offer 后现金流与机会质量仍需验证。项目处于 Focused Research，最终论点及结论待小组讨论。[整合审计](analysis/targeted-research-integration.md) · [研究状态](research-status.md)
 
 ## 后续研究工作流
 
@@ -47,7 +47,7 @@ Focused Research & Targeted Research → Evidence Verification & Integration →
 
 | 用途 | 模块 |
 | --- | --- |
-| 专项研究入口 | [Access｜家庭背景与留学机会](modules/access.md) · [Investment｜投入、融资和风险](modules/investment.md) |
+| 概念与既有证据入口 | [Access｜家庭背景与留学机会](modules/access.md) · [Investment｜投入、融资和风险](modules/investment.md) |
 | 背景与适用机制 | [Scale｜规模、趋势和参与率](modules/scale.md) · [Capital Acquisition｜资本积累与转换](modules/capital-acquisition.md) |
 | 前期探索成果 | [Employment｜招聘、就业和职业](modules/employment.md) · [Returns｜工资与投资回报](modules/returns.md) · [Social Mobility｜代际流动和阶层再生产](modules/social-mobility.md) |
 
@@ -57,9 +57,9 @@ Focused Research & Targeted Research → Evidence Verification & Integration →
 | --- | --- |
 | [AGENTS.md](AGENTS.md) · [research-status.md](research-status.md) · [research-plan.md](research-plan.md) | 维护规则、项目状态和分工 |
 | [evidence/](evidence/) | 统一证据、来源登记、案例、研究贡献和原件 |
-| [modules/](modules/) | 七个研究模块 |
+| [modules/](modules/) | 专项综合、既有证据主题与历史研究模块 |
 | [analysis/](analysis/) | [研究问题](analysis/research-questions.md)、[证据缺口](analysis/evidence-gaps.md)、[跨研究矩阵](analysis/cross-study-matrix.md)、[理论图谱](analysis/theory-evidence-map.md)、[方法审查](analysis/methodological-review.md)、[前期洞见](analysis/preliminary-insights.md)和[资料审计](analysis/repository-audit.md) |
-| [evidence/contributions/](evidence/contributions/) | 成员报告 R10–R13、R14 证据审计与成员汇编，可从证据条目的贡献字段回查 |
+| [evidence/contributions/](evidence/contributions/) | 成员原稿及综合、R10–R13、R14 审计与成员汇编；从证据条目的贡献字段回查 |
 | [evidence/original-materials/](evidence/original-materials/README.md) | 论文、报告与网页原件，可从来源登记回查 |
 | [course/](course/) | [课程要求 PDF](course/GroupPresentationInstruction202627Fall.pdf) |
 

@@ -17,3 +17,13 @@
 | 机会扩张与质量分层 | E01–E03/E41–E48 总量；E20/E51 家庭梯度；E37 学历层级 | 总量变化与出身差异可共存。缺长期、同口径、分 SES 的参与及院校质量序列，尚未直接检验纵向差距是否向横向转移 | 检验按出身与年份的接受 offer、院校声誉、学位层级、资助及实习轨道 |
 
 按 Evidence ID 查具体分母、状态及来源。[Evidence Master](../evidence/evidence-master.md) · [真实案例](../evidence/case-bank.md)
+
+## 专项研究纳入的阶段与方法比较
+
+| 研究及样本 | 结果和设计 | 一致、挑战与异质性 | 下一步 |
+| --- | --- | --- | --- |
+| 北大与 BCSPS [E20](../evidence/evidence-master.md#e20) [E18](../evidence/evidence-master.md#e18) [E61](../evidence/evidence-master.md#e61) [E76–E79](../evidence/evidence-master.md#e76) | 北大横截面 offer；北京多校意愿、路径、申请／录取／入学的不同纵向分析 | 对 offer 前家庭梯度大体一致；E79 在获录取者中未检出显著关联；Hu、Liu、李忠路同系数据，不能算独立样本 | 复制同义结局、专业与出资层级，核同调查重合 |
+| 家庭 × 学业 [E60](../evidence/evidence-master.md#e60) [E68](../evidence/evidence-master.md#e68) · [S059](../evidence/source-registry.md#s059) | 北京单校父母教育×成绩对海外意向；北京多校收入×成绩对合并读研去向；城乡/校层 | 表面异向：变量、样本、结局和交互模型均不同；也存在原文选择性报告 | 同校样本上重估海外路径的交互和边际概率 |
+| 校园供给的使用 [E83–E86](../evidence/evidence-master.md#e83) [E65](../evidence/evidence-master.md#e65) | 精英高校海外博士与 offer holder 访谈；合作大学深造方向与同伴因素 | 同场域内也有国内偏好、信息无效与差异化采用；选择成功者会抬高可见资源 | 找未获 offer、未申请及未动员资源者 |
+| 获支持与真实参与 [E90](../evidence/evidence-master.md#e90) [E102](../evidence/evidence-master.md#e102) [E103](../evidence/evidence-master.md#e103) [E107](../evidence/evidence-master.md#e107) | 清华项目人数、Turing 首年混合方法、意大利阶段分解、美国 Pell 观察模型 | 制度覆盖确实存在，申请差距、预算约束及参与差距仍可观察；没有共同参与分母 | 从资格开始追踪，并分阶段、时点、成本和不同资助线 |
+| 支持的设计与结果 [E104–E106](../evidence/evidence-master.md#e104) | 美国三项随机实验的各自结果；政策供给与入学的设计不同 | 组合信息包和提前明确资助的结果，与全国轻量信息总体零效应形成对照 | 分离信息、报名成本、资助确定性和信任；本地样本检查实际动员 |

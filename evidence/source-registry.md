@@ -158,7 +158,7 @@
 
 - **出版标识与原址**　DOI 10.1016/j.ijedudev.2023.102856 · <https://www.sciencedirect.com/science/article/pii/S0738059323001323>
 - **本地与可得性**　[论文摘要快照](original-materials/web/liu-et-al-2023-abstract.html) · [出版商摘要与 Highlights](https://www.sciencedirect.com/science/article/abs/pii/S0738059323001323)；全文原表受限。
-- **证据与报告**　[E18](evidence-master.md#e18) · [R11](<contributions/留学成本、家庭资源与就业回报.md>)、[R12](<contributions/留学参与、海归就业与展示证据.md>)、[成员汇编](<contributions/study-abroad-evidence.md>)、[Member 2 原报告](contributions/member-2-economic-capital-original.md)
+- **证据与报告**　[E18](evidence-master.md#e18) · [R11](<contributions/留学成本、家庭资源与就业回报.md>)、[R12](<contributions/留学参与、海归就业与展示证据.md>)、[成员汇编](<contributions/study-abroad-evidence.md>)、[Member 2 原报告](contributions/member-2-economic-capital-original.md) · [SR13](#sr13)、[SR14](#sr14)、[SR15](#sr15)
 
 ### S020
 
@@ -174,7 +174,7 @@
 
 - **出版标识与原址**　DOI 10.1080/03075079.2021.1946030 · <https://www.tandfonline.com/doi/full/10.1080/03075079.2021.1946030>
 - **本地与可得性**　[论文摘要快照](original-materials/web/shen-et-al-2022-abstract.html) · [出版商 PDF](https://www.tandfonline.com/doi/pdf/10.1080/03075079.2021.1946030)；本轮核 Tables 1–3，全文 HTML 访问受限。
-- **证据与报告**　[E20](evidence-master.md#e20)、[E51](evidence-master.md#e51) · [R10](<contributions/留学机会、资本转换与社会流动.md>)、[R12](<contributions/留学参与、海归就业与展示证据.md>)、[成员汇编](<contributions/study-abroad-evidence.md>)、[Member 2 原报告](contributions/member-2-economic-capital-original.md)、[SR12](#sr12)
+- **证据与报告**　[E20](evidence-master.md#e20)、[E51](evidence-master.md#e51) · [R10](<contributions/留学机会、资本转换与社会流动.md>)、[R12](<contributions/留学参与、海归就业与展示证据.md>)、[成员汇编](<contributions/study-abroad-evidence.md>)、[Member 2 原报告](contributions/member-2-economic-capital-original.md)、[SR12](#sr12) · [SR13](#sr13)、[SR14](#sr14)、[SR15](#sr15)
 
 ### S022
 
@@ -270,7 +270,7 @@
 
 - **出版标识与原址**　DOI 10.1080/17441730.2026.2630950 · <https://www.tandfonline.com/doi/full/10.1080/17441730.2026.2630950>
 - **本地与可得性**　— · 在线原文，R14
-- **证据与报告**　[E38](evidence-master.md#e38) · —
+- **证据与报告**　[E38](evidence-master.md#e38) · — · [SR13](#sr13)、[SR15](#sr15)
 
 ### S034
 
@@ -374,7 +374,7 @@
 
 - **出版标识与原址**　DOI 10.1111/imig.12515 · <https://doi.org/10.1111/imig.12515>
 - **本地与可得性**　[本地出版 PDF](original-materials/papers/lan-2019.pdf) · 2019 卷期（在线 2018），International Migration 57(3), 266–279；核本地 PDF 第 2、4、9 页，存档封面另计。
-- **证据与报告**　[E58](evidence-master.md#e58) · [成员汇编](<contributions/study-abroad-evidence.md>)、[Member 2 原报告](contributions/member-2-economic-capital-original.md)
+- **证据与报告**　[E58](evidence-master.md#e58) · [成员汇编](<contributions/study-abroad-evidence.md>)、[Member 2 原报告](contributions/member-2-economic-capital-original.md) · [SR13](#sr13)、[SR15](#sr15)
 
 ### S047
 
@@ -470,15 +470,15 @@
 
 - **出版标识与原址**　DOI unknown · <https://html.rhhz.net/society/html/20180507.htm>
 - **本地与可得性**　— · 本轮已核在线全文 Table 1
-- **证据与报告**　[E60](evidence-master.md#e60) · [R10](<contributions/留学机会、资本转换与社会流动.md>)
+- **证据与报告**　[E60](evidence-master.md#e60) · [R10](<contributions/留学机会、资本转换与社会流动.md>) · [SR13](#sr13)、[SR14](#sr14)
 
 ### S059
 
 **过程多维性与出路阶层化：中国大学教育过程的公平性研究** · 李丁 · 2018 · 原始论文
 
 - **出版标识与原址**　DOI unknown · <https://www.society.shu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=7277>
-- **本地与可得性**　— · 原刊 PDF，表级核验待办
-- **证据与报告**　— · [R10](<contributions/留学机会、资本转换与社会流动.md>)
+- **本地与可得性**　— · [原刊 HTML](https://html.rhhz.net/society/html/20180303.htm)；本轮核方法、Table 5 模型及讨论。
+- **证据与报告**　— · [R10](<contributions/留学机会、资本转换与社会流动.md>) · [SR13](#sr13)、[SR14](#sr14)
 
 ### S060
 
@@ -656,9 +656,9 @@
 
 **家庭背景、学业表现与研究生教育机会获得** · 李忠路 · 2016 · 原始论文
 
-- **出版标识与原址**　DOI 10.15992/j.cnki.31-1123/c.2016.03.004 · [《社会》原文](https://html.rhhz.net/society/html/20160304.htm)
+- **出版标识与原址**　DOI 10.15992/j.cnki.31-1123/c.2016.03.004 · [《社会》原文](https://html.rhhz.net/society/html/20160304.htm) · [英文译版](https://doi.org/10.1080/10611932.2022.2037402)，沿用 S081
 - **本地与可得性**　— · 期刊在线全文，本轮核 Tables 2、5、6、7，Tables 6–7 为原网页表图。
-- **证据与报告**　[E61](evidence-master.md#e61)、[E68](evidence-master.md#e68) · [R10](contributions/留学机会、资本转换与社会流动.md)、[Member 2 原报告](contributions/member-2-economic-capital-original.md)、[SR12](#sr12)
+- **证据与报告**　[E61](evidence-master.md#e61)、[E68](evidence-master.md#e68) · [R10](contributions/留学机会、资本转换与社会流动.md)、[Member 2 原报告](contributions/member-2-economic-capital-original.md)、[SR12](#sr12) · [SR13](#sr13)、[SR14](#sr14)
 
 ### S082
 
@@ -692,7 +692,7 @@
 
 - **出版标识与原址**　DOI 10.1177/17454999251343374 · [出版商摘要](https://journals.sagepub.com/doi/10.1177/17454999251343374) · Research in Comparative and International Education 20(3), 339–354。
 - **本地与可得性**　— · 出版商摘要及书目；正文受限。
-- **证据与报告**　[E65](evidence-master.md#e65) · [Member 2 原报告](contributions/member-2-economic-capital-original.md)。
+- **证据与报告**　[E65](evidence-master.md#e65) · [Member 2 原报告](contributions/member-2-economic-capital-original.md)。 · [SR13](#sr13)
 
 ### S086
 
@@ -736,11 +736,11 @@
 
 ### S091
 
-**UCUG3801 Lecture 3** · HKUST(GZ) UCUG3801 · 2026 Fall · 课程讲义
+**UCUG3801 Lecture 4 · Status Attainment and Educational Inequality** · HKUST(GZ) UCUG3801 · 2026 Fall · 课程讲义
 
 - **出版标识与原址**　DOI — · 课程平台；公开地址 unknown。
-- **本地与可得性**　课程授课文件 `UCUG3801_lect 3_2026Fall.pdf`，仓库外课程资料处查阅。pp.3–6、8–9、12、33–34。
-- **证据与报告**　理论与讲义定位 · [Member 2 专项综合](contributions/member-2-economic-capital.md#理论分析)。
+- **本地与可得性**　课程授课文件 `UCUG3801_lect 3_2026Fall.pdf`，仓库外课程资料处查阅。文件名含 lect 3，封面为 Lecture 4。PDF pp.3–12、14–16、18–23、27–30、33–40。
+- **证据与报告**　理论与讲义定位 · [Member 2 专项综合](contributions/member-2-economic-capital.md#理论分析)。 · [SR13](#sr13)、[SR14](#sr14)、[SR15](#sr15)
 
 ### S092
 
@@ -771,8 +771,8 @@
 **Can greater reliance on test scores ameliorate the association between family background and access to post-collegiate education? Survey evidence from the Beijing College Students Panel Survey** · Anning Hu；Grace Kao；Xiaogang Wu · 2020 · 原始论文
 
 - **出版标识与原址**　DOI 10.1016/j.ssresearch.2020.102425 · [作者公开的期刊版](https://bpb-us-w2.wpmucdn.com/campuspress.yale.edu/dist/f/2344/files/2021/12/Hu.Kao_.Wu_.SSR_.2020.pdf)
-- **本地与可得性**　— · 在线原文，核 §3.1、§4.1、§4.3。
-- **证据与报告**　[E76](evidence-master.md#e76)、[E77](evidence-master.md#e77)、[E78](evidence-master.md#e78)、[E79](evidence-master.md#e79) · [SR12](#sr12)
+- **本地与可得性**　— · 在线原文，核 §3.1、§4.1–4.3 和 Figs. 4–6。
+- **证据与报告**　[E76](evidence-master.md#e76)、[E77](evidence-master.md#e77)、[E78](evidence-master.md#e78)、[E79](evidence-master.md#e79) · [SR12](#sr12) · [SR13](#sr13)、[SR14](#sr14)、[SR15](#sr15)
 
 ### S096
 
@@ -806,6 +806,254 @@
 - **本地与可得性**　— · 校方列有报告，下载入口未能取回原件。
 - **证据与报告**　— · [SR12](#sr12)
 
+### S100
+
+**Li, Shen & Xie (2021), Why students leave Chinese elite universities for doctoral studies abroad** · Qualitative
+
+- **出版标识与原址**　DOI 10.1016/j.ijedudev.2021.102408 · [出版社摘要及预览](https://www.sciencedirect.com/science/article/abs/pii/S0738059321000614) · [北大机构库](https://ir.pku.edu.cn/handle/20.500.11897/624565)
+- **本地与可得性**　— · 摘要或公开元数据；尚有正文待核。
+- **证据与报告**　[E83](evidence-master.md#e83) · [SR13](#sr13)
+
+### S101
+
+**Liu, Huang & Shen (2022), Building Halos** · Qualitative
+
+- **出版标识与原址**　DOI 10.1016/j.ijedudev.2022.102589 · <https://kclpure.kcl.ac.uk/portal/en/publications/building-halos-how-do-chinese-elites-seek-distinction-through-mis/>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E84](evidence-master.md#e84) · [SR13](#sr13)
+
+### S102
+
+**Lai & Jung (2025，在线 2024), Pathways to master’s education** · Qualitative
+
+- **出版标识与原址**　DOI 10.1007/s10734-024-01255-5 · <https://link.springer.com/article/10.1007/s10734-024-01255-5>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E85](evidence-master.md#e85) · [SR13](#sr13)
+
+### S103
+
+**Zhu & Reeves (2019), Chinese students’ decisions to undertake postgraduate study overseas** · Qualitative
+
+- **出版标识与原址**　DOI 10.1108/IJEM-11-2017-0339 · [出版社摘要](https://www.sciencedirect.com/science/article/pii/S0951354X19000644) · [Salford 机构库](https://salford-repository.worktribe.com/output/1378190/chinese-students-decisions-to-undertake-postgraduate-study-overseas)
+- **本地与可得性**　— · 摘要或公开元数据；尚有正文待核。
+- **证据与报告**　[E86](evidence-master.md#e86) · [SR13](#sr13)
+
+### S104
+
+**Hall, O’Connell & Cook (2017), Predictors of Student Productivity in Biomedical Graduate School Applications** · Associational
+
+- **出版标识与原址**　DOI 10.1371/journal.pone.0169121 · <https://pmc.ncbi.nlm.nih.gov/articles/PMC5226343/>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E87](evidence-master.md#e87) · [SR14](#sr14)
+
+### S105
+
+**北京大学 2027–2028 学年秋季及全年校级交换项目通知** · Policy
+
+- **出版标识与原址**　DOI — · <https://www.oir.pku.edu.cn/info/1058/10824.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E88](evidence-master.md#e88) · [SR15](#sr15)
+
+### S106
+
+**北京大学全球塑造力育才专项基金 2026 年申报通知** · Policy
+
+- **出版标识与原址**　DOI — · <https://www.oir.pku.edu.cn/info/1036/9084.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E89](evidence-master.md#e89) · [SR15](#sr15)
+
+### S107
+
+**清华大学鸿雁计划｜学校资助报道** · Administrative
+
+- **出版标识与原址**　DOI — · <https://www.tsinghua.edu.cn/info/1182/120616.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E90](evidence-master.md#e90) · [SR15](#sr15)
+
+### S108
+
+**清华大学英华学者项目** · Policy
+
+- **出版标识与原址**　DOI — · <https://goglobal.tsinghua.edu.cn/yinghuascholars>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E91](evidence-master.md#e91) · [SR15](#sr15)
+
+### S109
+
+**复旦鸿文赴美交流资助 2026** · Policy
+
+- **出版标识与原址**　DOI — · <https://fao.fudan.edu.cn/c2/e0/c16085a770784/page.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E92](evidence-master.md#e92) · [SR15](#sr15)
+
+### S110
+
+**复旦蒋震海外研究生奖学金 2027** · Policy
+
+- **出版标识与原址**　DOI — · <https://fao.fudan.edu.cn/2d/6b/c15876a798059/page.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E93](evidence-master.md#e93) · [SR15](#sr15)
+
+### S111
+
+**复旦 2027 年暑期交流项目分类说明** · Policy
+
+- **出版标识与原址**　DOI — · <https://fao.fudan.edu.cn/2e/fc/c16804a798460/page.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E94](evidence-master.md#e94) · [SR15](#sr15)
+
+### S112
+
+**浙江大学求是雏鹰 2026 院系项目通知** · Policy
+
+- **出版标识与原址**　DOI — · <https://ugrs.zju.edu.cn/dwjlfwpt/2026/0609/c90666a3176774/page.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E95](evidence-master.md#e95) · [SR15](#sr15)
+
+### S113
+
+**浙江大学求是雏鹰 2026 自主联系高水平项目通知** · Policy
+
+- **出版标识与原址**　DOI — · <https://ugrs.zju.edu.cn/dwjlfwpt/2026/0920/c90666a3205984/page.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E96](evidence-master.md#e96) · [SR15](#sr15)
+
+### S114
+
+**上海交通大学菁莪计划 2026 院系通知** · Policy
+
+- **出版标识与原址**　DOI — · <https://www.sipa.sjtu.edu.cn/show/6649>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E97](evidence-master.md#e97) · [SR15](#sr15)
+
+### S115
+
+**上海交通大学 2024 校际交流申请通知** · Policy
+
+- **出版标识与原址**　DOI — · <https://global.sjtu.edu.cn/news/view/1540>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E98](evidence-master.md#e98) · [SR15](#sr15)
+
+### S116
+
+**NUS Opportunity Enhancement Grant** · Policy
+
+- **出版标识与原址**　DOI — · <https://www.nus.edu.sg/oam/financial-aid/schemes-for-hostel-fees/opportunity-enhancement-grant>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E99](evidence-master.md#e99) · [SR15](#sr15)
+
+### S117
+
+**Erasmus+ 高等教育流动项目指南** · Policy
+
+- **出版标识与原址**　DOI — · <https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/higher-education-mobility-projects>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E100](evidence-master.md#e100) · [SR15](#sr15)
+
+### S118
+
+**Turing Scheme higher education provider guidance 2026–27** · Policy
+
+- **出版标识与原址**　DOI — · <https://www.gov.uk/government/publications/turing-scheme-international-placements-2026-to-2027/turing-scheme-guidance-for-higher-education-providers-2026-to-2027>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E101](evidence-master.md#e101) · [SR15](#sr15)
+
+### S119
+
+**DfE, Turing Scheme evaluation of year 1** · Mixed-method evaluation
+
+- **出版标识与原址**　DOI — · <https://www.gov.uk/government/publications/turing-scheme-evaluation-of-year-1>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E102](evidence-master.md#e102) · [SR15](#sr15)
+
+### S120
+
+**Granato & Schnepf, Why are lower socioeconomic background students underrepresented in Erasmus?** · Associational
+
+- **出版标识与原址**　DOI 10.1080/03075079.2024.2349963 · <https://www.tandfonline.com/doi/full/10.1080/03075079.2024.2349963>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E103](evidence-master.md#e103) · [SR15](#sr15)
+
+### S121
+
+**Hoxby & Turner (2013), Expanding College Opportunities for High-Achieving, Low-Income Students** · Randomized experiment
+
+- **出版标识与原址**　DOI — · <https://eml.berkeley.edu/~saez/course131/Hoxby-Turner13.pdf>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E104](evidence-master.md#e104) · [SR15](#sr15)
+
+### S122
+
+**Gurantz et al. (2021), A National-Level Informational Experiment to Promote Enrollment in Selective Colleges** · Randomized experiment
+
+- **出版标识与原址**　DOI 10.1002/pam.22262 · <https://onlinelibrary.wiley.com/doi/full/10.1002/pam.22262>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E105](evidence-master.md#e105) · [SR15](#sr15)
+
+### S123
+
+**Dynarski et al. (2021), Closing the Gap** · Randomized experiment
+
+- **出版标识与原址**　DOI 10.1257/aer.20200451 · <https://www.aeaweb.org/articles?id=10.1257/aer.20200451>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E106](evidence-master.md#e106) · [SR15](#sr15)
+
+### S124
+
+**Bell et al. (2022), Need-Based Aid, Participation in Education Abroad, and Program Type Choice** · Associational
+
+- **出版标识与原址**　DOI 10.55504/0884-9153.1797 · <https://ir.library.louisville.edu/jsfa/vol51/iss3/1/>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E107](evidence-master.md#e107) · [SR15](#sr15)
+
+### S125
+
+**OECD, International Student Mobility (2026), Financial support for international students** · Comparative review
+
+- **出版标识与原址**　DOI 10.1787/2f807049-en · <https://www.oecd.org/en/publications/international-student-mobility_2f807049-en/full-report/financial-support-for-international-students_8f0d3965.html>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E108](evidence-master.md#e108) · [SR15](#sr15)
+
+### S126
+
+**北京大学 2026–27 EAP 学生海外学习项目资助通知** · Policy
+
+- **出版标识与原址**　DOI — · <https://www.oir.pku.edu.cn/info/1058/9794.htm>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E109](evidence-master.md#e109) · [SR15](#sr15)
+
+### S127
+
+**Bird et al. (2021), Nudging at scale: Experimental evidence from FAFSA completion campaigns** · Randomized experiment
+
+- **出版标识与原址**　DOI 10.1016/j.jebo.2020.12.022 · <https://www.sciencedirect.com/science/article/pii/S0167268120304819>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E110](evidence-master.md#e110) · [SR15](#sr15)
+
+### S128
+
+**Barr & Castleman (2025), Increasing Degree Attainment among Low-Income Students** · Randomized experiment
+
+- **出版标识与原址**　DOI 10.1257/aer.20240669 · <https://www.aeaweb.org/articles?id=10.1257/aer.20240669>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E111](evidence-master.md#e111) · [SR15](#sr15)
+
+### S129
+
+**Burland et al. (2023), The Power of Certainty** · Randomized experiment
+
+- **出版标识与原址**　DOI 10.1257/aeri.20220094 · <https://www.aeaweb.org/articles?id=10.1257/aeri.20220094>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E112](evidence-master.md#e112) · [SR15](#sr15)
+
+### S130
+
+**DfE, Turing Scheme funding outcomes for the 2024 to 2025 academic year** · Administrative
+
+- **出版标识与原址**　DOI — · <https://www.gov.uk/government/publications/turing-scheme-funding-outcomes-2024-to-2025/turing-scheme-funding-allocation-and-assessment-outcomes-for-the-2024-to-2025-academic-year>
+- **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
+- **证据与报告**　[E113](evidence-master.md#e113) · [SR15](#sr15)
+
 ## 仓库内二次材料与贡献记录
 
 | Source ID | 材料 | 作者或贡献 | 归属与用途 |
@@ -822,3 +1070,6 @@
 | SR10 | [Member 2 专项综合](contributions/member-2-economic-capital.md) | Member 2 研究；仓库核查与综合 | 二次综合，逐项回链 E/S/C；见 [方法核查](../analysis/methodological-review.md#member-2-专项核查)。 |
 | SR11 | [Member 2 补充材料](contributions/member-2-abandoned-study-abroad-source-note.md) | 用户提供，归入 Member 2 专项 | 保留收到的 16 号交接说明。说明所指向的会话附件在当前环境不可访问。E74/E75 和 C028/C029 依据两份原始来源整合。 |
 | <a name="sr12"></a>SR12 | [背景与现象调研原稿](contributions/精英大学海外深造机会-背景与现象原稿.md) | 用户提供，原稿署名 unknown | 本地原文；[核查与展示稿](../modules/elite-university-overseas-access.md)列出核查范围与待办；外部原址 unknown |
+| <a name="sr13"></a>SR13 | [Member 3 原研究报告](contributions/member-3-social-cultural-capital-original.md) | Member 3 · 个人姓名 unknown | 用户提供原件，含原工具引用；正式用途及核查见[整合审计](../analysis/targeted-research-integration.md)。 |
+| <a name="sr14"></a>SR14 | [Member 4 原研究报告](contributions/member-4-academic-merit-original.md) | Member 4 · 个人姓名 unknown | 用户提供原件，含原工具引用；正式用途及核查见[整合审计](../analysis/targeted-research-integration.md)。 |
+| <a name="sr15"></a>SR15 | [Member 5 原研究报告](contributions/member-5-equalizing-opportunities-original.md) | Member 5 · 个人姓名 unknown | 用户提供原件，含原工具引用；正式用途及核查见[整合审计](../analysis/targeted-research-integration.md)。 |

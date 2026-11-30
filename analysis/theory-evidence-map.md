@@ -19,3 +19,16 @@ Member 2 核对了[地位获得与经济资本的讲义](../evidence/source-regi
 | 代际流动与阶层再生产 | 教育路径改变不同父母阶层子女的职业转移概率或相对机会 | E27 给样本比较，E40 描述弱势参与者路径；E28/E55 只作空间去向对照 | 出身和结构变化、回国选择、测量年纪均可改变表面差异 | 同一职业编码的两代数据，分比较绝对转换率、相对 odds 和结构变化 |
 
 课上展示最终需选择 1–3 个相关概念。理论解释保持为候选机制，到研讨时先比较哪些观测能区分它们。理论原始线索见 [EMI S065](../evidence/source-registry.md#s065)、[MMI S067](../evidence/source-registry.md#s067)、[案例库](../evidence/case-bank.md)。
+
+## 专项理论与检验
+
+以下页码均为 PDF 页序。课程文件名含 `lect 3`，讲义封面标为 Lecture 4。 [S091](../evidence/source-registry.md#s091)
+
+| 理论 | 课程或首发定位 | 目前对应证据与可检验命题 |
+| --- | --- | --- |
+| Blau–Duncan 地位获得；Wisconsin 模型 | Lecture 4 pp.3–5、8–12 | [E18](../evidence/evidence-master.md#e18) [E20](../evidence/evidence-master.md#e20) [E61](../evidence/evidence-master.md#e61) 支持分阶段考察。重要他人、教学或榜样改变抱负的具体影响仍待测 |
+| 人力资本、成就与先赋 | Lecture 4 pp.14–16，人力资本；pp.3–12，家庭与学业路径 | [E20](../evidence/evidence-master.md#e20) [E68](../evidence/evidence-master.md#e68) [E87](../evidence/evidence-master.md#e87)。同一指标可能是技能、累积投入或评估凭据；分别检验表现形成、材料入选与实际能力 |
+| Nan Lin 社会资本 | Lecture 4 pp.18–23、27；[Lin 1999](https://doi.org/10.1146/annurev.soc.25.1.467) | [E84/E85](../evidence/evidence-master.md#e84) [E58](../evidence/evidence-master.md#e58) 将网络入口和信息动员拆开；下一步链接具体行动与录取，不从家庭人数推断关系质量 |
+| Bourdieu 文化资本 | Lecture 4 pp.28–30，三种形式在 p.29 | [E84/E85](../evidence/evidence-master.md#e84) 给出具身语言、学校规则和制度化凭证叙事。家庭客体化资源实际使用及其独立作用无直接本地证据 |
+| 机会平等 | 专项操作化为知晓、资格、获给付、使用与结果；讨论不同起点 | [E90](../evidence/evidence-master.md#e90) [E97](../evidence/evidence-master.md#e97) 支持资格与覆盖观察；[E104–E107](../evidence/evidence-master.md#e104) 约束干预外推 |
+| MMI 与 EMI | Lecture 4 pp.35–37 与 pp.38–40 | [E77](../evidence/evidence-master.md#e77) 阶段选择、[E67](../evidence/evidence-master.md#e67) 目的地模拟、[E84](../evidence/evidence-master.md#e84) 质性区分、[E94](../evidence/evidence-master.md#e94) 项目成本类型是待验线索。MMI 要有扩张和饱和资料；EMI 要有可比层级内质量、课程、学位及资助轨道。 |

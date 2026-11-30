@@ -260,6 +260,7 @@ CFPS 2010中23.5%家长考虑过国际教育；最富10%预测概率>0.32；父�
 - **局限**　意愿、申请、获录取和入学是不同事件；混杂与时点限制。
 - **相关理论**　地位获得、教育不平等、MMI/EMI。
 - **贡献与核查**　[R12](<contributions/留学参与、海归就业与展示证据.md>)、[R13](<contributions/留学大众化、家庭融资与阶层优势.md>)。[继承 R14](contributions/四份留学研究报告的证据审计.md#verification-table)。
+- **专项复核**　SR14 将该项用于大学以前的家长期望。预测意愿的分层数值只适用 CFPS 家长结果，不能转写为学生实际海外升学率。 [SR14](source-registry.md#sr14) · [SR15](source-registry.md#sr15)。
 
 ## E18
 
@@ -275,6 +276,7 @@ CFPS 2010中23.5%家长考虑过国际教育；最富10%预测概率>0.32；父�
 - **局限**　Verified 限摘要与 Highlights 足以支持的定性表述。全文模型、分母与测量未复核。已表达意愿者是选择后的子样本；家庭背景包含多种资源，结果无法给出财务约束的因果效应或精英校独有梯度。
 - **相关理论**　地位获得、教育不平等、MMI/EMI。
 - **贡献与核查**　[R11](<contributions/留学成本、家庭资源与就业回报.md>)、[R12](<contributions/留学参与、海归就业与展示证据.md>)、[成员汇编](<contributions/study-abroad-evidence.md>)。[继承 R14](contributions/四份留学研究报告的证据审计.md#verification-table)；本轮补查原文或版本，并保留原核查状态。 [Member 2 原报告](contributions/member-2-economic-capital-original.md)。本轮复核摘要及作者机构书目，保留原核查状态和全文访问限制。
+- **专项复核**　Member 3/4 使用既有摘要级结论。标题和 DOI 归 S019；是否为纯 PG 结果、模型原表及“更突出”的可比检验仍待核。与 E61/E76–E79 和 S059 属 BCSPS 调查体系。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14) · [SR15](source-registry.md#sr15)。
 
 ## E19
 
@@ -305,6 +307,7 @@ Yang、Ye 与 He 从江苏毕业去向模型模拟家庭收入档位变化。整
 - **局限**　选择性入学、未回复与申请进入均可能筛选样本。结局未给申请者录取率、接受或入学率。自报档位不测净财富或流动资产。GPA、短期海外经历可能含前置家庭投入，嵌套 logit 的 OR 变化不能直接识别中介或总因果效应。
 - **相关理论**　地位获得、教育不平等、MMI/EMI。
 - **贡献与核查**　[R12](<contributions/留学参与、海归就业与展示证据.md>)、[R13](<contributions/留学大众化、家庭融资与阶层优势.md>)、[成员汇编](<contributions/study-abroad-evidence.md>)。[继承 R14](contributions/四份留学研究报告的证据审计.md#verification-table)；本轮补查原文或版本，并保留原核查状态。 [Member 2 原报告](contributions/member-2-economic-capital-original.md)。本轮核对 Tables 1、3，保留整体 Partially Verified。沿用 R14 对 R12/R13 的口径修正。论文正文扩写了 1.569 的职业比较，原表仅为干部管理组相对农业组。 [Member 1 原稿](source-registry.md#sr12)。 Member 1 通过 PDF 检索索引复核 Model 5。
+- **专项复核**　Member 3/4/5 共用 Table 3。经济资源是五档自评，每升一档的 odds 倍数与 GPA 上升整一点不可直接排名。Model 5 未把专业加入该回归；论文按学科比较另见 Table 4。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14) · [SR15](source-registry.md#sr15)。
 
 ## E21
 
@@ -575,6 +578,7 @@ Peng 2026中90名/97%依靠父母资助海外教育；71名/76.3%在回国求职
 - **局限**　样本内比例，资金与关系的作用未单独识别。
 - **相关理论**　人力资本、社会资本、文化资本、EMI。
 - **贡献与核查**　[R12](<contributions/留学参与、海归就业与展示证据.md>)。[继承 R14](contributions/四份留学研究报告的证据审计.md#verification-table)。
+- **专项复核**　Member 3 将该记录用于返国阶段关系动员。原稿所述 56 人的子类需原文页与分母继续核对，不用于海外升学过程估计。 [SR13](source-registry.md#sr13) · [SR15](source-registry.md#sr15)。
 
 ## E39
 
@@ -875,6 +879,7 @@ R12 所引两年海归优先职位的招聘月薪数值尚待定位。
 - **局限**　C002 是中学阶段准备赴美本科；C003 为航空教育路径。费用用途、时期、结果不同。预算、建议和实际投入分开记录。案例支持资金可购买准备与咨询，未识别对技能、申请数量、录取或中国精英高校学生的效应。
 - **相关理论**　经济资本、财富不平等、人力资本投资。
 - **贡献与核查**　[成员汇编](<contributions/study-abroad-evidence.md>)。本轮对照原件或记录可访问限制。 成员汇编；本轮核对本地全文。 [Member 2 原报告](contributions/member-2-economic-capital-original.md)。对照本地出版 PDF 第 2、4、9 页，复用 C002/C003。
+- **专项复核**　Member 3/5 把中介与家庭投入作为准备机制，并区分获得中介联系与从同伴取得更有用的申报信息（案例 C005）。同源案例不增加研究数。 [SR13](source-registry.md#sr13) · [SR15](source-registry.md#sr15)。
 
 ## E59
 
@@ -905,6 +910,7 @@ R12 提出海归在本地知识和国内外网络方面的资源可能不对称�
 - **局限**　构成比例的分母是意向组，非城乡家庭各自意向率。为意向而非实现，无全国代表性。
 - **相关理论**　地位获得、教育不平等、文化和经济资本。
 - **贡献与核查**　[R10](contributions/留学机会、资本转换与社会流动.md)；本轮定位原表，补 R14 附录所列缺口。
+- **专项复核**　同源 Table 4（N=9,310）中，父母受教育年限 × 学习成绩在出国意向相对工作模型为显著正向。按作者注 14，12 个候选交互项只报告了显著的 2 项。与 E68 的收入 × 成绩、国内外合并实际去向范围不同。保留 Table 1 与 Table 4 的各自 N。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14)。
 
 ## E61
 
@@ -920,6 +926,7 @@ R12 提出海归在本地知识和国内外网络方面的资源可能不对称�
 - **局限**　系数非 OR 或百分点；不显著也不等价于生源能力相同。费用机制是作者解释，模型未直接测每条路径净成本。既有高校筛选与潜在混杂；与 E18 共享调查体系，样本重叠待核。
 - **相关理论**　地位获得、多阶段教育选择、经济资本。
 - **贡献与核查**　[R10](contributions/留学机会、资本转换与社会流动.md)；本轮核在线全文。 [Member 2 原报告](contributions/member-2-economic-capital-original.md)。逐列核对 Model 2 原图，并区分 Table 5 的合并结局。 [Member 1 原稿](source-registry.md#sr12)。
+- **专项复核**　Member 3/4 引用同一模型。父母教育阈值为“大专及以上”，0.677 是系数。英文译本 DOI 10.1080/10611932.2022.2037402 与 S081 原作同一数据和分析。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14)。
 
 ## E62
 
@@ -980,6 +987,7 @@ Lu、Jean 与 Lu 的两校调查报告经济资本与海外读研意愿相关。
 - **局限**　核实摘要和书目。全文受限；无法判断收入梯度是否单调或组间差异显著。国际分校和中国精英高校有不同选择机制，倾向与入学分开。
 - **相关理论**　经济资本、资源稀释、教育分层。
 - **贡献与核查**　[Member 2 原报告](contributions/member-2-economic-capital-original.md)；Crossref 和出版商摘要核对。
+- **专项复核**　摘要把同伴描述为最有影响力，并认为高文化资本样本中文化资本关联有限。精确系数、显著性、影响力比较口径及“饱和”机制仍待原表，保留 Partially Verified。 [SR13](source-registry.md#sr13)。
 
 ## E66
 
@@ -1025,6 +1033,7 @@ Tan 与 Li 的访谈中，学费和生活成本进入学生对东亚及东南亚
 - **局限**　同源 [E61](#e61) 的国内／海外是另一结局。分解及交互属于观察性模型，估计不支持因果中介或海外专属的成绩缓冲。
 - **相关理论**　地位获得、相对风险规避、学业表现。
 - **贡献与核查**　[Member 2 原报告](contributions/member-2-economic-capital-original.md)；复核 Table 5 HTML 及 Table 6 图。
+- **专项复核**　SR14 所列约 28.8% 对应 0.187 ÷ 0.650，为共同 logit 尺度的父母教育分解份额。模型没有单独识别家庭收入经 GPA 对海外路径的因果效应。 [SR14](source-registry.md#sr14)。
 
 ## E69
 
@@ -1145,6 +1154,7 @@ Thomas 的访谈中，Yuan 自述获得一所海外院校录取后，父母得�
 - **局限**　汇总人数未按家庭背景分组。原文称 86.06% 的分母为申请者，按原文计数应为获录取者（216 ÷ 251）。与 E18、E61 共享 BCSPS 调查体系，样本重叠程度待核。
 - **相关理论**　多阶段教育选择。
 - **贡献与核查**　[SR12](source-registry.md#sr12)；2026-11-27 核对原件。
+- **专项复核**　Member 3/4 延用此追踪漏斗，区别申请者录取率和获录取者入学率。其余 BCSPS 论文的实际重合规模尚待记录对照。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14)。
 
 ## E77
 
@@ -1160,6 +1170,7 @@ Thomas 的访谈中，Yuan 自述获得一所海外院校录取后，父母得�
 - **局限**　权重依据可观测变量，未观测的偏好、信息与约束仍可能影响路径选择。与 E18、E61 共享 BCSPS 调查体系，样本重叠程度待核。
 - **相关理论**　教育选择、文化与经济资本。
 - **贡献与核查**　[SR12](source-registry.md#sr12)；2026-11-27 核对原件。
+- **专项复核**　§4.1 Fig. 4 同时比较国内 GSEE，家庭 SES 与参加 GSEE 未达显著。保留该国内对照的路径/权重定义，不能混用保研和海外路径。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14) · [SR15](source-registry.md#sr15)。
 
 ## E78
 
@@ -1175,6 +1186,7 @@ Thomas 的访谈中，Yuan 自述获得一所海外院校录取后，父母得�
 - **局限**　境内与海外路径存在自我选择，所申请项目及资助构成也可能不同。与 E18、E61 共享 BCSPS 调查体系，样本重叠程度待核。
 - **相关理论**　教育选择、持续不平等。
 - **贡献与核查**　[SR12](source-registry.md#sr12)；2026-11-27 核对原件。
+- **专项复核**　§4.1 Fig. 5 的序贯权重结果显示海外录取的家庭 SES 条件梯度大于国内统考路径。§4.2 Fig. 6 聚焦三所国内顶尖院校，统考路径的 SES 关联未达显著。这是不同路径和选择人群的比较；不识别改用考试的因果效应。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14)。
 
 ## E79
 
@@ -1190,6 +1202,7 @@ Hu 等人的稳健性分析中，海外项目获录取者的家庭社会经济�
 - **局限**　子样本已历经申请及获录取筛选。未达显著不能确定不存在关联。与 E18、E61 共享 BCSPS 调查体系，样本重叠程度待核。
 - **相关理论**　多阶段教育选择。
 - **贡献与核查**　[SR12](source-registry.md#sr12)；2026-11-27 核对原件。
+- **专项复核**　原文 §4.3 的 power 检查不授权把获录取者的零显著性写成等效检验；不同 offer 资助与未申请者均待观察。 [SR13](source-registry.md#sr13) · [SR14](source-registry.md#sr14) · [SR15](source-registry.md#sr15)。
 
 ## E80
 
@@ -1235,3 +1248,437 @@ Hu 等人的稳健性分析中，海外项目获录取者的家庭社会经济�
 - **局限**　同年度本科教学质量报告另列实际毕业 4,071 人；16.28% 应引就业质量报告的 3,840 人口径。该汇总未按家庭背景分层。
 - **相关理论**　高等教育国际化。
 - **贡献与核查**　[SR12](source-registry.md#sr12)；2026-11-27 核对原件。
+
+## E83
+
+**Social & Cultural Capital · Partially Verified · Qualitative**
+
+精英高校本科生的出国读博决策与该校形成的制度惯习和职业脚本有关。
+
+- **总体、样本与时间**　中国一所精英高校化学系 31 名毕业生；具体招募及访谈时间待正文；发表 2021。
+- **变量与研究设计**　质性研究；制度惯习、职业脚本、国内与海外读博选择。
+- **来源与定位**　[S100](source-registry.md#s100) · <https://www.sciencedirect.com/science/article/abs/pii/S0738059321000614> · 期刊 84:102408，出版社摘要与文章预览；招募分组未核。 本地 —。
+- **支持的推断**　作者的定性解释；组织环境可能提供目的地、职业与申请的参照。
+- **局限**　原稿 31 人获摘要证实；12/19 分组及访谈日期待全文方法；没有反事实与不同家庭动员率。
+- **相关理论及证据**　制度惯习、地位获得。[E20](#e20) · [E84](#e84) · [E85](#e85)。
+- **贡献与核查**　[SR13](source-registry.md#sr13)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E84
+
+**Social & Cultural Capital · Verified · Qualitative**
+
+北大获无条件海外 offer 的访谈者描述借同伴、校友和中介搜集信息，并区分目的地及院校；校园活动传递特定选择规范。
+
+- **总体、样本与时间**　北大 36 名已获无条件 offer 者，另有一月海报记录及 11 场活动观察；海报记录为 2018 年 3–4 月；发表 2022。
+- **变量与研究设计**　条件性招募访谈及现场观察；家庭职业、学校声誉、申请服务和信息渠道。
+- **来源与定位**　[S101](source-registry.md#s101) · <https://kclpure.kcl.ac.uk/portal/en/publications/building-halos-how-do-chinese-elites-seek-distinction-through-mis/> · 机构库作者定稿，Methods、Table 1、Findings 中校园海报与讲座部分。 本地 —。
+- **支持的推断**　可观察组织和选择机制；家长职业样本全属论文划分的干部、高管、城市专业人士，父母教育资料仅 13 例。
+- **局限**　没有失败者、非申请者或工农家庭对照；不可由本样本推断北大全体分布、成功概率或中介净效应。
+- **相关理论及证据**　文化资本、制度惯习、EMI 假说。[E20](#e20) · [E58](#e58) · [E83](#e83) · [E85](#e85)。
+- **贡献与核查**　[SR13](source-registry.md#sr13)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E85
+
+**Social & Cultural Capital · Verified · Qualitative**
+
+中美合办校学生描述校友申请信息、英文训练和教研机会；同一校园内也有人有意走国内路径。
+
+- **总体、样本与时间**　单所中美合作高校 23 名有深造计划的本科生；Higher Education 89:937–952（2025；online 2024）。Table 1 为 13 海外、5 境内合作办学、5 境内其他，系选择方向。
+- **变量与研究设计**　目的性半结构访谈、定向内容分析；同伴、校友、英语学术惯习及路径偏好。
+- **来源与定位**　[S102](source-registry.md#s102) · <https://link.springer.com/article/10.1007/s10734-024-01255-5> · Methods、Table 1、Findings → International aspirants / Returnees；全文副本见德国国家图书馆 https://d-nb.info/1343299799/34。 本地 —。
+- **支持的推断**　可定位合作办学校内的网络动员和路径分歧；国际向合计 18，不等于 18 人已出境。文中还有学生自述英语考试豁免，未在案例库绑定到某一独立个案。
+- **局限**　非中国传统精英高校，且选择深造者；家庭变量和资助信息不够比较补偿作用。
+- **相关理论及证据**　社会资本动员、文化资本、制度惯习。[E65](#e65) · [E83](#e83) · [E84](#e84) · [E86](#e86)。
+- **贡献与核查**　[SR13](source-registry.md#sr13)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E86
+
+**Social & Cultural Capital · Partially Verified · Qualitative**
+
+受访者把他人参照、财务与时间成本、语言、录取规则和目的院校声誉等列入决策。
+
+- **总体、样本与时间**　访谈 15 人；具体分层及访谈时间待原方法核清；发表 2019。
+- **变量与研究设计**　访谈；他人参照、个体特征、机构属性。
+- **来源与定位**　[S103](source-registry.md#s103) · <https://www.sciencedirect.com/science/article/pii/S0951354X19000644> · 出版摘要与作者机构库预览确认 15 人和主题；全文文件访问受限，具体引文与样本构成待核。 本地 —。
+- **支持的推断**　为关系资源、支付能力、院校声誉在一个决定中并存提供定性线索。
+- **局限**　缺少精英高校及对照设计；不估计相对效应。
+- **相关理论及证据**　社会资本、教育选择。[E58](#e58) · [E85](#e85)。
+- **贡献与核查**　[SR13](source-registry.md#sr13)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E87
+
+**Academic Merit · Verified · Associational**
+
+在已入读美国生医博士的学生中，招生材料对后续第一作者论文产出的预测能力有差异。
+
+- **总体、样本与时间**　UNC 2008–2010 入学三届，280 位学生；发表 2017。
+- **变量与研究设计**　回顾性队列；本科 GPA、GRE、研究时长、推荐信评价与研究生第一作者产出。
+- **来源与定位**　[S104](source-registry.md#s104) · <https://pmc.ncbi.nlm.nih.gov/articles/PMC5226343/> · PLOS ONE 出版原文 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0169121；Methods、Results / Fig. 1–3、Discussion；具体有效样本随指标变化。 本地 —。
+- **支持的推断**　论文报告 GPA、GRE 或先前科研时长没有区分论文生产力最强与最低组；推荐信评分在该比较中有信息。
+- **局限**　已经入学、取值范围受限；论文产出只是学术表现的一种；不估计中国申请者获 offer 的作用。
+- **相关理论及证据**　人力资本、成就指标、筛选。[E20](#e20) · [E61](#e61) · [E78](#e78)。
+- **贡献与核查**　[SR14](source-registry.md#sr14)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E88
+
+**Institutional Support · Verified · Policy**
+
+2027–28 校级交换设校内选拔和外方复核。同等条件下优先未曾入选 EAP 的学生。
+
+- **总体、样本与时间**　北大适格学生；2027–28 周期；N 不适用。
+- **变量与研究设计**　官方通知；资格、申请、外方审核。
+- **来源与定位**　[S105](source-registry.md#s105) · <https://www.oir.pku.edu.cn/info/1058/10824.htm> · 页面申请说明、项目清单。 本地 —。
+- **支持的推断**　描述制度供给和所需流程。
+- **局限**　没有按 SES 分层的各阶段结果，2027–28 规则不能回填 2026–27 资助金额或发放时间。
+- **相关理论及证据**　机会可及性、制度供给。[E89](#e89) · [E98](#e98) · [E109](#e109)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E89
+
+**Institutional Support · Verified · Policy**
+
+由校内单位组织境外项目并申报专项基金，通知列资助区间每项目 5–20 万元。
+
+- **总体、样本与时间**　北大校内申报单位；2026 年通知；N 不适用。
+- **变量与研究设计**　官方通知；资助对象、院系组织、项目额。
+- **来源与定位**　[S106](source-registry.md#s106) · <https://www.oir.pku.edu.cn/info/1036/9084.htm> · 通知项目申报与资金说明。 本地 —。
+- **支持的推断**　学校可以在组织层面供给海外科研实践机会。
+- **局限**　项目经费不可当成个人实得；个体参与和家庭背景未公布。
+- **相关理论及证据**　组织资本、社会资本。[E88](#e88) · [E95](#e95)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E90
+
+**Institutional Support · Verified · Administrative**
+
+校方 2025 年报道，上一学年资助 172 名困难学生赴境外 30 余个国家和地区。2025 年起项目范围拓展为海内外交流实践。
+
+- **总体、样本与时间**　清华获该项资助的学生；2024–25 学年；N=172。
+- **变量与研究设计**　校方公开汇总；资助对象、派往地区。
+- **来源与定位**　[S107](source-registry.md#s107) · <https://www.tsinghua.edu.cn/info/1182/120616.htm> · 正文鸿雁计划段；困难生项目资格补充 https://www.sss.tsinghua.edu.cn/info/1015/5829.htm。 本地 —。
+- **支持的推断**　能够记录资助覆盖的绝对人数及需求导向。
+- **局限**　缺分母、未获资助者、奖助后完成率和反事实；不估计机会差距变化。
+- **相关理论及证据**　需求型资助、机会平等。[E91](#e91) · [E97](#e97) · [E102](#e102) · [E109](#e109)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E91
+
+**Institutional Support · Verified · Policy**
+
+项目覆盖外方学费、食宿和国际旅费，同时设学业申请材料与派出前英语要求。
+
+- **总体、样本与时间**　清华适格本科生；网页版本；N 不适用。
+- **变量与研究设计**　官方方案；选拔、校方承担费用、学生自理费用。
+- **来源与定位**　[S108](source-registry.md#s108) · <https://goglobal.tsinghua.edu.cn/yinghuascholars> · 项目网页资助、选拔和派出说明；推荐信及写作各两份；派出前 IELTS 7/TOEFL 110（网页口径）。 本地 —。
+- **支持的推断**　大额资助与竞争性选拔可以同时存在；保险及护照签证仍由个人负担。
+- **局限**　网页无收入分层录取、参加和后续深造数据；勿把派出前考试门槛写作申请截止门槛。
+- **相关理论及证据**　成就与先赋、资助可及性。[E90](#e90) · [E92](#e92) · [E97](#e97)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E92
+
+**Institutional Support · Verified · Policy**
+
+通知对赴美校际交换资助设已入选、学科及 GPA/英语门槛，回国后统一评估发放。
+
+- **总体、样本与时间**　复旦适格本科交换生；2026；N 不适用。
+- **变量与研究设计**　官方规则；GPA ≥ 3.8，TOEFL ≥ 110、IELTS ≥ 7.0 或 Duolingo ≥ 135，校际交换成绩条件及付款时点。
+- **来源与定位**　[S109](source-registry.md#s109) · <https://fao.fudan.edu.cn/c2/e0/c16085a770784/page.htm> · 通知申请条件及资助/领取说明。 本地 —。
+- **支持的推断**　确定入选和付款之间存在时间差，可以提出垫资假说。
+- **局限**　无人群负担与放弃数据；不能确定有多少人因此退出。
+- **相关理论及证据**　流动性、学业筛选。[E91](#e91) · [E96](#e96) · [E102](#e102) · [E109](#e109)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E93
+
+**Institutional Support · Verified · Policy**
+
+工科毕业生海外研究生奖学金最高 5 万美元，各校可推荐 2–3 人，基金会通知口径最终选出十名；按学季分期付款给就读学校。
+
+- **总体、样本与时间**　符合当期条件的工科毕业生；2027；N 不适用。
+- **变量与研究设计**　官方规则；推荐、学业、资助上限和选拔。
+- **来源与定位**　[S110](source-registry.md#s110) · <https://fao.fudan.edu.cn/2d/6b/c15876a798059/page.htm> · 通知资助金额、资格和遴选。 本地 —。
+- **支持的推断**　为海外学位给出与短期交换不同的资助设计。
+- **局限**　上限是资助规则、非观测发放额；缺申报、获奖与就读分母。
+- **相关理论及证据**　成就与先赋、机会质量。[E91](#e91) · [E92](#e92) · [E94](#e94)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E94
+
+**Institutional Support · Verified · Policy**
+
+II 类项目主要费用由学生/家庭或其他渠道自筹。
+
+- **总体、样本与时间**　复旦 2027 暑期交流，页面更新版本；N 不适用。
+- **变量与研究设计**　官方项目目录；项目分类和成本承担。
+- **来源与定位**　[S111](source-registry.md#s111) · <https://fao.fudan.edu.cn/2e/fc/c16804a798460/page.htm> · 类别定义；不对目录历次更新重新计数。 本地 —。
+- **支持的推断**　项目供给和学生净价是两个量。
+- **局限**　不能从分类推断多数学生自费、回应差异或项目质量分布。
+- **相关理论及证据**　机会供给、EMI 假说。[E88](#e88) · [E92](#e92) · [E93](#e93)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E95
+
+**Institutional Support · Verified · Policy**
+
+院系组织高水平交流并在项目启动前申报；另有竞赛和会议路线。短于 90 天最高 2.5 万元。
+
+- **总体、样本与时间**　浙大适格本科生、院系；2026；N 不适用。
+- **变量与研究设计**　官方规则；时长、院系组织、资助和能力要求。
+- **来源与定位**　[S112](source-registry.md#s112) · <https://ugrs.zju.edu.cn/dwjlfwpt/2026/0609/c90666a3176774/page.htm> · 通知资助范围、资助标准、项目申报。 本地 —。
+- **支持的推断**　不同学科和项目均有潜在路径；支出上限与学生实际支出可分别记录。
+- **局限**　资金上限、入选人源及完成都未由通知观测。
+- **相关理论及证据**　院系供给、人力资本。[E89](#e89) · [E96](#e96)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E96
+
+**Institutional Support · Verified · Policy**
+
+个人路线需自主联系并通过院系提交证明。该批次项目须在指定窗口内派出并完成，未完成须等下一批。
+
+- **总体、样本与时间**　浙大适格本科生；2026 对应申报批次；N 不适用。
+- **变量与研究设计**　官方规则；邀请、经历证明、资助与院系审核。
+- **来源与定位**　[S113](source-registry.md#s113) · <https://ugrs.zju.edu.cn/dwjlfwpt/2026/0920/c90666a3205984/page.htm> · 通知对象、申报项目和所需材料。 本地 —。
+- **支持的推断**　该路线的支持发生在国际机会已找到并启动之后。
+- **局限**　与 E96 属同一计划的两种规则文件，不是两项独立成效研究；实际预融资未知。
+- **相关理论及证据**　社会资本动员、流动性。[E84](#e84) · [E92](#e92) · [E95](#e95) · [E102](#e102) · [E109](#e109)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E97
+
+**Institutional Support · Verified · Policy**
+
+申请面向认定有家庭经济困难的本科生，国际交流子项目同时要求学业和语言条件，并经过推荐遴选。
+
+- **总体、样本与时间**　上交经认定的适格本科生；2026 年院系通知；N 不适用。
+- **变量与研究设计**　官方规则；困难资格、推荐遴选、成绩前 50% 且无不及格、语言能力；通知另列一年级的四级成绩途径。
+- **来源与定位**　[S114](source-registry.md#s114) · <https://www.sipa.sjtu.edu.cn/show/6649> · 申请对象、项目类型及报名要求；按具体子项目使用成绩和语言门槛。 本地 —。
+- **支持的推断**　需求定向可以和学业筛选并存。
+- **局限**　缺最困难组在资格、申请、入选与完成的分母；无法判断门槛净作用。
+- **相关理论及证据**　机会平等、成就与先赋。[E90](#e90) · [E91](#e91) · [E95](#e95)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E98
+
+**Institutional Support · Verified · Policy**
+
+2024 版说明同等条件优先未参加交流者，并说明符合条件的长期交换完成后申请专项基金。
+
+- **总体、样本与时间**　上交该通知周期的交换申请者；2024；N 不适用。
+- **变量与研究设计**　官方规则；先前参与、优先顺序、费用和资金时点。
+- **来源与定位**　[S115](source-registry.md#s115) · <https://global.sjtu.edu.cn/news/view/1540> · 通知选拔原则、费用和专项资助部分。 本地 —。
+- **支持的推断**　规则可针对重复获得机会；后置补贴仍需观察垫资。
+- **局限**　历史规则；现行周期及其分层效果另查。
+- **相关理论及证据**　累积优势、流动性。[E88](#e88) · [E92](#e92) · [E97](#e97)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E99
+
+**Institutional Support · Verified · Policy**
+
+符合公民身份与家庭人均收入条件的学生可获本科学位期总额至 S$10,000，涵盖住宿与适格海外体验。
+
+- **总体、样本与时间**　NUS 合资格新加坡公民本科生；网页版本；N 不适用。
+- **变量与研究设计**　官方规则；人均月收入 PCI ≤ S$750（适用口径），合资格项目与资助期。
+- **来源与定位**　[S116](source-registry.md#s116) · <https://www.nus.edu.sg/oam/financial-aid/schemes-for-hostel-fees/opportunity-enhancement-grant> · 校方详情 Eligibility、Grant Benefits。 本地 —。
+- **支持的推断**　家庭人均收入定向且覆盖多类发展机会。
+- **局限**　总额并非每次海外项目资金；无该资助消除参与差距的估计。
+- **相关理论及证据**　需求型资助、可行集合。[E90](#e90) · [E100](#e100) · [E101](#e101)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E100
+
+**Institutional Support · Verified · Policy**
+
+较少机会者有长期每月 €250 加成；合资格短期线按时长一次性 €100/€150；特殊纳入成本按规定可覆盖合资格实支的 100%。
+
+- **总体、样本与时间**　参与 Erasmus+ 相应高教流动行动者；网页版本；N 不适用。
+- **变量与研究设计**　公共政策规则；资助对象、时长及特定费用。
+- **来源与定位**　[S117](source-registry.md#s117) · <https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/higher-education-mobility-projects> · Funding rules → Individual support、Inclusion support。 本地 —。
+- **支持的推断**　设计上可同时应对生活与额外的参与成本。
+- **局限**　成员国、资助线和日期不同；无支付及时性和贫富差距估计。
+- **相关理论及证据**　需求支持、流动性。[E99](#e99) · [E101](#e101) · [E103](#e103)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E101
+
+**Institutional Support · Verified · Policy**
+
+英国高校出境流动规则为符合困难认定者设置额外生活、出行及出行准备资助。
+
+- **总体、样本与时间**　合资格英国 HE 机构及流动参与者；2026–27；N 不适用。
+- **变量与研究设计**　政府规则；年家庭收入 ≤ £35,000 为困难资格判据之一，另有旅行、准备和生活支持。
+- **来源与定位**　[S118](source-registry.md#s118) · <https://www.gov.uk/government/publications/turing-scheme-international-placements-2026-to-2027/turing-scheme-guidance-for-higher-education-providers-2026-to-2027> · Disadvantaged students、Funding rates、Readiness to travel。 本地 —。
+- **支持的推断**　补贴可覆盖签证、护照、保险等符合条件的支出。
+- **局限**　收入阈值只是认定路线之一；实付及缩差效果须另有数据。
+- **相关理论及证据**　流动性、需求支持。[E100](#e100) · [E102](#e102)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E102
+
+**Institutional Support · Verified · Mixed-method evaluation**
+
+首年有实际困难群体参与；部分受访者描述资金不足或迟到账增加垫资负担，影响参加。
+
+- **总体、样本与时间**　2021–22 首年，管理资料 20,822 名独立参加者、21,353 次完成 placement；39% 困难口径为跨部门参与者；发表 2024。
+- **变量与研究设计**　管理数据、调查、质性评估；阶段参与、自报经费和放弃经历。
+- **来源与定位**　[S119](source-registry.md#s119) · <https://www.gov.uk/government/publications/turing-scheme-evaluation-of-year-1> · Final report Executive summary、§8 Funding、Appendix MI；65% HE 调查参与者认为资金支付生活成本，96% 使用计划外资金。 本地 —。
+- **支持的推断**　支持记录现金流和成本充分性，同时可观察项目实际覆盖。
+- **局限**　无反事实；首年及疫情环境特殊；受访者比例有自己的分母，使用其他资金并非都向父母借钱。
+- **相关理论及证据**　实际可及性、风险与流动性。[E92](#e92) · [E101](#e101) · [E107](#e107) · [E109](#e109)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E103
+
+**Institutional Support · Verified · Associational**
+
+研究估算约九成社会经济背景参与差距对应困难群体较少申请，而非同等份额的项目筛选。
+
+- **总体、样本与时间**　意大利单校 46,096 人，2012–2019 队列；卷期 2025，online 2024。
+- **变量与研究设计**　行政记录及阶段差距分解；家庭社会经济背景、申请、选拔与参加。
+- **来源与定位**　[S120](source-registry.md#s120) · <https://www.tandfonline.com/doi/full/10.1080/03075079.2024.2349963> · 出版社 Methods、Appendix Table A1、结果段；总体、提出申请和实际参加者中的弱势构成分别为 66.0%、55.4%、54.2%，据此分解。 本地 —。
+- **支持的推断**　申请形成可能是短期国际流动的重要分层节点。
+- **局限**　分解取决于变量及模型，单校且非中国海外研究生；不是把资助随机分派后的净效应。
+- **相关理论及证据**　教育选择、提前分流。[E77](#e77) · [E100](#e100) · [E104](#e104)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E104
+
+**Institutional Support · Verified · Randomized experiment**
+
+个性化申请和净价信息搭配无需另证的申请费豁免，改变高成就低收入学生的申请、录取与就读选择。
+
+- **总体、样本与时间**　美国高成就低收入高中毕业生；以论文样本及组别为准；工作稿 2013。
+- **变量与研究设计**　随机干预；约 $6 每生的组合包、大学申请与就读。
+- **来源与定位**　[S121](source-registry.md#s121) · <https://eml.berkeley.edu/~saez/course131/Hoxby-Turner13.pdf> · Abstract、研究设计及 ECO-C 申请/入学表。 本地 —。
+- **支持的推断**　所试信息与费用干预组合在该场景有因果证据。
+- **局限**　不可把组合效果完全归给信息；美国国内本科，不能复制效应量到中国海外深造。
+- **相关理论及证据**　信息可得性、成本、文化资本。[E103](#e103) · [E105](#e105) · [E106](#e106)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E105
+
+**Institutional Support · Verified · Randomized experiment**
+
+全国规模个性化申请宣传总体未改变大学实际入学模式。
+
+- **总体、样本与时间**　美国约 78.5 万名低/中等收入目标学生；卷期 2021，online 2020。
+- **变量与研究设计**　随机性实地实验；不同批次含邮寄、邮件等触达或其他轻量策略。
+- **来源与定位**　[S122](source-registry.md#s122) · <https://onlinelibrary.wiley.com/doi/full/10.1002/pam.22262> · 出版摘要及作者版 https://ogurantz.github.io/website/Gurantz_2020_RYCP_prepublication.pdf；Abstract、Intervention、主要入学表。 本地 —。
+- **支持的推断**　轻量策略在该设置无法重复 ECO 类的入学效应。
+- **局限**　组合、研究对象和执行规模不同；未估计一对一导师指导或中国海外 PG 效果。
+- **相关理论及证据**　信息摩擦与动员。[E104](#e104) · [E106](#e106)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E106
+
+**Institutional Support · Verified · Randomized experiment**
+
+预先明确承诺学费保障的 HAIL 干预提高目标校申请和实际就读。
+
+- **总体、样本与时间**　美国密歇根高成就、低收入高中学生；发表 2021。
+- **变量与研究设计**　校级随机分派；保障、宣传与净价确定性；目标校申请和入学。
+- **来源与定位**　[S123](source-registry.md#s123) · <https://www.aeaweb.org/articles?id=10.1257/aer.20200451> · 摘要、设计与主结果；申请 26%→68%，入学 12%→27% 为实验组/对照组比较。 本地 —。
+- **支持的推断**　在 US 本科设置，预先明确保障有较强因果支持。
+- **局限**　组合含学校沟通/显著性；不能独立分离跨国学费或流动性，也不能外推中国效应量。
+- **相关理论及证据**　费用不确定性、可行选择。[E102](#e102) · [E104](#e104) · [E105](#e105)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E107
+
+**Institutional Support · Verified · Associational**
+
+美国本科海外学习总体中 Pell 和其他需求资助标识与较低参加相关；在 Pell 子样本中，额外需求资助与更高参与相关。
+
+- **总体、样本与时间**　36 家美国机构，数据总样本 221,981；Tables 3–4 有效 N 随模型变化；发表 2022。
+- **变量与研究设计**　行政数据 logit 含机构固定效应；资助、参加及项目长度。
+- **来源与定位**　[S124](source-registry.md#s124) · <https://ir.library.louisville.edu/jsfa/vol51/iss3/1/> · Tables 3–4；Pell 子样本全控模型约 +1 个百分点边际差；全样本与分组分母不可交换。 本地 —。
+- **支持的推断**　观察结果容许资助收益和剩余差距并存。
+- **局限**　贫困资格与受助共变、非随机，不支持 Pell 造成参与下降或额外资助产生 1pp 因果效应。
+- **相关理论及证据**　需求资助、选择偏差。[E90](#e90) · [E102](#e102) · [E103](#e103)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E108
+
+**Institutional Support · Verified · Comparative review**
+
+国际学生财政支持的资助对象、规则和证据设计跨国差别大；应分别考查实际覆盖与效果。
+
+- **总体、样本与时间**　报告覆盖的国家与财政支持工具；发表 2026；N 不适用。
+- **变量与研究设计**　政策综述；资助设计、财政成本与效果研究。
+- **来源与定位**　[S125](source-registry.md#s125) · <https://www.oecd.org/en/publications/international-student-mobility_2f807049-en/full-report/financial-support-for-international-students_8f0d3965.html> · Financial support for international students，§3.2.2、Box 3.3。 本地 —。
+- **支持的推断**　提供外部规划框架及效果证据限制。
+- **局限**　二次综合，引用其个案或底层研究时不可再加作独立实证复制。
+- **相关理论及证据**　政策比较、机会平等。[E93](#e93) · [E102](#e102) · [E103](#e103) · [E107](#e107)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E109
+
+**Institutional Support · Verified · Policy**
+
+已入选当期校级交换且满足项目与其他资助限制者可申请。按家庭经济状况及表现等评审，资助分人民币 1 万与 2 万元，交流结束后一次发放。
+
+- **总体、样本与时间**　北大 2026–27 校级交换入选者中的资助合资格群体；2026-05-25 通知，N 不适用。
+- **变量与研究设计**　官方规则；申请资格、家庭情况、金额和支付时点。
+- **来源与定位**　[S126](source-registry.md#s126) · <https://www.oir.pku.edu.cn/info/1058/9794.htm> · 申请条件、资助等级、评审及资助发放段。 本地 —。
+- **支持的推断**　确认原报告关于需要导向直接线索及后置付款；资助以入选为前提。
+- **局限**　不能估计困难学生的资格分母、领取率、实际垫资或背景差距；校内表现也参与评审。
+- **相关理论及证据**　需求资助、流动性、机会平等。[E88](#e88) · [E92](#e92) · [E96](#e96) · [E102](#e102)。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E110
+
+**Institutional Support · Verified · Randomized experiment**
+
+美国两项大规模 FAFSA 提醒活动未发现对联邦资助领取或大学入学有明确总体影响。
+
+- **总体、样本与时间**　美国两项全国／州级试验合计逾 80 万学生；发表 2021。
+- **变量与研究设计**　随机试验；简讯、表格信息、轻量咨询及资助/入学。
+- **来源与定位**　[S127](source-registry.md#s127) · <https://www.sciencedirect.com/science/article/pii/S0167268120304819> · 出版社摘要、研究设计及结果。 本地 —。
+- **支持的推断**　轻量提醒的总体反证，与 E105 是不同干预。
+- **局限**　美国国内本科及资助程序，不能推断海外申请指导的效果。
+- **相关理论及证据**　信息摩擦、申请协助。见模块及跨研究矩阵。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E111
+
+**Institutional Support · Verified · Randomized experiment**
+
+多点随机试验中，高中与大学期间的持续辅导提高了低收入学生的学士学位完成率。
+
+- **总体、样本与时间**　美国多点低收入学生；发表 2025；关键主张限出版摘要明示。
+- **变量与研究设计**　多点随机试验，结合行政与调查；初始入学校质量及学士完成。
+- **来源与定位**　[S128](source-registry.md#s128) · <https://www.aeaweb.org/articles?id=10.1257/aer.20240669> · 出版商摘要及原文期刊 115(11):4075–4103。 本地 —。
+- **支持的推断**　辅导的具体实施与对象值得与轻量提醒比较；作者分析指出初始升学质量路径。
+- **局限**　完成结果及持续多年干预均不同；跨研究比较无法单独估计辅导强度的净作用。
+- **相关理论及证据**　制度补偿、可动员文化资本。见模块及跨研究矩阵。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E112
+
+**Institutional Support · Verified · Randomized experiment**
+
+大型美国公立大学实验中，无条件学费承诺增加申请和入学；须证明经济需求的要约对申请影响更小、未检得入学效应。
+
+- **总体、样本与时间**　美国低收入学生；发表 2023。
+- **变量与研究设计**　随机比较学费要约；资格条件、申请和入学。
+- **来源与定位**　[S129](source-registry.md#s129) · <https://www.aeaweb.org/articles?id=10.1257/aeri.20220094> · 出版商摘要及原文期刊 5(3):293–310。 本地 —。
+- **支持的推断**　提供与 E106 独立的承诺设计对照。
+- **局限**　条件设计同时影响学生的手续、预期与确定感，不能直接外推留学现金流。
+- **相关理论及证据**　待遇确定性、可能的手续成本。见模块及跨研究矩阵。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。
+
+## E113
+
+**Institutional Support · Verified · Administrative**
+
+英国 HE 记录 16,871 次实际流动，其中困难背景 9,252 次（55%）；申请阶段的计划数是 24,031 次。
+
+- **总体、样本与时间**　英国 Turing 2024–25 年度；HE 部门，单位为 placements；更新 2026-09-07。
+- **变量与研究设计**　官方项目汇总；区分计划和最终实际，HE 与所有部门各自有分母。
+- **来源与定位**　[S130](source-registry.md#s130) · <https://www.gov.uk/government/publications/turing-scheme-funding-outcomes-2024-to-2025/turing-scheme-funding-allocation-and-assessment-outcomes-for-the-2024-to-2025-academic-year> · Data: overview by sector and nation → UK total，Higher education (planned)/(actual)。 本地 —。
+- **支持的推断**　可描述实现程度和参与项目的构成。
+- **局限**　分母为流动次数，缺所有合资格困难学生与未参与者，年度间构成变化不能解释为差距下降。
+- **相关理论及证据**　制度覆盖、机会分母。见模块及跨研究矩阵。
+- **贡献与核查**　[SR15](source-registry.md#sr15)；[核查边界](../analysis/methodological-review.md#member-35-专项核查)。核查日期 2026-11-30。

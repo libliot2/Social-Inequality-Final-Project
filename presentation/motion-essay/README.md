@@ -1,0 +1,112 @@
+# 《门后的台阶》：小组展示动态短片
+
+第六组 · UCUG3801 · 进了精英大学，出国深造的起跑线就拉平了吗？
+
+整场展示是一部为现场口播服务的连续动态短片（Interactive Motion Essay），不是翻页幻灯片：
+
+- 17 个场景、65 拍，排在一条时间轴上。讲者每按一次翻页笔，播放一拍（1.6–3.6 秒），然后停住讲解。
+- 同一份 MotionHarness 场景代码产出现场放映、整片视频和 PDF。
+- 设计依据与逐镜头表见 [DESIGN.md](DESIGN.md)。
+
+| 产物 | 用途 | 怎么得到 |
+| --- | --- | --- |
+| 现场放映 `player/` | 上台：翻页笔逐拍播放；按 P 打开演讲者视图 | `python3 tools/serve.py` → <http://127.0.0.1:8766/player/> |
+| 整片视频 `exports/essay-film-*.mp4` | 备用（电脑跑不动时）、发群预览；每拍停 1 秒，约 3 分 53 秒 | `mh render exports/essay-film-v2.mp4 --json '{"quality":"balanced"}'` |
+| 上传版 PDF `exports/essay-scenes.pdf` | 课前上传的 “slides”：每个场景的停帧，每页自带论断与来源 | `node tools/export-pdf.mjs exports/essay-scenes.pdf --final` |
+| 逐拍 PDF `exports/essay-beats.pdf` | 讲义 / 排练对照：每拍一页 | `node tools/export-pdf.mjs exports/essay-beats.pdf` |
+
+`exports/` 不进 git，需要时用上面的命令重新生成（导出不会覆盖同名文件，换个文件名即可）。
+
+## 上台放映
+
+在仓库根目录运行（需要 Python 3，不需要安装任何依赖）：
+
+```bash
+python3 presentation/motion-essay/tools/serve.py
+```
+
+用 Chrome 或 Edge 打开 <http://127.0.0.1:8766/player/>。不能直接双击 html 打开，因为浏览器不允许从本地文件加载模块。
+
+| 按键 | 作用 |
+| --- | --- |
+| → / 空格 / PageDown / 翻页笔 / 点击画面 | 播放下一拍 |
+| ← / PageUp | 回到上一拍（直接跳到停帧，不倒放） |
+| **P** | 演讲者视图（新窗口） |
+| 数字 + 回车 | 跳到第 n 个场景（画面右下角的编号） |
+| Home / End | 开头 / 结论帧（Q&A 时停在这里） |
+| F / B / ? | 全屏 / 黑屏 / 帮助 |
+
+演讲者视图包括：
+
+- 当前画面和下一拍预览；
+- 本场景全部讲稿，当前一拍高亮；
+- “别这样说”红线提醒；
+- 本场景、本人段落和全场的计时；
+- 交棒提示；
+- Q&A 七题预案（按 Q 打开，可跳到相关场景）。
+
+双屏时，观众窗口按 F 全屏放到投影，演讲者窗口留在自己屏幕，两边同步。单独打开 `player/?presenter` 是排练模式。
+
+如果教室电脑偏慢，在网址后加 `?lite` 关闭模糊效果。再不行就播放 MP4 或用 PDF。
+
+## 上台前必须做
+
+1. **填写姓名。** 打开 [src/essay/team.js](src/essay/team.js)，在 `TEAM` 的 `name` 里填入五人姓名。分工路线图、交棒名条、演讲者视图和片尾字幕会同步更新。
+2. **重做字体子集。** 改了任何上屏文字（包括姓名）之后，都要重做字体子集；否则新字会退回系统字体。
+
+   ```bash
+   python3 -m pip install fonttools brotli
+   ```
+
+   ```bash
+   python3 presentation/motion-essay/tools/subset-fonts.py
+   ```
+
+   源字体不进 git（100 MB 以上），下载地址见 [assets/fonts/README.md](assets/fonts/README.md)。
+3. **核对数字。** 运行 `node presentation/motion-essay/tools/check-data.mjs`，应显示 `57 values found, 0 missing`。
+4. **彩排两次并计时。** 口播预算 15:50（成员 1–5：200 / 180 / 165 / 180 / 225 秒），超过 16 分钟时计时变黄，超过 17 分钟变红。
+
+## 改内容
+
+每个场景是 `src/essay/scenes/` 里的一个对象：
+
+- `beats`：每拍一项。`dur` 是动画秒数，`note` 是讲稿，`src` 是左下角来源，`strap` 是交棒名条，`pdf: true` 表示也放进上传版 PDF。
+- `redline`：“别这样说”提醒。
+- `mount`：画面代码。
+
+改完后按顺序运行：
+
+1. `node tools/timeline.mjs`：同步总时长。
+2. `node tools/check-data.mjs`：核对数字。
+3. `mh preview --times '[…]' --contact-sheet --output-dir .tmp/previews/新目录`：看画面。
+
+也可以 `mh open` 在 Studio 里拖时间轴逐帧检查。
+
+```
+src/scene.js              MotionHarness 入口（整部短片 = 一个场景）
+src/essay/timeline.js     场景 → 拍 → 时间轴；P('拍id') 给出该拍的动画进度
+src/essay/engine.js       图层：纸面 · 场景后层 · 证据地图 · 粒子 · 场景前层 · HUD · 暗场/光圈 · 颗粒
+src/essay/map.js          证据地图（一条路、五道门），在全屏 / 底部进度路 / 全景之间切换，钉证据针与案例针
+src/essay/dots.js         “一个点 = 一个学生”的粒子系统：按拍变换队形，走弧线、错峰、方格 ↔ 圆点
+src/essay/fx.js           上浮去模糊、手写擦除、打字机、计数、荧光笔、印章、箭头
+src/essay/hud.js          章节角标、讲者、来源、场景编号、进度条、交棒名条
+src/essay/data.js         所有上屏数字（逐项标 Evidence ID）与参考文献
+src/essay/team.js         组号、五人信息、共同任务、章节名
+src/essay/qa.js           Q&A 七题
+src/essay/scenes/         open · intro · ch1–ch5 · finale
+player/                   现场放映与演讲者视图
+tools/                    serve.py · timeline.mjs · check-data.mjs · export-pdf.mjs · subset-fonts.py
+assets/fonts/             子集化后的 WOFF2 字体与 OFL 许可
+```
+
+## 待小组确认
+
+- **姓名与个人贡献。** 片中目前留空，分工卡上的案例与核查范围按 [research-plan.md](../../research-plan.md#五人分工) 和决策包填写，请每人核对自己那一张卡。
+- **中心论点与三层结论。** 片中采用 [决策包](../../analysis/group-research-synthesis.md) 的主推方案；小组签核时如有改动，需要同步改 `end` 场景与讲稿。
+- **开篇案例。** 片中采用 C028（S 同学，贯穿全片）。若成员 1 补采精英校个案 C033，需要替换开场与终章的 S 路径。
+- **展示语言。** 当前为中文。英文版需要另做讲稿与字幕层。
+- **画面里的示意部分。** 开场与终章的台阶、漏斗前消散的淡青色点，都明确标注为示意、不是数据。如小组认为不妥，可以删去。
+
+## 字体与许可
+
+思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC）、霞鹜文楷（LXGW WenKai）、Inter、IBM Plex Mono，均为 SIL Open Font License 1.1，许可文本在 [assets/fonts/licenses/](assets/fonts/licenses/)。

@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "motion-deck",
+      "name": "motion-essay",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "presentation/motion-deck"],
-      "port": 8765
+      "runtimeArgs": ["presentation/motion-essay/tools/serve.py", "8767"],
+      "port": 8767
     }
   ]
 }

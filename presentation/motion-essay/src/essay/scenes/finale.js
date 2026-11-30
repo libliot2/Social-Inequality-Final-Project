@@ -1,0 +1,185 @@
+// 终章 · 台阶搬到了哪里（成员 5）——部分均衡器（拓展与批判）→ 三层结论 → 片尾
+import {
+  h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow,
+  C, ease, clamp, lerp, smooth, zoomAt, form, slot, note, LAYOUT, apply, E,
+} from './kit.js';
+import { CROWD, crowdCol, crowdStep, stairsForm } from './open.js';
+import { REFS } from '../data.js';
+import { TEAM, GROUP } from '../team.js';
+
+const GATE1 = 760, GATE2 = 1400, GROUND = 880;
+
+export const equal = {
+  id: 'equal', chapter: 'fin', speaker: 'M5', budget: 50,
+  src: '<b>E114</b> Jia, Li &amp; Meng 2025（中国，精英大学分数线断点回归）· <b>E122</b> Chetty et al. 2020（美国行政数据）· <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · 台阶为示意',
+  beats: [
+    { id: 'x1', dur: 3.0, note: '最后做一点拓展和批判：精英大学到底是不是“伟大的均衡器”？在进大学这一步，它确实有很强的拉平作用。中国的断点回归研究发现，刚好过精英大学分数线、入读精英大学，能把成年后的收入排名提高近 20 个百分位；美国数据也显示，同一所大学里学生之间的收入差距，远小于跨学校的差距。' },
+    { id: 'x2', dur: 2.8, note: '但我们的证据显示，台阶并没有消失，而是“搬”到了下一道门：毕业之后的申请、录取、海外 offer，家庭背景再次拉开距离。所以与其说精英大学是终点线上的拉平器，不如说它是一个“部分均衡器”——不平等没有消失，而是位移到了下一道关口。' },
+    { id: 'x3', dur: 2.6, src: 'Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）', note: '由此，我们想改写三个常见说法。第一，“精英大学是彻底的拉平器”——更准确地说是部分均衡，不平等发生了位移。第二，“成绩就是纯粹的个人努力”——先赋的家庭资源会提前渗进成绩这类成就信号。第三，“有资助项目就等于机会均等”——如果要先垫付、后报销，制度本身会带来二次筛选。' },
+  ],
+  redline: '别说“精英大学没用”；E114 是进入精英大学的收益，E122 是美国数据。',
+  mount(ctx) {
+    const { front, back, dots, view } = ctx;
+    const F = h('div.layer'), B = h('div.layer'), PIC = h('div.layer');
+    front.append(F); back.append(B, PIC);
+    const st = slot(F, [
+      ['x1', '精英大学确实<mark>压平</mark>了一段台阶'],
+      ['x2', '精英大学是<mark>部分均衡器</mark>，不是终点线'],
+      ['x3', '三个需要<mark>改写</mark>的常见说法'],
+    ]);
+    const c114 = put(F, 'div.card', { x: 110, y: 200, w: 820, h: 150, html: '<div style="padding:20px 26px"><div class="kick"><b>E114</b> · 中国 · 精英大学分数线断点</div><div style="font:700 28px/1.4 var(--serif);margin-top:10px">刚过线、入读精英大学 → 成年收入排名<br><span class="amber">+ 近 20 个百分位</span></div></div>' });
+    const c122 = put(F, 'div.card', { x: 990, y: 200, w: 820, h: 150, html: '<div style="padding:20px 26px"><div class="kick"><b>E122</b> · 美国 · 大学与税务行政数据</div><div style="font:700 28px/1.4 var(--serif);margin-top:10px">同一所大学里，学生的收入差距<br><span class="amber">远小于跨校差距</span></div></div>' });
+    const sub = put(F, 'div.lbl.l', { x: 110, y: 196, html: '不平等没有消失，而是<b>位移</b>到下一道关口' });
+    const sv = svgLayer(PIC);
+    line(sv, 60, GROUND, 1860, GROUND, { stroke: C.rule, 'stroke-width': 2 });
+    sv.append(s('g', { fill: C.ink }, [
+      s('path', { d: `M${GATE1 - 130},${GROUND - 360} L${GATE1 + 130},${GROUND - 360} L${GATE1 + 106},${GROUND - 390} L${GATE1 - 106},${GROUND - 390}Z` }),
+      s('rect', { x: GATE1 - 116, y: GROUND - 354, width: 232, height: 16 }),
+      s('rect', { x: GATE1 - 92, y: GROUND - 334, width: 26, height: 334 }),
+      s('rect', { x: GATE1 + 66, y: GROUND - 334, width: 26, height: 334 }),
+    ]));
+    const g2 = s('g', { fill: C.ink }, [
+      s('rect', { x: GATE2 - 38, y: GROUND - 250, width: 10, height: 250 }),
+      s('rect', { x: GATE2 + 28, y: GROUND - 250, width: 10, height: 250 }),
+      s('rect', { x: GATE2 - 52, y: GROUND - 262, width: 104, height: 14, rx: 2 }),
+    ]);
+    sv.append(g2);
+    const g1L = put(PIC, 'div.lbl', { x: GATE1, y: GROUND + 14, anchor: 'tc', html: '精英大学' });
+    const g2L = put(PIC, 'div', { x: GATE2, y: GROUND - 280, anchor: 'bc', html: '<div style="font:700 30px/1 var(--serif);text-align:center">申请 · offer</div>' });
+    const preL = put(PIC, 'div.small', { x: 110, y: GROUND + 14, html: '校门前：校际差距' });
+    const flatL = put(PIC, 'div.small', { x: 900, y: GROUND + 14, html: '进校后：差距大幅缩小' });
+    const reL = put(PIC, 'div.small', { x: 1460, y: GROUND + 14, html: '下一道关口：台阶再次升起' });
+    const e20 = put(PIC, 'div.chip.amber', { x: GATE2 + 60, y: GROUND - 300, anchor: 'bl', html: 'E20 · E51 · E77–E78', style: 'font-size:16px' });
+    const ill = put(PIC, 'div.chip.unk', { x: 1810, y: 420, anchor: 'tr', html: '示意 · 台阶高度不是数据', style: 'font-size:15px' });
+
+    // crowd: left stairs -> flat behind the gate -> stairs again at the next gate
+    const crowd = dots.group('crowd', CROWD);
+    const left = stairsForm(118, GROUND, 98, 52);
+    const flat = form(CROWD, (i) => ({ x: 906 + (i % 40) * 10.4, y: GROUND - 10 - Math.floor(i / 40) * 11, r: 4.2, c: crowdCol[i] }));
+    const slotN = new Array(5).fill(0);
+    const right = form(CROWD, (i) => { const stp = crowdStep[i]; const k = slotN[stp]++; return { x: 1458 + stp * 74 + (k % 6) * 10.6, y: GROUND - stp * 46 - 9 - Math.floor(k / 6) * 10.6, r: 4.2, c: crowdCol[i] }; });
+    crowd.key('x1', stairsForm(118, GROUND, 98, 52, { alpha: 0 }), { a: 0, b: 0.001, view })
+      .key('x1', left, { a: 0.002, b: 0.35, stagger: 0.5, order: 'x', view, arc: 0 })
+      .key('x1', flat, { a: 0.42, b: 1, stagger: 0.55, order: '-x', view, arc: 60 })
+      .key('x2', right, { a: 0.05, b: 0.75, stagger: 0.5, order: '-x', view, arc: 50 })
+      .key('x3', 'fade', { a: 0, b: 0.3, stagger: 0.3 });
+    const stR = path(sv, (() => { let d = `M${GATE2 + 40},${GROUND}`; for (let j = 0; j < 5; j++) { const y = GROUND - j * 46; d += ` L${1458 + j * 74 - 4},${y} L${1458 + (j + 1) * 74 - 8},${y}`; if (j < 4) d += ` L${1458 + (j + 1) * 74 - 8},${y - 46}`; } return d; })(), { stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' });
+    const stL = path(sv, (() => { let d = `M${100},${GROUND}`; for (let j = 0; j < 5; j++) { const y = GROUND - j * 52; d += ` L${118 + j * 98 - 4},${y} L${118 + (j + 1) * 98 - 8},${y}`; if (j < 4) d += ` L${118 + (j + 1) * 98 - 8},${y - 52}`; } return d; })(), { stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' });
+
+    // x3 myths
+    const MY = [
+      ['精英大学 = 彻底拉平器', '部分均衡器：不平等<mark>位移</mark>到下一道关口'],
+      ['成绩 = 纯粹的个人努力', '先赋资源会<mark>提前渗进</mark>“成就信号”'],
+      ['有资助项目 = 机会均等', '先垫付、后报销：制度摩擦带来<mark>二次筛选</mark>'],
+    ];
+    const kick3 = put(F, 'div.kick', { x: 110, y: 214, html: 'EXTENSIONS · <b>拓展与批判</b>' });
+    const rows = MY.map((m, k) => {
+      const y = 320 + k * 190;
+      const old = put(F, 'div', { x: 150, y, w: 700, html: `<div style="position:relative;display:inline-block;font:700 42px/1.3 var(--serif);color:#8C9096">${m[0]}<i class="strk" style="position:absolute;left:-6px;top:52%;height:5px;background:#B4412E;width:calc(var(--st,0%) + 0%);border-radius:3px"></i></div>` });
+      const ar = arrow(svgLayer(F), 880, y + 30, 990, y + 30, { bend: 0, color: C.ink, width: 3 });
+      const nw = put(F, 'div.st.s', { x: 1030, y: y + 4, w: 800, html: m[1] });
+      return { old, ar, nw };
+    });
+
+    return (T) => {
+      const z = T.P(ctx.next, 0, 0.6, ease.inOut);
+      if (z > 0) { view.m = zoomAt([960, 520], lerp(1, 0.6, z)); view.alpha = 1 - smooth(0.1, 0.5, T.L(ctx.next)); }
+      const exit = T.P(ctx.next, 0, 0.3);
+      st(T, exit);
+      const out2 = T.P('x2', 0, 0.3);
+      io(c114, T.P('x1', 0.05, 0.4), out2, { dy: -20 }); io(c122, T.P('x1', 0.2, 0.55), out2, { dy: -20 });
+      io(sub, T.P('x2', 0.55, 0.9), T.P('x3', 0, 0.3), { blur: 0 });
+      const pic = 1 - T.P('x3', 0, 0.35);
+      PIC.style.opacity = String(T.P('x1', 0, 0.3) * pic);
+      PIC.style.visibility = PIC.style.opacity > 0 ? 'visible' : 'hidden';
+      const s1 = T.P('x1', 0.05, 0.35, ease.inOut); draw(stL, s1); stL.style.opacity = String(1 - T.P('x1', 0.45, 0.75));
+      g2.style.opacity = String(T.P('x2', 0, 0.3));
+      const s2 = T.P('x2', 0.4, 0.85, ease.inOut); draw(stR, s2); stR.style.visibility = s2 > 0 ? 'visible' : 'hidden';
+      io(g1L, T.P('x1', 0.2, 0.5), 0, { blur: 0 }); io(preL, T.P('x1', 0.2, 0.5), 0, { blur: 0 });
+      io(flatL, T.P('x1', 0.75, 1), 0, { blur: 0 });
+      io(g2L, T.P('x2', 0.1, 0.4), 0, { blur: 0 }); io(reL, T.P('x2', 0.7, 1), 0, { blur: 0 });
+      io(e20, T.P('x2', 0.75, 1), 0, { blur: 0 }); io(ill, T.P('x1', 0.6, 0.9), 0, { blur: 0 });
+      io(kick3, T.P('x3', 0.2, 0.5), exit, { blur: 0 });
+      rows.forEach((r, k) => {
+        const a = 0.15 + k * 0.2;
+        io(r.old, T.P('x3', a, a + 0.15), exit, { blur: 0, dy: 10 });
+        r.old.firstChild.style.setProperty('--st', (T.P('x3', a + 0.12, a + 0.25, ease.inOut) * 104) + '%');
+        r.ar.set(T.P('x3', a + 0.2, a + 0.3) * (1 - exit));
+        io(r.nw, T.P('x3', a + 0.25, a + 0.4), exit, { dy: 14 });
+        hls(r.nw, T.P('x3', a + 0.35, a + 0.5));
+      });
+    };
+  },
+};
+
+const TIERS = [
+  ['第一层 · 强观察', '直接证据', ['同一所精英校内部，海外 offer 仍有家庭梯度（E51 · E20）', '分化前置在申请与录取两关（E76–E78）', '控制成绩后，家庭背景仍显著（E20 · E61）']],
+  ['第二层 · 机制', '多源支持', ['资金要一次备齐，主要靠家庭（E70–E73）', '可接触 ≠ 可动员（E83–E85）', '“成绩”被提前浇灌（E115 · E117 · E118）', '资助到账时间带来二次筛选（E92 · E109 · E102）']],
+  ['第三层 · 待检验', '诚实边界', ['去哪一档（EMI）：缺同队列、分家庭背景的数据', '社会、文化资本的独立作用', '国内高校资助能缩小多少差距']],
+];
+export const end = {
+  id: 'end', chapter: 'fin', speaker: 'M5', budget: 40,
+  src: '完整证据与分层依据：evidence/evidence-master.md（E01–E123）· analysis/group-research-synthesis.md §二',
+  beats: [
+    { id: 'z1', dur: 3.2, note: '最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。我们把结论按证据强度分成三层。' },
+    { id: 'z2', dur: 1.8, note: '第一层，证据最直接：同一所精英大学内部，海外 offer 仍有家庭梯度；北京高校的数据显示，分化前置在申请和录取两关；控制成绩之后，家庭背景依然显著。' },
+    { id: 'z3', dur: 1.8, note: '第二层，是机制：海外路径要求提前备齐资金，而且高度依赖家庭出资；社会资本要被动员才有用；“成绩”本身含有前期投入；资助如果出发后才到，可能先筛掉最缺现金的人。' },
+    { id: 'z4', dur: 1.8, pdf: true, note: '第三层，是我们还不能下结论的：精英校内部不同家庭的学生去了哪一档项目，也就是 EMI，还缺同一批人的数据；家庭社会、文化资本的独立作用，以及国内高校资助到底能缩小多少差距，都有待检验。' },
+    { id: 'z5', dur: 2.8, hud: false, note: '一句话总结：考进精英大学缩小了起点差距，但没有拉平出国深造的机会——家庭背景的作用前移到了申请与录取，并与成绩同时起作用。谢谢大家，欢迎提问。（停在此帧进入 Q&A）' },
+  ],
+  redline: '第三层只说“待检验”，不要说成“已经发现”。',
+  mount(ctx) {
+    const { front, view } = ctx;
+    const F = h('div.layer');
+    front.append(F);
+    const st = slot(F, [['z1', '回到整条路：<mark>三层结论</mark>']], { y: 96 });
+    const cols = TIERS.map((t, k) => put(F, 'div', {
+      x: 110 + k * 576, y: 648, w: 548, h: 250,
+      style: `border-radius:14px;padding:18px 22px;${k === 2 ? 'border:2px dashed #9AA0A8;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
+      html: `<div style="display:flex;align-items:baseline;gap:12px"><b style="font:700 28px/1 var(--serif)">${t[0]}</b><span class="kick">${t[1]}</span></div>
+        <ul style="margin:14px 0 0;padding-left:20px;font:400 19px/1.55 var(--sans);color:#394350">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
+    }));
+    const band = put(F, 'div', { x: 0, y: 640, w: 1920, h: 440, style: 'background:#11161D' });
+    band.innerHTML = `<div style="padding:52px 110px 0"><div class="kick" style="color:#F0B95A">一句话结论 · CENTRAL ARGUMENT</div>
+      <div style="font:700 46px/1.5 var(--serif);color:#F3EEE4;margin-top:22px">考进精英大学缩小了起点差距，但没有拉平出国深造的机会：<br>家庭背景的作用<span style="color:#F0B95A">前移到了申请与录取</span>，并与成绩<span style="color:#F0B95A">同时起作用</span>。</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px"><span class="mono" style="color:rgba(243,238,228,.55);font-size:15px;letter-spacing:.14em">${GROUP.no.toUpperCase()} · ${GROUP.course}</span><span style="font:700 40px/1 var(--serif);color:#F3EEE4;letter-spacing:.1em">谢谢 · 欢迎提问</span></div></div>`;
+    return (T) => {
+      view.alpha = 1;
+      st(T, T.P('z5', 0, 0.3));
+      const tiers = ['z2', 'z3', 'z4'];
+      cols.forEach((c, k) => io(c, T.P(tiers[k], 0.05, 0.6), 0, { dy: 30 }));
+      const b = T.P('z5', 0, 0.55, ease.inOut);
+      fade(band, b > 0 ? 1 : 0); band.style.transform = `translateY(${(1 - b) * 440}px)`;
+      const inner = band.firstChild; inner.style.opacity = String(T.P('z5', 0.4, 0.9));
+    };
+  },
+};
+
+export const credits = {
+  id: 'credits', chapter: 'fin', speaker: 'M5', budget: 0, hud: false,
+  beats: [
+    { id: 'c1', dur: 3.0, note: '（Q&A 期间停在结论帧；需要展示来源时翻到本页。按 Q 打开 Q&A 预案。）' },
+  ],
+  mount(ctx) {
+    const { over, night } = ctx;
+    const O = h('div.layer');
+    over.append(O);
+    const S0 = apply(LAYOUT.board, 856, 790);
+    const head = put(O, 'div', { x: 110, y: 84, html: '<div class="kick" style="color:#F0B95A">REFERENCES · 参考文献与证据编号</div><div style="font:700 40px/1.2 var(--serif);color:#F3EEE4;margin-top:12px">门后的台阶</div>' });
+    const col = (groups) => groups.map(([g, items]) => `<div style="margin-bottom:14px"><div class="mono" style="font-size:13px;letter-spacing:.16em;color:#F0B95A;margin-bottom:6px">${g}</div>${items.map(([sid, txt, eids]) => `<div style="font:400 13.5px/1.45 var(--sans);color:rgba(243,238,228,.86);margin-bottom:5px">${txt} <span class="mono" style="color:rgba(243,238,228,.45);font-size:11.5px">${sid} → ${eids}</span></div>`).join('')}</div>`).join('');
+    const c1 = put(O, 'div', { x: 110, y: 200, w: 600, html: col(REFS.slice(0, 3)) });
+    const c2 = put(O, 'div', { x: 750, y: 200, w: 600, html: col(REFS.slice(3)) });
+    const c3 = put(O, 'div', { x: 1410, y: 200, w: 400, html: `<div class="mono" style="font-size:13px;letter-spacing:.16em;color:#F0B95A;margin-bottom:10px">${GROUP.no} · ${GROUP.en}</div>
+      ${TEAM.map((m) => `<div style="font:400 15px/1.5 var(--sans);color:rgba(243,238,228,.86);margin-bottom:8px"><b style="color:#F3EEE4">成员 ${m.no}</b> ${m.name || '<span style="color:rgba(243,238,228,.4)">（姓名）</span>'} · ${m.module}<br><span class="mono" style="font-size:12px;color:rgba(243,238,228,.5)">案例 ${m.cases}</span></div>`).join('')}
+      <div style="font:400 13.5px/1.6 var(--sans);color:rgba(243,238,228,.7);margin-top:22px">证据库：evidence/evidence-master.md（E01–E123）<br>案例库：evidence/case-bank.md<br>来源索引：evidence/source-registry.md</div>
+      <div style="font:400 12.5px/1.6 var(--sans);color:rgba(243,238,228,.5);margin-top:22px">字体：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC）· 霞鹜文楷 · Inter · IBM Plex Mono（SIL OFL 1.1）<br>动画：MotionHarness · 一个点 = 一个学生</div>` });
+    return (T) => {
+      const p = T.P('c1', 0, 0.45, ease.inOut);
+      night.set({ a: 1, x: S0[0], y: S0[1], r: (1 - p) * 2300 });
+      rise(head, T.P('c1', 0.4, 0.75), { blur: 0 });
+      rise(c1, T.P('c1', 0.5, 0.85), { blur: 0, dy: 30 });
+      rise(c2, T.P('c1', 0.58, 0.93), { blur: 0, dy: 30 });
+      rise(c3, T.P('c1', 0.66, 1), { blur: 0, dy: 30 });
+    };
+  },
+};

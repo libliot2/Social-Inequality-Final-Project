@@ -3,382 +3,439 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>UCUG3801 · 证据总览与 Pre 内容选择台</title>
-<meta name="description" content="UCUG3801 小组展示内容选择与证据完备性评审：看清现有证据、案例与结论，选出想放进 Pre 的内容并标注是否需要补充改动。" />
+<title>小组综合汇报 · UCUG3801</title>
+<meta name="description" content="UCUG3801 小组综合研究与展示前置汇报：待拍板事项、中心论点、五张核心图表、分工与案例、Q&A 演练和签核清单。数据截至 2026-11-30，口径同 research-status.md。" />
 <style>
-/* ==========================================================================
-   UCUG3801 Editorial Content Selector — Zero-Dependency Single-File Edition
-   ========================================================================== */
+/* ---------- Tokens ---------- */
 :root {
   --bg: #FAF8F4; --bg-subtle: #F3EFE7; --surface: #FFFFFF; --track: #ECE7DD;
-  --border: #E5DFD3; --border-strong: #CFC5B4;
-  --ink: #181715; --ink-2: #4A463F; --ink-3: #6E685D;
-  --accent: #1B365D; --accent-soft: rgba(27,54,93,.07); --accent-line: rgba(27,54,93,.26); --on-accent: #FFFFFF;
-  --green: #216148; --green-soft: rgba(33,97,72,.08); --green-line: rgba(33,97,72,.28);
-  --gold: #8A611C; --gold-soft: rgba(138,97,28,.09); --gold-line: rgba(138,97,28,.30);
-  --red: #8B2635; --red-soft: rgba(139,38,53,.08); --red-line: rgba(139,38,53,.26);
-  --slate: #4B647D;
-  --shadow: 0 1px 2px rgba(24,23,21,.04), 0 12px 28px -20px rgba(24,23,21,.16);
-  --shadow-lg: 0 20px 48px -18px rgba(24,23,21,.22), 0 2px 8px rgba(24,23,21,.06);
-  --glass: rgba(250,248,244,.90);
+  --border: #E5DFD3; --border-strong: #D2C9B8;
+  --ink: #181715; --ink-2: #4B4740; --ink-3: #6B655A;
+  --accent: #1B365D; --accent-soft: rgba(27,54,93,.07); --accent-line: rgba(27,54,93,.24); --on-accent: #FFFFFF;
+  --red: #8B2635; --red-soft: rgba(139,38,53,.07); --red-line: rgba(139,38,53,.24);
+  --gold: #85601F; --gold-soft: rgba(154,111,38,.09); --gold-line: rgba(154,111,38,.30);
+  --green: #24634A; --green-soft: rgba(36,99,74,.08); --green-line: rgba(36,99,74,.26);
+  --slate: #4A647C;
+  --shadow: 0 1px 2px rgba(24,23,21,.04), 0 12px 28px -20px rgba(24,23,21,.18);
+  --head-bg: rgba(250,248,244,.92);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0E1116; --bg-subtle: #161B23; --surface: #13171F; --track: #222936;
-    --border: #252C38; --border-strong: #394457;
-    --ink: #F2EEE6; --ink-2: #C7C0B4; --ink-3: #969084;
-    --accent: #8DB2EE; --accent-soft: rgba(141,178,238,.12); --accent-line: rgba(141,178,238,.34); --on-accent: #0B1220;
-    --green: #6CC9A1; --green-soft: rgba(108,201,161,.12); --green-line: rgba(108,201,161,.32);
-    --gold: #E2B463; --gold-soft: rgba(226,180,99,.12); --gold-line: rgba(226,180,99,.32);
-    --red: #EA8893; --red-soft: rgba(234,136,147,.12); --red-line: rgba(234,136,147,.32);
+    --border: #252C38; --border-strong: #364052;
+    --ink: #F1EDE5; --ink-2: #C5BEB2; --ink-3: #9A9488;
+    --accent: #8DB2EE; --accent-soft: rgba(141,178,238,.11); --accent-line: rgba(141,178,238,.32); --on-accent: #0B1220;
+    --red: #E8848F; --red-soft: rgba(232,132,143,.11); --red-line: rgba(232,132,143,.30);
+    --gold: #E0B262; --gold-soft: rgba(224,178,98,.11); --gold-line: rgba(224,178,98,.30);
+    --green: #6CC9A1; --green-soft: rgba(108,201,161,.11); --green-line: rgba(108,201,161,.30);
     --slate: #8AA7C2;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 32px -20px rgba(0,0,0,.6);
-    --shadow-lg: 0 24px 52px -16px rgba(0,0,0,.65);
-    --glass: rgba(14,17,22,.88);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 32px -20px rgba(0,0,0,.6);
+    --head-bg: rgba(14,17,22,.9);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0E1116; --bg-subtle: #161B23; --surface: #13171F; --track: #222936;
-  --border: #252C38; --border-strong: #394457;
-  --ink: #F2EEE6; --ink-2: #C7C0B4; --ink-3: #969084;
-  --accent: #8DB2EE; --accent-soft: rgba(141,178,238,.12); --accent-line: rgba(141,178,238,.34); --on-accent: #0B1220;
-  --green: #6CC9A1; --green-soft: rgba(108,201,161,.12); --green-line: rgba(108,201,161,.32);
-  --gold: #E2B463; --gold-soft: rgba(226,180,99,.12); --gold-line: rgba(226,180,99,.32);
-  --red: #EA8893; --red-soft: rgba(234,136,147,.12); --red-line: rgba(234,136,147,.32);
+  --border: #252C38; --border-strong: #364052;
+  --ink: #F1EDE5; --ink-2: #C5BEB2; --ink-3: #9A9488;
+  --accent: #8DB2EE; --accent-soft: rgba(141,178,238,.11); --accent-line: rgba(141,178,238,.32); --on-accent: #0B1220;
+  --red: #E8848F; --red-soft: rgba(232,132,143,.11); --red-line: rgba(232,132,143,.30);
+  --gold: #E0B262; --gold-soft: rgba(224,178,98,.11); --gold-line: rgba(224,178,98,.30);
+  --green: #6CC9A1; --green-soft: rgba(108,201,161,.11); --green-line: rgba(108,201,161,.30);
   --slate: #8AA7C2;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 32px -20px rgba(0,0,0,.6);
-  --shadow-lg: 0 24px 52px -16px rgba(0,0,0,.65);
-  --glass: rgba(14,17,22,.88);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 32px -20px rgba(0,0,0,.6);
+  --head-bg: rgba(14,17,22,.9);
   color-scheme: dark;
 }
 
+/* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+html { -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 15px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-  padding-bottom: 84px;
+  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
 }
 .serif { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif SC", serif; }
 .mono, .num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-h1, h2, h3, h4 { margin: 0; line-height: 1.3; font-weight: 650; letter-spacing: -.015em; }
-h2 { font-size: 22px; }
-h3 { font-size: 17px; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
+h2 { font-size: 21px; }
+h3 { font-size: 16.5px; }
 h4 { font-size: 14.5px; }
 p { margin: 0; }
-button, input, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .muted { color: var(--ink-3); }
 .ink2 { color: var(--ink-2); }
-.sm { font-size: 13.5px; }
-.xs { font-size: 12.5px; }
-.t-accent { color: var(--accent); } .t-green { color: var(--green); } .t-gold { color: var(--gold); } .t-red { color: var(--red); }
-
-.wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+.small { font-size: 13px; }
+.xs { font-size: 12px; }
+.t-accent { color: var(--accent); } .t-red { color: var(--red); } .t-gold { color: var(--gold); } .t-green { color: var(--green); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 640px) { .wrap { padding: 0 16px; } body { font-size: 14.5px; } }
 
-/* ---------- Header & 4-Step Nav ---------- */
+/* ---------- Header & tabs ---------- */
 .site-head { border-bottom: 1px solid var(--border); }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
-.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; min-width: 0; }
 .brand-mark {
-  flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--on-accent);
-  display: grid; place-items: center; font: 700 10.5px/1.05 ui-monospace, Menlo, monospace; text-align: center;
+  flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: var(--on-accent);
+  display: grid; place-items: center; font: 700 10.5px/1.05 ui-monospace, Menlo, monospace; text-align: center; letter-spacing: .02em;
 }
-.brand-title { font-weight: 650; font-size: 15px; line-height: 1.25; }
+.brand-title { font-weight: 650; font-size: 15px; line-height: 1.3; }
 .brand-sub { font-size: 12.5px; color: var(--ink-3); line-height: 1.3; }
-@media (max-width: 640px) { .brand-sub { display: none; } }
-
 .icon-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
-  border: 1px solid var(--border); background: var(--surface); border-radius: 9px; cursor: pointer;
-  font-size: 13px; color: var(--ink-2); white-space: nowrap;
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+  border: 1px solid var(--border); background: var(--surface); border-radius: 9px; cursor: pointer; font-size: 13px; color: var(--ink-2);
 }
 .icon-btn:hover { border-color: var(--accent-line); color: var(--ink); }
+.tabs-bar { position: sticky; top: 0; z-index: 40; background: var(--head-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; border: 0; background: none; cursor: pointer; padding: 13px 12px 11px; font-size: 14px; color: var(--ink-3);
+  border-bottom: 2px solid transparent; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px;
+}
+.tab .idx { font: 600 11px ui-monospace, Menlo, monospace; color: var(--ink-3); opacity: .8; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+.tab[aria-selected="true"] .idx { color: var(--accent); }
+@media (max-width: 640px) { .brand-sub { display: none; } .tab { padding: 12px 10px 10px; font-size: 13.5px; } }
 
-.steps-bar {
-  position: sticky; top: 0; z-index: 40;
-  background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.steps { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 8px 0; }
-.steps::-webkit-scrollbar { display: none; }
-.step-tab {
-  flex: 1 0 auto; border: 1px solid transparent; background: none; cursor: pointer;
-  padding: 8px 14px; border-radius: 10px; font-size: 13.5px; color: var(--ink-3);
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
-  transition: all .15s;
-}
-.step-tab:hover { color: var(--ink); background: var(--bg-subtle); }
-.step-tab .sn {
-  width: 20px; height: 20px; border-radius: 999px; font: 700 11.5px ui-monospace, Menlo, monospace;
-  display: grid; place-items: center; background: var(--bg-subtle); color: var(--ink-3);
-}
-.step-tab[aria-selected="true"] {
-  background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); font-weight: 650;
-}
-.step-tab[aria-selected="true"] .sn { background: var(--accent); color: var(--on-accent); }
-
-/* ---------- Layout & Surfaces ---------- */
-main { padding: 28px 0 40px; }
-.panel { display: flex; flex-direction: column; gap: 22px; }
+/* ---------- Layout ---------- */
+main { padding: 28px 0 56px; }
+.panel { display: flex; flex-direction: column; gap: 20px; }
 .panel[hidden] { display: none; }
-.panel:not([hidden]) { animation: rise 220ms cubic-bezier(.2,.8,.2,1); }
+.panel:not([hidden]) { animation: rise 240ms cubic-bezier(.2,.8,.2,1); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
+@media (prefers-reduced-motion: reduce) { .panel:not([hidden]) { animation: none; } * { transition: none !important; } }
+.panel-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 4px 0 2px; }
+.panel-intro p { max-width: 720px; color: var(--ink-2); font-size: 14px; margin-top: 6px; }
 .grid { display: grid; gap: 16px; }
 .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 820px) { .g3 { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 700px) { .g2 { grid-template-columns: minmax(0, 1fr); } }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+@media (max-width: 900px) { .g3, .split { grid-template-columns: minmax(0, 1fr); } .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .g2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .g4 { grid-template-columns: minmax(0, 1fr); } }
 .stack { display: flex; flex-direction: column; gap: 12px; }
 .stack-lg { display: flex; flex-direction: column; gap: 18px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .between { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 14px; }
 
-.card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-  padding: 24px 26px; box-shadow: var(--shadow); min-width: 0;
-}
+/* ---------- Surfaces ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); min-width: 0; }
 .sub { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; min-width: 0; }
 @media (max-width: 640px) { .card { padding: 18px 16px; border-radius: 14px; } }
-
 .eyebrow { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-.eyebrow.green { color: var(--green); } .eyebrow.gold { color: var(--gold); } .eyebrow.red { color: var(--red); }
+.eyebrow.gold { color: var(--gold); } .eyebrow.red { color: var(--red); } .eyebrow.green { color: var(--green); } .eyebrow.muted { color: var(--ink-3); }
+.lead { color: var(--ink-2); font-size: 14px; margin-top: 6px; }
+.foot { font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--border); padding-top: 10px; line-height: 1.6; }
+.callout { border-radius: 12px; padding: 12px 14px; font-size: 13.5px; border: 1px solid; }
+.callout.accent { background: var(--accent-soft); border-color: var(--accent-line); }
+.callout.gold { background: var(--gold-soft); border-color: var(--gold-line); }
+.callout.green { background: var(--green-soft); border-color: var(--green-line); }
+.callout.red { background: var(--red-soft); border-color: var(--red-line); }
 
-.tag {
-  display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--ink-2); white-space: nowrap;
-}
+/* Tags & evidence IDs */
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 550; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--ink-2); white-space: nowrap; }
 .tag.accent { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
-.tag.green { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
 .tag.gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+.tag.green { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
 .tag.red { background: var(--red-soft); border-color: var(--red-line); color: var(--red); }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; flex: none; }
 .eid { font: 600 .86em ui-monospace, Menlo, monospace; color: var(--accent); white-space: nowrap; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; flex: none; }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
-  border-radius: 10px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
-  transition: all .15s;
-}
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); border-radius: 9px; padding: 7px 13px; font-size: 13px; font-weight: 550; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .btn:hover { border-color: var(--accent-line); color: var(--ink); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .btn.primary:hover { opacity: .92; color: var(--on-accent); }
-.btn.sm-btn { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn.ghost { background: none; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
+.seg button { border: 0; background: none; padding: 5px 11px; border-radius: 7px; font-size: 13px; cursor: pointer; color: var(--ink-2); white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 650; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+.chip:hover { border-color: var(--accent-line); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
 /* ---------- Hero ---------- */
-.hero {
-  border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow); padding: 28px 30px;
-  background:
-    radial-gradient(60% 90% at 95% 0%, var(--accent-soft), transparent 70%),
-    radial-gradient(45% 75% at 0% 100%, var(--gold-soft), transparent 72%),
-    var(--surface);
-}
-.hero h1 { font-size: clamp(24px, 3.3vw, 35px); line-height: 1.2; margin-top: 10px; max-width: 820px; }
-.hero-sub { font-size: 15.5px; color: var(--ink-2); margin-top: 8px; max-width: 780px; line-height: 1.7; }
-@media (max-width: 640px) { .hero { padding: 20px 18px; } }
+.hero { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow); padding: 30px 32px 26px;
+  background: radial-gradient(60% 90% at 95% 0%, var(--accent-soft), transparent 70%), radial-gradient(40% 70% at 0% 100%, var(--gold-soft), transparent 72%), var(--surface); }
+.hero h1 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin-top: 14px; max-width: 880px; }
+.hero-zh { font-size: 16.5px; color: var(--ink-2); margin-top: 8px; }
+.rq { margin-top: 20px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; padding-top: 18px; border-top: 1px solid var(--border); }
+.rq .lbl { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+.rq .en { font-weight: 600; font-size: 15px; line-height: 1.55; }
+.rq .zh { color: var(--ink-2); font-size: 14px; }
+@media (max-width: 640px) { .hero { padding: 22px 18px 20px; } .rq { grid-template-columns: minmax(0, 1fr); } }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-line); padding: 4px 11px; border-radius: 999px; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 var(--gold-line); animation: pulse 2.2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--gold-line); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 
-.how-bar {
-  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  font-size: 13px; color: var(--ink-2);
-}
+/* Stepper */
+.stepper { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; counter-reset: st; }
+.stepper li { position: relative; padding: 18px 10px 0 0; font-size: 12.5px; line-height: 1.4; }
+.stepper li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--green); }
+.stepper li::after { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--green); border: 2px solid var(--surface); box-sizing: content-box; transform: translate(-2px, -2px); }
+.stepper li.now::before { background: linear-gradient(90deg, var(--accent) 50%, var(--border-strong) 50%); }
+.stepper li.now::after { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.stepper li.next::before { background: var(--border-strong); }
+.stepper li.next::after { background: var(--surface); border-color: var(--border-strong); }
+.stepper .st-t { font-weight: 650; color: var(--ink); }
+.stepper .st-d { color: var(--ink-3); }
+.stepper li.now .st-t { color: var(--accent); }
+.stepper li.next .st-t { color: var(--ink-3); }
+@media (max-width: 860px) { .stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; } }
+@media (max-width: 420px) { .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---------- Interactive Choice Cards (Radio / Checkbox) ---------- */
-.choice-card {
-  position: relative; width: 100%; text-align: left; cursor: pointer;
-  border: 1.5px solid var(--border); background: var(--surface); border-radius: 14px;
-  padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;
-  transition: border-color .16s, background-color .16s, transform .16s, box-shadow .16s;
-}
-.choice-card:hover { border-color: var(--accent-line); transform: translateY(-1px); }
-.choice-card[aria-pressed="true"] {
-  border-color: var(--accent); background: var(--accent-soft);
-  box-shadow: 0 0 0 1px var(--accent-line);
-}
-.choice-mark {
-  width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid var(--border-strong);
-  display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none;
-  background: var(--surface); color: transparent; transition: all .15s;
-}
-.choice-card.multi .choice-mark { border-radius: 6px; }
-.choice-card[aria-pressed="true"] .choice-mark {
-  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
-}
-.choice-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+/* Decision board */
+.decisions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 960px) { .decisions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .decisions { grid-template-columns: minmax(0, 1fr); } }
+.decision { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 12px; padding: 13px 14px; transition: border-color .15s, transform .15s; }
+.decision:hover { border-color: var(--accent-line); transform: translateY(-1px); }
+.decision .d-n { font: 700 12px ui-monospace, Menlo, monospace; color: var(--ink-3); }
+.decision .d-t { font-weight: 650; font-size: 14px; line-height: 1.4; }
+.decision .d-s { margin-top: auto; font-size: 12.5px; display: flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 600; }
+.decision.done { background: var(--green-soft); border-color: var(--green-line); }
+.decision.done .d-s { color: var(--green); }
+.progress { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.track { position: relative; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.fill { height: 100%; border-radius: 999px; transition: width .45s cubic-bezier(.22,1,.36,1); }
 
-/* ---------- Evidence Theme Cards (Step 2) ---------- */
-.topic-card {
-  background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
-  padding: 22px 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px;
-  transition: border-color .18s;
-}
-.topic-card.st-include { border-color: var(--green-line); }
-.topic-card.st-revise { border-color: var(--gold-line); }
-.topic-card.st-backup { opacity: .88; }
-@media (max-width: 640px) { .topic-card { padding: 18px 16px; } }
+/* Thesis */
+.thesis { margin: 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; font-size: 15.5px; line-height: 1.85; }
+.thesis strong { color: var(--accent); }
 
-.vote-seg {
-  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-  background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 11px;
-}
-.vote-btn {
-  border: 0; background: none; padding: 6px 12px; border-radius: 8px; cursor: pointer;
-  font-size: 13px; font-weight: 550; color: var(--ink-2); transition: all .15s; white-space: nowrap;
-}
-.vote-btn:hover { color: var(--ink); background: var(--surface); }
-.vote-btn[aria-pressed="true"][data-v="include"] { background: var(--green); color: #fff; }
-.vote-btn[aria-pressed="true"][data-v="backup"] { background: var(--slate); color: #fff; }
-.vote-btn[aria-pressed="true"][data-v="revise"] { background: var(--gold); color: #fff; }
-:root[data-theme="dark"] .vote-btn[aria-pressed="true"] { color: #0B1220; }
+/* Argument layers */
+.layer { border: 1px solid var(--border); border-left-width: 4px; border-radius: 12px; padding: 14px 16px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.layer.a { border-left-color: var(--accent); }
+.layer.c { border-left-color: var(--gold); }
+.layer.d { border-left-color: var(--green); }
+.layer p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+.layer .owner { font-size: 12.5px; color: var(--ink-3); }
+.strength { display: inline-flex; gap: 3px; align-items: center; }
+.strength i { width: 14px; height: 5px; border-radius: 2px; background: var(--track); display: block; }
+.strength.s3 i, .strength.s2 i:nth-child(-n+2), .strength.s1 i:first-child { background: currentColor; }
 
-.plain-takeaway {
-  font-size: 15px; line-height: 1.7; color: var(--ink);
-  padding: 12px 15px; border-radius: 12px; background: var(--bg-subtle); border-left: 3px solid var(--accent);
-}
-.note-box {
-  width: 100%; padding: 9px 12px; border-radius: 10px;
-  border: 1px solid var(--gold-line); background: var(--gold-soft); color: var(--ink);
-  font-size: 13.5px; resize: vertical; min-height: 44px;
-}
-.note-box:focus { outline: none; border-color: var(--gold); background: var(--surface); }
+/* KPIs */
+.kpi .k-l { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+.kpi .k-v { font: 700 28px/1.15 ui-monospace, Menlo, monospace; letter-spacing: -.02em; margin-top: 6px; }
+.kpi .k-d { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+.stackbar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 10px; background: var(--track); }
+.stackbar span { display: block; height: 100%; }
 
-/* Clean Chart Primitives */
-.track { position: relative; height: 9px; border-radius: 999px; background: var(--track); overflow: hidden; }
-.fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
-.bar-line { display: grid; grid-template-columns: 44px minmax(0, 1fr) 50px; align-items: center; gap: 8px; font-size: 12.5px; margin-top: 4px; }
-.bar-line .v { text-align: right; font: 650 12.5px ui-monospace, Menlo, monospace; }
-.yrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; }
-.yr { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; }
-.yr .cw { height: 68px; width: 100%; max-width: 34px; display: flex; align-items: flex-end; background: var(--track); border-radius: 5px 5px 2px 2px; overflow: hidden; }
-.yr .c { width: 100%; display: block; background: var(--accent); }
-.marker { position: absolute; top: 0; height: 100%; border-left: 2px solid var(--ink); opacity: .45; }
-.or-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
-.or-row .sub { padding: 10px 6px; }
-.or-row .ov { font: 700 20px ui-monospace, Menlo, monospace; margin: 2px 0; }
+/* Rubric */
+.rubric-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; }
+.rubric-bar span { display: block; }
+.rubric-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.rubric-row:last-child { border-bottom: 0; }
+.rubric-row .pct { font: 700 14px ui-monospace, Menlo, monospace; }
+.rubric-row .what { color: var(--ink-3); font-size: 12.5px; grid-column: 2; }
+
+/* Tiers & items */
+.tier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: var(--bg-subtle); }
+.item h4 { margin-bottom: 6px; }
+.item p { font-size: 13.5px; color: var(--ink-2); line-height: 1.75; }
+.item .ids { margin-top: 8px; font-size: 12.5px; }
+
+/* Candidate cards */
+.cand { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: var(--surface); min-width: 0; }
+.cand.pick { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+.cand dl { margin: 0; display: grid; gap: 6px; font-size: 13px; }
+.cand dt { font-weight: 650; font-size: 12.5px; }
+.cand dd { margin: 0; color: var(--ink-2); }
+
+/* ---------- Charts ---------- */
+.chart-card { display: flex; flex-direction: column; gap: 14px; }
+.chart-no { font: 700 12.5px ui-monospace, Menlo, monospace; color: var(--ink-3); letter-spacing: .02em; }
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.bar-row .bl { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; margin-bottom: 6px; flex-wrap: wrap; }
+.bar-line { display: grid; grid-template-columns: 44px minmax(0, 1fr) 52px; align-items: center; gap: 8px; font-size: 12.5px; margin-top: 4px; }
+.bar-line .v { text-align: right; font: 600 12.5px ui-monospace, Menlo, monospace; }
+.delta { font: 600 12px ui-monospace, Menlo, monospace; padding: 1px 7px; border-radius: 6px; background: var(--bg-subtle); border: 1px solid var(--border); }
+.funnel { display: flex; flex-direction: column; gap: 8px; }
+.stage { width: 100%; text-align: left; border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 12px; padding: 11px 14px; cursor: pointer; }
+.stage:hover { border-color: var(--accent-line); }
+.stage[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.stage .s-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 8px; }
+.stage .s-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.stage .s-n { font: 700 13px ui-monospace, Menlo, monospace; white-space: nowrap; }
+.stage .s-n small { font-weight: 400; color: var(--ink-3); }
+.mini3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.mini3 > div { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 6px; }
+.mini3 .mv { font: 700 16px ui-monospace, Menlo, monospace; margin-top: 2px; }
+.or-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.or-grid .sub { padding: 12px 8px; }
+.or-grid .ov { font: 700 22px ui-monospace, Menlo, monospace; margin: 4px 0 2px; }
 .forest svg { width: 100%; height: auto; display: block; }
+.forest text { paint-order: stroke; stroke: var(--bg-subtle); stroke-width: 4px; stroke-linejoin: round; }
+.yrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.yr { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; font-size: 12px; }
+.yr .colwrap { height: 84px; width: 100%; max-width: 38px; display: flex; align-items: flex-end; background: var(--track); border-radius: 6px 6px 2px 2px; overflow: hidden; }
+.yr .col { width: 100%; display: block; background: var(--accent); }
+.yr .yv { font: 700 12.5px ui-monospace, Menlo, monospace; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.facts .sub { padding: 11px 13px; font-size: 13px; }
+.facts .fv { font: 700 14px ui-monospace, Menlo, monospace; margin-top: 3px; }
+@media (max-width: 480px) { .facts { grid-template-columns: minmax(0, 1fr); } .or-grid .ov { font-size: 19px; } }
+.marker { position: absolute; top: 0; height: 100%; border-left: 2px solid var(--ink); opacity: .45; }
 
-details.more-info {
-  border-top: 1px solid var(--border); padding-top: 10px;
-}
-details.more-info summary {
-  cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--ink-3);
-  display: inline-flex; align-items: center; gap: 6px;
-}
-details.more-info summary::-webkit-details-marker { display: none; }
-details.more-info summary:hover { color: var(--accent); }
-details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
-.more-body { font-size: 13px; color: var(--ink-2); line-height: 1.7; display: flex; flex-direction: column; gap: 8px; }
+/* Tables */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 650; color: var(--ink-3); background: var(--bg-subtle); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+tr:last-child td { border-bottom: 0; }
 
-/* ---------- Case Cards (Step 3) ---------- */
-.case-card {
-  text-align: left; border: 1.5px solid var(--border); background: var(--surface); border-radius: 15px;
-  padding: 16px 18px; display: flex; flex-direction: column; gap: 9px; cursor: pointer;
-  transition: all .16s;
-}
-.case-card:hover { border-color: var(--accent-line); transform: translateY(-1px); }
-.case-card[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); }
-.case-card .c-check {
-  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 650;
-  border: 1px solid var(--border); background: var(--bg-subtle); color: var(--ink-2);
-}
-.case-card[aria-pressed="true"] .c-check {
-  background: var(--green); border-color: var(--green); color: #fff;
-}
-:root[data-theme="dark"] .case-card[aria-pressed="true"] .c-check { color: #0B1220; }
-.case-story { font-size: 13.5px; color: var(--ink); line-height: 1.65; }
-.case-why { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
-.case-bound { font-size: 12px; color: var(--ink-3); padding-top: 7px; border-top: 1px dashed var(--border-strong); margin-top: auto; }
+/* ---------- Members ---------- */
+.timeline { display: flex; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.tl { border: 0; border-right: 1px solid var(--border); cursor: pointer; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 13px; font-weight: 600; min-width: 0; }
+.tl:last-child { border-right: 0; }
+.tl small { font: 500 12px ui-monospace, Menlo, monospace; color: var(--ink-3); }
+.tl[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--accent); color: var(--accent); }
+.tl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.scale { display: flex; justify-content: space-between; font: 12px ui-monospace, Menlo, monospace; color: var(--ink-3); margin-top: 4px; }
+.mdetail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; font-size: 13.5px; }
+.mdetail h4 { font-size: 13.5px; margin-bottom: 4px; }
+.mdetail p { color: var(--ink-2); line-height: 1.75; }
+@media (max-width: 720px) { .mdetail { grid-template-columns: minmax(0, 1fr); } .tl { font-size: 12px; } }
+.quote { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--surface); border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.75; }
 
-/* ---------- Completeness Traffic Light (Step 4) ---------- */
-.light-card {
-  border-radius: 15px; padding: 18px 20px; border: 1px solid;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.light-card.g { background: var(--green-soft); border-color: var(--green-line); }
-.light-card.y { background: var(--gold-soft); border-color: var(--gold-line); }
-.light-card.r { background: var(--red-soft); border-color: var(--red-line); }
-.light-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); line-height: 1.75; }
+/* ---------- Q&A ---------- */
+details.qa { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+details.qa[open] { border-color: var(--accent-line); }
+details.qa summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary:hover { background: var(--bg-subtle); }
+.qa-q { font-weight: 650; font-size: 14.5px; line-height: 1.55; margin-top: 6px; }
+.chev { width: 22px; height: 22px; display: grid; place-items: center; color: var(--ink-3); transition: transform .2s; }
+details.qa[open] .chev { transform: rotate(180deg); }
+.qa-a { padding: 14px 16px 16px; border-top: 1px solid var(--border); background: var(--bg-subtle); font-size: 14px; line-height: 1.8; }
+.timer { display: inline-flex; align-items: center; gap: 8px; }
+.timer .tv { font: 700 13px ui-monospace, Menlo, monospace; min-width: 84px; }
+.timer .tv.ok { color: var(--green); } .timer .tv.warn { color: var(--gold); } .timer .tv.over { color: var(--red); }
+.say, .dont { border-radius: 9px; padding: 10px 12px; font-size: 13.5px; border: 1px solid; }
+.say { background: var(--green-soft); border-color: var(--green-line); }
+.dont { background: var(--red-soft); border-color: var(--red-line); }
+.say b, .dont b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+.say b { color: var(--green); } .dont b { color: var(--red); }
 
-.field {
-  width: 100%; padding: 10px 12px; border-radius: 10px;
-  border: 1px solid var(--border); background: var(--bg-subtle); color: var(--ink);
-  font-size: 14px;
-}
-.field:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+/* ---------- Sign-off ---------- */
+.check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; padding: 13px 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-subtle); cursor: pointer; }
+.check:hover { border-color: var(--accent-line); }
+.check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--green); cursor: pointer; }
+.check.done { background: var(--green-soft); border-color: var(--green-line); }
+.check.done .c-t { text-decoration: line-through; color: var(--ink-3); }
+.c-t { font-weight: 650; font-size: 14px; }
+.c-d { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.field { width: 100%; min-width: 0; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; }
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dol td { vertical-align: middle; }
+.toast { font-size: 13px; font-weight: 600; color: var(--green); min-height: 1.4em; }
+.agenda .t { font: 700 12.5px ui-monospace, Menlo, monospace; color: var(--accent); }
+.agenda h4 { margin-top: 4px; }
+.agenda p { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
 
-/* ---------- Sticky Bottom Selection Summary Bar ---------- */
-.dock {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-  background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid var(--border-strong); padding: 10px 0;
-}
-.dock-inner {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-}
-.dock-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
-.dock-stats b { color: var(--ink); font-family: ui-monospace, Menlo, monospace; }
-.toast { font-size: 13px; font-weight: 600; color: var(--green); }
+footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 12.5px; color: var(--ink-3); }
 
-/* ---------- Inline Clickable Terms + Popover + Glossary Drawer ---------- */
+.print-only { display: none; }
+
+/* ---------- Beginner-friendly Layer (Plain-language + Term Popover + Glossary Drawer) ---------- */
+.guide-strip {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px;
+  background: var(--surface); border: 1px solid var(--accent-line); border-radius: 16px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+@media (max-width: 820px) { .guide-strip { grid-template-columns: minmax(0, 1fr); } }
+.code-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .code-legend { grid-template-columns: minmax(0, 1fr); } }
+.code-pill { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; }
+.code-pill b { font-family: ui-monospace, Menlo, monospace; color: var(--accent); margin-right: 4px; }
+.plain-tip {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--bg-subtle); border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0; padding: 9px 12px; font-size: 13px; color: var(--ink-2); line-height: 1.6;
+}
+.plain-tip b { color: var(--gold); white-space: nowrap; }
+
+/* Inline clickable terms */
 .term {
   appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; margin: 0;
   font: inherit; color: inherit; cursor: help; display: inline;
   border-bottom: 1.5px dotted var(--accent-line);
+  transition: background-color .15s, border-color .15s, color .15s;
 }
 .term:hover, .term:focus-visible, .term[aria-expanded="true"] {
   background: var(--accent-soft); border-bottom-color: var(--accent); color: var(--accent); border-radius: 3px;
 }
+
+/* Term Popover */
 .term-pop {
   position: fixed; z-index: 90; width: min(340px, calc(100vw - 24px));
-  background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
-  border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-lg); font-size: 13.5px; line-height: 1.65;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border-strong); border-radius: 14px;
+  padding: 14px 16px; box-shadow: 0 18px 44px -14px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.08);
+  font-size: 13.5px; line-height: 1.65;
 }
 .term-pop[hidden] { display: none; }
 .term-pop .tp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
-.term-pop .tp-title { font-weight: 700; font-size: 14.5px; }
+.term-pop .tp-title { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
 .term-pop .tp-en { font-size: 12px; color: var(--ink-3); font-family: ui-monospace, Menlo, monospace; margin-top: 2px; }
 .term-pop .tp-close {
   border: 0; background: var(--bg-subtle); color: var(--ink-2); width: 26px; height: 26px;
-  border-radius: 7px; cursor: pointer; display: grid; place-items: center; font-size: 16px;
+  border-radius: 7px; cursor: pointer; flex: none; display: grid; place-items: center; font-size: 15px; line-height: 1;
 }
+.term-pop .tp-close:hover { background: var(--accent-soft); color: var(--accent); }
+.term-pop .tp-plain { color: var(--ink); margin-top: 6px; }
 .term-pop .tp-use {
   margin-top: 8px; padding: 8px 10px; border-radius: 9px;
   background: var(--accent-soft); border: 1px solid var(--accent-line); font-size: 12.5px; color: var(--ink-2);
 }
+.term-pop .tp-foot { margin-top: 9px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.term-pop .tp-more { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-weight: 600; font-size: 12px; }
+.term-pop .tp-more:hover { text-decoration: underline; }
 @media (max-width: 640px) {
-  .term-pop { left: 12px !important; right: 12px !important; top: auto !important; bottom: 72px !important; width: auto; }
+  .term-pop { left: 12px !important; right: 12px !important; top: auto !important; bottom: 14px !important; width: auto; }
 }
 
-.drawer-mask { position: fixed; inset: 0; z-index: 95; background: rgba(14,17,22,.46); backdrop-filter: blur(3px); }
-.drawer-mask[hidden], .drawer[hidden] { display: none; }
+/* Glossary Slide-over Drawer */
+.drawer-mask {
+  position: fixed; inset: 0; z-index: 95; background: rgba(14,17,22,.46);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.drawer-mask[hidden] { display: none; }
 .drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
-  width: min(440px, 100vw); background: var(--surface); border-left: 1px solid var(--border);
-  box-shadow: -14px 0 40px rgba(0,0,0,.22); display: flex; flex-direction: column;
+  width: min(460px, 100vw); background: var(--surface); border-left: 1px solid var(--border);
+  box-shadow: -14px 0 40px rgba(0,0,0,.22);
+  display: flex; flex-direction: column;
 }
+.drawer[hidden] { display: none; }
 .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
 .drawer-body { flex: 1; overflow-y: auto; padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 10px; }
 .g-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg-subtle); }
+.g-item .gt { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .g-item .gn { font-weight: 700; font-size: 14px; }
-.g-item .ge { font-size: 12px; color: var(--ink-3); font-family: ui-monospace, Menlo, monospace; margin-top: 2px; }
+.g-item .ge { font-size: 12px; color: var(--ink-3); font-family: ui-monospace, Menlo, monospace; }
 .g-item .gp { font-size: 13px; color: var(--ink); margin-top: 6px; line-height: 1.65; }
 .g-item .gu { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong); }
 
-.step-nav-foot {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding-top: 6px;
-}
-
 @media print {
-  .steps-bar, .dock, .icon-btn, .step-nav-foot, .term-pop, .drawer, .drawer-mask { display: none !important; }
-  .panel, .panel[hidden] { display: flex !important; break-before: page; }
-  #panel-thesis { break-before: auto; }
-  body { padding-bottom: 0; background: #fff; color: #000; }
+  @page { margin: 14mm; }
+  body { background: #fff; color: #000; font-size: 11.5pt; }
+  .tabs-bar, .icon-btn, .no-print, .seg, .chips, .timer, .term-pop, .drawer, .drawer-mask { display: none !important; }
+  .term { border-bottom: 0 !important; }
+  .panel, .panel[hidden] { display: flex !important; animation: none !important; break-before: page; }
+  #panel-overview { break-before: auto; }
+  .card, .hero, .sub, .item, .layer, details.qa, .guide-strip { box-shadow: none; break-inside: avoid; }
+  .print-only { display: block; }
+  .screen-only { display: none !important; }
 }
 </style>
 </head>
@@ -386,584 +443,572 @@ details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
 
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="#thesis">
+    <a class="brand" href="#overview">
       <span class="brand-mark">UCUG<br>3801</span>
       <span>
-        <span class="brand-title" style="display:block;">证据总览与 Pre 内容选择台</span>
-        <span class="brand-sub" style="display:block;">看清目前收集了什么 · 决定 Pre 讲什么 · 标出哪里要补改</span>
+        <span class="brand-title" style="display:block;">小组综合研究与展示前置汇报</span>
+        <span class="brand-sub" style="display:block;">HKUST(GZ) · Social Inequality &amp; Social Mobility · 数据截至 2026-11-30</span>
       </span>
     </a>
-    <div class="row" style="flex-wrap:nowrap;">
-      <button class="icon-btn" id="glossary-btn" type="button">📖 术语白话字典</button>
-      <button class="icon-btn" id="theme-btn" type="button"><span aria-hidden="true">◐</span><span id="theme-label">主题</span></button>
+    <div class="row" style="gap:8px;flex-wrap:nowrap;">
+      <button class="icon-btn" id="glossary-btn" type="button" aria-label="打开大白话术语速查字典">
+        <span aria-hidden="true">📖</span><span>术语速查</span>
+      </button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="切换浅色或深色主题">
+        <span aria-hidden="true">◐</span><span id="theme-label">主题</span>
+      </button>
     </div>
   </div>
 </header>
 
-<nav class="steps-bar" aria-label="四步选择流程">
+<nav class="tabs-bar" aria-label="汇报板块">
   <div class="wrap">
-    <div class="steps" role="tablist" id="steps">
-      <button class="step-tab" role="tab" data-tab="thesis" aria-controls="panel-thesis" aria-selected="true"><span class="sn">1</span>选主线论点与概念</button>
-      <button class="step-tab" role="tab" data-tab="evidence" aria-controls="panel-evidence" aria-selected="false"><span class="sn">2</span>看证据 · 挑进 Pre</button>
-      <button class="step-tab" role="tab" data-tab="cases" aria-controls="panel-cases" aria-selected="false"><span class="sn">3</span>挑要讲的真实案例</button>
-      <button class="step-tab" role="tab" data-tab="review" aria-controls="panel-review" aria-selected="false"><span class="sn">4</span>查完备度 · 导出意见</button>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="overview" aria-controls="panel-overview"><span class="idx">01</span>总览与待拍板</button>
+      <button class="tab" role="tab" data-tab="argument" aria-controls="panel-argument"><span class="idx">02</span>论证与结论</button>
+      <button class="tab" role="tab" data-tab="evidence" aria-controls="panel-evidence"><span class="idx">03</span>五张核心图表</button>
+      <button class="tab" role="tab" data-tab="members" aria-controls="panel-members"><span class="idx">04</span>分工与案例</button>
+      <button class="tab" role="tab" data-tab="qa" aria-controls="panel-qa"><span class="idx">05</span>Q&amp;A 与红线</button>
+      <button class="tab" role="tab" data-tab="signoff" aria-controls="panel-signoff"><span class="idx">06</span>签核与实名分工</button>
     </div>
   </div>
 </nav>
 
 <main class="wrap">
 
-<!-- ======================= STEP 1: THESIS & CONCEPTS ======================= -->
-<section class="panel" id="panel-thesis" role="tabpanel">
+<!-- ======================= 01 OVERVIEW ======================= -->
+<section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="overview" tabindex="-1">
+
   <div class="hero">
     <div class="row">
-      <span class="tag accent"><span class="dot"></span>当前进度：证据已整合（123 条证据 · 32 个真实案例）</span>
-      <span class="tag gold">下一步：大家一起选 Pre 要讲的内容</span>
+      <span class="status"><span class="pulse"></span>当前节点：Group Research Synthesis · 待全组签核</span>
+      <span class="tag">下一阶段：Presentation Production</span>
     </div>
-    <h1 class="serif">进入精英大学之后，留学机会仍然不平等吗？</h1>
-    <p class="hero-sub">
-      <strong>一句话看懂目前的研究结论：</strong>考上北大、清华这类名校确实能帮普通家庭的孩子迈出一大步，但<strong>进了同一所名校，大家出国读研的机会依然不平等</strong>——差距主要卡在「敢不敢申、能不能录」（钱、信息与人脉、多维申请规则都在起作用），而不只是成绩好不好；学校的资助若要“先自己垫钱、回国再报销”，也很难真正帮到最缺现金的同学。
-    </p>
-    <div class="how-bar">
-      <span><strong>这页怎么用（约 3 分钟）：</strong>按上方 1→4 步勾选你想放进 Pre 的内容、标出觉得不够齐或要改的地方，最后一键复制发群里。<em>不用管 PPT 怎么排版或谁讲哪段，后续再一起定。</em></span>
-      <span class="xs muted">带虚线下划线的词均可点击看大白话</span>
+    <h1 class="serif">Does Getting into an Elite University Level the Playing Field?</h1>
+    <p class="hero-zh">进入精英大学之后，留学机会仍然不平等吗？——家庭背景与海外深造机会</p>
+    <div class="rq">
+      <div class="lbl">核心研究问题</div>
+      <div>
+        <p class="en">How does family socioeconomic background shape students' access to overseas postgraduate education, even after they have entered elite Chinese universities?</p>
+        <p class="zh">即使学生已经进入中国的精英高校，家庭社会经济背景如何影响其获得海外深造的机会？</p>
+      </div>
     </div>
+    <ol class="stepper" aria-label="研究工作流进度">
+      <li><div class="st-t">前期 10 阶段</div><div class="st-d">定题、框架、分工</div></li>
+      <li><div class="st-t">Targeted Research</div><div class="st-d">五专项 + SR16</div></li>
+      <li><div class="st-t">Evidence Verification</div><div class="st-d">E01–E123 复核</div></li>
+      <li><div class="st-t">Sub-topic Synthesis</div><div class="st-d">五专项口径对齐</div></li>
+      <li class="now"><div class="st-t">Group Synthesis</div><div class="st-d">决策包就绪，待签核</div></li>
+      <li class="next"><div class="st-t">Presentation</div><div class="st-d">PPT、5 张图、2 次彩排</div></li>
+    </ol>
   </div>
 
-  <!-- Choice 1: Pick Central Argument -->
-  <section class="card stack-lg">
-    <div class="between">
-      <div>
-        <div class="eyebrow">选择 1 · 单选</div>
-        <h2 class="serif">我们的 Pre 想主讲哪一条中心论点？</h2>
-        <p class="sm ink2" style="margin-top:4px;">课程要求把所有人的案例和证据收束成<strong>一个中心论点</strong>。点击下方卡片选出你最认可的版本：</p>
+  <!-- Beginner-friendly 30-second guide for freshmen/sophomores -->
+  <section class="guide-strip" aria-labelledby="h-guide">
+    <div class="stack" style="gap:8px;">
+      <div class="row" style="gap:8px;">
+        <span class="tag accent">给组员的 30 秒速懂导读</span>
+        <span class="xs muted">带虚线下划线的专业词均可直接点击看白话解释</span>
       </div>
-      <span class="tag green">已核实材料支持度供参考</span>
-    </div>
-
-    <div class="grid g2" id="thesis-choices"></div>
-
-    <details class="more-info">
-      <summary>展开查看：主推综合版的正式中英文完整表述（写进 PPT 用）</summary>
-      <div class="more-body">
-        <div class="sub">
-          <div class="xs muted" style="margin-bottom:4px;font-weight:650;">中文正式版</div>
-          考入中国精英大学缩小了校际起跑差距，但并未彻底拉平海外深造的起跑线：现有最直接的证据表明，家庭社会经济背景仍与<strong>申请进入与录取阶段</strong>的机会差异显著相关，并与学业表现并存——相较考试主导的国内路径，依赖多维履历与前置资源的海外申请路径更易保留阶层梯度。这一分化由经济支付/流动性约束与社会文化资本的差异化动员共同推动，说明高校支持若停留在名义供给、轻量提醒或事后报销，难以自动转化为均等机会，其公平潜力高度依赖前置确定性资助与持续深度指导；而海外路径内部的质量与资助层级分化（EMI）则是亟待同队列检验的关键延伸。
-        </div>
-        <div class="sub">
-          <div class="xs muted" style="margin-bottom:4px;font-weight:650;">English Version</div>
-          Entering an elite Chinese university narrows between-school gaps, yet it does not level the playing field for overseas postgraduate education: socioeconomic disparities persist most clearly at the application and admission stages, where family resources operate alongside—rather than being replaced by—academic merit, especially in holistic overseas tracks compared with exam-based domestic routes. Driven by financial/liquidity constraints and unequal mobilization of social and cultural capital, institutional support cannot equalize access through provision, light-touch nudges, or post-hoc reimbursement alone, while horizontal differentiation in program quality and funding (EMI) remains a critical frontier for cohort testing.
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <!-- Choice 2: Pick 1-3 Course Concepts -->
-  <section class="card stack-lg">
-    <div class="between">
-      <div>
-        <div class="eyebrow">选择 2 · 勾选 1–3 个（课程硬性上限）</div>
-        <h2 class="serif">Pre 要用哪几个课堂概念来分析？</h2>
-        <p class="sm ink2" style="margin-top:4px;">老师要求精选 <strong>1–3 个课程概念</strong>讲透（贪多反而扣分）。目前最契合的 3 个都已配好大白话解释，可按需勾选或取消：</p>
-      </div>
-      <span class="tag accent num" id="concept-count">已选 3 / 3</span>
-    </div>
-    <div class="grid g3" id="concept-choices"></div>
-  </section>
-
-  <div class="step-nav-foot">
-    <span class="xs muted">所有选择自动保存在本机，可随时切换修改</span>
-    <button class="btn primary" type="button" data-go="evidence">下一步：看现有证据并挑选 →</button>
-  </div>
-</section>
-
-<!-- ======================= STEP 2: EVIDENCE MENU ======================= -->
-<section class="panel" id="panel-evidence" role="tabpanel" hidden>
-  <div class="between">
-    <div>
-      <div class="eyebrow">选择 3 · 逐块表态</div>
-      <h2 class="serif">目前收集的 5 块核心证据：讲哪些？齐不齐？</h2>
-      <p class="sm ink2" style="margin-top:4px;">
-        每张卡片用<strong>一句人话结论 + 一张直观图 + 完备度信号灯</strong>呈现现状。你可以选「放入 Pre」「放备用」或「需补充/改动」并写下意见；想看数据细节再点下方折叠栏，完全不用硬啃长文。
+      <h3 id="h-guide">用一句话听懂我们整个项目在讲什么</h3>
+      <p class="small ink2" style="line-height:1.75;">
+        考进北大、清华这类名校，确实能帮普通家庭的同学迈出一大步；但<strong>进了同一所名校，并不代表大家出国读研的机会就完全一样了</strong>。我们的数据发现：差距主要卡在<strong>「敢不敢去申、能不能拿到录取」</strong>（家庭存款/现金流、信息与人脉、隐性申请规则都在起作用），而不是只看 GPA 高不高；学校虽然有不少奖学金，但如果门槛高或者要“先自己垫钱、回国再报销”，就很难真正帮到最缺钱的同学。
       </p>
-    </div>
-    <div class="row xs">
-      <span class="tag green"><span class="dot"></span>证据很稳</span>
-      <span class="tag gold"><span class="dot"></span>有线索 / 需留边界</span>
-    </div>
-  </div>
-
-  <!-- Topic 1: Phenomenon -->
-  <article class="topic-card" data-topic="t1">
-    <div class="between">
-      <div>
-        <div class="row" style="margin-bottom:4px;">
-          <span class="tag accent">证据块 1 · 现象与阶段</span>
-          <span class="tag green"><span class="dot"></span>直接证据最稳</span>
-        </div>
-        <h3 class="serif">进精英大学之后，出国读研差距还在吗？卡在哪一步？</h3>
-      </div>
-      <div class="vote-seg" data-vote="t1"></div>
-    </div>
-
-    <div class="plain-takeaway">
-      <strong>人话结论：</strong>差距还在，且主要卡在<strong>「谁敢去申」和「谁能拿到录取」</strong>。北大同一届毕业生中，干管与专业家庭占全体受访者的 <strong>69.7%</strong>，却占了海外 offer 获得者的 <strong>86.5%</strong>；工农家庭占比则从 <strong>18.6%</strong> 掉到 <strong>7.3%</strong>。北京 15 校追踪也显示，家境好在「申请」和「录取」两步都有明显优势。
-    </div>
-
-    <div class="grid g2">
-      <!-- Mini Visual 1A: PKU -->
-      <div class="sub stack">
-        <div class="between xs">
-          <strong>北大 2017 届构成对比（<span class="eid">E51</span>，N=1,417）</strong>
-          <span class="muted">灰 = 全校受访 · 彩 = 拿到 offer</span>
-        </div>
-        <div>
-          <div class="between xs"><span>干部、管理及专业家庭</span><strong class="t-accent num">+16.8 pp</strong></div>
-          <div class="bar-line"><span class="muted">全体</span><div class="track"><div class="fill" style="width:69.7%;background:var(--ink-3);opacity:.45;"></div></div><span class="v">69.7%</span></div>
-          <div class="bar-line"><span style="font-weight:600;">Offer</span><div class="track"><div class="fill" style="width:86.5%;background:var(--accent);"></div></div><span class="v t-accent">86.5%</span></div>
-        </div>
-        <div>
-          <div class="between xs"><span>城市工人及农业劳动者家庭</span><strong class="t-red num">−11.3 pp</strong></div>
-          <div class="bar-line"><span class="muted">全体</span><div class="track"><div class="fill" style="width:18.6%;background:var(--ink-3);opacity:.45;"></div></div><span class="v">18.6%</span></div>
-          <div class="bar-line"><span style="font-weight:600;">Offer</span><div class="track"><div class="fill" style="width:7.3%;background:var(--red);"></div></div><span class="v t-red">7.3%</span></div>
-        </div>
-        <p class="xs muted">另参考 2024 届规模：清华 18.4%（E80）、北交大 16.28%（E82）选择出国（境）深造。</p>
-      </div>
-
-      <!-- Mini Visual 1B: Beijing 15 Funnel (true headcount widths) -->
-      <div class="sub stack">
-        <div class="between xs">
-          <strong>北京 15 校 4 步漏斗（<span class="eid">E76–E79</span>，BCSPS）</strong>
-          <span class="muted">按真实人数等比绘制</span>
-        </div>
-        <div class="stack" style="gap:7px;font-size:12.5px;">
-          <div>
-            <div class="between"><span>① 追踪总体</span><span class="num"><strong>1,926</strong> 人 <span class="muted">(100%)</span></span></div>
-            <div class="track" style="margin-top:3px;"><div class="fill" style="width:100%;background:var(--slate);"></div></div>
-          </div>
-          <div>
-            <div class="between"><span>② 递交海外申请 <span class="tag accent" style="padding:0 6px;font-size:11px;">家境优势显著</span></span><span class="num"><strong>277</strong> 人 <span class="muted">(14.4%)</span></span></div>
-            <div class="track" style="margin-top:3px;"><div class="fill" style="width:14.4%;background:var(--accent);"></div></div>
-          </div>
-          <div>
-            <div class="between"><span>③ 拿到至少 1 份录取 <span class="tag accent" style="padding:0 6px;font-size:11px;">家境优势显著</span></span><span class="num"><strong>251</strong> 人 <span class="muted">(占申请 90.6%)</span></span></div>
-            <div class="track" style="margin-top:3px;"><div class="fill" style="width:13.0%;background:var(--accent);"></div></div>
-          </div>
-          <div>
-            <div class="between"><span>④ 实际入学 <span class="tag gold" style="padding:0 6px;font-size:11px;">未见显著差距</span></span><span class="num"><strong>216</strong> 人 <span class="muted">(占录取 86.1%)</span></span></div>
-            <div class="track" style="margin-top:3px;"><div class="fill" style="width:11.2%;background:var(--gold);"></div></div>
-          </div>
-        </div>
-        <p class="xs muted">为什么第 4 步不显著？因为掏不起钱的同学早在第 2 步前就自己退出了（预期性自选择）。</p>
+      <div class="row no-print" style="gap:8px;margin-top:2px;">
+        <button class="btn" type="button" id="open-glossary-inline">📖 查看全部 30+ 术语白话字典</button>
+        <span class="xs muted">如 OR、logit、SES、EMI、BCSPS、RCT 都能一键秒懂</span>
       </div>
     </div>
-
-    <div class="revise-wrap" data-revise="t1" hidden></div>
-
-    <details class="more-info">
-      <summary>展开看：这块证据齐不齐？有哪些局限不能乱说？</summary>
-      <div class="more-body">
-        <p><strong>完备度评估：</strong>这是全组最扎实的一块，直接来自中国顶尖高校数据（北大 + 北京 15 校）。</p>
-        <p><strong>必须注意的边界：</strong>① 北大 69.7%→86.5% 是构成比（不能说“86.5% 精英家庭学生拿了 offer”），且问卷应答率 46.1%；② 缺少 2020 年代之后的新一轮分家庭背景追踪数据；③ 上交 2024 届 22.18%（E81）分母未直读、北大 2024 届 18.38%（S099）仅见媒体转述，建议不放进主干。</p>
+    <div class="stack" style="gap:8px;">
+      <div class="xs muted" style="font-weight:650;">页面里的字母编号分别代表什么？</div>
+      <div class="code-legend">
+        <div class="code-pill"><b>E01–E123</b>核实过的<strong>证据条目</strong>（论文数据或官网政策）</div>
+        <div class="code-pill"><b>C001–C032</b>真实<strong>人物案例</strong>（新闻报道或论文匿名访谈）</div>
+        <div class="code-pill"><b>S001–S140</b>原始<strong>文献/官网来源</strong>（方便查原文和引用）</div>
+        <div class="code-pill"><b>SR01–SR16</b>组员提交的<strong>研究原稿</strong>（如 SR16 为 M4 英文稿）</div>
       </div>
-    </details>
-  </article>
-
-  <!-- Topic 2: Economic Capital -->
-  <article class="topic-card" data-topic="t2">
-    <div class="between">
-      <div>
-        <div class="row" style="margin-bottom:4px;">
-          <span class="tag accent">证据块 2 · 经济门槛与成本</span>
-          <span class="tag green"><span class="dot"></span>门槛与案例扎实 · 缺同校放弃率</span>
-        </div>
-        <h3 class="serif">钱到底卡在哪里？学费标价、签证存款和放弃留学</h3>
-      </div>
-      <div class="vote-seg" data-vote="t2"></div>
+      <p class="xs muted">读图和看结论时，凡是看不懂的缩写直接点一下带点状下划线的词，就会弹出大白话说明。</p>
     </div>
-
-    <div class="plain-takeaway">
-      <strong>人话结论：</strong>出国读研不仅比国内贵出一大截，而且<strong>签证存款证明和学费要提前拿出现金</strong>，逼得 9 成以上出国毕业生靠父母亲友出钱（江苏 4 届达 <strong>91.4%–93.7%</strong>）。同时英国全球前 100 名校和 1000 名外院校学费相差 <strong>2.83 倍</strong>，钱包厚度直接决定你能申哪一档学校。
-    </div>
-
-    <div class="grid g2">
-      <div class="sub stack">
-        <div class="xs muted" style="font-weight:650;">标价与门槛一目了然（保留原币种）</div>
-        <div>
-          <div class="between xs"><span>英国国际授课硕 · 全球前 100（<span class="eid">E72</span>）</span><strong class="num">£24,040 / 年</strong></div>
-          <div class="track" style="margin-top:4px;"><div class="fill" style="width:100%;background:var(--accent);"></div></div>
-        </div>
-        <div>
-          <div class="between xs"><span>英国国际授课硕 · 1000 名以外（<span class="eid">E72</span>）</span><strong class="num">£8,480 / 年</strong></div>
-          <div class="track" style="margin-top:4px;"><div class="fill" style="width:35.3%;background:var(--slate);"></div></div>
-        </div>
-        <div class="grid g2" style="gap:8px;font-size:12px;">
-          <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px 10px;">
-            <div class="muted">2025 全国人均可支配收入（E06）</div>
-            <strong class="num">¥1.02 万 – ¥10.38 万</strong>
-          </div>
-          <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px 10px;">
-            <div class="muted">国内学硕历史原则上限（E71）</div>
-            <strong class="num t-green">¥8,000 / 年</strong>
-          </div>
-          <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px 10px;">
-            <div class="muted">英签生活证明（E70）</div>
-            <strong class="num">伦敦 £1,570 / 月 ×9</strong>
-          </div>
-          <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px 10px;">
-            <div class="muted">加拿大研学费 + 生活证明（E10）</div>
-            <strong class="num">C$23,838 + C$23,448</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="sub stack" style="justify-content:space-between;">
-        <div class="between xs"><strong>靠父母/亲友出资占比（<span class="eid">E73</span>）</strong><span class="muted">江苏已出国读研毕业生</span></div>
-        <div class="yrs">
-          <div class="yr"><strong class="num">91.4%</strong><span class="cw"><span class="c" style="height:91.4%;"></span></span><span class="muted">2015</span></div>
-          <div class="yr"><strong class="num">92.7%</strong><span class="cw"><span class="c" style="height:92.7%;"></span></span><span class="muted">2016</span></div>
-          <div class="yr"><strong class="num">93.5%</strong><span class="cw"><span class="c" style="height:93.5%;"></span></span><span class="muted">2017</span></div>
-          <div class="yr"><strong class="num">93.7%</strong><span class="cw"><span class="c" style="height:93.7%;"></span></span><span class="muted">2018</span></div>
-        </div>
-        <p class="xs muted">另有真实案例展示：准备完因家境负担改走国内保研（C028）、拿到录取后父母见学费太贵搁置计划（C029），以及借债/动用个人积蓄读英硕（C022–C025）。</p>
-      </div>
-    </div>
-
-    <div class="revise-wrap" data-revise="t2" hidden></div>
-
-    <details class="more-info">
-      <summary>展开看：这块证据齐不齐？有哪些局限？</summary>
-      <div class="more-body">
-        <p><strong>完备度评估：</strong>费用标价、签证门槛、江苏 4 届出资比例和正反案例都很全；但<strong>目前没有“中国精英高校同一届里，到底百分之多少学生因为付不起钱放弃 offer”的统计数字</strong>。</p>
-        <p><strong>注意边界：</strong>标价 ≠ 实际净支出（全奖博士或奖学金会降低实付）；前期中介与培训投入目前主要靠访谈案例说明（C002/C003）。</p>
-      </div>
-    </details>
-  </article>
-
-  <!-- Topic 3: Social & Cultural Capital -->
-  <article class="topic-card" data-topic="t3">
-    <div class="between">
-      <div>
-        <div class="row" style="margin-bottom:4px;">
-          <span class="tag accent">证据块 3 · 信息、人脉与申请潜规则</span>
-          <span class="tag gold"><span class="dot"></span>质性案例生动 · 缺定量拆解</span>
-        </div>
-        <h3 class="serif">哪怕都在名校，为什么有人懂申请潜规则、有人摸黑？</h3>
-      </div>
-      <div class="vote-seg" data-vote="t3"></div>
-    </div>
-
-    <div class="plain-takeaway">
-      <strong>人话结论：</strong>光“在同一个校园里”不等于拿到一样的信息和人脉——关键在于<strong>能不能把资源真正用起来（有效动员）</strong>。访谈显示，名校院系虽有出国读博氛围（制度惯习），但家庭介绍的中介未必靠谱，同伴、校友和英语学术表达的差距会让同一所学校的同学走向完全不同的赛道。
-    </div>
-
-    <div class="grid g3" style="font-size:13px;">
-      <div class="sub stack" style="gap:6px;">
-        <span class="tag accent">名校氛围 · E83 / E84</span>
-        <strong>校园里的“出国脚本”</strong>
-        <p class="ink2">北大化学系访谈显示大家默认出国读博是常规路径；获 offer 的学生靠同学、校友和机构筛学校，但并非人人用得上。</p>
-      </div>
-      <div class="sub stack" style="gap:6px;">
-        <span class="tag green">反常识亮点 · C005</span>
-        <strong>认识人 ≠ 真能帮上忙</strong>
-        <p class="ink2">Aron 通过家人熟人找了中介，但对方不熟目的地；真正帮他完成申报的是语言班认识的同伴（完美演绎 Nan Lin 理论）。</p>
-      </div>
-      <div class="sub stack" style="gap:6px;">
-        <span class="tag gold">同校分叉 · E85 / C030–C032</span>
-        <strong>同一所国际化大学，三种去向</strong>
-        <p class="ink2">同一中美合办校里，有人拿常春藤 offer，也有人跟国内朋友对比课程与成本后主动转申国内硕士。</p>
-      </div>
-    </div>
-
-    <div class="revise-wrap" data-revise="t3" hidden></div>
-
-    <details class="more-info">
-      <summary>展开看：这块证据齐不齐？有哪些局限？</summary>
-      <div class="more-body">
-        <p><strong>完备度评估：</strong>机制故事和理论贴合度极佳，非常适合拿来串联案例；但<strong>目前以质性访谈为主，还没有定量数据把“人脉/文化资本”和“家庭有钱”的单独贡献拆开算</strong>。</p>
-        <p><strong>注意边界：</strong>E83（31 人访谈）和 E86（15 人访谈）受期刊付费墙限制，只使用已核实的公开摘要与主题，不引用未核实的精确分组数字。</p>
-      </div>
-    </details>
-  </article>
-
-  <!-- Topic 4: Academic Merit vs Family -->
-  <article class="topic-card" data-topic="t4">
-    <div class="between">
-      <div>
-        <div class="row" style="margin-bottom:4px;">
-          <span class="tag accent">证据块 4 · 成绩与家庭优势</span>
-          <span class="tag green"><span class="dot"></span>实证 + 国际机制对照强</span>
-        </div>
-        <h3 class="serif">会不会只是因为家境好的同学成绩更好？努力能抵消出身吗？</h3>
-      </div>
-      <div class="vote-seg" data-vote="t4"></div>
-    </div>
-
-    <div class="plain-takeaway">
-      <strong>人话结论：</strong><strong>成绩和家境同时起作用，谁也没取代谁</strong>。哪怕 GPA 一样，家境更好、有过短期海外交流的北大同学拿到海外 offer 的优势依然明显；而且比起主要拼笔试的国内读研，看重多维履历的海外申请路径（整体评估）更容易放大父母收入和学历优势。更深一层看，“英语分、标化刷分、推荐信”这些成绩指标本身，早在入校前就受家庭资源影响。
-    </div>
-
-    <div class="grid g2">
-      <div class="sub stack">
-        <div class="between xs"><strong>北大 Model 5（<span class="eid">E20</span>，N=1,367）</strong><span class="t-gold">三项都大于 1 = 同时有帮助</span></div>
-        <div class="or-row">
-          <div class="sub" style="background:var(--surface);"><div class="xs muted">本科 GPA</div><div class="ov t-green">4.014</div><div class="xs muted">OR / 每整 1 分</div></div>
-          <div class="sub" style="background:var(--surface);"><div class="xs muted">短期海外经历</div><div class="ov t-gold">2.174</div><div class="xs muted">OR / 有 vs 无</div></div>
-          <div class="sub" style="background:var(--accent-soft);border-color:var(--accent-line);"><div class="xs muted">家庭经济档位</div><div class="ov t-accent">1.755</div><div class="xs muted">OR / 五等份每档</div></div>
-        </div>
-        <p class="xs muted">注意：三项单位不同，<strong>不能说 GPA 比家境重要两倍多</strong>；只能说明控制了成绩，家境和交流经历依然显著。</p>
-        <p class="xs ink2">上游补充（SR16）：高考加英语听力曾使城乡大学差距扩约 30%（<span class="eid">E115</span>）；美国 SAT 重考差解释约 10% 收入入学差（<span class="eid">E118</span>）；Ivy-Plus 整体评估同分前 1% 入学率是中产 2 倍+（<span class="eid">E117</span>）。</p>
-      </div>
-
-      <div class="sub forest stack" style="gap:6px;">
-        <div class="between xs"><strong>出国读研 vs 国内读研（<span class="eid">E61</span>，N=4,177）</strong><span class="muted">横线在 0 右边 = 显著更倾向出国</span></div>
-        <svg viewBox="0 0 360 184" role="img" aria-label="BCSPS 森林图：海外读研相对国内读研家庭收入与父母学历均显著为正，直接工作相对国内读研不显著">
-          <g stroke="var(--border-strong)" stroke-width="1"><line x1="10" y1="4" x2="10" y2="152" stroke-dasharray="2 4"/><line x1="196.7" y1="4" x2="196.7" y2="152" stroke-dasharray="2 4"/><line x1="290" y1="4" x2="290" y2="152" stroke-dasharray="2 4"/><line x1="10" y1="152" x2="290" y2="152"/></g>
-          <line x1="103.3" y1="4" x2="103.3" y2="152" stroke="var(--ink-3)" stroke-width="1.2"/>
-          <g font-size="11" fill="var(--ink-3)" text-anchor="middle" font-family="ui-monospace,Menlo,monospace"><text x="10" y="168">−0.5</text><text x="103.3" y="168">0</text><text x="196.7" y="168">0.5</text><text x="290" y="168">1.0</text></g>
-          <text x="2" y="16" font-size="12" fill="var(--ink)">海外读研 · 家庭收入对数</text>
-          <line x1="164.5" y1="28" x2="228.1" y2="28" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="196.3" cy="28" r="4.8" fill="var(--accent)"/>
-          <text x="358" y="32" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--accent)" font-weight="700">+0.498***</text>
-          <text x="2" y="53" font-size="12" fill="var(--ink)">海外读研 · 父母大专及以上</text>
-          <line x1="172.6" y1="65" x2="286.8" y2="65" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="229.7" cy="65" r="4.8" fill="var(--accent)"/>
-          <text x="358" y="69" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--accent)" font-weight="700">+0.677***</text>
-          <text x="2" y="90" font-size="12" fill="var(--ink-3)">直接工作 · 家庭收入对数</text>
-          <line x1="78.7" y1="102" x2="119.0" y2="102" stroke="var(--ink-3)" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="98.9" cy="102" r="3.8" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.8"/>
-          <text x="358" y="106" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--ink-3)">−0.024 n.s.</text>
-          <text x="2" y="127" font-size="12" fill="var(--ink-3)">直接工作 · 父母大专及以上</text>
-          <line x1="13.5" y1="139" x2="103.5" y2="139" stroke="var(--ink-3)" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="58.5" cy="139" r="3.8" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.8"/>
-          <text x="358" y="143" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--ink-3)">−0.240 n.s.</text>
-        </svg>
-        <p class="xs muted">多分类 logit 系数 ± 95% CI（参照组 = 国内读研）；与证据块 1 的 BCSPS 在 2006 级样本重叠，作互补分析而非独立复制。</p>
-      </div>
-    </div>
-
-    <div class="revise-wrap" data-revise="t4" hidden></div>
-
-    <details class="more-info">
-      <summary>展开看：这块证据齐不齐？有哪些局限？</summary>
-      <div class="more-body">
-        <p><strong>完备度评估：</strong>整合 SR16 英文扩展报告后非常充实，还补上了中国精英大学断点收益（<span class="eid">E114</span>：收入排名提近 20 百分位）与 OECD PISA 10% 学业韧性基准（<span class="eid">E121</span>）。</p>
-        <p><strong>注意边界：</strong>E68 的“收入×成绩负交互”是针对「合并国内+海外读研 vs 工作」，不能直接说成“高 GPA 抵消出国劣势”；美国 Ivy-Plus 与 SAT 重考只作机制对照，不直接套用效应量。</p>
-      </div>
-    </details>
-  </article>
-
-  <!-- Topic 5: Institutional Support -->
-  <article class="topic-card" data-topic="t5">
-    <div class="between">
-      <div>
-        <div class="row" style="margin-bottom:4px;">
-          <span class="tag accent">证据块 5 · 奖学金与制度支持</span>
-          <span class="tag gold"><span class="dot"></span>国内规则齐 · 缺本土因果评估</span>
-        </div>
-        <h3 class="serif">高校奖学金和交流资助，真的能帮普通家庭拉平差距吗？</h3>
-      </div>
-      <div class="vote-seg" data-vote="t5"></div>
-    </div>
-
-    <div class="plain-takeaway">
-      <strong>人话结论：</strong><strong>有项目 ≠ 帮得上</strong>。国内五所顶尖高校虽然都有海外资助，但普遍卡在两个痛点：<strong>① 高绩点/高雅思二次筛选</strong>，<strong>② 先自己垫钱、交流结束/回国后再发放</strong>。欧美随机实验（RCT）清晰对照出：<strong>申请前就给明确资助承诺</strong>真管用，而<strong>只发轻量信息/短信提醒</strong>几乎没效果。
-    </div>
-
-    <div class="grid g2">
-      <div class="sub stack" style="gap:8px;font-size:13px;">
-        <div class="xs muted" style="font-weight:650;">国内五校官方规则体检（<span class="eid">E90–E98 / E109</span>）</div>
-        <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;">
-          <span><strong>北大 EAP</strong>（1–2 万，兼顾困难）</span><span class="t-gold xs" style="font-weight:600;">交流结束后发放</span>
-        </div>
-        <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;">
-          <span><strong>复旦赴美交换</strong>（GPA≥3.8 + 托福≥110）</span><span class="t-gold xs" style="font-weight:600;">回国后评估发放</span>
-        </div>
-        <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;">
-          <span><strong>清华鸿雁 / 英华</strong>（鸿雁困难生 172 人）</span><span class="muted xs">英华 IELTS 7 / 缺总分母</span>
-        </div>
-        <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;">
-          <span><strong>上交菁莪</strong>（在库困难生 + 前 50% 无挂科）</span><span class="muted xs">本科限 1 次 / 缺分母</span>
-        </div>
-        <div class="row" style="justify-content:space-between;">
-          <span><strong>浙大求是雏鹰</strong>（团组 / 个人自主联系）</span><span class="t-gold xs">个人需先自联获邀</span>
-        </div>
-        <p class="xs muted" style="padding-top:4px;">现实警示：英国 Turing 首年 20,822 名参加者中 <strong>96%</strong> 受访高校学生因补贴不够或迟到账动用计划外资金（<span class="eid">E102</span>）。</p>
-      </div>
-
-      <div class="sub stack" style="gap:10px;">
-        <div class="between xs"><strong class="t-green">欧美 RCT 有效标杆：密歇根 HAIL 前置承诺（<span class="eid">E106</span>）</strong><span class="muted">机制对照</span></div>
-        <div style="font-size:12.5px;">
-          <div class="between" style="margin-bottom:3px;"><span>目标校申请率（无承诺 → 提前承诺免费）</span><strong class="num t-green">26% → 68%</strong></div>
-          <div class="track" style="background:var(--surface);"><div class="fill" style="width:68%;background:var(--green);"></div><span class="marker" style="left:26%;"></span></div>
-        </div>
-        <div style="font-size:12.5px;">
-          <div class="between" style="margin-bottom:3px;"><span>目标校入学率（无承诺 → 提前承诺免费）</span><strong class="num t-green">12% → 27%</strong></div>
-          <div class="track" style="background:var(--surface);"><div class="fill" style="width:27%;background:var(--green);"></div><span class="marker" style="left:12%;"></span></div>
-        </div>
-        <div class="xs ink2" style="padding:9px 11px;border-radius:9px;background:var(--red-soft);border:1px solid var(--red-line);">
-          <strong class="t-red">反面警示：</strong>只发宣传/提醒短信（<span class="eid">E105</span> N≈78.5万、<span class="eid">E110</span> N&gt;80万、<span class="eid">E123</span>）<strong>总体零效果</strong>；绑死特定公立校的择优减免（<span class="eid">E119</span>）反而因质量替代降低毕业率。
-        </div>
-      </div>
-    </div>
-
-    <div class="revise-wrap" data-revise="t5" hidden></div>
-
-    <details class="more-info">
-      <summary>展开看：这块证据齐不齐？有哪些局限？</summary>
-      <div class="more-body">
-        <p><strong>完备度评估：</strong>国内政策文本 + 欧美对照实验逻辑非常完整；但<strong>国内五校没有公开“合资格困难生总人数、实际申请率与后续读研结果”</strong>，因此不能宣称哪项国内资助已经缩小了差距。</p>
-        <p><strong>注意边界：</strong>欧美 RCT 全是本科场景，只能借鉴“前置确定性、需求定向、持续辅导”的设计原则，绝不能把 26%→68% 套算到中国海外读研。</p>
-      </div>
-    </details>
-  </article>
-
-  <div class="step-nav-foot">
-    <button class="btn" type="button" data-go="thesis">← 上一步：主线论点</button>
-    <button class="btn primary" type="button" data-go="cases">下一步：挑要讲的真实案例 →</button>
-  </div>
-</section>
-
-<!-- ======================= STEP 3: CASE MENU ======================= -->
-<section class="panel" id="panel-cases" role="tabpanel" hidden>
-  <div class="between">
-    <div>
-      <div class="eyebrow">选择 4 · 像点菜单一样勾选真实故事</div>
-      <h2 class="serif">从已核实的真实案例中，选 4–6 个放进 Pre</h2>
-      <p class="sm ink2" style="margin-top:4px;">
-        我们从案例库（C001–C032）中筛出了<strong>故事最有画面感、来源已核实</strong>的 8 个代表案例（已自动剔除未核原文页码的 C011/C019）。点击卡片即可勾选或取消，不用全讲，挑最能撑住论点的就行。
-      </p>
-    </div>
-    <span class="tag green num" id="case-count">已选 5 个案例</span>
-  </div>
-
-  <div class="grid g2" id="case-grid"></div>
-
-  <!-- Optional: Propose a new personal/public case -->
-  <section class="card stack">
-    <div class="between">
-      <div>
-        <div class="eyebrow gold">可选补充</div>
-        <h3>觉得现有案例还缺一类故事？写下来一起补</h3>
-      </div>
-      <span class="xs muted">例如：身边同学的真实经历、或某校最新公开报道</span>
-    </div>
-    <textarea class="field" id="custom-case" rows="2" placeholder="如果不需要补新案例可留空；如果想补，简单写一句（如：我想补一个身边同学申请全奖博士的经历）"></textarea>
   </section>
 
-  <div class="step-nav-foot">
-    <button class="btn" type="button" data-go="evidence">← 上一步：挑核心证据</button>
-    <button class="btn primary" type="button" data-go="review">下一步：看材料完备度并导出意见 →</button>
-  </div>
-</section>
-
-<!-- ======================= STEP 4: COMPLETENESS REVIEW & EXPORT ======================= -->
-<section class="panel" id="panel-review" role="tabpanel" hidden>
-  <div>
-    <div class="eyebrow">选择 5 · 完备度体检与汇总反馈</div>
-    <h2 class="serif">目前材料到底齐不齐？还有哪些客观缺口？</h2>
-    <p class="sm ink2" style="margin-top:4px;">
-      开会前全组对齐一件事：<strong>哪些已经足够稳可以直接讲，哪些目前客观查不到（干脆诚实放进“研究局限”，反而加分）</strong>。
-    </p>
-  </div>
-
-  <!-- 3 Traffic-Light Completeness Cards -->
-  <div class="grid g3">
-    <div class="light-card g">
-      <div class="row"><span class="tag green"><span class="dot"></span>已经很齐 · 放心直接讲</span></div>
-      <h4>核心现象、成本与学业对照</h4>
-      <ul>
-        <li>北大 2017 届校内剪刀差与回归（<span class="eid">E51/E20</span>）</li>
-        <li>北京 15 校 4 步申请/录取漏斗（<span class="eid">E76–E79</span>）</li>
-        <li>海外 vs 国内读研路径分化（<span class="eid">E61</span>）</li>
-        <li>英加签证门槛、2.83× 排名价差与江苏 9 成+ 家庭出资（<span class="eid">E10/E70–E73</span>）</li>
-        <li>国内五校真实资助规则 + 欧美 RCT 机制对照（<span class="eid">E90–E123</span>）</li>
-        <li>8 个已核实正反真实案例（覆盖改道、搁置、借债、全奖、同伴信息）</li>
-      </ul>
+  <section class="card stack" aria-labelledby="h-decide">
+    <div class="between">
+      <div>
+        <div class="eyebrow gold">同步会议题 · 进入 PPT 制作前必须完成</div>
+        <h2 id="h-decide">需要全组拍板的 5 件事</h2>
+      </div>
+      <div class="progress">
+        <div class="track" style="width:120px;"><div class="fill" id="board-fill" style="width:0;background:var(--green);"></div></div>
+        <span class="num" id="board-count">0 / 5</span>
+      </div>
     </div>
+    <div class="decisions" id="decision-board"></div>
+    <p class="xs muted">勾选在「06 签核与实名分工」完成，状态只保存在本机浏览器。点击卡片跳到对应板块。</p>
+  </section>
 
-    <div class="light-card y">
-      <div class="row"><span class="tag gold"><span class="dot"></span>可用 · 但口播要守边界</span></div>
-      <h4>不能夸大或混用口径的地方</h4>
-      <ul>
-        <li><strong>BCSPS 样本重叠：</strong><span class="eid">E76–E79</span>、<span class="eid">E61</span>、<span class="eid">E18</span> 同源，只能算同一调查的不同切面，不能吹成 4 项独立研究</li>
-        <li><strong>OR ≠ 概率倍数：</strong>不能说“收入升一档概率高 75.5%”，也不能拿 GPA 的 4.014 和经济 1.755 直接比谁重要</li>
-        <li><strong>欧美本科实验只照机制：</strong>不能把美国 HAIL 的 26%→68% 套算到中国硕博</li>
-        <li><strong>社科访谈偏定性：</strong>信息/人脉（证据块 3）暂缺定量拆解，用案例讲机制最合适</li>
-      </ul>
-    </div>
-
-    <div class="light-card r">
-      <div class="row"><span class="tag red"><span class="dot"></span>客观缺口 · 建议坦诚声明</span></div>
-      <h4>公开数据查不到，不必硬凑</h4>
-      <ul>
-        <li><strong>缺同校同队列 offer→入学放弃率：</strong>查不到某所名校具体百分之多少人因缺钱拒了 offer</li>
-        <li><strong>缺本土 EMI 长期质量联测：</strong>查不到按家庭收入分层的“海外排名 × 全奖/自费 × 实付净支出”</li>
-        <li><strong>缺国内五校资助缩差因果：</strong>高校只公开规则和总人数，没公开合资格困难生总分母</li>
-        <li><strong>部分付费墙全文受限：</strong>如 <span class="eid">E64/E65/E83/E86</span> 仅用已核摘要，不上未核精确数</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Overall Readiness Vote -->
-  <section class="card stack-lg">
-    <div>
-      <div class="eyebrow">你的总体判断</div>
-      <h3 class="serif">你觉得目前的证据、案例和分析整体够不够齐全？</h3>
-    </div>
-    <div class="grid g3" id="ready-choices"></div>
-
-    <div class="stack" style="gap:6px;">
-      <label for="overall-note" class="sm" style="font-weight:650;">其他补充或改动建议（选填）</label>
-      <textarea class="field" id="overall-note" rows="3" placeholder="例如：我觉得案例已经够全了，但想把“国内保研 vs 出国”的对比讲得更生活化一点；或者某个板块想删掉/合并…"></textarea>
-    </div>
-
-    <div class="between" style="padding-top:8px;border-top:1px solid var(--border);align-items:center;">
+  <section class="card stack-lg" aria-labelledby="h-thesis">
+    <div class="between">
+      <div>
+        <div class="eyebrow">Central Argument · 主推方案，待全组表决</div>
+        <h2 id="h-thesis" class="serif">A + B 两根实证支柱，C 作边界假说，D 作制度启示</h2>
+      </div>
       <div class="row">
-        <button class="btn primary" type="button" id="export-btn">复制「我的 Pre 选择与建议」发到群里</button>
-        <button class="btn" type="button" id="reset-btn">恢复默认推荐</button>
+        <div class="seg" role="group" aria-label="论点语言">
+          <button type="button" data-lang="plain" aria-pressed="false">大白话版</button>
+          <button type="button" data-lang="zh" aria-pressed="true">中文正式版</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <button class="btn" type="button" id="copy-thesis">复制</button>
       </div>
-      <span class="toast" id="toast" role="status" aria-live="polite"></span>
     </div>
-
-    <details class="more-info">
-      <summary>预览即将复制的文本内容</summary>
-      <pre class="sub mono xs" id="export-preview" style="white-space:pre-wrap;margin:0;line-height:1.65;"></pre>
-    </details>
+    <blockquote class="thesis" id="thesis" lang="zh-CN"></blockquote>
+    <div class="grid g2" id="layers"></div>
+    <div class="callout gold small"><strong class="t-gold">讲的时候：</strong>先说明“主支柱 → 延伸假说 → 政策启示”的层级，别让听众以为是四个平行论点。C 只作延伸假说，不能升格为主论点；D 引用欧美数据时只对照机制，不搬用效应量。</div>
   </section>
 
-  <div class="step-nav-foot">
-    <button class="btn" type="button" data-go="cases">← 上一步：挑真实案例</button>
-    <span class="xs muted">汇集全组 5 人意见后，我们再一起定最终 PPT 结构和分工</span>
+  <div class="grid split">
+    <section class="card stack" aria-labelledby="h-base">
+      <div>
+        <div class="eyebrow muted">证据底座</div>
+        <h3 id="h-base">已核查材料（口径同 research-status.md）</h3>
+      </div>
+      <div class="grid g2">
+        <div class="sub kpi">
+          <div class="k-l">Evidence Master</div>
+          <div class="k-v">123</div>
+          <div class="stackbar" role="img" aria-label="105 条 Verified，12 条 Partially Verified，6 条 Unverified">
+            <span style="width:85.4%;background:var(--green);"></span><span style="width:9.8%;background:var(--gold);"></span><span style="width:4.9%;background:var(--red);"></span>
+          </div>
+          <div class="k-d"><span class="t-green">105 Verified</span> · <span class="t-gold">12 Partially</span> · <span class="t-red">6 Unverified</span> · 0 Incorrect</div>
+        </div>
+        <div class="sub kpi">
+          <div class="k-l">来源与案例</div>
+          <div class="k-v">140 <span style="font-size:15px;" class="muted">+ 32</span></div>
+          <div class="k-d">外部来源 S001–S140 · 内部报告 SR01–SR16 · 去重案例 C001–C032</div>
+        </div>
+      </div>
+      <ul class="small ink2" style="margin:0;padding-left:18px;line-height:1.8;">
+        <li>SR16 全部 19 篇已核：2 篇回链 <span class="eid">S121/S123</span>，10 篇新登记 <span class="eid">E114–E123</span>，7 篇泛背景留档方法审查。</li>
+        <li>BCSPS 重叠已确认：<span class="eid">E76–E79</span>、<span class="eid">E61/E68</span>、<span class="eid">S059</span> 在 2006/2008 级重叠，只算互补切片，不算独立复制。</li>
+        <li>2024 届规模只用清华 18.4%（<span class="eid">E80</span>）和北交大 16.28%（<span class="eid">E82</span>）；上交 <span class="eid">E81</span>、北大 <span class="eid">S099</span> 不上主干。</li>
+      </ul>
+    </section>
+
+    <section class="card stack" aria-labelledby="h-rubric">
+      <div>
+        <div class="eyebrow gold">课程评分结构</div>
+        <h3 id="h-rubric">45% 按个人单独评分</h3>
+        <p class="lead">展示 15–17 分钟 + 问答 5–7 分钟；选 1–3 个课程概念；每位成员都要有真实案例。</p>
+      </div>
+      <div class="rubric-bar" role="img" aria-label="评分构成：Group Presentation 40%，Division of Labor 20%，Introduction 15%，Individual 15%，Peer 10%">
+        <span style="width:40%;background:var(--accent);"></span><span style="width:20%;background:var(--gold);"></span><span style="width:15%;background:var(--slate);"></span><span style="width:15%;background:var(--red);"></span><span style="width:10%;background:var(--green);"></span>
+      </div>
+      <div>
+        <div class="rubric-row"><span class="pct t-accent">40%</span><span>Group Presentation <span class="muted xs">全组同分</span></span><span class="what">逻辑连贯、1–3 个概念、Extensions 批判</span></div>
+        <div class="rubric-row"><span class="pct t-gold">20%</span><span>Division of Labor <span class="tag gold">个人</span></span><span class="what">需要实名任务分工表（目前仍缺实名）</span></div>
+        <div class="rubric-row"><span class="pct" style="color:var(--slate);">15%</span><span>Introduction &amp; Context <span class="muted xs">全组同分</span></span><span class="what">选题清晰度、意义与开篇</span></div>
+        <div class="rubric-row"><span class="pct t-red">15%</span><span>Individual Part <span class="tag red">个人</span></span><span class="what">不照念 PPT、与听众互动、控制时长</span></div>
+        <div class="rubric-row"><span class="pct t-green">10%</span><span>Peer Evaluation <span class="tag green">个人</span></span><span class="what">全过程参与度与协作</span></div>
+      </div>
+      <p class="xs muted">来源：course/GroupPresentationInstruction202627Fall.pdf，第 1、3–6 页。</p>
+    </section>
   </div>
+</section>
+
+<!-- ======================= 02 ARGUMENT ======================= -->
+<section class="panel" id="panel-argument" role="tabpanel" aria-labelledby="argument" tabindex="-1" hidden>
+  <div class="panel-intro">
+    <div>
+      <div class="eyebrow">Argument &amp; Conclusions</div>
+      <h2 class="serif">为什么选整合方案，结论分几层说</h2>
+      <p>所有口播与书面结论都要保持对应层级的措辞，不得跨层升格。来源：analysis/group-research-synthesis.md 第一至三节。</p>
+    </div>
+  </div>
+
+  <section class="card stack" aria-labelledby="h-cand">
+    <div>
+      <div class="eyebrow">候选方案比较</div>
+      <h3 id="h-cand">单选 A / B / C / D 都有缺口，整合版把它们分层吸收</h3>
+    </div>
+    <div class="grid g3" id="cands"></div>
+  </section>
+
+  <section class="card stack" aria-labelledby="h-tiers">
+    <div class="between">
+      <div>
+        <div class="eyebrow">Research Conclusions</div>
+        <h3 id="h-tiers">三层研究结论建议稿</h3>
+      </div>
+      <div class="chips" id="tier-chips" role="group" aria-label="筛选结论层级">
+        <button class="chip" type="button" data-tier="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-tier="1" aria-pressed="false">第一层</button>
+        <button class="chip" type="button" data-tier="2" aria-pressed="false">第二层</button>
+        <button class="chip" type="button" data-tier="3" aria-pressed="false">第三层</button>
+      </div>
+    </div>
+    <div class="stack-lg" id="tiers"></div>
+  </section>
+
+  <div class="grid g2">
+    <section class="card stack" aria-labelledby="h-concepts">
+      <div>
+        <div class="eyebrow">课程概念 · 限 1–3 个</div>
+        <h3 id="h-concepts">三个概念：骨架、引擎、标尺</h3>
+      </div>
+      <div class="stack" id="concepts"></div>
+    </section>
+    <section class="card stack" aria-labelledby="h-ext">
+      <div>
+        <div class="eyebrow green">Extensions · 尾声 1.5 分钟</div>
+        <h3 id="h-ext">三条理论批判</h3>
+      </div>
+      <div class="stack" id="extensions"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ======================= 03 EVIDENCE ======================= -->
+<section class="panel" id="panel-evidence" role="tabpanel" aria-labelledby="evidence" tabindex="-1" hidden>
+  <div class="panel-intro">
+    <div>
+      <div class="eyebrow">Visual Blueprint</div>
+      <h2 class="serif">五张核心图表：PPT 制图母版</h2>
+      <p>数值均回查 Evidence Master。制图时守三条口径：BCSPS 2006/2008 级重叠不重复计次；标价 ≠ 实付净支出；欧美 RCT 只作机制对照。</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <!-- Chart 1 -->
+    <section class="card chart-card" aria-labelledby="h-c1">
+      <div class="between">
+        <div>
+          <div class="chart-no">图 1 · Member 1 · <span class="eid">E51</span> <span class="eid">E20</span></div>
+          <h3 id="h-c1" class="serif">北大 2017 届：offer 向优势家庭集中</h3>
+        </div>
+        <div class="seg" role="group" aria-label="家庭类别粒度">
+          <button type="button" data-pku="grouped" aria-pressed="true">合并</button>
+          <button type="button" data-pku="detail" aria-pressed="false">细分</button>
+        </div>
+      </div>
+      <div class="plain-tip"><b>怎么看：</b>对比灰条（全校受访者占比）和彩色条（拿到海外 offer 占比）。条变长 = 在拿到 offer 的人里更集中；条变短 = 占比被明显压缩。</div>
+      <div class="row xs muted"><span class="row" style="gap:5px;"><i class="dot" style="color:var(--ink-3);opacity:.5;"></i>全体受访者</span><span class="row" style="gap:5px;"><i class="dot" style="color:var(--accent);"></i>获至少一个海外 offer 者</span></div>
+      <div class="bars" id="chart-pku"></div>
+      <div class="callout accent between small">
+        <span>控制 GPA 与短期海外经历后（Model 5，N=1,367），自报经济每升 1 档</span>
+        <strong class="num t-accent">OR = 1.755（p&lt;0.01）</strong>
+      </div>
+      <p class="foot">Shen et al. (2022) Tables 1–3，有效 N=1,417（应答率 46.1%）。两列各以「全体受访者」和「获 offer 者」为分母，是构成比，不是各阶层的获录率。</p>
+    </section>
+
+    <!-- Chart 2 -->
+    <section class="card chart-card" aria-labelledby="h-c2">
+      <div class="between">
+        <div>
+          <div class="chart-no">图 2 · Member 1 · <span class="eid">E76–E79</span> <span class="eid">E103</span></div>
+          <h3 id="h-c2" class="serif">分层前置在申请与录取两关</h3>
+        </div>
+        <div class="seg" role="group" aria-label="漏斗基准">
+          <button type="button" data-fbase="all" aria-pressed="true">占追踪总体</button>
+          <button type="button" data-fbase="app" aria-pressed="false">以申请者为基准</button>
+        </div>
+      </div>
+      <div class="plain-tip"><b>怎么看：</b>把留学拆成 4 步，看哪一步“家境好的同学优势最明显”。结论是卡在第 2 步（谁去申）和第 3 步（谁能录），点下方任意一步看详细原因。</div>
+      <div class="funnel" id="chart-funnel"></div>
+      <div class="sub small" id="funnel-note" aria-live="polite"></div>
+      <div class="sub stack" style="gap:8px;">
+        <div class="between small"><strong>跨国机制对照 · 意大利 Erasmus（<span class="eid">E103</span>，N=46,096）</strong><span class="t-gold" style="font-weight:600;">约 90% 差距形成于申请前</span></div>
+        <div class="mini3">
+          <div><div class="xs muted">总体弱势占比</div><div class="mv">66.0%</div></div>
+          <div><div class="xs muted">申请者中</div><div class="mv t-gold">55.4%</div></div>
+          <div><div class="xs muted">实际参与者中</div><div class="mv">54.2%</div></div>
+        </div>
+      </div>
+      <p class="foot">BCSPS 2006 级北京 15 校，2011 年第三波追踪（Hu et al. 2020）。条形长度按真实人数等比例绘制。与图 4 的 <span class="eid">E61</span> 在 2006 级重叠，不是独立复制。</p>
+    </section>
+
+    <!-- Chart 3 -->
+    <section class="card chart-card" aria-labelledby="h-c3">
+      <div>
+        <div class="chart-no">图 3 · Member 2 · <span class="eid">E06/E07</span> <span class="eid">E10</span> <span class="eid">E70–E73</span></div>
+        <h3 id="h-c3" class="serif">经济门槛、排名价差与家庭出资</h3>
+      </div>
+      <div class="plain-tip"><b>怎么看：</b>把“普通家庭一年赚多少”和“出国学费/签证存款门槛”摆一起对比，就能直观明白为什么 9 成以上出国同学要靠父母亲友出钱。</div>
+      <div class="stack" style="gap:10px;">
+        <div class="xs muted" style="font-weight:600;">英国国际授课型硕士年均学费（HESA 2021/22 · <span class="eid">E72</span>）</div>
+        <div>
+          <div class="between small" style="margin-bottom:5px;"><span>全球前 100 院校</span><strong class="num">£24,040 / 年</strong></div>
+          <div class="track"><div class="fill" style="width:100%;background:var(--accent);"></div></div>
+        </div>
+        <div>
+          <div class="between small" style="margin-bottom:5px;"><span>全球 1000 名以外院校</span><strong class="num">£8,480 / 年</strong></div>
+          <div class="track"><div class="fill" style="width:35.3%;background:var(--slate);"></div></div>
+        </div>
+        <div><span class="tag gold num">顶尖与普通院校标价相差 2.83 倍</span></div>
+      </div>
+      <div class="sub stack" style="gap:8px;">
+        <div class="between small"><strong>父母/亲友为主要资金来源（<span class="eid">E73</span>）</strong><span class="xs muted">江苏，已选择海外读研的学士毕业生，加权</span></div>
+        <div class="yrs" role="img" aria-label="2015 届 91.4%，2016 届 92.7%，2017 届 93.5%，2018 届 93.7%">
+          <div class="yr"><span class="yv">91.4%</span><span class="colwrap"><span class="col" style="height:91.4%;"></span></span><span class="muted">2015 届</span></div>
+          <div class="yr"><span class="yv">92.7%</span><span class="colwrap"><span class="col" style="height:92.7%;"></span></span><span class="muted">2016 届</span></div>
+          <div class="yr"><span class="yv">93.5%</span><span class="colwrap"><span class="col" style="height:93.5%;"></span></span><span class="muted">2017 届</span></div>
+          <div class="yr"><span class="yv">93.7%</span><span class="colwrap"><span class="col" style="height:93.7%;"></span></span><span class="muted">2018 届</span></div>
+        </div>
+        <p class="xs muted">纵轴从 0 起算。父母、亲属、朋友合并编码；不观察未出国者和家庭净支出。</p>
+      </div>
+      <div class="facts">
+        <div class="sub"><div class="muted xs">2025 全国人均可支配收入五等份（<span class="eid">E06/E07</span>）</div><div class="fv">¥1.02 万 – ¥10.38 万</div><div class="muted xs">三人户情景 ¥3.05 万 – ¥31.13 万（Simulated）</div></div>
+        <div class="sub"><div class="muted xs">国内学硕学费原则上限（<span class="eid">E71</span>）</div><div class="fv t-green">¥8,000 / 生·年</div><div class="muted xs">2014 年秋起实施的历史标准</div></div>
+        <div class="sub"><div class="muted xs">英国签证生活资金证明（<span class="eid">E70</span>）</div><div class="fv">伦敦 £1,570 / 月</div><div class="muted xs">伦敦外 £1,203 / 月；最多计 9 个月，资金需持有 28 天</div></div>
+        <div class="sub"><div class="muted xs">加拿大国际研究生（<span class="eid">E10</span>）</div><div class="fv">学费 C$23,838 / 年</div><div class="muted xs">魁北克外生活资金证明 C$23,448 / 年</div></div>
+      </div>
+      <p class="foot">保留原币种与生效日期，不做汇率换算。标价与签证门槛 ≠ 中国精英高校学生实付净支出。</p>
+    </section>
+
+    <!-- Chart 4 -->
+    <section class="card chart-card" aria-labelledby="h-c4">
+      <div>
+        <div class="chart-no">图 4 · Member 4 · <span class="eid">E20</span> <span class="eid">E61</span> <span class="eid">E115</span> <span class="eid">E117</span></div>
+        <h3 id="h-c4" class="serif">学业与家庭并存，海外路径梯度更强</h3>
+      </div>
+      <div class="plain-tip"><b>怎么看：</b>上面 3 个数都大于 1，说明成绩、海外交流、家境<strong>同时</strong>有帮助（单位不同不能比谁更大）。下面图看横线：整条线在 0 右边 = 家境越好越倾向出国读研；横线跨过 0 = 跟国内读研没明显差别。</div>
+      <div class="stack" style="gap:8px;">
+        <div class="between small"><strong class="ink2">北大 Model 5：获海外 offer 的条件优势比（<span class="eid">E20</span>，N=1,367）</strong><span class="t-gold xs" style="font-weight:600;">单位不同，不能比大小</span></div>
+        <div class="or-grid">
+          <div class="sub"><div class="xs muted">本科 GPA</div><div class="ov t-green">4.014</div><div class="xs muted">每 1 个整点</div></div>
+          <div class="sub"><div class="xs muted">短期海外经历</div><div class="ov t-gold">2.174</div><div class="xs muted">有 vs 无</div></div>
+          <div class="sub" style="background:var(--accent-soft);border-color:var(--accent-line);"><div class="xs muted">自报经济档位</div><div class="ov t-accent">1.755</div><div class="xs muted">五等份每 1 档</div></div>
+        </div>
+      </div>
+      <div class="sub forest stack" style="gap:6px;">
+        <div class="small"><strong>BCSPS 多分类 logit 系数与 95% CI</strong> <span class="muted xs">（<span class="eid">E61</span>，N=4,177，参照组 = 国内读研）</span></div>
+        <svg viewBox="0 0 360 198" role="img" aria-labelledby="forest-title forest-desc">
+          <title id="forest-title">E61 森林图</title>
+          <desc id="forest-desc">海外读研相对国内读研：家庭收入对数 0.498，95% CI 0.33 至 0.67；父母大专及以上 0.677，95% CI 0.37 至 0.98。直接工作相对国内读研：家庭收入对数 −0.024，CI −0.13 至 0.08；父母大专及以上 −0.240，CI −0.48 至 0.00。</desc>
+          <g stroke="var(--border-strong)" stroke-width="1"><line x1="10" y1="4" x2="10" y2="160" stroke-dasharray="2 4"/><line x1="196.7" y1="4" x2="196.7" y2="160" stroke-dasharray="2 4"/><line x1="290" y1="4" x2="290" y2="160" stroke-dasharray="2 4"/><line x1="10" y1="160" x2="290" y2="160"/></g>
+          <line x1="103.3" y1="4" x2="103.3" y2="160" stroke="var(--ink-3)" stroke-width="1.2"/>
+          <g font-size="11" fill="var(--ink-3)" text-anchor="middle" font-family="ui-monospace,Menlo,monospace"><text x="10" y="175">−0.5</text><text x="103.3" y="175">0</text><text x="196.7" y="175">0.5</text><text x="290" y="175">1.0</text></g>
+          <text x="150" y="193" font-size="11" fill="var(--ink-3)" text-anchor="middle">系数 β（0 = 与国内读研无差异）</text>
+          <text x="2" y="16" font-size="12" fill="var(--ink)">海外读研 · 家庭收入对数</text>
+          <line x1="164.5" y1="29" x2="228.1" y2="29" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="196.3" cy="29" r="5" fill="var(--accent)"/>
+          <text x="360" y="33" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--accent)" font-weight="700">+0.498***</text>
+          <text x="2" y="54" font-size="12" fill="var(--ink)">海外读研 · 父母大专及以上</text>
+          <line x1="172.6" y1="67" x2="286.8" y2="67" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="229.7" cy="67" r="5" fill="var(--accent)"/>
+          <text x="360" y="71" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--accent)" font-weight="700">+0.677***</text>
+          <text x="2" y="92" font-size="12" fill="var(--ink-3)">直接工作 · 家庭收入对数</text>
+          <line x1="78.7" y1="105" x2="119.0" y2="105" stroke="var(--ink-3)" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="98.9" cy="105" r="4" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.8"/>
+          <text x="360" y="109" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--ink-3)">−0.024 n.s.</text>
+          <text x="2" y="130" font-size="12" fill="var(--ink-3)">直接工作 · 父母大专及以上</text>
+          <line x1="13.5" y1="143" x2="103.5" y2="143" stroke="var(--ink-3)" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="58.5" cy="143" r="4" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.8"/>
+          <text x="360" y="147" font-size="11.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="var(--ink-3)">−0.240 n.s.</text>
+          </svg>
+        <p class="xs muted">95% CI = β ± 1.96 SE，SE 取自原文 Table 7 Model 2（0.087、0.156、0.055、0.123）。系数是 logit 系数，不是 OR 或百分点。</p>
+      </div>
+      <p class="foot">上游机制呼应：高考英语听力扩大城乡大学入学差距约 30%（<span class="eid">E115</span>）；美国 Ivy-Plus 同分前 1% 入学率是中产 2 倍以上，三分之二来自录取率差异（<span class="eid">E117</span>）。<span class="eid">E61</span> 与图 2 的 <span class="eid">E76–E79</span> 在 BCSPS 2006 级重叠。</p>
+    </section>
+  </div>
+
+  <!-- Chart 5 -->
+  <section class="card chart-card" aria-labelledby="h-c5">
+    <div class="between">
+      <div>
+        <div class="chart-no">图 5 · Member 5 · <span class="eid">E88–E113</span> <span class="eid">E119–E120</span> <span class="eid">E123</span></div>
+        <h3 id="h-c5" class="serif">五校资助规则诊断 × 欧美实验“有效 vs 无效”</h3>
+      </div>
+      <span class="tag gold">外部机制对照 · 不外推效应量</span>
+    </div>
+      <div class="plain-tip"><b>怎么看：</b>左边看国内五所名校奖学金的真实门槛（常要高绩点/高雅思，且先自己垫钱回国再发）；右边看欧美随机实验对照——提前承诺给钱真管用，只发提醒短信几乎没用。</div>
+    <div class="grid split">
+      <div class="stack">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>国内高校代表项目</th><th>需求定向</th><th>绩优 / 语言门槛</th><th>发放时点与摩擦</th></tr></thead>
+            <tbody>
+              <tr><td><strong>北大 EAP 资助</strong> <span class="eid">E109</span></td><td class="t-green">兼顾困难（1–2 万）</td><td>已入选交换 + 表现评审</td><td class="t-gold"><strong>交流结束后发放</strong></td></tr>
+              <tr><td><strong>清华鸿雁 / 英华</strong> <span class="eid">E90/E91</span></td><td class="t-green">鸿雁定向困难生（172 人）</td><td class="t-gold">英华 IELTS 7 / TOEFL 110</td><td class="muted">缺合资格总分母</td></tr>
+              <tr><td><strong>复旦赴美交换</strong> <span class="eid">E92</span></td><td class="muted">择优为主</td><td class="t-gold">GPA ≥ 3.8 + TOEFL ≥ 110</td><td class="t-gold"><strong>回国后评估发放</strong></td></tr>
+              <tr><td><strong>上交菁莪计划</strong> <span class="eid">E97</span></td><td class="t-green">限在库困难生</td><td class="t-gold">前 50%、无挂科 + 语言</td><td class="muted">本科限 1 次，缺分母</td></tr>
+              <tr><td><strong>浙大求是雏鹰</strong> <span class="eid">E95/E96</span></td><td class="muted">普适 / 团组</td><td>院系审核 / 自主联系</td><td class="t-gold">个人线需先自行联系获邀</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout gold small"><strong>英国 Turing 的现实警示（<span class="eid">E102/E113</span>）：</strong>首年 20,822 名独立参加者中，96% 的 HE 调查受访者动用了计划外资金；2024–25 HE 计划 24,031 次流动，实际完成 16,871 次（困难背景占 55%）。</div>
+      </div>
+      <div class="stack">
+        <div class="say stack" style="gap:10px;">
+          <div class="between"><strong class="t-green">有效：密歇根 HAIL 前置学费承诺（<span class="eid">E106</span>）</strong><span class="tag">RCT</span></div>
+          <div>
+            <div class="between small" style="margin-bottom:4px;"><span>目标校申请率（对照 → 实验）</span><strong class="num t-green">26% → 68%</strong></div>
+            <div class="track" style="background:var(--surface);"><div class="fill" style="width:68%;background:var(--green);"></div><span class="marker" style="left:26%;"></span></div>
+          </div>
+          <div>
+            <div class="between small" style="margin-bottom:4px;"><span>目标校入学率（对照 → 实验）</span><strong class="num t-green">12% → 27%</strong></div>
+            <div class="track" style="background:var(--surface);"><div class="fill" style="width:27%;background:var(--green);"></div><span class="marker" style="left:12%;"></span></div>
+          </div>
+          <p class="small ink2">同属有效组：ECO 个性化净价 + 免申请费（<span class="eid">E104</span>）、无条件资助承诺（<span class="eid">E112</span>）、需求型 Pell（<span class="eid">E120</span>）、持续多年辅导（<span class="eid">E111</span>）。</p>
+        </div>
+        <div class="dont">
+          <strong class="t-red">无效或负向（警惕政策幻觉）</strong>
+          <ul class="small ink2" style="margin:6px 0 0;padding-left:18px;line-height:1.75;">
+            <li>全国轻量宣传（<span class="eid">E105</span>，N≈78.5 万）与 FAFSA 提醒（<span class="eid">E110</span>，N&gt;80 万）：总体入学零效应</li>
+            <li>加拿大高校在线 / 短信辅导（<span class="eid">E123</span>，N&gt;3,000）：成绩与学分零效应</li>
+            <li>马萨诸塞绑校择优减免（<span class="eid">E119</span>）：诱导质量替代，反而降低毕业率</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ======================= 04 MEMBERS ======================= -->
+<section class="panel" id="panel-members" role="tabpanel" aria-labelledby="members" tabindex="-1" hidden>
+  <div class="panel-intro">
+    <div>
+      <div class="eyebrow">Pre-Presentation Blueprint</div>
+      <h2 class="serif">15.5 分钟五人节奏与专项详情</h2>
+      <p>主干 14–16 页 + Backup Slides；留 1–1.5 分钟应对打断。课程硬性要求：展示 15–17 分钟，问答 5–7 分钟。</p>
+    </div>
+  </div>
+
+  <section class="card stack" aria-labelledby="h-tl">
+    <h3 id="h-tl" class="screen-only">按时长切分（点击查看）</h3>
+    <div class="screen-only">
+      <div class="timeline" id="timeline" role="group" aria-label="五人时长"></div>
+      <div class="scale" aria-hidden="true"><span>0</span><span>3.0</span><span>6.0</span><span>8.75</span><span>11.75</span><span>15.5 min</span></div>
+    </div>
+    <div class="sub stack-lg screen-only" id="member-detail" aria-live="polite"></div>
+    <div class="print-only" id="member-print"></div>
+  </section>
+
+  <section class="card stack" aria-labelledby="h-cases">
+    <div class="between">
+      <div>
+        <div class="eyebrow">Case Bank · 已排除未核的 C011/C019</div>
+        <h3 id="h-cases">五人真实案例排布</h3>
+      </div>
+      <span class="tag green">覆盖“每位成员收集真实案例”要求</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>成员</th><th style="min-width:220px;">主导案例（C 编号）</th><th style="min-width:220px;">支撑的机制</th><th style="min-width:200px;">必须声明的观察边界</th></tr></thead>
+        <tbody>
+          <tr><td><strong>M1</strong></td><td><span class="eid">C028</span> 华科光电前 10% 的 S 同学（开篇引子）<br><span class="muted xs">或由 M1 另补独立公开个案 C033</span></td><td>已进 985、完成语言与交流准备，仍发生路径分叉</td><td class="muted">手册自述；正式申请、offer 与家庭收支均 unknown</td></tr>
+          <tr><td><strong>M2</strong></td><td><span class="eid">C002/C003</span>（5 万 vs 68 万）· <span class="eid">C029</span> Yuan · <span class="eid">C022/C024/C025</span></td><td>前期投入分化；获录后父母得知学费撤回支持而搁置；985/211 借债与储蓄的融资代价</td><td class="muted">C002/C003 为本科/航空对照；C029 原校层次 unknown；C022–C025 限已入学者</td></tr>
+          <tr><td><strong>M3</strong></td><td><span class="eid">C005</span> Aron · <span class="eid">C030</span> vs <span class="eid">C031/C032</span>（同一合办校三人）</td><td>同伴信息胜过家人中介（可接触 ≠ 动员）；同校分流常春藤 offer vs 国内硕士</td><td class="muted">非传统 985/211 样本；家庭收入、GPA、最终入学均 unknown</td></tr>
+          <tr><td><strong>M4</strong></td><td>回扣 <span class="eid">C028</span>，对照 <span class="eid">C027</span> Casper（职校背景借债 + 兼职赴英读硕）</td><td>强学业未能单独抵消预期家庭负担，同时保留个体能动性边界</td><td class="muted">学历与基线未匹配，不是因果配对</td></tr>
+          <tr><td><strong>M5</strong></td><td><span class="eid">C001</span> Xin Yang / Ritchie（福建县域农家获麦考瑞全奖），反衬 <span class="eid">C029</span></td><td>全额资助 + 过渡支持打通路径；同时点出前置竞赛与捐赠者接触的高选拔边界</td><td class="muted">海外本科而非硕博；含强竞赛与捐赠者筛选；岗位与工资 unknown</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>
+
+<!-- ======================= 05 Q&A ======================= -->
+<section class="panel" id="panel-qa" role="tabpanel" aria-labelledby="qa" tabindex="-1" hidden>
+  <div class="panel-intro">
+    <div>
+      <div class="eyebrow red">Q&amp;A Rehearsal · 5–7 分钟</div>
+      <h2 class="serif">7 道高危质询与 35–45 秒回答</h2>
+      <p>回答顺序：先承认边界，再给证据锚点。每题可用计时器练习：绿色 ≤ 35 秒，金色 35–45 秒，红色超时。</p>
+    </div>
+  </div>
+
+  <section class="card stack" aria-labelledby="h-qa">
+    <div class="between">
+      <h3 id="h-qa">按主答人筛选</h3>
+      <div class="row">
+        <div class="chips" id="qa-chips" role="group" aria-label="按主答人筛选"></div>
+        <button class="btn ghost no-print" type="button" id="qa-toggle-all">全部展开</button>
+      </div>
+    </div>
+    <div class="stack" id="qa-list"></div>
+  </section>
+
+  <section class="card stack" aria-labelledby="h-guard">
+    <div>
+      <div class="eyebrow red">口播与 PPT 审校红线</div>
+      <h3 id="h-guard">8 条「可以这样说」vs「不要这样说」</h3>
+    </div>
+    <div class="grid g2" id="guardrails"></div>
+  </section>
+</section>
+
+<!-- ======================= 06 SIGN-OFF ======================= -->
+<section class="panel" id="panel-signoff" role="tabpanel" aria-labelledby="signoff" tabindex="-1" hidden>
+  <div class="panel-intro">
+    <div>
+      <div class="eyebrow gold">Go / No-Go</div>
+      <h2 class="serif">签核清单与实名分工</h2>
+      <p>勾选和填写的内容只保存在本机浏览器，不会自动同步给组员。定稿后用「复制 Markdown」贴到群聊、PR 或 PPT 第 2 页。</p>
+    </div>
+    <button class="btn no-print" type="button" id="reset-btn">清空本机记录</button>
+  </div>
+
+  <section class="card stack" aria-labelledby="h-ck">
+    <div class="between">
+      <h3 id="h-ck">进入 Presentation Production 前须完成</h3>
+      <div class="progress">
+        <div class="track" style="width:140px;"><div class="fill" id="ck-fill" style="width:0;background:var(--green);"></div></div>
+        <span class="num" id="ck-count">0 / 5 已确认</span>
+      </div>
+    </div>
+    <div class="stack" id="checklist"></div>
+  </section>
+
+  <section class="card stack" aria-labelledby="h-dol">
+    <div class="between">
+      <div>
+        <div class="eyebrow">Division of Labor · 占个人评分 20%</div>
+        <h3 id="h-dol">实名分工表</h3>
+      </div>
+      <button class="btn primary no-print" type="button" id="copy-dol">复制 Markdown 分工表</button>
+    </div>
+    <div class="table-wrap">
+      <table class="dol">
+        <thead><tr><th>角色</th><th style="min-width:130px;">真实姓名</th><th style="min-width:150px;">负责模块</th><th style="min-width:210px;">主导真实案例</th><th style="min-width:230px;">小组共同任务</th></tr></thead>
+        <tbody id="dol-body"></tbody>
+      </table>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card stack agenda" aria-labelledby="h-agenda">
+    <div>
+      <div class="eyebrow muted">建议议程</div>
+      <h3 id="h-agenda">30–40 分钟同步会</h3>
+    </div>
+    <div class="grid g4">
+      <div class="sub"><div class="t">0–10 min</div><h4>定中心论点</h4><p>表决整合版 A+B+(C/D) 与英文 Core Thesis 措辞</p></div>
+      <div class="sub"><div class="t">10–20 min</div><h4>实名分工与案例</h4><p>填好实名表；确认 M1 用 C028 还是补采 C033</p></div>
+      <div class="sub"><div class="t">20–30 min</div><h4>图表与 Q&amp;A 认领</h4><p>认领 5 张核心图、统一样式，分派 Q1–Q7 主答人</p></div>
+      <div class="sub"><div class="t">30–40 min</div><h4>合规与彩排</h4><p>确认公开仓库版权、PR 合并与 2 次掐表彩排</p></div>
+    </div>
+  </section>
 </section>
 
 </main>
 
-<!-- Sticky Bottom Selection Summary Bar -->
-<div class="dock" role="region" aria-label="已选内容实时汇总">
-  <div class="wrap dock-inner">
-    <div class="dock-stats" id="dock-stats"></div>
-    <div class="row">
-      <button class="btn sm-btn primary" type="button" id="dock-copy">一键复制我的选择</button>
-    </div>
-  </div>
-</div>
-
-<!-- Inline Term Popover -->
+<!-- Term Popover (Click/Tap any dotted-underlined jargon) -->
 <div class="term-pop" id="term-pop" role="dialog" aria-modal="false" aria-labelledby="tp-title" hidden>
   <div class="tp-head">
     <div>
       <div class="tp-title" id="tp-title"></div>
       <div class="tp-en" id="tp-en"></div>
     </div>
-    <button class="tp-close" id="tp-close" type="button" aria-label="关闭">×</button>
+    <button class="tp-close" id="tp-close" type="button" aria-label="关闭术语解释">×</button>
   </div>
-  <div id="tp-plain"></div>
+  <div class="tp-plain" id="tp-plain"></div>
   <div class="tp-use" id="tp-use"></div>
+  <div class="tp-foot">
+    <span class="tag" id="tp-cat"></span>
+    <button class="tp-more" id="tp-more" type="button">打开完整术语字典 →</button>
+  </div>
 </div>
 
-<!-- Searchable Glossary Drawer -->
+<!-- Searchable Glossary Slide-over Drawer -->
 <div class="drawer-mask" id="drawer-mask" hidden></div>
 <aside class="drawer" id="glossary-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
   <div class="drawer-head">
@@ -972,188 +1017,242 @@ details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
         <div class="eyebrow">大一大二零门槛速查</div>
         <h3 id="drawer-title">专有名词与统计白话字典</h3>
       </div>
-      <button class="icon-btn" id="drawer-close" type="button">关闭 ×</button>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭术语字典">关闭 ×</button>
     </div>
-    <input class="field" id="glossary-search" type="search" placeholder="搜索不懂的词，如：OR、logit、EMI、BCSPS、自选择…" />
+    <input class="field" id="glossary-search" type="search" placeholder="输入关键词搜索，如：OR、logit、EMI、BCSPS、自选择…" aria-label="搜索术语" />
+    <div class="chips" id="glossary-cats" role="group" aria-label="按术语分类筛选">
+      <button class="chip" type="button" data-gc="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-gc="stat" aria-pressed="false">统计与方法</button>
+      <button class="chip" type="button" data-gc="theory" aria-pressed="false">课程与社会学</button>
+      <button class="chip" type="button" data-gc="study" aria-pressed="false">调研与国外项目</button>
+      <button class="chip" type="button" data-gc="repo" aria-pressed="false">项目编号与术语</button>
+    </div>
   </div>
   <div class="drawer-body" id="glossary-list"></div>
 </aside>
+
+<footer>
+  <div class="wrap between">
+    <span>HKUST(GZ) UCUG3801 · 单文件离线版。编号释义查 evidence/evidence-master.md、evidence/source-registry.md、evidence/case-bank.md。</span>
+    <span class="num">数据截至 2026-11-30 · E01–E123 · S001–S140 · SR01–SR16 · C001–C032</span>
+  </div>
+</footer>
 
 <script>
 (function () {
   'use strict';
 
   /* ---------------- Data ---------------- */
-  const THESIS_OPTIONS = [
-    {
-      id: 'combo', rec: true, badge: '⭐ 推荐 · 证据最稳', badgeCls: 'green',
-      title: '综合主线：申请/录取分层 + 学业与家境并存 + 制度/质量延伸',
-      plain: '大白话：考上名校拉近了校际差距，但校内出国读研依然不平等——主要卡在「申请和录取」两关，成绩和家境同时起作用；学校的资助如果先垫钱后报销很难帮到底，而不同档次海外项目的质量分化（EMI）值得后续检验。',
-      why: '把最稳的中国直接数据放主干，把较弱的质量分化和国际政策放延伸，答辩几乎找不到破绽。'
-    },
-    {
-      id: 'A', badge: '备选 · 偏现象描述', badgeCls: 'accent',
-      title: '聚焦主线 A：不平等主要发生在「申请与录取」之前',
-      plain: '大白话：重点讲透“为什么拿到 offer 之前差距最大”（预算劝退、信息差、申请筛选），少讲制度和质量分化。',
-      why: '最直观、最不容易出错，但可能会弱化“学业努力 vs 家庭优势”和“学校奖学金怎么改”的讨论深度。'
-    },
-    {
-      id: 'B', badge: '备选 · 偏成绩与规则', badgeCls: 'accent',
-      title: '聚焦主线 B：成绩和家境并存，海外整体评估比国内考研更放大出身',
-      plain: '大白话：重点反驳“出国全靠成绩好”——对比国内统考与海外多维申请，揭示成绩信号背后早有前置资源。',
-      why: '思辨感强、很有讨论度，但对“留学签证存款/现金流门槛”和“高校资助设计”的包裹感稍弱。'
-    },
-    {
-      id: 'D', badge: '备选 · 偏政策反思', badgeCls: 'gold',
-      title: '聚焦主线 D：高校资助为什么没能自动拉平差距？',
-      plain: '大白话：以“学校帮不帮得上”为核心，重点拆解国内五校奖学金门槛与事后报销，对比欧美有效实验。',
-      why: '现实感强，但风险在于国内五校目前缺少本土政策因果数据，容易在问答时被追问外推问题。'
-    }
+  const THESIS = {
+    plain: '<strong>【大白话版 · 给组员秒懂】</strong>考上中国顶尖大学，确实能帮普通家庭的同学迈出一大步，但<strong>进了同一所名校，大家出国读研的机会依然不平等</strong>。差距主要卡在<strong>「敢不敢去申请」和「能不能拿到录取」</strong>这两关：成绩好当然有用，但并不会让家庭条件失去作用——相比主要拼笔试分数的国内考研，海外申请看重语言刷分、科研实习、短期交流和推荐信，家境好的同学更有钱也有人脉去准备。至于学校的奖学金，如果门槛很高或者要“先自己垫钱、回国再报销”，就很难真正帮到最缺钱的同学；而且即便都出国，有钱和没钱的同学去的学校排名、自费还是全奖也可能拉开差距。',
+    zh: '考入中国精英大学缩小了校际起跑差距，但并未彻底拉平海外深造的起跑线：现有最直接的证据表明，家庭社会经济背景仍与<strong>申请进入与录取阶段</strong>的机会差异显著相关，并与学业表现并存——相较考试主导的国内路径，依赖多维履历与前置资源的海外申请路径更易保留阶层梯度。这一分化由经济支付/流动性约束与社会文化资本的差异化动员共同推动，说明高校支持若停留在名义供给、轻量提醒或事后报销，难以自动转化为均等机会，其公平潜力高度依赖<strong>前置确定性资助与持续深度指导</strong>；而海外路径内部的质量与资助层级分化（EMI）则是亟待同队列检验的关键延伸。',
+    en: 'Entering an elite Chinese university narrows between-school gaps, yet it does not level the playing field for overseas postgraduate education: socioeconomic disparities persist most clearly at the <strong>application and admission stages</strong>, where family resources operate alongside—rather than being replaced by—academic merit, especially in holistic overseas tracks compared with exam-based domestic routes. Driven by financial/liquidity constraints and unequal mobilization of social and cultural capital, these patterns suggest that institutional support cannot equalize access through provision, light-touch nudges, or post-hoc reimbursement alone, while horizontal differentiation in program quality and funding (EMI) remains a critical frontier for cohort-level testing.'
+  };
+
+  const LAYERS = [
+    { cls: 'a', key: 'A', title: '支柱 1 · 申请与录取前置分层', tag: '核心实证', tagCls: 'accent', s: 3,
+      body: '家庭梯度没有被校门抹平，而是集中在<strong>进入申请池</strong>和<strong>申请者获录取</strong>两关。北大 2017 届干管/专业家庭占全体 69.7%，占 offer 组 86.5%；工农家庭 18.6% → 7.3%（<span class="eid">E51</span>）。北京 15 校追踪中申请（<span class="eid">E77</span>）与录取（<span class="eid">E78</span>）都有显著 SES 梯度；获录后入学未显著（<span class="eid">E79</span>），更可能反映申请前的自选择。',
+      owner: 'Member 1（现象与漏斗）→ Member 2/3（前置约束）' },
+    { cls: 'a', key: 'B', title: '支柱 2 · 学业与家庭并存，评审路径分化', tag: '核心实证', tagCls: 'accent', s: 3,
+      body: '学业与家庭优势<strong>同时生效、互不替代</strong>：北大 Model 5 中 GPA（OR=4.014）、短期海外经历（2.174）与经济档位（1.755）同时显著（<span class="eid">E20</span>）。相较国内读研，海外路径中收入（β=+0.498***）与父母教育（β=+0.677***）的梯度更强（<span class="eid">E61/E78</span>）；“成绩”本身也受英语资源（<span class="eid">E115</span>）、重考机会（<span class="eid">E118</span>）与非学术评分（<span class="eid">E117</span>）塑造。',
+      owner: 'Member 4（学业 vs 家庭）+ Member 3（隐性文化规则）' },
+    { cls: 'c', key: 'C', title: '延伸 · 向项目质量与路径的横向分化（EMI）', tag: '边界假说', tagCls: 'gold', s: 1,
+      body: '国内学硕学费上限 ¥8,000（<span class="eid">E71</span>），英国顶尖与普通院校标价差 2.83 倍（<span class="eid">E72</span>），再加上目的地模拟（<span class="eid">E67</span>）、北大声望区隔（<span class="eid">E84</span>）和合办校分流案例（<span class="eid">C028/C030–C032</span>），提示不平等可能从“能否深造”横向转向“自费高排名硕 / 全奖博 / 国内保研”。<strong>缺中国精英高校同队列分 SES 的质量联测，不能升格为主论点。</strong>',
+      owner: 'Member 2（价差）+ Member 3（声望与分流）+ 结尾展望' },
+    { cls: 'd', key: 'D', title: '收束 · 制度补偿的前置、定向与深度条件', tag: '政策启示', tagCls: 'green', s: 2,
+      body: '五校资助普遍有<strong>绩优/语言叠筛</strong>（<span class="eid">E91/E92/E97</span>）和<strong>交流后/回国后发放</strong>（<span class="eid">E92/E96/E109</span>）。英国 Turing 96% 受访者动用计划外资金（<span class="eid">E102</span>）；欧美实验中前置学费承诺（<span class="eid">E106</span>）、需求型 Pell（<span class="eid">E120</span>）与持续辅导（<span class="eid">E111</span>）有效，轻量提醒（<span class="eid">E105/E110/E123</span>）零效应，绑校择优（<span class="eid">E119</span>）反降完成率。',
+      owner: 'Member 5（五校诊断 + 欧美对照 + Extensions）' }
   ];
 
-  const CONCEPT_OPTIONS = [
-    {
-      id: 'sam', name: 'Status Attainment Model', zh: '地位获得模型（Blau–Duncan / Wisconsin）',
-      plain: '大白话：像接力赛一样，把“家庭出身 → 成绩/想法 → 申请 → 录取 → 入学”拆成一棒一棒，看家境在哪一棒重新把人拉开。'
-    },
-    {
-      id: 'cap', name: 'Human, Social & Cultural Capital', zh: '人力、社会与文化资本（Nan Lin / Bourdieu）',
-      plain: '大白话：钱（经济）、认识且真能帮上忙的人（社会）、懂申请潜规则和英语学术表达（文化）、成绩技能（人力）如何互相转换。'
-    },
-    {
-      id: 'emi', name: 'Educational Inequality (EMI)', zh: '有效维持不平等（Lucas）',
-      plain: '大白话：当大家都考上名校后，优势家庭靠选择更贵、排名更高或更稀缺的海外项目，在新维度上继续保持领先。'
-    }
+  const CANDIDATES = [
+    { key: 'combo', pick: true, name: '整合主推 A+B+(C/D)', badge: '提交全组表决', core: 'A+B 实证双支柱 + C 横向分化边界假说 + D 制度设计启示',
+      pros: '守住证据强弱分层；串起 Member 1–5 全部模块；覆盖地位获得、资本、EMI 三个课程概念；Q&A 进退有据。',
+      risk: '口播要讲清“主支柱 → 延伸假说 → 政策启示”的层级，避免被听成四个平行论点。' },
+    { key: 'A', name: '单一 A · 申请与录取分层', badge: '吸收为支柱 1', core: '申请与录取是主要分层节点（E20/E51/E76–E79/E103）',
+      pros: '阶段漏斗最直观，最贴合直接观测数据，方法上最好防守。',
+      risk: '偏重现象描述，难承接 Member 4 的评审机制和 Member 5 的制度反思。' },
+    { key: 'B', name: '单一 B · 学业与评审路径', badge: '吸收为支柱 2', core: '学业与家庭并存，评审路径改变两者相对关联（E20/E61/E78/E115/E117）',
+      pros: '直击“唯成绩论”直觉，SR16 国际对比提供理论纵深。',
+      risk: '国内外路径与自选和费用绑定，识别不了纯评审规则的因果效应；对 M2 现金流和 M5 资助规则覆盖不足。' },
+    { key: 'C', name: '单一 C · EMI 质量分化', badge: '不可单作主论点', core: '机会向质量、目的地与项目类型横向分化（E19/E66/E67/E72/E84/E94）',
+      pros: '紧扣课程概念 Lucas EMI，有“扩张后横向分化”的社会学锐度。',
+      risk: '缺中国精英高校同队列分 SES 的排名、全奖/自费、净支出联测，单作主论点答辩极易被击穿。' },
+    { key: 'D', name: '单一 D · 制度补偿条件', badge: '用作政策启示', core: '制度补偿依赖前置确定性、需求定向与持续辅导（E90–E98/E102/E104–E106/E119–E120/E123）',
+      pros: '政策指向清晰，欧美 RCT 设计醒目，现实落脚点强。',
+      risk: '外推风险最高：五校只有规则和汇总人数，没有本土因果估计；欧美本科效应量不能套用。' }
   ];
 
-  const TOPICS = [
-    { id: 't1', name: '证据块 1 · 现象与阶段（北大剪刀差 + 北京 15 校 4 步漏斗）' },
-    { id: 't2', name: '证据块 2 · 经济门槛与成本（学费 2.83× 价差 + 签证存款 + 江苏 9 成+ 家庭出资）' },
-    { id: 't3', name: '证据块 3 · 信息、人脉与申请潜规则（名校氛围 + 可接触 ≠ 有效动员）' },
-    { id: 't4', name: '证据块 4 · 成绩 vs 家庭优势（北大 OR + BCSPS 森林图 + 上游英语/整体评估对照）' },
-    { id: 't5', name: '证据块 5 · 奖学金与制度支持（国内五校规则诊断 + Turing 垫资 + 欧美 RCT 对照）' }
+  const TIER_META = {
+    1: { label: '第一层 · 强观察性核心结论', cls: 'accent', s: 3, where: '主干结论页（M1 / M4）' },
+    2: { label: '第二层 · 机制与上游/跨国对照', cls: 'green', s: 2, where: '机制页（M2–M5），不外推效应量' },
+    3: { label: '第三层 · 结构性空白与诚实边界', cls: 'gold', s: 1, where: '结尾边界页与 Q&A 主动声明' }
+  };
+
+  const TIERS = {
+    1: [
+      { ids: 'E51 · E20 · E80 · E82', title: '同一精英高校内部仍有显著的海外深造梯度（观察性）', body: '北大 2017 届受访者（N=1,417，应答率 46.1%）中，干管与专业家庭占全体 69.7%，占海外 offer 获得者 86.5%；工农家庭由 18.6% 降至 7.3%（E51）。控制 GPA 与短期海外经历后，自报家庭经济每升一档仍对应条件 OR = 1.755（p<0.01，N=1,367，E20）。清华 2024 届 18.4%（E80）与北交大 16.28%（E82）说明这条路径规模可观。' },
+      { ids: 'E76 · E77 · E78 · E79', title: '分层前置在「申请进入」与「申请者获录取」两关', body: '北京 15 校 BCSPS 2006 级追踪样本（N=1,926）中，277 人申请海外研究生、251 人获录（占申请者 90.6%）、216 人实际入学（占获录者 86.1%、申请者 78.0%）。家庭 SES 与申请（E77）及申请者获录（E78）显著正相关；获录者入学未检出显著梯度（E79），受小样本与申请前自选择约束，不能解读为资金无障碍。' },
+      { ids: 'E20 · E61 · E78', title: '学业与家庭并存而非互替，海外路径相对国内读研梯度更强', body: '北大 Model 5 中 GPA（OR=4.014）、短期海外经历（OR=2.174）与经济档位（OR=1.755）同时显著，单位不同不能比大小。同属 BCSPS 体系的 2010/2012 届分析（N=4,177，与 E76–E79 在 2006 级重叠）显示，以国内读研为参照，家庭收入对数（β=+0.498***）与父母大专及以上（β=+0.677***）显著正向关联海外读研，直接工作则无此梯度（E61）。' }
+    ],
+    2: [
+      { ids: 'E06 · E10 · E70–E73 · C028/C029', title: '经济资本在标价、准备投入、流动资金与融资四个节点约束选择', body: '对照国内学硕学费原则上限 ¥8,000/年（E71）与全国收入五等份（E06），英加签证生活资金与学费（E70/E10）及英国 Top100 与 1000 名外院校 2.83 倍学费差（£24,040 vs £8,480，E72）构成高门槛；江苏已选择海外读研的毕业生中 91.4%–93.7% 以父母/亲友为资金来源（E73）。个案展示准备后改走推免（C028）与获录后搁置（C029）。' },
+      { ids: 'E83–E85 · C005 · C030–C032', title: '社会与文化资本的关键分化：可接触 ≠ 有效动员', body: '精英高校的制度惯习提供升学脚本（E83/E84），但家庭网络未必产出有效信息（C005 中同伴胜过家人介绍的中介）；同一合办校学生也会经同伴比较与成本/学科权衡分流到海外或国内轨道（E85、C030–C032）。' },
+      { ids: 'E114–E118 · E121–E122', title: '“学业成绩”本身受上游筛选与评审规则塑造', body: '最高收入五分位进入中国精英大学的概率是 2.3 倍，而分数线断点入学可提高成年收入近 20 个百分位（E114）；宁夏贫困县约四成学生未参加中考（E116）；高考英语听力扩大城乡大学差距约 30%（E115）；美国 SAT 重考解释约 10% 收入入学差（E118）；Ivy-Plus 整体评估放大高收入录取率，公立旗舰无此梯度（E117）；PISA 弱势生数学韧性仅 10%（E121）。' },
+      { ids: 'E88–E113 · E119–E120 · E123', title: '制度支持的公平潜力取决于前置确定性、需求定向与持续辅导', body: '五校规则普遍有绩优/语言叠筛（E91/E92/E97）与事后发放（E92/E96/E109）；英国 Turing 首年 96% HE 受访者动用计划外资金（E102）。欧美 RCT 对照：前置学费承诺（E106）、无条件承诺（E112）、需求型 Pell（E120）与持续辅导（E111）有效；轻量提醒与短信辅导（E105/E110/E123）总体零效应；绑校择优补贴（E119）反而降低完成率。' }
+    ],
+    3: [
+      { ids: '结构性空白 1', title: '缺中国同一精英高校同队列的「全漏斗 + 放弃原因」面板', body: 'E20 混含未申请者，E76–E79 缺放弃原因与 offer 资助明细，无法测量从 offer 到入学的费用流失率。' },
+      { ids: '结构性空白 2', title: '本土长期 EMI 与 MMI 尚未直接检验', body: '目的地模拟（E67）、英国学费排名（E72）与访谈（E84）只提供横向分化线索，缺同队列按 SES 联测“目的地 × 排名 × 自费硕/全奖博 × 净支出”。' },
+      { ids: '结构性空白 3', title: '独立净效应、海外专属交互与国内政策的因果缩差都未识别', body: 'E68 收入×成绩负交互针对合并国内外读研 vs 工作；五校缺合资格未申、落选与退出者分母；E18/E64–E66/E81/E83/E86/S099 与 SR16 未核附表数字不作主干精确断言。' }
+    ]
+  };
+
+  const CONCEPTS = [
+    { n: '1', name: 'Status Attainment Model（地位获得模型）', role: '纵轴骨架', cls: 't-accent', src: 'Lecture 4 pp.3–12',
+      plain: '大白话：像接力赛一样，拆开看“家庭出身 → 成绩/想法 → 申请 → 录取 → 就业”，找准家庭背景在哪一棒又把人拉开了。',
+      body: '用 Blau–Duncan 与 Wisconsin 模型拆解“入名校 → 抱负 → 申请 → 录取 → 入学”的转折链，追问先赋与成就在同校内哪一关重新分叉。',
+      map: 'M1 漏斗定位 → M2/M3 抱负与可行集收缩 → M4 先赋/成就并存 → M5 节点干预' },
+    { n: '2', name: 'Human, Social & Cultural Capital（人力/社会/文化资本）', role: '微观引擎', cls: 't-green', src: 'Lecture 4 &amp; Lecture 5 p.5',
+      plain: '大白话：钱（经济）、认识且真能帮上忙的人（社会）、懂申请潜规则和英语学术表达（文化）、成绩技能（人力）——看这四样如何互相转换。',
+      body: '结合收入流量与财富存量、Nan Lin“可接触 ≠ 实际动员”和 Bourdieu 三种文化资本，拆解家庭背景跨过校门继续运作的机制。',
+      map: 'M2 流量/资产转换 → M3 网络动员与惯习 → M4 成绩中的前置资本 → M5 补齐流动性与辅导' },
+    { n: '3', name: 'Educational Inequality · EMI（有效维持不平等）', role: '宏观标尺', cls: 't-gold', src: 'Lecture 4 pp.38–40',
+      plain: '大白话：当大家都考上大学甚至名校后，优势家庭不会停步，而是靠去更好的学校、更贵的海外项目或更稳的轨道继续保持领先。',
+      body: '用 Lucas 的 EMI 检视不平等是否从“能否上名校”横向转向“国内保研 / 自费高排名海外硕 / 全奖博”，同时声明本土长期 EMI 待检验。',
+      map: 'M1 同校不同轨 → M2 2.83 倍价差 → M3 声望区隔 → M4 评审轨差异 → M5 警示质量替代' }
   ];
 
-  const CASES = [
-    {
-      id: 'C028', defaultOn: true, tag: '改走国内保研 · 最贴核心',
-      title: 'C028 · 华中科大光电前 10% 的 S 同学',
-      story: '985 专业前 10%、已考完语言并完成一学期海外交流，最后仍因顾虑家庭经济负担，放弃出国改走本校硕士推免。',
-      why: '一例双用：最直观展示「进了名校 + 成绩拔尖 + 做了准备，依然被预期经济压力劝退」（预期性自选择）。',
-      bound: '边界：来自飞跃手册自述；正式海外申请、offer 与家庭真实收入均 unknown。'
-    },
-    {
-      id: 'C029', defaultOn: true, tag: '拿到录取后搁置',
-      title: 'C029 · 工程师 Yuan 的录取中断',
-      story: '本人已拿到一所海外大学录取，但父母了解到高额学费后改变了原本支持的态度，他不得不搁置留学计划。',
-      why: '有力回击“拿到 offer 就没钱的问题了”：证明家庭出资意愿与现金流在录取后依然可能直接熔断入学。',
-      bound: '边界：论文匿名访谈；原本科院校、学位层次和具体学费金额均 unknown。'
-    },
-    {
-      id: 'C001', defaultOn: true, tag: '全额奖学金正面典范',
-      title: 'C001 · 福建县域农家男孩 Xin Yang（Ritchie）',
-      story: '高中参加机器人竞赛获奖结识捐赠者，获澳洲麦考瑞大学全额资助（含学费生活费）及过渡、语言、求职支持，已于 2026 年 4 月毕业。',
-      why: '正面证明「全额资助 + 持续过渡支持」能改变人生轨迹，同时反衬这种高门槛竞赛选拔很难普惠。',
-      bound: '边界：属于海外本科（非硕博），且带有强竞赛筛选与捐赠者接触；最终就业岗位与工资 unknown。'
-    },
-    {
-      id: 'C005', defaultOn: true, tag: '人脉有效动员反例',
-      title: 'C005 · 小城学生 Aron：同伴胜过家人中介',
-      story: '通过家人熟人找了留学中介，但对方对目的地经验有限；真正帮他拿到实用申报信息的是在语言学校认识的同伴。',
-      why: '大一大二一眼就能听懂 Nan Lin 理论：家里“认识人”（可接触）不等于真能帮上忙（有效动员）。',
-      bound: '边界：赴意大利本科路径，家庭资助与最终就业 unknown。'
-    },
-    {
-      id: 'C030-032', defaultOn: true, tag: '同一校园三种分流',
-      title: 'C030 vs C031 / C032 · 同一中美合办校的三位同学',
-      story: '同在一所高度国际化的合办大学：C030 拿下美国常春藤 offer；C031 和国内高校朋友对比课程后转选国内；C032 权衡成本与国内就业认可倾向读国内硕。',
-      why: '证明即便校园环境完全一样，学生也会因同伴比较、学科适配与成本权衡走向不同赛道（也坦诚展示理性偏好）。',
-      bound: '边界：非传统 985/211 样本；家庭收入、GPA 与最终入学状态均 unknown。'
-    },
-    {
-      id: 'C002-003', defaultOn: false, tag: '前期花钱准备对照',
-      title: 'C002 vs C003 · 5 万语言强化预算 vs 68 万实付中介',
-      story: '中产家庭 Maggie 高中已考两次托福、预算约 5 万元赴外地强化英语；另一家庭 Robin 为航空项目实付中介约 68 万元并另请顾问核验。',
-      why: '让听众直观感受“钱怎么在递交申请之前就转化成语言分数和申请信息”。',
-      bound: '边界：均为本科/航空路径，非中国精英高校硕博；最终入学与就业结果 unknown。'
-    },
-    {
-      id: 'C022-025', defaultOn: false, tag: '985/211 融资代价',
-      title: 'C022 / C024 / C025 · 借债、个人积蓄与父母积蓄',
-      story: '同为 985/211 本科赴英读硕：Wang（C022）主要靠借债，Olivia（C024）动用自己工作积蓄重启路径，Messi（C025）靠父母既有积蓄。',
-      why: '即便同样成功出国，不同家庭背景学生背负的财务风险和代价完全不同。',
-      bound: '边界：均来自已赴英毕业访谈，无法看出因融不到钱而没能出国的人。'
-    },
-    {
-      id: 'C027', defaultOn: false, tag: '弱势能动性对照',
-      title: 'C027 · 职校背景 Casper 借亲友款 + 兼职赴英读硕',
-      story: '职业院校出身，靠向亲友借款、动用家庭储蓄并在留学期间兼职，最终完成 2022 年英国硕士学位。',
-      why: '作为反例/能动性补充，说明弱势背景并非完全没有出路，只是需要付出极高的个人努力与财务代价。',
-      bound: '边界：职业院校背景，与 985/211 不具直接可比性；具体借款额与回国收入 unknown。'
-    }
+  const EXTENSIONS = [
+    { cls: 'accent', title: '批判一 · 部分均衡器，而非终点拉平器',
+      body: '联合 <span class="eid">E114/E122</span>（校际差距显著收窄）与 <span class="eid">E20/E51/E77–E78</span>（校内深造分化），拆解“进名校 = 彻底拉平”的二元迷思：不平等发生的是分层位移。',
+      line: 'PPT 金句：Elite universities are partial equalizers, not finish lines.' },
+    { cls: 'gold', title: '批判二 · 先赋向“成就信号”前置渗透',
+      body: '<span class="eid">E115</span> 英语听力、<span class="eid">E118</span> SAT 重考、<span class="eid">E117</span> 非学术评分、<span class="eid">E121</span> PISA 韧性与 <span class="eid">E20</span> 短期海外经历说明，“纯学业凭证”背后早有前置资本。',
+      line: '反思：先赋与成就不是静态二分，而是动态累积。' },
+    { cls: 'red', title: '批判三 · 名义供给 ≠ 实质公平',
+      body: '五校“绩优叠筛 + 事后发放”（<span class="eid">E91/E92/E97/E109</span>）对照 Turing 垫资压力（<span class="eid">E102</span>）、轻量提醒零效应（<span class="eid">E105/E110/E123</span>）与前置承诺（<span class="eid">E106/E112</span>）。',
+      line: '政策落点：先垫资后报销，恰恰筛掉最缺流动资金的学生。' }
   ];
 
-  const READY_OPTIONS = [
-    { id: 'ready', tag: '直接通过', cls: 'green', title: '材料已经够齐全', desc: '现有证据、案例和边界都很清楚，按大家选出来的内容进入下一步就行。' },
-    { id: 'tweak', tag: '小幅微调', cls: 'gold', title: '主体够了，有 1–2 处想改/补', desc: '大方向认可，但对个别证据、案例或表述有具体修改建议（写在上面或下方备注）。' },
-    { id: 'needmore', tag: '先补查', cls: 'red', title: '还缺关键材料，建议先补查', desc: '觉得某块核心证据或真实案例还不够有说服力，需要再补充研究。' }
+  const PKU = {
+    grouped: [
+      { label: '干部、管理及专业技术家庭', all: 69.7, offer: 86.5, delta: '+16.8 pp', color: 'var(--accent)' },
+      { label: '城市工人及农业劳动者家庭', all: 18.6, offer: 7.3, delta: '−11.3 pp', color: 'var(--red)' },
+      { label: '未说明 / 其他', all: 11.7, offer: 6.2, delta: '−5.5 pp', color: 'var(--ink-3)' }
+    ],
+    detail: [
+      { label: '干部及管理人员家庭', all: 42.8, offer: 54.1, delta: '+11.3 pp', color: 'var(--accent)' },
+      { label: '专业技术人员家庭', all: 26.9, offer: 32.4, delta: '+5.5 pp', color: 'var(--slate)' },
+      { label: '城市工人家庭', all: 11.6, offer: 5.9, delta: '−5.7 pp', color: 'var(--gold)' },
+      { label: '农业劳动者家庭', all: 7.0, offer: 1.4, delta: '−5.6 pp', color: 'var(--red)' },
+      { label: '未说明 / 其他', all: 11.7, offer: 6.2, delta: '−5.5 pp', color: 'var(--ink-3)' }
+    ]
+  };
+
+  const FUNNEL = [
+    { id: 'E76', name: '追踪总体（北京 15 校 2006 级）', n: 1926, ofAll: '100%', ofPrev: '基准分母', badge: '基准', badgeCls: '', color: 'var(--slate)',
+      note: 'BCSPS 2006 级基线 2,279 人，2011 年第三波有效追踪 N=1,926。每一步转化率都以前一阶段人数为分母。' },
+    { id: 'E77', name: '递交海外研究生申请', n: 277, ofAll: '14.4%', ofPrev: '占总体 14.4%', badge: 'SES 显著 +', badgeCls: 'accent', color: 'var(--accent)',
+      note: '第一道分叉：加权模型中家庭 SES 与提出海外申请显著正相关。大量低资源学生可能在申请前就因预算预期或信息缺口分流（呼应 C028）。' },
+    { id: 'E78', name: '获至少一项海外录取', n: 251, ofAll: '13.0%', ofPrev: '占申请者 90.6%', badge: 'SES 显著 +', badgeCls: 'accent', color: 'var(--accent)',
+      note: '第二道分叉：在已递交申请的 277 人内部，家庭 SES 仍与获录取显著正相关，且梯度强于国内统考（GSEE）路径。' },
+    { id: 'E79', name: '实际赴海外入学', n: 216, ofAll: '11.2%', ofPrev: '占获录者 86.1%（占申请者 78.0%）', badge: 'SES 未达显著', badgeCls: 'gold', color: 'var(--gold)',
+      note: '方法边界：251 名获录者中未检出显著的 SES–入学关联。不能解读为“资金无障碍”：① 小样本不显著 ≠ 零效应；② 负担不起的人可能在 E77 之前已经退出；③ 个案 C029 仍见获录后因学费搁置。' }
   ];
 
-  /* ---------------- Curated Plain-Language Glossary ---------------- */
-  const GLOSSARY = [
-    { id: 'ses', term: 'SES / 社会经济背景', en: 'Socioeconomic Status', keys: ['SES', '社会经济背景'],
-      plain: '衡量“综合家境”的指标，一般看三样：家庭收入/资产、父母学历、父母职业。',
-      use: '我们说家境优势显著，就是指父母收入、学历或职业越高，出国深造机会越明显。' },
-    { id: 'or', term: 'OR / 条件优势比', en: 'Odds Ratio', keys: ['OR'],
-      plain: '统计指标：大于 1 说明有正向帮助，等于 1 说明没影响。注意它是“赔率之比”，<strong>不等于直接的概率倍数</strong>。',
-      use: '北大 OR = 1.755 说明控制成绩后家境仍显著有帮助，但不能说成“概率高 75.5%”，也不能拿 GPA 的 4.014 和它直接比大小。' },
-    { id: 'logit', term: '多分类 logit 与 95% CI / n.s.', en: 'Multinomial Logit / Confidence Interval', keys: ['多分类 logit', '95% CI', 'n.s.'],
-      plain: '用来比较“在工作、国内读研、出国读研三个选项里，某因素更推你选哪个”。森林图里小横线（95% CI）全在 0 右边 = 显著正向；横线压过 0（n.s.）= 没明显差别。',
-      use: '看图 4 只需记住：海外读研两条蓝线都在 0 右边（家境越优越倾向出国），直接工作两条灰线压着 0（和国内读研没明显差）。' },
-    { id: 'comp', term: '构成比 vs 获录率 / pp', en: 'Composition Share & Percentage Points', keys: ['构成比', 'pp'],
-      plain: '构成比看“拿到 offer 的人里，某类家庭占多少”（比如 86.5%），不是“这类家庭里有多少人拿到 offer”。pp 是百分点（两个百分比直接相减的差）。',
-      use: '讲北大 69.7% → 86.5% 时别口误成“86.5% 精英家庭学生都出国了”。' },
-    { id: 'selfsel', term: '预期性自选择', en: 'Anticipatory Self-Selection', keys: ['预期性自选择'],
-      plain: '还没等到被淘汰，自己先提前退出了——比如算完账发现家里掏不起一年四五十万，大三干脆不考雅思直接保研。',
-      use: '解释为什么拿到 offer 后入学反倒看不出贫富差：掏不起钱的人在申请前就已自己退出赛道。' },
-    { id: 'emi', term: 'EMI（有效维持不平等）', en: 'Effectively Maintained Inequality', keys: ['EMI'],
-      plain: '社会学家 Lucas 提出：当大家都考上名校后，优势家庭转向抢占更贵、排名更高或更稀缺的赛道（如顶尖海外硕）继续保持领先。',
-      use: '本作业锁定的 3 个核心课程概念之一；目前本土长期数据还缺，所以放进延伸假说而非主论点。' },
-    { id: 'sam', term: 'Status Attainment Model（地位获得模型）', en: 'Blau–Duncan / Wisconsin', keys: ['Status Attainment Model'],
-      plain: '把人生升学拆成接力赛：父母出身 → 成绩/志向/重要他人 → 申请与录取 → 未来职业，看家庭在哪一棒起作用。',
-      use: '本作业核心课程概念之一，用来串起 4 步申请漏斗。' },
-    { id: 'mob', term: '有效动员（Nan Lin）与制度惯习', en: 'Mobilized Social Capital & Institutional Habitus', keys: ['有效动员', '制度惯习'],
-      plain: '微信里有大佬叫“可接触”，真能问出有用建议、拿到推荐信才叫“有效动员”；“制度惯习”是名校院系里默认大家毕业就出国的氛围。',
-      use: '用来解释为什么都在同一所名校，不同同学拿到的有效帮助依然不一样（C005 / E83）。' },
-    { id: 'holistic', term: '整体评估', en: 'Holistic Review', keys: ['整体评估'],
-      plain: '欧美高校招生方式：不只看笔试分数，还综合看 GPA、语言刷分、科研、实习、海外交流、文书和推荐信。',
-      use: '相比主要拼笔试的国内考研，整体评估更容易让拥有经济、人脉与文化资源的家庭占据优势。' },
-    { id: 'rct', term: 'RCT（随机对照实验）', en: 'Randomized Controlled Trial', keys: ['RCT'],
-      plain: '像临床试药一样随机抽签把学生分成“给资助/给提醒”和“不给”两组对比，是最能说明因果的方法。',
-      use: '欧美 HAIL、ECO 等实验都是 RCT，因果很强，但因为是美国本科，只能借鉴“提前承诺真管用”的机制，不能照搬数字。' },
-    { id: 'bcsps', term: 'BCSPS（北京高校追踪调查）', en: 'Beijing College Student Panel Survey', keys: ['BCSPS'],
-      plain: '长期追踪北京 15 所高校本科生从入学到毕业去向的大规模问卷调查。',
-      use: '我们多篇北京定量证据都出自它（2006/2008 级重叠），所以不能当成 4 项彼此独立的重复验证。' },
-    { id: 'turing', term: 'Turing 与 HAIL', en: 'UK Turing Scheme / Michigan HAIL', keys: ['Turing', 'HAIL'],
-      plain: 'Turing 是英国政府资助大学生海外交流的计划（首年仍有 96% 受访者因资金不足/迟发自掏腰包）；HAIL 是美国密歇根大学提前承诺免学费的随机实验（申请率 26%→68%）。',
-      use: '用来和国内五校的“高门槛 + 事后报销”规则作鲜明对照。' },
-    { id: 'ivy', term: 'Ivy-Plus 与学业韧性', en: 'Ivy-Plus & Academic Resilience', keys: ['Ivy-Plus', '学业韧性'],
-      plain: 'Ivy-Plus 指美国 8 所常春藤 + 斯坦福/MIT/杜克/芝大；学业韧性指最贫困 25% 学生里能考进本国前 25% 的比例（公平基准 25%，PISA 均值仅 10%）。',
-      use: '补充说明即使看分数，前置资源和非学术评分仍在发挥作用。' },
-    { id: 'codes', term: 'E / C / S / SR 编号含义', en: 'Repository Evidence IDs', keys: ['SR16'],
-      plain: '仓库档案号：E = 已核实证据（123 条）；C = 真实人物案例（32 个）；S = 原始论文/官网；SR = 组员原稿（SR16 为 M4 英文扩展稿）。',
-      use: '方便做 PPT 时随时查出处，普通浏览时直接看大白话结论即可，不用背编号。' }
+  const MEMBERS = [
+    { n: 1, short: 'M1 现象', min: 3.0, bg: 'var(--accent-soft)', role: 'Member 1 · Phenomenon & Context',
+      time: '3.0 分钟（含 35 秒分工页 + 3–4 页）', file: 'modules/elite-university-overseas-access.md',
+      highlights: '用开篇案例打破“进名校 = 拉平起跑线”的直觉；呈现 2024 届规模（清华 18.4% E80、北交大 16.28% E82）、北大 2017 届阶层剪刀差（E51/E20）与北京 15 校多阶段漏斗（E76–E79），并纳入 E114/E122 上游背景。',
+      cases: '主推以 C028（华科光电前 10% 的 S 同学）作 30 秒开篇悬念；备选由 M1 补采一例独立公开的精英校毕业生案例（C033）。',
+      bounds: '北大应答率 46.1%；E51 是构成比不是获录率；E76–E79 与 E61 在 BCSPS 2006 级重叠；上交 E81（分母待直读）与北大 S099（仅媒体转述）不上主干精确数。',
+      bridge: '「差距并不是拿完 offer 后才出现的，而是在申请和录取之前就已分化。第一个绕不开的问题是：怎样的成本门槛和财务约束，在起跑前就缩小了学生的可选清单？交给 Member 2。」',
+      todo: '① 拍板开篇案例（C028 或补 C033）；② 绘制图 1 与图 2；③ 把开场 + 分工 + 现象控制在 3.0 分钟内。' },
+    { n: 2, short: 'M2 经济', min: 3.0, bg: 'var(--gold-soft)', role: 'Member 2 · Economic Capital',
+      time: '3.0 分钟（2–3 页）', file: 'evidence/contributions/member-2-economic-capital.md',
+      highlights: '按“参与—准备—流动性—横向分化”四维拆解：对比全国收入五等份（E06/E07）、国内学硕上限 ¥8,000（E71）、英加签证与学费门槛（E70/E10）、英国 Top100 与 1000 名外 2.83 倍学费差（E72）及江苏 91.4%–93.7% 父母/亲友出资（E73）；接入 E118 标化重考机制。',
+      cases: '三段案例链：C002/C003（5 万预算 vs 68 万实付中介）+ C029（Yuan 获录后父母因学费撤回支持而搁置）+ C022/C024/C025（985/211 债务 vs 个人/父母储蓄）。',
+      bounds: '标价与签证证明 ≠ 中国精英高校实付净支出；E64/E65 仅摘要级，E66 有 30/31 人口径矛盾，不上主干精确数；缺同队列 offer → 入学的费用流失率。',
+      bridge: '「然而钱只能解释一半。即使预算相近，学生怎么知道该申哪所学校、怎样准备材料、关键时刻谁能给出真正管用的建议？接下来 Member 3 拆开社会与文化资本。」',
+      todo: '① 绘制图 3（门槛阶梯 + 英国排名价差 + E73 四届条形）；② 备战 Q2（化解 E79 获录后不显著的质疑）。' },
+    { n: 3, short: 'M3 社会文化', min: 2.75, bg: 'var(--green-soft)', role: 'Member 3 · Social & Cultural Capital',
+      time: '2.75 分钟（2–3 页）', file: 'modules/social-cultural-capital.md',
+      highlights: '聚焦 Nan Lin“可接触资源 vs 实际动员”与 Bourdieu 三种文化资本及制度惯习（E83–E85），说明同处精英校园为何难以均等转化；接入 E115（高考英语听力）与 E117（整体评估非学术评分）作上游/国际呼应。',
+      cases: '双重对照：C005（Aron：家人介绍的中介不如语言学校同伴信息实用）+ C030 vs C031/C032（同一中美合办校分流到常春藤 offer 与国内硕士）。',
+      bounds: '校园供给与动员以质性材料为主，E83（12/19 分组）与 E86 细分受付费墙限制；家庭网络与校内资本的独立效应未分离；C030–C032 缺家庭收入与 GPA 基线。',
+      bridge: '「听完资金和关系，最有力的反驳一定会出现：优势家庭的孩子拿到更多 offer，会不会只是因为他们成绩更好、更努力？Member 4 正面检验学业与家庭优势的关系。」',
+      todo: '① 精简概念标签，用 C005 与 C030–C032 讲活“可接触 ≠ 有效动员”；② 协同备战 Q3（理性偏好 vs 不平等）。' },
+    { n: 4, short: 'M4 学业', min: 3.0, bg: 'var(--red-soft)', role: 'Member 4 · Academic Merit vs. Family Advantage',
+      time: '3.0 分钟（2–3 页）', file: 'modules/academic-merit-family-advantage.md（已整合 SR14 + SR16）',
+      highlights: '论证“学业与家庭并存”（E20 三变量同显著）、“评审轨道差异”（E61 海外 vs 国内读研、E78 海外整体评估 vs GSEE、E117 Ivy-Plus vs 公立旗舰）与“成绩信号本身被前置资源塑造”（E114/E115/E116/E118/E121）。',
+      cases: '回扣 C028（强学业 + 语言 + 交流，仍因预期负担改走国内推免），对照 C027（Casper 职校背景借债 + 兼职赴英读硕），并引出 C001 的竞赛与资助机制。',
+      bounds: 'E20 中 GPA（4.014）与经济（1.755）单位不同，不能比大小；E68 负交互针对合并国内外读研 vs 工作；E87 只测美国生医博入读后产出；SR16 未核附表数字（58%、47% vs 14%）不上主干。',
+      bridge: '「既然学业努力既重要、又难以单独抹平起点和评审规则带来的差距，那么大学和公共政策提供的奖学金、交换和指导项目，能不能把天平拉回来？交给 Member 5。」',
+      todo: '① 绘制图 4（北大 OR 卡片 + BCSPS 森林图）；② 主答 Q4，协同 M1 回应 Q1。' },
+    { n: 5, short: 'M5 制度 + 收束', min: 3.75, bg: 'var(--bg-subtle)', role: 'Member 5 · Equalizing Opportunities & Group Synthesis',
+      time: '3.75 分钟（含 1.5 分钟 Extensions 与收束，3–4 页）', file: 'modules/equalizing-opportunities.md + analysis/group-research-synthesis.md',
+      highlights: '诊断北大/清华/复旦/浙大/上交五校资助规则的“绩优/语言叠筛 + 事后发放/先自联”摩擦（E88–E98/E109），对照英国 Turing 垫资（E102/E113）与欧美 RCT 有效组（E104/E106/E111/E112/E120）和零效应/负替代组（E105/E110/E119/E123）；收束三条 Extensions 批判与核心结论。',
+      cases: '主讲 C001（Xin Yang / Ritchie：福建县域农家凭机器人竞赛与麦考瑞全额资助 + 过渡支持毕业），反衬 C029（获录后因学费搁置）。',
+      bounds: '五校只有政策规则与汇总人数，无本土因果缩差估计；欧美本科 RCT 仅作机制对照，效应量不移植；C001 是海外本科，含强竞赛与捐赠者接触筛选。',
+      bridge: '全组收尾：「进入精英大学无疑拓宽了向上流动的通道，但海外深造的门槛提醒我们：真正的机会均等，不止于打开一扇门，更在于让不同出身的学生都能在申请前看得见、垫得起、也走得通。」',
+      todo: '① 绘制图 5（五校规则诊断表 + 欧美实验对照）；② 统筹 1.5 分钟 Extensions 收束页；③ 主答 Q6、Q7。' }
   ];
 
-  /* ---------------- Helpers & Storage ---------------- */
+  const QA = [
+    { id: 'Q1', owner: ['M1', 'M4'], tag: '反事实质疑', q: '你们自己引用的 Jia et al.（E114）和 Chetty（E122）都说进精英大学能大幅提高收入、缩小差距，你们是不是在否定精英大学的向上流动功能？',
+      a: '不是否定。我们区分「校际拉平」和「校内残余分层」：E114（断点入学提高成年收入近 20 个百分位）和 E122 确实说明精英大学大幅缩小了同校生相对全社会的差距；但北大与北京多校证据（E20/E51/E77–E78）说明它是「部分均衡器」而不是「终点拉平器」——不平等没有消失，而是位移到了毕业后的深造路径。' },
+    { id: 'Q2', owner: ['M2'], tag: '组内矛盾', q: 'Member 2 一直讲钱是门槛，但 Member 1 引用的北京 15 校研究（E79）显示拿到 offer 后家庭背景对入学没有显著影响，你们是不是自相矛盾？',
+      a: '这恰恰说明经济约束是前置的。第一，E79 只有 251 名已获录者，小样本下“不显著”不等于“效应为零”；第二，存在「预期性自选择」——负担不起学费或签证资金的学生在申请前（E77、E61）就已退出或改走国内保研，比如华科前 10% 的 C028；而即使拿到录取，C029（Yuan）也显示父母态度一变，费用仍会直接中断入学。' },
+    { id: 'Q3', owner: ['M3', 'M4'], tag: '竞争性解释', q: '你们怎么证明低收入学生不出国是被不平等挡在门外，而不是他们觉得国内保研、考公性价比更高（你们自己也有 C031/C032 这样的案例）？',
+      a: '我们承认学科适配和国内就业稳定是真实的竞争性解释，C031/C032 就是例子。但有三条证据说明不能全归为自由偏好：① E78 限定在已经递交海外申请的学生中，仍有显著的家庭录取梯度；② E64 受访者直接把资助不足列为阻碍，C028 也是完成语言和交换准备后才因家庭负担改道；③ 按 Wisconsin 与 Bourdieu 框架，偏好本身受信息与抗风险资源塑造（适应性偏好）。' },
+    { id: 'Q4', owner: ['M4'], tag: 'Meritocracy 反击', q: '北大 Model 5 里 GPA 的优势比是 4.014，家庭经济才 1.755，而且 E18 也说立志者中学业最突出，这不正说明海外录取本质上还是实力说话吗？',
+      a: '两点要厘清：① 单位不同——E20 中 GPA 按“整 1 分”计，经济按五等份“每升 1 档”计，4.014 和 1.755 不能直接比谁更重要；② 我们的论点是「学业与家庭并存」，不是「家庭取代学业」：控制 GPA 后经济档位与短期海外经历（2.174）仍显著；而且 E115（高考英语听力扩大城乡差距约 30%）与 E118（SAT 重考解释约 10% 收入入学差）说明“学业信号”本身就嵌着前置资源。' },
+    { id: 'Q5', owner: ['M1'], tag: '数据年代与重叠', q: '你们最核心的中国定量证据都是 2006–2017 年的，而且 Hu、李忠路、Liu 全来自同一套 BCSPS，拿它配 2024 年数据和 2026 年政策，是不是既过时又重复计数？',
+      a: '这一点我们坦白：方法审计已确认 E76–E79、E61/E68 与 E18 共享 BCSPS 体系（2006/2008 级重叠），所以不算独立复制，而是同一追踪框架下“国内/海外分化”与“申请/录取漏斗”的互补切片。2024 年清华 18.4%（E80）、北交大 16.28%（E82）与 2026 年英加资金门槛（E70/E10/E72）显示结构性张力仍在；“缺 2020 年代同队列分 SES 面板”正是我们指出的最大缺口。' },
+    { id: 'Q6', owner: ['M5'], tag: '跨国跨阶段外推', q: '你们讲整体评估和资助效果时大量引用美国本科研究（Ivy-Plus E117、HAIL E106、ECO E104）和英国交换（E102），外推到中国海外硕博合理吗？',
+      a: '我们区分「效应量不可移植」和「制度机制可对照」，不会把 HAIL 的 26%→68% 套到中国硕博。引用它们是因为国内五校目前只公布规则和总人数（E88–E98/E109），没有任何因果评估；北美 RCT 与英国评估提供了检验“轻量信息 vs 前置承诺”“事后报销 vs 预支”等机制方向的参照，同时我们也区分了自费授课硕士和全奖研究博士。' },
+    { id: 'Q7', owner: ['M5'], tag: '政策落地', q: '高校预算有限，你们批评五校既有绩优门槛又有事后报销，那到底怎么改？纯按贫困给钱不会引发新的不公吗？',
+      a: '关键不是取消学术标准或盲目加钱，而是修复「低新增成本就能改」的制度摩擦：① 支付前置——把北大 E109、复旦 E92 的“交流后发放”改为出发前预支或直付，并覆盖签证与保险（参考英国 Turing E101）；② 确定性前置——借鉴 E106/E112，对在库困难生在申请季前明确资助承诺，避免申请前理性退出（E77/C028）；③ 把轻量通知升级为持续的科研与申请指导（E111 vs E123），警惕绑校补贴引发质量替代（E119）。' }
+  ];
+
+  const GUARDS = [
+    { title: '构成比 vs 概率、OR 的单位', ids: 'E20 · E51 · E60 · E61 · E68', say: '农工家庭占全体受访者 18.6%、占海外 offer 获得者 7.3%（E51）；自报收入每升一档对应条件 odds 1.755 倍（E20）；E68 负交互针对合并国内外读研 vs 工作。', dont: '“86.5% 精英家庭学生拿了 offer” / “收入升一档概率高 75.5%” / “GPA 比家境重要两倍多” / “李忠路证明高 GPA 抵消出国劣势”' },
+    { title: 'BCSPS 同一体系的样本重叠', ids: 'E76–E79 · E61 · E68 · E18 · S059', say: '基于 BCSPS 同一追踪体系（2006/2008 级重叠）的多阶段、多结局互补分析。', dont: '“四项独立追踪研究反复证实了北京高校差距。”' },
+    { title: '幸存者选择与 46.1% 应答率', ids: 'E20 · E51 · E114 · E116', say: '在已经过严苛上游筛选（E114/E116）的北大 2017 届受访样本中仍见显著梯度（应答率 46.1%），说明精英校没有完全消除后续分化。', dont: '“北大样本证明精英大学根本没拉平起跑线” / “富家出国机会是农工的 6.3 倍”' },
+    { title: 'E79 入学不显著与分母误读', ids: 'E76 · E79 · C028 · C029', say: '251 名获录者中 216 人入学（86.1%；占 277 名申请者 78.0%）；未检出显著 SES 关联不等于没有资金障碍。', dont: '“拿到 offer 后家庭背景就不影响入学了” / “86.1% 的申请者最终入学”' },
+    { title: '评审规则与路径自选绑在一起', ids: 'E78 · E87 · E117', say: '海外整体评估路径梯度更强，与美国 Ivy-Plus 机制呼应（E117），但与自选和费用绑定，识别不了纯改评审规则的因果效应；E87 只测美国生医博入读后产出。', dont: '“Hu 等证明改用统一笔试就能拉平出国差距” / “E87 证明中国申博不看 GPA 只看推荐信”' },
+    { title: '跨国、跨学段只作机制参照', ids: 'E103–E106 · E110–E123', say: '用欧美本科 RCT 与欧洲交换评估作制度设计的机制对照，效应量不移植到中国海外硕博。', dont: '“HAIL 证明中国高校提前承诺就能让寒门出国翻倍” / “意大利研究证明中国 90% 差距在申请前”' },
+    { title: '五校规则文本 ≠ 缩差成效', ids: 'E88–E98 · E109 · E102', say: '规则文本确认了绩优叠筛与事后发放条款；结合 Turing 垫资体验提示流动性摩擦，本土缩差幅度待公开分母评估。', dont: '“清华北大资助已有效缩小差距” / “复旦北大报销制导致大批贫困生放弃”' },
+    { title: '未核与受限的精确数不上主干', ids: 'E64–E66 · E81 · E83 · E86 · S099', say: '背景规模优先用清华 18.4%（E80）与北交大 625/3,840 = 16.28%（E82）；受限来源只用已核实的定性方向。', dont: '主干 PPT 出现北大 2024 届 18.38%、上交 22.18% 全体口径，或 SR16 未核附表的“58%”“47% vs 14%”' }
+  ];
+
+  const CHECKS = [
+    { id: 'ck1', short: '定稿 Central Argument 与三层结论', go: 'argument', title: '拍板唯一 Central Argument 与三层 Research Conclusions', desc: '确认采纳「A+B 实证双支柱 + C 延伸假说 + D 制度启示」整合方案及英文 Core Thesis，全组统一口径。' },
+    { id: 'ck2', short: '补齐五人实名分工表', go: 'signoff', title: '补齐五人实名 Division of Labor 表（占个人评分 20%）', desc: '在下方填写五人姓名、负责模块、主导案例和小组共同任务，PPT 第 2 页专页展示。' },
+    { id: 'ck3', short: '确认 Member 1 开篇案例', go: 'members', title: '确认 Member 1 开篇真实案例', desc: '决定由 M1 主讲 C028 开篇（M4 简短回扣），还是由 M1 另补一例公开的精英校案例（C033）。' },
+    { id: 'ck4', short: '认领图表、Q&A 主答与彩排', go: 'qa', title: '锁定 5 张图的制作人、Q1–Q7 主答人与 2 次掐表彩排', desc: '主干 14–16 页、总时长 15.5 分钟、不照稿念；未核精确数一律移出主干。' },
+    { id: 'ck5', short: '版权复核与 PR 合并 main', go: 'signoff', title: '复核公开仓库版权并决定合并 PR 至 main', desc: '对照 analysis/repository-audit.md 决定课程 PDF 与网页快照的归档权限，把当前分支经 PR 合并回 main。' }
+  ];
+
+  const DOL_DEFAULT = [
+    { role: 'Member 1', name: '', mod: 'Phenomenon & Context', cases: 'C028（或待补 C033）', task: '图 1–2 制图、Intro/分工页统稿' },
+    { role: 'Member 2', name: '', mod: 'Economic Capital', cases: 'C002/C003 + C029 + C022/C024/C025', task: '图 3 制图、统一全组图表视觉规范' },
+    { role: 'Member 3', name: '', mod: 'Social & Cultural Capital', cases: 'C005 + C030–C032', task: 'PPT 全局排版与文字精简' },
+    { role: 'Member 4', name: '', mod: 'Academic Merit vs. Family Advantage', cases: 'C028 回扣 + C027（+ SR16 国际对照）', task: '图 4 制图、方法红线复核与 Backup Slides' },
+    { role: 'Member 5', name: '', mod: 'Equalizing Opportunities & Synthesis', cases: 'C001（反衬 C029）', task: '图 5 制图、Extensions 收束统稿与彩排控时' }
+  ];
+
+  /* ---------------- Helpers ---------------- */
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const NS = 'ucug3801-select-v2:';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NS = 'ucug3801-briefing:';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(NS + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} },
-    clear() { try { Object.keys(localStorage).filter(k => k.indexOf(NS) === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+    set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+    clear() { try { Object.keys(localStorage).filter(k => k.indexOf(NS) === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ } }
   };
+  const strength = (n, cls) => `<span class="strength s${n} ${cls || ''}" aria-label="证据强度 ${n}/3"><i></i><i></i><i></i></span>`;
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
@@ -1164,25 +1263,24 @@ details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
     const ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
     document.body.removeChild(ta);
+  }
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.textContent = ''; }, 2800);
   }
 
   /* ---------------- State ---------------- */
-  function defaultState() {
-    return {
-      thesis: 'combo',
-      concepts: ['sam', 'cap', 'emi'],
-      topics: { t1: 'include', t2: 'include', t3: 'include', t4: 'include', t5: 'include' },
-      topicNotes: { t1: '', t2: '', t3: '', t4: '', t5: '' },
-      cases: CASES.filter(c => c.defaultOn).map(c => c.id),
-      customCase: '',
-      ready: 'ready',
-      overallNote: ''
-    };
-  }
-  let state = Object.assign(defaultState(), store.get('state', {}));
-  function save() { store.set('state', state); updateDock(); updatePreview(); }
+  const state = {
+    lang: 'zh', tier: 'all', pku: 'grouped', fbase: 'all', fsel: 1, member: 1, qa: 'all',
+    checked: new Set(store.get('checked', [])),
+    dol: (function () {
+      const saved = store.get('dol', null);
+      return DOL_DEFAULT.map((r, i) => Object.assign({}, r, saved && saved[i] ? saved[i] : {}));
+    })()
+  };
 
   /* ---------------- Theme ---------------- */
   const root = document.documentElement;
@@ -1193,229 +1291,434 @@ details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
   }
   let themeChoice = store.get('theme', null);
   applyTheme(themeChoice);
+  const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq && mq.addEventListener) mq.addEventListener('change', () => applyTheme(themeChoice));
   $('#theme-btn').addEventListener('click', () => {
-    const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
     const cur = root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
     themeChoice = cur === 'dark' ? 'light' : 'dark';
     store.set('theme', themeChoice); applyTheme(themeChoice);
   });
 
-  /* ---------------- 4-Step Tabs ---------------- */
-  const TABS = $$('#steps .step-tab');
+  /* ---------------- Tabs & routing ---------------- */
+  const TABS = $$('#tabs .tab');
   const TAB_IDS = TABS.map(t => t.dataset.tab);
+  TABS.forEach(t => { t.id = t.dataset.tab; });
   function showTab(id) {
-    closePop();
-    if (TAB_IDS.indexOf(id) < 0) id = 'thesis';
-    TABS.forEach(t => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', on); });
+    if (typeof closePop === 'function') closePop();
+    if (TAB_IDS.indexOf(id) < 0) id = 'overview';
+    TABS.forEach(t => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     $$('main .panel').forEach(p => { p.hidden = p.id !== 'panel-' + id; });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const active = TABS[TAB_IDS.indexOf(id)];
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-  TABS.forEach(t => t.addEventListener('click', () => { location.hash = t.dataset.tab; showTab(t.dataset.tab); }));
-  $$('[data-go]').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.go; showTab(b.dataset.go); }));
-  window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
-
-  /* ---------------- Step 1 Renderers ---------------- */
-  function renderThesisChoices() {
-    $('#thesis-choices').innerHTML = THESIS_OPTIONS.map(o => {
-      const on = state.thesis === o.id;
-      return `<button class="choice-card" type="button" data-th="${o.id}" aria-pressed="${on}">
-        <div class="between" style="align-items:center;">
-          <span class="tag ${o.badgeCls}">${o.badge}</span>
-          <span class="choice-mark" aria-hidden="true">✓</span>
-        </div>
-        <h4>${o.title}</h4>
-        <p>${o.plain}</p>
-        <div class="xs muted" style="padding-top:6px;border-top:1px dashed var(--border-strong);">${o.why}</div>
-      </button>`;
-    }).join('');
-    $$('#thesis-choices .choice-card').forEach(b => b.addEventListener('click', () => {
-      state.thesis = b.dataset.th; save(); renderThesisChoices();
-    }));
-    annotateIn($('#thesis-choices'));
+  function route() { showTab(location.hash.slice(1)); }
+  function go(id) {
+    if (location.hash.slice(1) === id) { showTab(id); } else { location.hash = id; }
+    window.scrollTo(0, 0);
   }
+  TABS.forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+  $('#tabs').addEventListener('keydown', e => {
+    const i = TABS.indexOf(document.activeElement); if (i < 0) return;
+    let j = null;
+    if (e.key === 'ArrowRight') j = (i + 1) % TABS.length;
+    else if (e.key === 'ArrowLeft') j = (i - 1 + TABS.length) % TABS.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = TABS.length - 1;
+    if (j === null) return;
+    e.preventDefault(); TABS[j].focus(); go(TABS[j].dataset.tab);
+  });
+  window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 
-  function renderConceptChoices() {
-    $('#concept-count').textContent = `已选 ${state.concepts.length} / 3`;
-    $('#concept-choices').innerHTML = CONCEPT_OPTIONS.map(c => {
-      const on = state.concepts.indexOf(c.id) >= 0;
-      return `<button class="choice-card multi" type="button" data-cp="${c.id}" aria-pressed="${on}">
-        <div class="between" style="align-items:center;">
-          <strong class="t-accent xs mono">${c.name}</strong>
-          <span class="choice-mark" aria-hidden="true">✓</span>
-        </div>
-        <h4>${c.zh}</h4>
-        <p>${c.plain}</p>
-      </button>`;
-    }).join('');
-    $$('#concept-choices .choice-card').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.cp;
-      const idx = state.concepts.indexOf(id);
-      if (idx >= 0) { if (state.concepts.length > 1) state.concepts.splice(idx, 1); }
-      else if (state.concepts.length < 3) { state.concepts.push(id); }
-      save(); renderConceptChoices();
-    }));
+  /* ---------------- Overview ---------------- */
+  function renderThesis() {
+    $('#thesis').innerHTML = THESIS[state.lang];
+    $('#thesis').setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-CN');
+    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === state.lang));
+    if (typeof annotateIn === 'function') annotateIn($('#thesis'));
   }
-
-  /* ---------------- Step 2 Vote Controls ---------------- */
-  function renderTopicVotes() {
-    TOPICS.forEach(t => {
-      const v = state.topics[t.id] || 'include';
-      const card = $(`.topic-card[data-topic="${t.id}"]`);
-      card.classList.remove('st-include', 'st-backup', 'st-revise');
-      card.classList.add('st-' + v);
-      const seg = $(`.vote-seg[data-vote="${t.id}"]`);
-      seg.innerHTML = `
-        <button class="vote-btn" type="button" data-v="include" aria-pressed="${v === 'include'}">✓ 放入 Pre</button>
-        <button class="vote-btn" type="button" data-v="backup" aria-pressed="${v === 'backup'}">放备用</button>
-        <button class="vote-btn" type="button" data-v="revise" aria-pressed="${v === 'revise'}">✎ 需补充/改动</button>`;
-      $$('.vote-btn', seg).forEach(b => b.addEventListener('click', () => {
-        state.topics[t.id] = b.dataset.v;
-        save(); renderTopicVotes();
-      }));
-      const rw = $(`.revise-wrap[data-revise="${t.id}"]`);
-      if (v === 'revise') {
-        rw.hidden = false;
-        if (!rw.querySelector('textarea')) {
-          rw.innerHTML = `<textarea class="note-box" placeholder="写下你觉得这块缺什么、或想怎么改（会自动汇总到最后导出清单）"></textarea>`;
-          const ta = rw.querySelector('textarea');
-          ta.value = state.topicNotes[t.id] || '';
-          ta.addEventListener('input', () => { state.topicNotes[t.id] = ta.value; save(); });
-        }
-      } else {
-        rw.hidden = true;
-      }
-    });
-  }
-
-  /* ---------------- Step 3 Case Menu ---------------- */
-  function renderCases() {
-    $('#case-count').textContent = `已选 ${state.cases.length} 个案例`;
-    $('#case-grid').innerHTML = CASES.map(c => {
-      const on = state.cases.indexOf(c.id) >= 0;
-      return `<button class="case-card" type="button" data-cid="${c.id}" aria-pressed="${on}">
-        <div class="between" style="align-items:center;">
-          <span class="tag">${c.tag}</span>
-          <span class="c-check">${on ? '✓ 已选进 Pre' : '+ 选入 Pre'}</span>
-        </div>
-        <h4>${c.title}</h4>
-        <div class="case-story">${c.story}</div>
-        <div class="case-why"><strong>能说明什么：</strong>${c.why}</div>
-        <div class="case-bound">${c.bound}</div>
-      </button>`;
-    }).join('');
-    $$('#case-grid .case-card').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.cid;
-      const idx = state.cases.indexOf(id);
-      if (idx >= 0) state.cases.splice(idx, 1); else state.cases.push(id);
-      save(); renderCases();
-    }));
-    annotateIn($('#case-grid'));
-  }
-
-  $('#custom-case').value = state.customCase || '';
-  $('#custom-case').addEventListener('input', e => { state.customCase = e.target.value; save(); });
-
-  /* ---------------- Step 4 Readiness & Export ---------------- */
-  function renderReadyChoices() {
-    $('#ready-choices').innerHTML = READY_OPTIONS.map(o => {
-      const on = state.ready === o.id;
-      return `<button class="choice-card" type="button" data-rd="${o.id}" aria-pressed="${on}">
-        <div class="between" style="align-items:center;">
-          <span class="tag ${o.cls}">${o.tag}</span>
-          <span class="choice-mark" aria-hidden="true">✓</span>
-        </div>
-        <h4>${o.title}</h4>
-        <p>${o.desc}</p>
-      </button>`;
-    }).join('');
-    $$('#ready-choices .choice-card').forEach(b => b.addEventListener('click', () => {
-      state.ready = b.dataset.rd; save(); renderReadyChoices();
-    }));
-  }
-  $('#overall-note').value = state.overallNote || '';
-  $('#overall-note').addEventListener('input', e => { state.overallNote = e.target.value; save(); });
-
-  function buildExportText() {
-    const th = THESIS_OPTIONS.find(x => x.id === state.thesis) || THESIS_OPTIONS[0];
-    const cps = CONCEPT_OPTIONS.filter(x => state.concepts.indexOf(x.id) >= 0).map(x => `${x.name}（${x.zh.split('（')[0]}）`);
-    const inc = [], bak = [], rev = [];
-    TOPICS.forEach(t => {
-      const v = state.topics[t.id] || 'include';
-      if (v === 'include') inc.push(t.name);
-      else if (v === 'backup') bak.push(t.name);
-      else rev.push(t.name + (state.topicNotes[t.id] && state.topicNotes[t.id].trim() ? ` —— 修改建议：${state.topicNotes[t.id].trim()}` : ' —— （待补充具体意见）'));
-    });
-    const cs = CASES.filter(c => state.cases.indexOf(c.id) >= 0).map(c => c.title);
-    const rd = READY_OPTIONS.find(x => x.id === state.ready) || READY_OPTIONS[0];
-
-    const lines = [
-      '【UCUG3801 · 我的 Pre 内容选择与材料意见】',
-      '',
-      `1. 倾向中心论点：${th.title}`,
-      `2. 勾选课程概念（${cps.length}/3）：${cps.join('、')}`,
-      `3. 建议放入 Pre 的证据板块（${inc.length}/5）：`,
-      ...(inc.length ? inc.map(x => `   - ${x}`) : ['   - （暂未勾选）']),
-      ...(bak.length ? [`4. 建议放备用/简略带过：`, ...bak.map(x => `   - ${x}`)] : []),
-      ...(rev.length ? [`5. 觉得需要补充或改动的板块：`, ...rev.map(x => `   - ${x}`)] : []),
-      `6. 建议讲的真实案例（${cs.length} 个）：`,
-      ...(cs.length ? cs.map(x => `   - ${x}`) : ['   - （暂未勾选）']),
-      ...(state.customCase.trim() ? [`   - [我想补的新案例] ${state.customCase.trim()}`] : []),
-      `7. 材料完备度总评：${rd.title}`,
-      ...(state.overallNote.trim() ? [`8. 其他补充意见：${state.overallNote.trim()}`] : [])
-    ];
-    return lines.join('\n');
-  }
-
-  function updatePreview() {
-    $('#export-preview').textContent = buildExportText();
-  }
-
-  function updateDock() {
-    const incCount = TOPICS.filter(t => (state.topics[t.id] || 'include') === 'include').length;
-    const revCount = TOPICS.filter(t => state.topics[t.id] === 'revise').length;
-    const thLabel = state.thesis === 'combo' ? '综合主线' : '方案 ' + state.thesis;
-    $('#dock-stats').innerHTML = `
-      <span>论点 <b>${thLabel}</b></span>
-      <span>概念 <b>${state.concepts.length}/3</b></span>
-      <span>证据 <b>${incCount}/5</b> 入选${revCount ? ` · <span class="t-gold"><b>${revCount}</b> 处待改</span>` : ''}</span>
-      <span>案例 <b>${state.cases.length}</b> 个</span>`;
-  }
-
-  let toastTimer = null;
-  function flashToast(msg) {
-    $('#toast').textContent = msg;
-    const dc = $('#dock-copy');
-    const old = dc.textContent;
-    dc.textContent = '✓ 已复制到剪贴板';
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { $('#toast').textContent = ''; dc.textContent = old; }, 2400);
-  }
-  $('#export-btn').addEventListener('click', () => copyText(buildExportText()).then(() => flashToast('✓ 已复制！可直接粘贴发到小组群汇总')));
-  $('#dock-copy').addEventListener('click', () => copyText(buildExportText()).then(() => flashToast('✓ 已复制！可直接粘贴发到小组群汇总')));
-  $('#reset-btn').addEventListener('click', () => {
-    store.clear();
-    state = defaultState();
-    $('#custom-case').value = '';
-    $('#overall-note').value = '';
-    renderThesisChoices(); renderConceptChoices(); renderTopicVotes(); renderCases(); renderReadyChoices();
-    save();
-    flashToast('已恢复默认推荐选择');
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => { state.lang = b.dataset.lang; renderThesis(); }));
+  $('#copy-thesis').addEventListener('click', () => {
+    const btn = $('#copy-thesis');
+    copyText($('#thesis').textContent.trim()).then(() => { btn.textContent = '已复制'; setTimeout(() => { btn.textContent = '复制'; }, 1600); });
   });
 
-  /* ---------------- Term Popover & Searchable Glossary (Lookbehind-Free) ---------------- */
+  $('#layers').innerHTML = LAYERS.map(l => `
+    <article class="layer ${l.cls}">
+      <div class="between">
+        <h4><span class="num muted">${l.key}</span>　${l.title}</h4>
+        <span class="row" style="gap:6px;">${strength(l.s, 't-' + (l.tagCls === 'accent' ? 'accent' : l.tagCls))}<span class="tag ${l.tagCls}">${l.tag}</span></span>
+      </div>
+      <p>${l.body}</p>
+      <div class="owner">对应：${l.owner}</div>
+    </article>`).join('');
+
+  function renderBoard() {
+    $('#decision-board').innerHTML = CHECKS.map((c, i) => {
+      const done = state.checked.has(c.id);
+      return `<a class="decision ${done ? 'done' : ''}" href="#${c.go}">
+        <span class="d-n">0${i + 1}</span>
+        <span class="d-t">${c.short}</span>
+        <span class="d-s">${done ? '✓ 已确认' : '● 待拍板'}</span>
+      </a>`;
+    }).join('');
+    const n = state.checked.size, pct = Math.round(n / CHECKS.length * 100);
+    $('#board-fill').style.width = pct + '%';
+    $('#board-count').textContent = `${n} / ${CHECKS.length}`;
+  }
+
+  /* ---------------- Argument ---------------- */
+  $('#cands').innerHTML = CANDIDATES.map(c => `
+    <article class="cand ${c.pick ? 'pick' : ''}" ${c.pick ? 'style="grid-column:1/-1;"' : ''}>
+      <div class="between"><h4>${c.pick ? '⭐ ' : ''}${c.name}</h4><span class="tag ${c.pick ? 'accent' : c.key === 'C' ? 'red' : ''}">${c.badge}</span></div>
+      <p class="small ink2">${c.core}</p>
+      <dl ${c.pick ? 'class="grid g2" style="gap:6px 20px;"' : ''}>
+        <div><dt class="t-green">优势</dt><dd>${c.pros}</dd></div>
+        <div><dt class="t-gold">局限与答辩风险</dt><dd>${c.risk}</dd></div>
+      </dl>
+    </article>`).join('');
+
+  function renderTiers() {
+    $$('#tier-chips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.tier === state.tier));
+    const keys = state.tier === 'all' ? [1, 2, 3] : [Number(state.tier)];
+    $('#tiers').innerHTML = keys.map(k => {
+      const m = TIER_META[k];
+      return `<div>
+        <div class="tier-head">
+          <span class="row" style="gap:8px;"><span class="tag ${m.cls}">${m.label}</span>${strength(m.s, 't-' + m.cls)}</span>
+          <span class="xs muted">用在：${m.where}</span>
+        </div>
+        <div class="stack">${TIERS[k].map(it => `
+          <div class="item"><h4>${it.title}</h4><p>${it.body}</p><div class="ids"><span class="eid">${it.ids}</span></div></div>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
+    if (typeof annotateIn === 'function') annotateIn($('#tiers'));
+  }
+  $$('#tier-chips .chip').forEach(b => b.addEventListener('click', () => { state.tier = b.dataset.tier; renderTiers(); }));
+
+  $('#concepts').innerHTML = CONCEPTS.map(c => `
+    <div class="sub stack" style="gap:7px;">
+      <div class="between"><h4>${c.n}. ${c.name}</h4><span class="xs ${c.cls}" style="font-weight:650;">${c.role} · ${c.src}</span></div>
+      <div class="plain-tip" style="padding:7px 10px;font-size:12.5px;"><b>通俗懂：</b>${c.plain.replace(/^大白话：/, '')}</div>
+      <p class="small ink2">${c.body}</p>
+      <p class="xs muted">${c.map}</p>
+    </div>`).join('');
+
+  $('#extensions').innerHTML = EXTENSIONS.map(x => `
+    <div class="callout ${x.cls} stack" style="gap:6px;">
+      <h4>${x.title}</h4>
+      <p class="small ink2">${x.body}</p>
+      <p class="xs t-${x.cls}" style="font-weight:600;">${x.line}</p>
+    </div>`).join('');
+
+  /* ---------------- Charts ---------------- */
+  function renderPKU() {
+    $$('[data-pku]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pku === state.pku));
+    $('#chart-pku').innerHTML = PKU[state.pku].map(r => `
+      <div class="bar-row">
+        <div class="bl"><strong>${r.label}</strong><span class="delta">${r.delta}</span></div>
+        <div class="bar-line"><span class="muted">全体</span><div class="track"><div class="fill" style="width:${r.all}%;background:var(--ink-3);opacity:.45;"></div></div><span class="v">${r.all}%</span></div>
+        <div class="bar-line"><span style="font-weight:600;">Offer</span><div class="track"><div class="fill" style="width:${r.offer}%;background:${r.color};"></div></div><span class="v" style="color:${r.color};">${r.offer}%</span></div>
+      </div>`).join('');
+  }
+  $$('[data-pku]').forEach(b => b.addEventListener('click', () => { state.pku = b.dataset.pku; renderPKU(); }));
+
+  function renderFunnel() {
+    $$('[data-fbase]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fbase === state.fbase));
+    const app = state.fbase === 'app';
+    if (app && state.fsel === 0) state.fsel = 1;
+    const rows = FUNNEL.map((s, i) => ({ s, i })).filter(o => !(app && o.i === 0));
+    $('#chart-funnel').innerHTML = rows.map(({ s, i }) => {
+      const w = app ? (s.n / 277 * 100) : (s.n / 1926 * 100);
+      const label = app ? (i === 1 ? '基准 100%' : (s.n / 277 * 100).toFixed(1) + '%') : s.ofAll;
+      return `<button class="stage" type="button" data-fi="${i}" aria-pressed="${i === state.fsel}">
+        <div class="s-top"><span><span class="eid">${s.id}</span>　<strong>${s.name}</strong></span><span class="tag ${s.badgeCls}">${s.badge}</span></div>
+        <div class="s-bar">
+          <div class="track" style="background:var(--surface);"><div class="fill" style="width:${w.toFixed(1)}%;background:${s.color};min-width:3px;"></div></div>
+          <span class="s-n">${s.n.toLocaleString('en-US')} 人 <small>${label}</small></span>
+        </div>
+        <div class="xs muted" style="margin-top:6px;">${s.ofPrev}</div>
+      </button>`;
+    }).join('');
+    const cur = FUNNEL[state.fsel];
+    $('#funnel-note').innerHTML = `<span class="eid">${cur.id}</span>　${cur.note}`;
+    if (typeof annotateIn === 'function') annotateIn($('#funnel-note'));
+    $$('#chart-funnel .stage').forEach(b => b.addEventListener('click', () => { state.fsel = Number(b.dataset.fi); renderFunnel(); }));
+  }
+  $$('[data-fbase]').forEach(b => b.addEventListener('click', () => { state.fbase = b.dataset.fbase; renderFunnel(); }));
+
+  /* ---------------- Members ---------------- */
+  const TOTAL_MIN = MEMBERS.reduce((a, m) => a + m.min, 0);
+  $('#timeline').innerHTML = MEMBERS.map(m => `
+    <button class="tl" type="button" data-m="${m.n}" style="width:${(m.min / TOTAL_MIN * 100).toFixed(2)}%;background:${m.bg};" aria-label="${m.role}，${m.min} 分钟">
+      <span>${m.short}</span><small>${m.min} min</small>
+    </button>`).join('');
+  const memberHTML = m => `
+    <div class="between" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+      <div><h3 class="serif">${m.role}</h3><div class="xs muted mono" style="margin-top:3px;">${m.file}</div></div>
+      <span class="tag accent">${m.time}</span>
+    </div>
+    <div class="mdetail">
+      <div><h4>核心内容</h4><p>${m.highlights}</p></div>
+      <div><h4 class="t-gold">必须守的证据边界</h4><p>${m.bounds}</p></div>
+      <div><h4 class="t-accent">主导真实案例</h4><p>${m.cases}</p></div>
+      <div><h4 class="t-green">进入 PPT 前的个人待办</h4><p>${m.todo}</p></div>
+    </div>
+    <div class="quote"><strong class="t-accent">承接过渡句　</strong>${m.bridge}</div>`;
+  function renderMember() {
+    $$('#timeline .tl').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.m) === state.member));
+    $('#member-detail').innerHTML = memberHTML(MEMBERS[state.member - 1]);
+    if (typeof annotateIn === 'function') annotateIn($('#member-detail'));
+  }
+  $$('#timeline .tl').forEach(b => b.addEventListener('click', () => { state.member = Number(b.dataset.m); renderMember(); }));
+  $('#member-print').innerHTML = MEMBERS.map(m => `<div class="sub stack" style="margin-bottom:12px;">${memberHTML(m)}</div>`).join('');
+
+  /* ---------------- Q&A ---------------- */
+  const OWNERS = ['all', 'M1', 'M2', 'M3', 'M4', 'M5'];
+  $('#qa-chips').innerHTML = OWNERS.map(o => `<button class="chip" type="button" data-o="${o}" aria-pressed="${o === 'all'}">${o === 'all' ? '全部 7 题' : o}</button>`).join('');
+  let timer = { id: null, btn: null, t0: 0 };
+  function stopTimer() {
+    if (timer.id) clearInterval(timer.id);
+    if (timer.btn) { timer.btn.textContent = '▶ 计时练习'; timer.btn.setAttribute('aria-pressed', 'false'); }
+    timer = { id: null, btn: null, t0: 0 };
+  }
+  function startTimer(btn) {
+    const was = timer.btn === btn; stopTimer(); if (was) return;
+    const out = btn.parentElement.querySelector('.tv');
+    timer.btn = btn; timer.t0 = Date.now(); btn.textContent = '■ 停止'; btn.setAttribute('aria-pressed', 'true');
+    const tick = () => {
+      const s = Math.floor((Date.now() - timer.t0) / 1000);
+      out.textContent = `0:${String(Math.min(s, 59)).padStart(2, '0')} / 0:45`;
+      out.className = 'tv ' + (s <= 35 ? 'ok' : s <= 45 ? 'warn' : 'over');
+      if (s >= 60) stopTimer();
+    };
+    tick(); timer.id = setInterval(tick, 250);
+  }
+  function renderQA() {
+    stopTimer();
+    $$('#qa-chips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === state.qa));
+    const list = QA.filter(q => state.qa === 'all' || q.owner.indexOf(state.qa) >= 0);
+    $('#qa-list').innerHTML = list.map((q, i) => `
+      <details class="qa" ${i === 0 ? 'open' : ''}>
+        <summary>
+          <div>
+            <div class="row xs"><span class="eid">${q.id}</span><span class="tag">${q.tag}</span><span class="t-green" style="font-weight:600;">主答 ${q.owner.join(' / ')}</span></div>
+            <div class="qa-q">${q.q}</div>
+          </div>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="qa-a stack" style="gap:10px;">
+          <div>${q.a}</div>
+          <div class="timer"><button class="btn" type="button" data-timer aria-pressed="false">▶ 计时练习</button><span class="tv muted">0:00 / 0:45</span></div>
+        </div>
+      </details>`).join('');
+    $$('#qa-list [data-timer]').forEach(b => b.addEventListener('click', () => startTimer(b)));
+    if (typeof annotateIn === 'function') annotateIn($('#qa-list'));
+    $('#qa-toggle-all').textContent = '全部展开';
+  }
+  $$('#qa-chips .chip').forEach(b => b.addEventListener('click', () => { state.qa = b.dataset.o; renderQA(); }));
+  $('#qa-toggle-all').addEventListener('click', () => {
+    const ds = $$('#qa-list details'); const open = ds.some(d => !d.open);
+    ds.forEach(d => { d.open = open; });
+    $('#qa-toggle-all').textContent = open ? '全部收起' : '全部展开';
+  });
+
+  $('#guardrails').innerHTML = GUARDS.map((g, i) => `
+    <div class="sub stack" style="gap:8px;background:var(--surface);">
+      <div class="between"><h4><span class="num muted">${i + 1}</span>　${g.title}</h4><span class="eid xs">${g.ids}</span></div>
+      <div class="say"><b>✓ 可以这样说</b>${g.say}</div>
+      <div class="dont"><b>✕ 不要这样说</b><span class="ink2">${g.dont}</span></div>
+    </div>`).join('');
+
+  /* ---------------- Sign-off ---------------- */
+  function renderChecklist() {
+    $('#checklist').innerHTML = CHECKS.map(c => {
+      const done = state.checked.has(c.id);
+      return `<label class="check ${done ? 'done' : ''}">
+        <input type="checkbox" data-ck="${c.id}" ${done ? 'checked' : ''} />
+        <span><span class="c-t" style="display:block;">${c.title}</span><span class="c-d" style="display:block;">${c.desc}</span></span>
+      </label>`;
+    }).join('');
+    const n = state.checked.size;
+    $('#ck-fill').style.width = Math.round(n / CHECKS.length * 100) + '%';
+    $('#ck-count').textContent = `${n} / ${CHECKS.length} 已确认`;
+    $$('#checklist input').forEach(cb => cb.addEventListener('change', () => {
+      if (cb.checked) state.checked.add(cb.dataset.ck); else state.checked.delete(cb.dataset.ck);
+      store.set('checked', Array.from(state.checked));
+      renderChecklist(); renderBoard();
+    }));
+  }
+
+  function renderDOL() {
+    $('#dol-body').innerHTML = state.dol.map((r, i) => `
+      <tr>
+        <td style="white-space:nowrap;"><strong>${esc(r.role)}</strong></td>
+        <td><input class="field" data-i="${i}" data-f="name" value="${esc(r.name)}" placeholder="填写真实姓名" aria-label="${esc(r.role)} 真实姓名" /></td>
+        <td class="ink2 small">${esc(r.mod)}</td>
+        <td><input class="field" data-i="${i}" data-f="cases" value="${esc(r.cases)}" aria-label="${esc(r.role)} 主导真实案例" /></td>
+        <td><input class="field" data-i="${i}" data-f="task" value="${esc(r.task)}" aria-label="${esc(r.role)} 小组共同任务" /></td>
+      </tr>`).join('');
+    $$('#dol-body input').forEach(inp => inp.addEventListener('input', () => {
+      state.dol[Number(inp.dataset.i)][inp.dataset.f] = inp.value;
+      store.set('dol', state.dol.map(r => ({ name: r.name, cases: r.cases, task: r.task })));
+    }));
+  }
+  const mdCell = s => String(s).replace(/\r?\n/g, ' ').replace(/\|/g, '\\|').trim();
+  $('#copy-dol').addEventListener('click', () => {
+    const head = '| 成员 | 真实姓名 | 负责研究模块 | 主导真实案例 | 小组共同任务 |\n| --- | --- | --- | --- | --- |';
+    const body = state.dol.map(r => `| ${mdCell(r.role)} | ${mdCell(r.name) || '[待填]'} | ${mdCell(r.mod)} | ${mdCell(r.cases)} | ${mdCell(r.task)} |`).join('\n');
+    const missing = state.dol.filter(r => !r.name.trim()).length;
+    copyText(head + '\n' + body).then(() => toast(missing ? `✓ 已复制（还有 ${missing} 人未填姓名，以 [待填] 占位）` : '✓ 已复制实名分工 Markdown 表'));
+  });
+  $('#reset-btn').addEventListener('click', () => {
+    if (!confirm('清空本机保存的勾选、姓名和分工内容？此操作只影响这台设备上的浏览器。')) return;
+    store.clear();
+    state.checked = new Set();
+    state.dol = DOL_DEFAULT.map(r => Object.assign({}, r));
+    renderChecklist(); renderBoard(); renderDOL(); toast('已清空本机记录');
+  });
+
+  /* ---------------- Print ---------------- */
+  let printSnapshot = null;
+  window.addEventListener('beforeprint', () => {
+    printSnapshot = { tier: state.tier, open: $$('#qa-list details').map(d => d.open) };
+    state.tier = 'all'; renderTiers();
+    $$('#qa-list details').forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    if (!printSnapshot) return;
+    state.tier = printSnapshot.tier; renderTiers();
+    $$('#qa-list details').forEach((d, i) => { d.open = !!printSnapshot.open[i]; });
+    printSnapshot = null;
+  });
+
+  /* ---------------- Glossary & Inline Term Popover (Freshman/Sophomore Friendly) ---------------- */
+  const CAT_LABELS = { stat: '统计与研究方法', theory: '课程与社会学概念', study: '调研与国外项目', repo: '项目编号与术语' };
+  const GLOSSARY = [
+    // 统计与研究方法
+    { id: 'ses', cat: 'stat', term: 'SES（社会经济地位）', en: 'Socioeconomic Status', keys: ['SES', '社会经济背景'],
+      plain: '衡量一个家庭“综合家境”的指标，通常看三样东西：家里赚多少钱（收入/资产）、父母学历多高、父母做什么职业。',
+      use: '我们说“存在 SES 梯度”，就是指：家庭收入越高、父母学历或职业阶层越高，孩子获得海外深造机会的倾向越明显。' },
+    { id: 'or', cat: 'stat', term: 'OR / 条件优势比', en: 'Odds Ratio (Conditional)', keys: ['条件优势比', '优势比', 'OR', 'odds'],
+      plain: '统计学里衡量“某因素有没有帮助”的倍数：OR > 1 说明有正向帮助，OR = 1 说明没影响。注意它是“成功与失败的比值（赔率）之比”，<strong>不等于直接的概率倍数</strong>！',
+      use: '北大研究里经济档位每升 1 档 OR = 1.755，说明在成绩相同的情况下，家境更好确实更有优势；但千万不能说“概率提高了 75.5%”，也不能拿 GPA 的 4.014 和 1.755 直接比谁更重要（因为单位不同）。' },
+    { id: 'logit', cat: 'stat', term: '多分类 logit 系数（β）', en: 'Multinomial Logit Coefficient', keys: ['多分类 logit', 'logit'],
+      plain: '当学生面临 3 个以上选择（直接工作 / 国内读研 / 出国读研）时，用来比较“某因素是否让人更倾向选 A 而不是 B”的统计模型。β > 0 表示更倾向选该路径，β ≈ 0 表示没明显差别。',
+      use: '在图 4 森林图里，以「国内读研」作基准：出国读研的收入系数 β = +0.498***，说明越有钱越倾向出国读研而非国内读研；直接工作的系数接近 0，说明它和国内读研差异不显著。' },
+    { id: 'ci', cat: 'stat', term: '95% CI（置信区间）与 n.s.', en: '95% Confidence Interval / Not Significant', keys: ['95% CI', 'n.s.', 'p<0.01'],
+      plain: '统计估计会有抽样误差，95% CI 就是图上圆点左右那条小横线，代表“真实值大概率落在这个区间里”。如果横线跨过了 0，就说明不确定有没有效果，标记为 n.s.（不显著）；星号 *** 或 p<0.01 说明极不太可能是巧合。',
+      use: '看图 4 森林图只需一眼：整条横线都在 0 右边 = 显著正向关联；横线压在 0 上（n.s.）= 统计上看不出明显差异。' },
+    { id: 'comp', cat: 'stat', term: '构成比 vs 获录率', en: 'Composition Share vs. Admission Rate', keys: ['构成比', '分母'],
+      plain: '两者分母完全不同！“构成比”问的是：在<strong>拿到 offer 的所有人里</strong>，干管家庭占了 86.5%；“获录率”问的是：在<strong>干管家庭的同学里</strong>，有百分之多少拿到了 offer。',
+      use: '图 1 北大数据是构成比，所以绝对不能口误说成“86.5% 的精英家庭北大学生拿到了海外 offer”！' },
+    { id: 'pp', cat: 'stat', term: 'pp（百分点）', en: 'Percentage Points', keys: ['pp'],
+      plain: '两个百分比直接相减的差值。比如占比从 69.7% 升到 86.5%，上升了 16.8 个百分点（+16.8 pp），而不是“上升了 16.8%”。',
+      use: '图 1 用来精准表达各类家庭在“全体受访者”与“获 offer 者”之间占比拉开了多少。' },
+    { id: 'quintile', cat: 'stat', term: '五等份（收入五分位）', en: 'Income Quintiles', keys: ['五等份', '五分位'],
+      plain: '把全国所有家庭按收入从低到高排成一队，平均切成 5 组（最低 20%、中下、中等、中上、最高 20%）。',
+      use: '北大研究和国家统计局数据都用五等份来区分家庭收入档次，每升一档就是往上一个 20% 阶梯。' },
+    { id: 'rct', cat: 'stat', term: 'RCT（随机对照实验）', en: 'Randomized Controlled Trial', keys: ['RCT'],
+      plain: '像医学临床试验一样，用抽签把相似的学生随机分成“实验组（给资助/给信息）”和“对照组（不给）”，最后对比两组结果，是最能证明“因果关系”的研究方法。',
+      use: 'Member 5 引用的密歇根 HAIL、ECO、全国轻量宣传等美国研究都是 RCT，因果可信度很高，但毕竟是美国本科场景，只能借鉴机制不能照搬数字。' },
+    { id: 'rd', cat: 'stat', term: '断点回归（分数线断点）', en: 'Regression Discontinuity (RD)', keys: ['断点'],
+      plain: '一种很聪明的准实验方法：对比“刚过名校分数线 1 分”和“差 1 分没过线”的两批学生。这两批人实力几乎一模一样，唯一差别就是有没有进名校，由此测出进名校的真实回报。',
+      use: 'E114 用中国高考精英大学分数线断点，测出进精英大学能把成年后收入排名提高近 20 个百分位。' },
+    { id: 'selfsel', cat: 'stat', term: '预期性自选择', en: 'Anticipatory Self-Selection', keys: ['预期性自选择', '自选择'],
+      plain: '还没走到淘汰环节，自己先提前退出了。比如觉得“家里肯定掏不起一年 50 万学费”，大三就干脆不考雅思、不递申请，直接转去国内保研。',
+      use: '这是回答 Q2 的神级武器：为什么拿到 offer 后入学反而看不出贫富差距（E79）？因为付不起钱的人早在申请前（E77）就已经自己退出赛道了！' },
+    { id: 'surv', cat: 'stat', term: '幸存者选择与应答率', en: 'Survivorship Selection & Response Rate', keys: ['幸存者选择', '应答率'],
+      plain: '幸存者选择：能考进北大的寒门学子，其实已经闯过了中考、高考层层淘汰，本身就是万里挑一的“幸存者”。应答率（46.1%）：发出去的问卷里有多少人真正填了回复。',
+      use: '提醒我们保持严谨：单看北大一份 46.1% 应答率的问卷，只能说明校内仍有梯度，不能说“进名校完全没用”。' },
+    { id: 'counter', cat: 'stat', term: '反事实', en: 'Counterfactual', keys: ['反事实'],
+      plain: '“如果当时没发生这件事，结果会怎样？”——比如“如果这位寒门学生没考上北大，他原本会怎样？”现实里同一个人无法同时体验两种人生。',
+      use: 'Q1 会被教授追问反事实：承认我们没否定精英大学相对普通大学的巨大提升，我们研究的是“进了同一所精英大学之后”的下一程。' },
+    { id: 'rep', cat: 'stat', term: '独立复制与样本重叠', en: 'Independent Replication vs. Sample Overlap', keys: ['独立复制', '样本重叠'],
+      plain: '如果两篇论文调查的是<strong>完全不同的人群</strong>却得出一样结论，叫“独立复制”，说服力翻倍；如果它们用的是<strong>同一批调查数据</strong>，就不能吹成“多家机构反复证实”。',
+      use: '我们核查发现 E76–E79、E61/E68 与 S059 都用了同一套北京高校调查（2006/2008 级），所以答辩时要主动诚实说明它们是“同一数据的不同切面”。' },
+    { id: 'extrap', cat: 'stat', term: '效应量与跨国/跨阶段外推', en: 'Effect Size & Extrapolation', keys: ['效应量'],
+      plain: '“效应量”就是具体涨了多少（比如申请率从 26% 涨到 68%）。“外推”就是把美国高中生申本科的数据直接套到中国大学生申海外硕士上——这在学术上是犯忌讳的。',
+      use: '口播红线第 6 条：欧美实验只用来证明“提前给确定承诺比发短信提醒更管用”这个<strong>道理（机制）</strong>，绝不把 68% 直接套到中国。' },
+    { id: 'inter', cat: 'stat', term: '负交互（调节效应）', en: 'Negative Interaction', keys: ['负交互'],
+      plain: '两个因素互相影响彼此的效果。“收入 × 成绩负交互”意思是：在统计模型里，高成绩对低收入学生带来的提升幅度比高收入学生更大（有点像成绩弥补了穷）。',
+      use: 'E68 确实有负交互，但它是把「国内读研 + 出国读研」合在一起跟「直接工作」比的结果，不能直接说成“高 GPA 抵消了出国留学的家庭劣势”。' },
+    // 课程与社会学概念
+    { id: 'sam', cat: 'theory', term: 'Status Attainment Model（地位获得模型）', en: 'Blau–Duncan & Wisconsin Model', keys: ['Status Attainment Model', '地位获得', 'Blau–Duncan', 'Wisconsin'],
+      plain: '社会学最经典的“人生阶梯”模型：Blau–Duncan 看「父母出身 → 子女学历 → 子女职业」；Wisconsin 模型又加上了「成绩、老师/同学等重要他人、个人志向」。',
+      use: '我们锁定的 3 个课程核心概念之①（纵轴骨架），用来一关关拆解家庭出身在哪一步影响海外深造。' },
+    { id: 'ascrip', cat: 'theory', term: '先赋 vs 成就', en: 'Ascription vs. Achievement', keys: ['先赋'],
+      plain: '“先赋”是你生下来就带着、没法自己选的条件（父母收入、学历、城乡户籍）；“成就”是靠个人努力考出来的东西（高考分、大学 GPA、科研成果）。',
+      use: '我们的 Extensions 批判二指出：先赋和成就并不是井水不犯河水的——英语听力、标化刷分、短期交流让“成就信号”里早就混进了先赋资源。' },
+    { id: 'emi', cat: 'theory', term: 'EMI（有效维持不平等）', en: 'Effectively Maintained Inequality (Lucas)', keys: ['EMI', '横向分化'],
+      plain: '社会学家 Lucas 提出：当某个学历变得普遍（比如大家都上大学甚至名校）后，优势家庭不会失去优势，而是转向抢占<strong>质量更高、更稀缺的赛道</strong>（如名校、海外顶尖项目）来维持领先。',
+      use: '我们锁定的 3 个课程核心概念之③（宏观标尺），用来解释“进了同一所精英大学后，为什么在自费名校硕、全奖博与国内保研之间继续分化”。' },
+    { id: 'mmi', cat: 'theory', term: 'MMI（最大限度维持不平等）', en: 'Maximally Maintained Inequality', keys: ['MMI'],
+      plain: '当教育扩招时，优势群体总是先把新增名额占满，直到他们自己基本饱和了（几乎人人都上了），弱势群体的参与差距才会开始缩小。',
+      use: '和 EMI 是一对姐妹概念；验证 MMI 需要多年的扩张饱和数据，目前仓库尚缺，所以不冒充已验证。' },
+    { id: 'mob', cat: 'theory', term: '可接触资源 vs 有效动员（Nan Lin）', en: 'Accessed vs. Mobilized Social Capital', keys: ['有效动员', '可接触', 'Nan Lin'],
+      plain: '社会学家林南（Nan Lin）强调：你微信里躺着大佬、学校里开了交流项目，这只叫“可接触”；真正能问到靠谱建议、拿到强推推荐信并用进申请里，才叫“实际动员”。',
+      use: 'Member 3 的核心利器！用 C005（家人熟人中介不靠谱，反而是语言班同学给了真信息）一眼讲透。' },
+    { id: 'habitus', cat: 'theory', term: '制度惯习与文化资本（Bourdieu）', en: 'Institutional Habitus & Cultural Capital', keys: ['制度惯习', 'Bourdieu', '文化资本'],
+      plain: '布尔迪厄提出：“文化资本”包括骨子里的英语表达和懂申请潜规则（具身）、文凭证书（制度化）、书籍资料（客体化）；“制度惯习”就是一所名校/院系里默认大家“毕业就该出国读博”的氛围与默契。',
+      use: 'Member 3 用来解释北大化学系为何形成集体出国读博脚本（E83），以及为什么不同出身学生对这套隐性规则的熟悉度不同。' },
+    { id: 'merit', cat: 'theory', term: 'Meritocracy（唯才主义 / 绩优主义）', en: 'Meritocracy', keys: ['Meritocracy', '唯成绩论'],
+      plain: '一种“按个人能力和成绩分配机会、不看出身”的理想原则。现实中常用来反问：“人家出国多难道不是因为成绩更好吗？”',
+      use: 'Member 4 和 Q4 正面回应这一观点：成绩确实很重要，但成绩与家境并存，且成绩指标本身也会被前置资源影响。' },
+    { id: 'holistic', cat: 'theory', term: '整体评估 vs 统一笔试（GSEE）', en: 'Holistic Review vs. Standardized Exam', keys: ['整体评估', 'GSEE'],
+      plain: 'GSEE 指国内研究生统一招生考试（主要看笔试分数）；“整体评估”指欧美研究生招生模式——除了 GPA，还要综合看托福/雅思、科研论文、实习、海外交换、文书和教授推荐信。',
+      use: '支柱 2 的核心机制：相比主要拼笔试的国内考研，多维履历的海外整体评估更容易让拥有经济、社会与文化资本的家庭占据优势。' },
+    { id: 'adapt', cat: 'theory', term: '适应性偏好', en: 'Adaptive Preferences', keys: ['适应性偏好'],
+      plain: '人们往往会不知不觉调整自己的愿望，去适应自己负担得起的现实（就像“吃不到葡萄说葡萄酸”的温和理性版——“反正国内保研也挺稳，我本来就不想出国”）。',
+      use: 'Q3 用来回应“低收入同学不出国是不是纯属个人偏好”：偏好并非凭空产生，而是被预算和风险承受能力塑形的结果。' },
+    { id: 'resil', cat: 'theory', term: '学业韧性', en: 'Academic Resilience', keys: ['学业韧性', '韧性'],
+      plain: '国际测评 PISA 的指标：在家庭条件最差的后 25% 学生里，有多少人能冲进本国成绩最好的前 25%？如果完全不受家境影响，这个比例应该是 25%；但 OECD 均值只有 10%。',
+      use: 'Member 4 用来给“寒门出贵子”定个客观标尺：确实存在（10%），但实现难度远高于公平基准（25%）。' },
+    // 调研与国外项目缩写
+    { id: 'bcsps', cat: 'study', term: 'BCSPS（首都大学生成长追踪调查）', en: 'Beijing College Student Panel Survey', keys: ['BCSPS'],
+      plain: '由中国人民大学等机构发起的大型长期问卷调查，持续追踪北京 15 所高校的本科生从入学到毕业的去向。',
+      use: '我们最核心的中国多校定量证据（E18、E61、E68、E76–E79）都来自它；正因同源，所以绝对不能吹成 4 项独立研究！' },
+    { id: 'hail', cat: 'study', term: 'HAIL 与 ECO（美国高校随机实验）', en: 'HAIL Scholarship / Expanding College Opportunities', keys: ['HAIL', 'ECO'],
+      plain: '两项著名的美国教育公平实验：HAIL 是密歇根大学在申请前就给低收入高分生发“保底免费学费承诺书”，让申请率从 26% 暴涨到 68%；ECO 是给学生寄定制选校净价包 + 自动免申请费（每生仅 $6），同样显著提升升学。',
+      use: 'Member 5 用它们对照国内“先垫钱后报销”和美国“只发提醒短信零效果（E105/FAFSA）”，证明“确定性前置”有多关键。' },
+    { id: 'pell', cat: 'study', term: 'Pell Grant 与 FAFSA', en: 'Federal Need-Based Aid & Application Form', keys: ['Pell', 'FAFSA'],
+      plain: 'Pell Grant 是美国联邦政府专门发给低收入大学生的需求型助学金（不用还）；FAFSA 是申请这类助学金要填的家庭财务申报表。',
+      use: 'E120 证明真金白银的需求型 Pell 助学金能显著提高毕业率和收入；而 E110 证明光靠发短信提醒填 FAFSA 几乎没有总体效果。' },
+    { id: 'turing', cat: 'study', term: 'Turing Scheme 与 Erasmus', en: 'UK & EU International Mobility Programs', keys: ['Turing', 'Erasmus'],
+      plain: 'Erasmus 是欧盟著名的高校跨国交换项目；Turing Scheme 是英国脱欧后新设的全国学生海外交流资助计划（特意提高困难生补贴并设签证/准备费）。',
+      use: '即使英国 Turing 已经很有诚意，首年评估仍有 96% 受访高校学生因资金不足或延迟到账动用计划外资金（E102），给国内五校的事后报销敲响警钟。' },
+    { id: 'ivy', cat: 'study', term: 'Ivy-Plus（常春藤+顶尖私立校）', en: 'Ivy League + Stanford, MIT, Duke, Chicago', keys: ['Ivy-Plus'],
+      plain: '指美国 8 所常春藤名校加上斯坦福、MIT、杜克、芝加哥大学共 12 所顶尖私立高校。',
+      use: 'Chetty 等（E117）发现同等 SAT 分数下，收入前 1% 家庭孩子进 Ivy-Plus 概率是中产 2 倍以上，且 2/3 来自非学术评分与关系偏好，而公立旗舰大学无此现象。' },
+    // 项目编号与工作流
+    { id: 'codes', cat: 'repo', term: 'E / S / SR / C 编号规则', en: 'Evidence / Source / Secondary Report / Case IDs', keys: ['SR16', 'SR14', 'E01–E123', 'C001–C032'],
+      plain: '我们研究库的统一档案号：<b>E</b> = 核实后的单条证据（E01–E123）；<b>S</b> = 原始论文或官网出处（S001–S140）；<b>SR</b> = 组员交上来的原始研究稿（如 SR16 是 M4 英文扩展报告）；<b>C</b> = 真实人物案例（C001–C032）。',
+      use: '写 PPT 页脚引用或查原件时，直接按编号去仓库 `evidence/` 文件夹就能秒定位，不会张冠李戴。' },
+    { id: 'verif', cat: 'repo', term: 'Verified / Partially Verified / Unverified', en: 'Verification Status', keys: ['Verified', 'Partially'],
+      plain: '<b>Verified</b> = 核对过原文/官网，表述和数字站得住脚；<b>Partially Verified</b> = 只核到了摘要或部分数据（比如受论文付费墙限制），没核到的细节不能乱说；<b>Unverified</b> = 还没找到一手出处，禁止上主干 PPT。',
+      use: '全组 123 条证据里有 105 条 Verified，展示主干只用最稳的 Verified 证据！' },
+    { id: 'ext', cat: 'repo', term: 'Extensions 与 Backup Slides', en: 'Grading Rubric Extensions & Q&A Backup Slides', keys: ['Extensions', 'Backup Slides'],
+      plain: '<b>Extensions</b> 是课程评分表里 40% 大项中的拉分亮点，指“超出课本的延伸阅读、反思和对社会结构/理论的批判”；<b>Backup Slides</b> 是放在 PPT 结尾（不占 15 分钟演讲时间）、专等评委提问时翻出来亮肌肉的备用页。',
+      use: '我们把 100 多条次要数据放进 Backup Slides，主干只留 14–16 页，保证不超时、不密密麻麻念稿！' },
+    { id: 'pr', cat: 'repo', term: '分支与 PR（Pull Request）', en: 'Git Branch & Merge Review', keys: ['PR'],
+      plain: 'GitHub 协作流程：大家先在草稿分支上改完并互相检查，确认没问题后再发起“合并请求（PR）”正式合进主版本 `main`，防止误删别人的成果。',
+      use: '签核清单第 5 项就是提醒大家确认没问题后，把现在这个整合分支合回 `main`。' }
+  ];
+
+  // Build lookup index + longest-first safe matcher
   const TERM_BY_ID = Object.create(null);
   const KEY_TO_ID = Object.create(null);
   const ALL_KEYS = [];
   GLOSSARY.forEach(item => {
     TERM_BY_ID[item.id] = item;
-    item.keys.forEach(k => { if (!KEY_TO_ID[k]) { KEY_TO_ID[k] = item.id; ALL_KEYS.push(k); } });
+    item.keys.forEach(k => {
+      if (!KEY_TO_ID[k]) { KEY_TO_ID[k] = item.id; ALL_KEYS.push(k); }
+    });
   });
   ALL_KEYS.sort((a, b) => b.length - a.length);
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const TERM_RE = new RegExp(ALL_KEYS.map(escRe).join('|'), 'g');
   const isAsciiWord = ch => !!ch && /[A-Za-z0-9]/.test(ch);
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'BUTTON', 'INPUT', 'TEXTAREA', 'A', 'H1', 'H2', 'H3', 'PRE', 'CODE']);
 
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'A', 'H1', 'H2', 'H3', 'TITLE', 'DESC', 'CODE']);
   function annotateIn(container, seen) {
     if (!container) return;
     const localSeen = seen || new Set();
@@ -1424,13 +1727,16 @@ details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         let p = node.parentElement;
         while (p && p !== container.parentElement) {
-          if (SKIP_TAGS.has(p.tagName) || p.classList.contains('term') || p.classList.contains('eid')) return NodeFilter.FILTER_REJECT;
+          if (SKIP_TAGS.has(p.tagName) || p.classList.contains('term') || p.classList.contains('eid') || p.classList.contains('no-gloss')) {
+            return NodeFilter.FILTER_REJECT;
+          }
           p = p.parentElement;
         }
         return NodeFilter.FILTER_ACCEPT;
       }
     });
-    const nodes = []; let cur;
+    const nodes = [];
+    let cur;
     while ((cur = walker.nextNode())) nodes.push(cur);
     nodes.forEach(node => {
       const txt = node.nodeValue;
@@ -1445,11 +1751,15 @@ details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
         if (!tid || localSeen.has(tid)) continue;
         localSeen.add(tid);
         if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
-        const span = document.createElement('span');
-        span.className = 'term'; span.tabIndex = 0; span.setAttribute('role', 'button');
-        span.dataset.tid = tid; span.setAttribute('aria-expanded', 'false'); span.textContent = hit;
-        frag.appendChild(span);
-        last = m.index + hit.length; changed = true;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'term';
+        btn.dataset.tid = tid;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = hit;
+        frag.appendChild(btn);
+        last = m.index + hit.length;
+        changed = true;
       }
       if (changed) {
         if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
@@ -1458,74 +1768,95 @@ details.more-info[open] summary { color: var(--accent); margin-bottom: 10px; }
     });
   }
 
-  const pop = $('#term-pop');
-  let activeTerm = null;
-  function closePop() {
-    if (activeTerm) activeTerm.setAttribute('aria-expanded', 'false');
-    activeTerm = null; pop.hidden = true;
+  function annotateAllCards() {
+    $$('main .card, main .hero').forEach(el => annotateIn(el, new Set()));
   }
-  function openPop(el) {
-    const item = TERM_BY_ID[el.dataset.tid];
+
+  // Term Popover controller
+  const pop = $('#term-pop');
+  let activeTermBtn = null;
+  function closePop() {
+    if (activeTermBtn) activeTermBtn.setAttribute('aria-expanded', 'false');
+    activeTermBtn = null;
+    pop.hidden = true;
+  }
+  function openPop(btn) {
+    const item = TERM_BY_ID[btn.dataset.tid];
     if (!item) return;
-    if (activeTerm === el && !pop.hidden) { closePop(); return; }
-    if (activeTerm) activeTerm.setAttribute('aria-expanded', 'false');
-    activeTerm = el; el.setAttribute('aria-expanded', 'true');
+    if (activeTermBtn === btn && !pop.hidden) { closePop(); return; }
+    if (activeTermBtn) activeTermBtn.setAttribute('aria-expanded', 'false');
+    activeTermBtn = btn;
+    btn.setAttribute('aria-expanded', 'true');
     $('#tp-title').textContent = item.term;
     $('#tp-en').textContent = item.en;
     $('#tp-plain').innerHTML = item.plain;
-    $('#tp-use').innerHTML = '<strong>在咱们项目里：</strong>' + item.use;
+    $('#tp-use').innerHTML = '<strong>在我们的项目里：</strong>' + item.use;
+    $('#tp-cat').textContent = CAT_LABELS[item.cat];
     pop.hidden = false;
+    // Position cleanly on desktop
     if (window.innerWidth > 640) {
-      const r = el.getBoundingClientRect();
-      const pw = pop.offsetWidth || 340, ph = pop.offsetHeight || 190;
+      const r = btn.getBoundingClientRect();
+      const pw = pop.offsetWidth || 340, ph = pop.offsetHeight || 200;
       let left = Math.min(Math.max(12, r.left), window.innerWidth - pw - 12);
       let top = r.bottom + 8;
-      if (top + ph > window.innerHeight - 76) top = Math.max(12, r.top - ph - 8);
-      pop.style.left = left + 'px'; pop.style.top = top + 'px';
+      if (top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 8);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
     }
   }
   document.addEventListener('click', e => {
-    const t = e.target.closest && e.target.closest('.term');
-    if (t) { e.stopPropagation(); e.preventDefault(); openPop(t); return; }
+    const tbtn = e.target.closest && e.target.closest('button.term');
+    if (tbtn) { e.stopPropagation(); openPop(tbtn); return; }
     if (!pop.hidden && !pop.contains(e.target)) closePop();
   });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closePop(); closeDrawer(); }
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) {
-      e.preventDefault(); openPop(e.target);
-    }
-  });
   $('#tp-close').addEventListener('click', closePop);
+  $('#tp-more').addEventListener('click', () => { const kw = activeTermBtn ? activeTermBtn.textContent : ''; closePop(); openDrawer(kw); });
 
+  // Glossary Slide-over Drawer controller
   const drawer = $('#glossary-drawer'), mask = $('#drawer-mask'), gSearch = $('#glossary-search');
+  let gCat = 'all';
   function renderGlossary() {
     const q = gSearch.value.trim().toLowerCase();
-    const list = GLOSSARY.filter(it => !q || (it.term + ' ' + it.en + ' ' + it.plain + ' ' + it.use).toLowerCase().indexOf(q) >= 0);
+    $$('#glossary-cats .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.gc === gCat));
+    const list = GLOSSARY.filter(it => {
+      if (gCat !== 'all' && it.cat !== gCat) return false;
+      if (!q) return true;
+      return (it.term + ' ' + it.en + ' ' + it.plain + ' ' + it.use + ' ' + it.keys.join(' ')).toLowerCase().indexOf(q) >= 0;
+    });
     $('#glossary-list').innerHTML = list.length ? list.map(it => `
       <article class="g-item">
-        <div class="gn">${it.term}</div>
+        <div class="gt"><span class="gn">${it.term}</span><span class="tag">${CAT_LABELS[it.cat]}</span></div>
         <div class="ge">${it.en}</div>
         <div class="gp">${it.plain}</div>
         <div class="gu"><strong>项目用法：</strong>${it.use}</div>
-      </article>`).join('') : '<p class="sm muted">没有找到匹配词条，试试搜 OR、SES、EMI、BCSPS。</p>';
+      </article>`).join('') : '<p class="small muted" style="padding:12px 0;">没有找到匹配术语，试试换个关键词（如 OR、SES、EMI、BCSPS）。</p>';
   }
-  function openDrawer() { closePop(); gSearch.value = ''; renderGlossary(); mask.hidden = false; drawer.hidden = false; gSearch.focus(); }
+  function openDrawer(prefill) {
+    closePop();
+    gCat = 'all';
+    gSearch.value = typeof prefill === 'string' ? prefill : '';
+    renderGlossary();
+    mask.hidden = false;
+    drawer.hidden = false;
+    gSearch.focus();
+  }
   function closeDrawer() { mask.hidden = true; drawer.hidden = true; }
-  $('#glossary-btn').addEventListener('click', openDrawer);
+  $('#glossary-btn').addEventListener('click', () => openDrawer(''));
+  $('#open-glossary-inline').addEventListener('click', () => openDrawer(''));
   $('#drawer-close').addEventListener('click', closeDrawer);
   mask.addEventListener('click', closeDrawer);
   gSearch.addEventListener('input', renderGlossary);
+  $$('#glossary-cats .chip').forEach(b => b.addEventListener('click', () => { gCat = b.dataset.gc; renderGlossary(); }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closePop(); closeDrawer(); }
+  });
+  window.addEventListener('scroll', () => { if (!pop.hidden && window.innerWidth > 640) closePop(); }, { passive: true });
 
   /* ---------------- Init ---------------- */
-  renderThesisChoices();
-  renderConceptChoices();
-  renderTopicVotes();
-  renderCases();
-  renderReadyChoices();
-  updateDock();
-  updatePreview();
-  $$('main .topic-card, main .light-card, main .hero').forEach(el => annotateIn(el, new Set()));
-  showTab(location.hash.slice(1) || 'thesis');
+  renderThesis(); renderBoard(); renderTiers(); renderPKU(); renderFunnel(); renderMember();
+  renderQA(); renderChecklist(); renderDOL();
+  annotateAllCards();
+  route();
 })();
 </script>
 </body>

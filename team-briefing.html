@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>小组综合汇报 · UCUG3801</title>
-<meta name="description" content="UCUG3801 小组综合研究与展示前置汇报：待拍板事项、中心论点、五张核心图表、分工与案例、Q&A 演练和签核清单。数据截至 2026-11-30，口径同 research-status.md。" />
+<meta name="description" content="UCUG3801 小组综合研究与展示前置汇报：待拍板事项、中心论点、五张核心图表、分工与案例、Q&A 演练和签核清单。数据截至 2026-12-01，口径同 research-status.md。" />
 <style>
 /* ---------- Tokens ---------- */
 :root {
@@ -426,6 +426,34 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
 .g-item .gp { font-size: 13px; color: var(--ink); margin-top: 6px; line-height: 1.65; }
 .g-item .gu { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong); }
 
+
+/* ---------------- Pre Guide & Scene Script Browser ---------------- */
+.pre-bar { display: flex; gap: 4px; height: 34px; border-radius: 10px; overflow: hidden; margin: 10px 0 6px; }
+.pre-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; transition: filter .15s; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pre-seg:hover { filter: brightness(1.1); }
+.pre-seg.m1 { background: #2c4a7c; }
+.pre-seg.m2 { background: #b4690e; }
+.pre-seg.m3 { background: #2a7585; }
+.pre-seg.m4 { background: #6b46c1; }
+.pre-seg.m5 { background: #b4412e; }
+.pre-scene { border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card, var(--surface)); overflow: hidden; }
+.pre-scene summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.pre-scene summary::-webkit-details-marker { display: none; }
+.pre-scene[open] summary { border-bottom: 1px solid var(--border); background: var(--bg-subtle); }
+.pre-scene-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.pre-redline { padding: 10px 12px; border-radius: 10px; background: rgba(180,65,46,.08); border: 1px solid rgba(180,65,46,.28); color: #9b2c2c; font-size: 13px; line-height: 1.6; }
+[data-theme='dark'] .pre-redline { background: rgba(248,113,113,.12); color: #fca5a5; border-color: rgba(248,113,113,.3); }
+.beat-list { display: flex; flex-direction: column; gap: 8px; }
+.beat-row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle); font-size: 13.5px; line-height: 1.65; }
+.beat-meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--ink-3); display: flex; flex-direction: column; gap: 4px; }
+.beat-src { margin-top: 6px; font-size: 12px; color: var(--ink-3); font-family: ui-monospace, Menlo, monospace; }
+.beat-strap { display: inline-block; margin-top: 6px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(194,122,18,.15); color: #9a5f0c; font-weight: 600; }
+[data-theme='dark'] .beat-strap { color: #f6c46d; }
+.pre-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
+.pre-key { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle); font-size: 13px; }
+.pre-key kbd { display: inline-block; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--surface); font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; margin-right: 4px; }
+@media (max-width: 640px) { .beat-row { grid-template-columns: 1fr; } }
+
 @media print {
   @page { margin: 14mm; }
   body { background: #fff; color: #000; font-size: 11.5pt; }
@@ -447,7 +475,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
       <span class="brand-mark">UCUG<br>3801</span>
       <span>
         <span class="brand-title" style="display:block;">小组综合研究与展示前置汇报</span>
-        <span class="brand-sub" style="display:block;">HKUST(GZ) · Social Inequality &amp; Social Mobility · 数据截至 2026-11-30</span>
+        <span class="brand-sub" style="display:block;">HKUST(GZ) · Social Inequality &amp; Social Mobility · 数据截至 2026-12-01</span>
       </span>
     </a>
     <div class="row" style="gap:8px;flex-wrap:nowrap;">
@@ -467,9 +495,10 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
       <button class="tab" role="tab" data-tab="overview" aria-controls="panel-overview"><span class="idx">01</span>总览与待拍板</button>
       <button class="tab" role="tab" data-tab="argument" aria-controls="panel-argument"><span class="idx">02</span>论证与结论</button>
       <button class="tab" role="tab" data-tab="evidence" aria-controls="panel-evidence"><span class="idx">03</span>五张核心图表</button>
-      <button class="tab" role="tab" data-tab="members" aria-controls="panel-members"><span class="idx">04</span>分工与案例</button>
-      <button class="tab" role="tab" data-tab="qa" aria-controls="panel-qa"><span class="idx">05</span>Q&amp;A 与红线</button>
-      <button class="tab" role="tab" data-tab="signoff" aria-controls="panel-signoff"><span class="idx">06</span>签核与实名分工</button>
+      <button class="tab" role="tab" data-tab="pre" aria-controls="panel-pre"><span class="idx">04</span>展示逐镜与讲稿</button>
+      <button class="tab" role="tab" data-tab="members" aria-controls="panel-members"><span class="idx">05</span>分工与案例</button>
+      <button class="tab" role="tab" data-tab="qa" aria-controls="panel-qa"><span class="idx">06</span>Q&amp;A 与红线</button>
+      <button class="tab" role="tab" data-tab="signoff" aria-controls="panel-signoff"><span class="idx">07</span>签核与实名分工</button>
     </div>
   </div>
 </nav>
@@ -481,8 +510,8 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
 
   <div class="hero">
     <div class="row">
-      <span class="status"><span class="pulse"></span>当前节点：Group Research Synthesis · 待全组签核</span>
-      <span class="tag">下一阶段：Presentation Production</span>
+      <span class="status"><span class="pulse"></span>当前节点：展示已成片（《门后的台阶》17 场景 / 74 拍 / 16:30）· 待签核与彩排</span>
+      <span class="tag">单文件放映版：presentation/门后的台阶-单文件放映版.html</span>
     </div>
     <h1 class="serif">Does Getting into an Elite University Level the Playing Field?</h1>
     <p class="hero-zh">进入精英大学之后，留学机会仍然不平等吗？——家庭背景与海外深造机会</p>
@@ -528,6 +557,31 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
         <div class="code-pill"><b>SR01–SR16</b>组员提交的<strong>研究原稿</strong>（如 SR16 为 M4 英文稿）</div>
       </div>
       <p class="xs muted">读图和看结论时，凡是看不懂的缩写直接点一下带点状下划线的词，就会弹出大白话说明。</p>
+    </div>
+  </section>
+
+
+  <section class="card stack" aria-labelledby="h-pre-quick">
+    <div class="between" style="align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div class="eyebrow">Presentation Ready · 互动动态短片《门后的台阶》</div>
+        <h2 id="h-pre-quick">Pre 展示打包版与快速上手</h2>
+      </div>
+      <div class="row" style="gap:8px;">
+        <a class="icon-btn" href="presentation/门后的台阶-单文件放映版.html" target="_blank" style="text-decoration:none;">▶ 打开单文件放映版</a>
+        <button class="icon-btn" type="button" onclick="document.querySelector('[data-tab=pre]').click()">查看 17 场景逐镜讲稿 →</button>
+      </div>
+    </div>
+    <p style="font-size:14px;line-height:1.7;color:var(--ink-2);margin:0;">
+      展示已打包为<strong>单文件离线 HTML</strong>（<code>presentation/门后的台阶-单文件放映版.html</code>，已内嵌全部 22 个交互模块与 6 个子集字体，<strong>双击直接用 Chrome/Edge 打开，无需启动本地服务器</strong>）。整场共 <strong>17 个场景、74 拍、总口播预算 16 分 30 秒（990 秒）</strong>：每按一次翻页笔播放一拍（1.6–3.6 秒动画后自动停帧），讲者按停帧讲解。
+    </p>
+    <div class="pre-keys">
+      <div class="pre-key"><kbd>→</kbd><kbd>空格</kbd><kbd>点击</kbd> 播放下一拍</div>
+      <div class="pre-key"><kbd>←</kbd><kbd>PageUp</kbd> 回到上一拍停帧</div>
+      <div class="pre-key"><kbd>P</kbd> 打开演讲者视图（讲稿/计时/Q&amp;A）</div>
+      <div class="pre-key"><kbd>F</kbd> 全屏 · <kbd>B</kbd> 黑屏 · <kbd>?</kbd> 帮助</div>
+      <div class="pre-key"><kbd>数字+回车</kbd> 跳到第 n 个场景</div>
+      <div class="pre-key"><kbd>?lite</kbd> 网址后加此参数关闭模糊（老电脑）</div>
     </div>
   </section>
 
@@ -863,12 +917,70 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
   </section>
 </section>
 
-<!-- ======================= 04 MEMBERS ======================= -->
+<!-- ======================= 04 PRE GUIDE & SCRIPTS ======================= -->
+<section class="panel" id="panel-pre" role="tabpanel" aria-labelledby="pre" tabindex="-1" hidden>
+  <div class="between" style="align-items:flex-end;flex-wrap:wrap;gap:12px;">
+    <div>
+      <div class="eyebrow">Interactive Motion Essay · 17 场景 · 74 拍 · 16:30</div>
+      <h2 class="serif">《门后的台阶》展示逐镜导览与完整讲稿</h2>
+    </div>
+    <a class="icon-btn" href="presentation/门后的台阶-单文件放映版.html" target="_blank" style="text-decoration:none;">▶ 直接打开单文件放映版</a>
+  </div>
+
+  <section class="card stack" aria-labelledby="h-pre-pace">
+    <div class="between" style="align-items:center;flex-wrap:wrap;gap:8px;">
+      <div>
+        <div class="eyebrow">五人时间分配（总预算 16:30 = 990 秒）</div>
+        <h3 id="h-pre-pace">点击下方色块可按讲者筛选场景与讲稿</h3>
+      </div>
+      <span class="tag">超过 16:00 计时变黄 · 超过 17:00 变红</span>
+    </div>
+    <div class="pre-bar" id="pre-pace-bar">
+      <div class="pre-seg m1" style="flex:240" data-spk="M1" title="成员 1：240 秒（4:00）· 场景 1–5">M1 · 4:00 (240s)</div>
+      <div class="pre-seg m2" style="flex:175" data-spk="M2" title="成员 2：175 秒（2:55）· 场景 6–8">M2 · 2:55 (175s)</div>
+      <div class="pre-seg m3" style="flex:160" data-spk="M3" title="成员 3：160 秒（2:40）· 场景 9–10">M3 · 2:40 (160s)</div>
+      <div class="pre-seg m4" style="flex:195" data-spk="M4" title="成员 4：195 秒（3:15）· 场景 11–12">M4 · 3:15 (195s)</div>
+      <div class="pre-seg m5" style="flex:220" data-spk="M5" title="成员 5：220 秒（3:40）· 场景 13–17">M5 · 3:40 (220s)</div>
+    </div>
+    <div class="pre-keys">
+      <div class="pre-key"><strong>单文件放映版：</strong><code>presentation/门后的台阶-单文件放映版.html</code>（双击即开，含全部字体）</div>
+      <div class="pre-key"><strong>演讲者视图：</strong>放映页按 <kbd>P</kbd> 弹出双屏同步窗口；支持 <kbd>T</kbd> 计时、<kbd>Q</kbd> 调出 7 题 Q&amp;A 并一键跳场景</div>
+      <div class="pre-key"><strong>上台前必做：</strong>① 填五人姓名（<code>src/essay/team.js</code>）② 重做字体子集 ③ 重新运行 <code>bundle-single.mjs</code> ④ 彩排两次</div>
+    </div>
+  </section>
+
+  <section class="card stack" aria-labelledby="h-pre-list">
+    <div class="between" style="align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div class="eyebrow">逐场景 · 逐拍讲稿 · 证据锚点 · 红线提醒</div>
+        <h3 id="h-pre-list">全片 17 场景详情（<span id="pre-count">17</span> 个场景）</h3>
+      </div>
+      <div class="row" style="gap:8px;">
+        <button class="icon-btn" type="button" id="pre-expand-all">全部展开</button>
+        <button class="icon-btn" type="button" id="pre-collapse-all">全部收起</button>
+      </div>
+    </div>
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center;">
+      <div class="chips" id="pre-spk-chips" role="group" aria-label="按讲者筛选">
+        <button class="chip" type="button" data-spk="ALL" aria-pressed="true">全部 (17 场景 / 74 拍)</button>
+        <button class="chip" type="button" data-spk="M1" aria-pressed="false">M1 现象与背景 (S1–S5)</button>
+        <button class="chip" type="button" data-spk="M2" aria-pressed="false">M2 经济资本 (S6–S8)</button>
+        <button class="chip" type="button" data-spk="M3" aria-pressed="false">M3 社会与文化资本 (S9–S10)</button>
+        <button class="chip" type="button" data-spk="M4" aria-pressed="false">M4 学业与家庭优势 (S11–S12)</button>
+        <button class="chip" type="button" data-spk="M5" aria-pressed="false">M5 制度支持与结论 (S13–S17)</button>
+      </div>
+      <input class="field" id="pre-search" type="search" placeholder="搜索场景名、讲稿关键词、E/C 编号、红线…" style="max-width:340px;" />
+    </div>
+    <div id="pre-scenes-list" class="stack" style="gap:10px;"></div>
+  </section>
+</section>
+
+<!-- ======================= 05 MEMBERS ======================= -->
 <section class="panel" id="panel-members" role="tabpanel" aria-labelledby="members" tabindex="-1" hidden>
   <div class="panel-intro">
     <div>
       <div class="eyebrow">Pre-Presentation Blueprint</div>
-      <h2 class="serif">15.5 分钟五人节奏与专项详情</h2>
+      <h2 class="serif">16.5 分钟（16:30）五人节奏与专项详情</h2>
       <p>主干 14–16 页 + Backup Slides；留 1–1.5 分钟应对打断。课程硬性要求：展示 15–17 分钟，问答 5–7 分钟。</p>
     </div>
   </div>
@@ -1034,7 +1146,7 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
 <footer>
   <div class="wrap between">
     <span>HKUST(GZ) UCUG3801 · 单文件离线版。编号释义查 evidence/evidence-master.md、evidence/source-registry.md、evidence/case-bank.md。</span>
-    <span class="num">数据截至 2026-11-30 · E01–E123 · S001–S140 · SR01–SR16 · C001–C032</span>
+    <span class="num">数据截至 2026-12-01 · E01–E123 · S001–S140 · SR01–SR16 · C001–C032</span>
   </div>
 </footer>
 
@@ -1857,6 +1969,105 @@ footer { border-top: 1px solid var(--border); padding: 22px 0 36px; font-size: 1
   renderQA(); renderChecklist(); renderDOL();
   annotateAllCards();
   route();
+
+  /* ---------------- Pre Guide & Script Browser ---------------- */
+  const PRE_DATA = {"totalBudget":990,"totalBeats":74,"team":[{"id":"M1","no":1,"name":"","module":"现象与背景","part":"开场 · 研究问题 · 第一章","cases":"C028","checked":"E51 · E76–E79 · E80 · E82"},{"id":"M2","no":2,"name":"","module":"经济资本","part":"第二章","cases":"C002 · C003 · C029 · C022–C026","checked":"E70–E73"},{"id":"M3","no":3,"name":"","module":"社会与文化资本","part":"第三章","cases":"C005 · C030–C032","checked":"E83–E85"},{"id":"M4","no":4,"name":"","module":"学业与家庭优势","part":"第四章","cases":"C027（回扣 C028）","checked":"E20 · E61 · E115 · E117 · E118"},{"id":"M5","no":5,"name":"","module":"制度支持与结论","part":"第五章 · 终章","cases":"C001","checked":"E92 · E102 · E104–E123"}],"chapters":{"pro":{"k":"PROLOGUE","t":"序章 · 门后的台阶"},"c1":{"k":"CHAPTER 01","t":"第一章 · 门后还有差距吗"},"c2":{"k":"CHAPTER 02","t":"第二章 · 钱：一次备齐"},"c3":{"k":"CHAPTER 03","t":"第三章 · 接触得到，用得上吗"},"c4":{"k":"CHAPTER 04","t":"第四章 · 是成绩，还是家庭"},"c5":{"k":"CHAPTER 05","t":"第五章 · 钱什么时候到"},"fin":{"k":"FINALE","t":"终章 · 台阶搬到了哪里"}},"groupTasks":["123 条证据逐条核查","图表与动画统一","Q&A 七题分工","两次计时彩排"],"qaCount":7,"scenes":[{"no":1,"id":"open","chapter":"pro","speaker":"M1","budget":40,"title":"冷开场 · S 同学","redline":"别说“他因为穷才没出国”：家庭收入 unknown，只能说“他把家庭费用列为重要理由之一”。台阶是示意，不是数据。","beats":[{"step":1,"id":"o0","dur":1.6,"note":"（全黑，一个光点。等大家安静）大家好，我们是第六组。开始之前，先讲一个真实的人。","src":"","strap":"","pdf":false},{"step":2,"id":"o1","dur":2.6,"note":"手册里叫他“S 同学”，华中科技大学光电专业本科。按“标准答案”，他已经准备好了：专业加权排名大约前 10%，参加过语言考试，还去海外交流过一学期。","src":"<b>C028</b> · 华中科技大学 OEI&SES 飞跃手册（2020 版）§1.4 pp.20–21 · 本人自述，说明机制，不代表比例","strap":"","pdf":false},{"step":3,"id":"o2","dur":3.4,"note":"但走到岔路口，他放弃了海外深造。他自己列出的重要理由之一，是不想让家里承担一笔较大的费用；他也比较了自己的科研经历、拿到带奖博士的可能，以及国内外硕士的性价比。最后，他拿到了本校光学工程硕士的推免。","src":"<b>C028</b> · 华中科技大学 OEI&SES 飞跃手册（2020 版）§1.4 pp.20–21 · 本人自述，说明机制，不代表比例","strap":"","pdf":false},{"step":4,"id":"o3","dur":2,"note":"需要说明：他有没有正式递交海外申请、家庭收入多少，手册都没有写，我们标为 unknown。这个故事不证明任何比例，但它引出我们的问题：成绩够了，家庭背景还会不会起作用？","src":"<b>C028</b> · 华中科技大学 OEI&SES 飞跃手册（2020 版）§1.4 pp.20–21 · 本人自述，说明机制，不代表比例","strap":"","pdf":false},{"step":5,"id":"o4","dur":3.6,"note":"（片名）S 只是人群中的一个。每年都有很多学生穿过这扇门，进入精英大学。我们的题目是：门后的台阶——进了精英大学，出国深造的起跑线就拉平了吗？","src":"","strap":"","pdf":true},{"step":6,"id":"o5","dur":2.8,"note":"我们的发现可以先用一句话说：同一扇校门之后，大家并不站在同一级台阶上——尤其是在申请海外读研的时候。下面我们用数据一步步检验这句话。","src":"示意图：点的颜色代表家庭背景（琥珀 = 优势家庭，青蓝 = 工农家庭，墨色 = 其他 / 未分类）；台阶高度不是数据，下面逐章用证据检验","strap":"","pdf":false}]},{"no":2,"id":"why","chapter":"pro","speaker":"M1","budget":70,"title":"为什么值得问","redline":"18.4% 是清华总体比例，不分家庭背景；不能说“18.4% 的富家学生”。模型是分析框架，不是我们已经证实的因果路径。","beats":[{"step":1,"id":"w1","dur":2.8,"note":"我是成员 1。为什么值得问？海外深造已是精英高校的主要去向之一：清华 2024 届本科 18.4% 出国（境）深造；北交大是 625 / 3,840，16.28%。注意，这是总体比例，还没按家庭背景拆开。","src":"<b>E80</b> 清华大学 2024 届本科毕业生出国（境）深造 18.4%（校方发布）· <b>E82</b> 北京交通大学 2024 届就业质量年度报告：625 / 3,840","strap":"M1","pdf":false},{"step":2,"id":"w2","dur":2,"note":"所以我们的核心问题是：即使学生已经进入中国的精英高校，家庭社会经济背景是否、以及如何继续影响海外深造的机会？","src":"研究问题 · 研究对象：中国精英高校本科生及毕业生","strap":"","pdf":false},{"step":3,"id":"w3","dur":3.2,"note":"我们用课上的地位获得模型做骨架。Blau 和 Duncan 把父亲的教育和职业看作“先赋”的出身，把本人教育、第一份和现在的职业看作“后致”的成就。出身可以经过教育间接影响地位——琥珀色；也可以绕过教育直接起作用——灰色。所以模型追问的是：教育在传递出身优势，还是在打破它？","src":"课程概念 · 地位获得模型：Blau &amp; Duncan (1967)，The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5","strap":"","pdf":true},{"step":4,"id":"wq","dur":2.8,"note":"威斯康星模型在中间加了一层：成绩、父母老师这些“重要他人”、自己的抱负，对应我们后面的“意愿”和“准备”。我们的问题落在“本人教育”这一格：都考进了精英高校，起点看似一样了——出身的箭头会停在校门口吗？","src":"课程概念 · Wisconsin 模型（Sewell 等）：在出身与教育之间加入学业成绩、重要他人、教育抱负 · UCUG3801 Lecture 4 pp.8–9","strap":"","pdf":false},{"step":5,"id":"wz","dur":2.6,"note":"我们把“本人教育”这一格放大，拆成五道关口：意愿、准备、申请、offer、入学。接下来每一章都在检验同一件事：出身的箭头，会从哪一道门重新进来。这条路会贯穿全场。","src":"课程概念 · 地位获得模型 → 本研究把“本人教育”拆成五个教育转折点","strap":"","pdf":false},{"step":6,"id":"w4","dur":2.2,"note":"贯穿全场的是三个课堂概念：地位获得模型是骨架，告诉我们看哪几道关口；人力、社会、文化资本是引擎，解释资源怎么跨过校门继续起作用；教育不平等，特别是 EMI，是我们的标尺——不只问能不能出国，还问去哪一档。","src":"课程概念 · Lecture 4–5：人力资本（Becker）、社会资本（Lin）、文化资本（Bourdieu）；有效维持的不平等 EMI（Lucas）","strap":"","pdf":false}]},{"no":3,"id":"team","chapter":"pro","speaker":"M1","budget":30,"title":"分工","redline":"每人一句话讲清楚“我做了什么”，不要只念模块名。","beats":[{"step":1,"id":"t1","dur":2.8,"note":"沿着这条路分工：成员 1 现象与背景，成员 2 经济资本，成员 3 社会与文化资本，成员 4 成绩与家庭，成员 5 制度支持并总结。卡片上是各自收集的案例和核查的证据；共同完成的是 123 条证据核查、图表动画统一、Q&A 分工和两次计时彩排。（每人可补一句自己做了什么）","src":"分工依据 research-plan.md · 每人负责一个专项并收集真实案例；姓名与贡献在小组签核后填写（课程评分：分工 20%，按个人单独评分）","strap":"","pdf":false}]},{"no":4,"id":"offer","chapter":"c1","speaker":"M1","budget":30,"title":"同一届北大毕业生","redline":"别说“86.5% 的精英家庭学生拿了 offer”，也别说“富家出国概率是农工的 N 倍”。","beats":[{"step":1,"id":"a1","dur":3,"note":"先看最直接的证据：北京大学 2017 届本科毕业生调查，有效问卷 1,417 份。左边是全体受访者的家庭职业构成：干部、管理和专业家庭占 69.7%，城市工薪和农业家庭占 18.6%。","src":"","strap":"","pdf":false},{"step":2,"id":"a2","dur":2.8,"note":"右边换成“至少拿到一个海外 offer 的人”：优势家庭升到 86.5%，工农家庭降到 7.3%。同一所学校、同一届，offer 明显向优势家庭集中。","src":"","strap":"","pdf":false},{"step":3,"id":"a3","dur":1.8,"note":"注意读法：这是构成比，两列各有各的分母，不能说成“优势家庭有 86.5% 拿到了 offer”。另外应答率是 46.1%，我们把它当作强线索，不当作全体北大学生的精确值。","src":"","strap":"","pdf":false}]},{"no":5,"id":"funnel","chapter":"c1","speaker":"M1","budget":70,"title":"差距出现在哪一关","redline":"别说“86.1% 的申请者入学了”（分母是获录取者，占申请者是 78.0%）；别说“拿到 offer 后家庭就不重要了”；系数小图是读图重绘，不报具体数值。","beats":[{"step":1,"id":"f1","dur":3,"note":"第二组证据来自 BCSPS，北京大学生追踪调查：北京 15 所高校，北大清华人大各成一层；2006 级基线 2,279 人，2011 年还追踪到 1,926 人。同一批人反复访问，所以能看到每个人停在哪一关。每个点就是一个学生。","src":"<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS（S051）：北京 15 校，按人口比例概率抽样，6 层（北大、清华、人大各成一层）· 2006 级基线 2,279 人，2011 年第三波 1,926 人","strap":"","pdf":false},{"step":2,"id":"fm","dur":3,"note":"怎么判断“和家庭有关”？三步：一，家庭 SES 由五项合成，父母学历、党员、全职工作、城镇户口、家庭收入；二，控制高考分、GPA、是否名校等 13 项，比条件相近的人；三，加权拉平“想不想读研”。然后读系数：横线是 95% 置信区间，不碰 0 就是显著。","src":"<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · 家庭 SES 为验证性因子分析合成指数 · logit 与线性概率模型 · 按“是否寻求读研”的预测概率加权","strap":"","pdf":true},{"step":3,"id":"f2","dur":2.8,"note":"第一关：申请。1,926 人里，277 人申请了海外研究生项目。看右下角：在读研倾向被拉平、其他条件相近的人里，家庭 SES 的系数明显大于 0——家庭背景越好，越可能申请海外项目。","src":"<b>E76–E79</b> Hu, Kao &amp; Wu 2020, Fig.4–5 · BCSPS 北京 15 校 2006 级，2011 年第三波追踪 1,926 人 · SES 关联为加权估计 · 与第四章 E61 同属 BCSPS 体系，不算独立复制 · 系数小图按原文 Fig. 4 读图重绘（附表 A4 未取得）","strap":"","pdf":false},{"step":4,"id":"f3","dur":2.4,"note":"第二关：录取。277 个申请者里，251 人至少拿到一个录取，占 90.6%。即使只比较已经申请的人，家庭 SES 的系数仍然大于 0。","src":"<b>E76–E79</b> Hu, Kao &amp; Wu 2020, Fig.4–5 · BCSPS 北京 15 校 2006 级，2011 年第三波追踪 1,926 人 · SES 关联为加权估计 · 与第四章 E61 同属 BCSPS 体系，不算独立复制 · 系数小图按原文 Fig. 5（联合序贯权重）读图重绘","strap":"","pdf":false},{"step":5,"id":"f4","dur":2.4,"note":"第三关：入学。251 人里 216 人入学，占 86.1%。这一关作者没有检测到显著的家庭差异，含不含控制变量都一样；原文没有报告这个系数，所以我们这里不画点。","src":"<b>E76–E79</b> Hu, Kao &amp; Wu 2020, Fig.4–5 · BCSPS 北京 15 校 2006 级，2011 年第三波追踪 1,926 人 · SES 关联为加权估计 · 与第四章 E61 同属 BCSPS 体系，不算独立复制 · 入学模型见原文 §4.3 p.14：含 / 不含控制变量均不显著，未报系数","strap":"","pdf":false},{"step":6,"id":"f5","dur":2.6,"note":"但“没测出来”不等于“没有影响”：样本只有 251 人，而且负担不起的人，很可能在申请之前就已经退出了。所以我们说：差距被前置到了申请和录取两关。","src":"","strap":"","pdf":true},{"step":7,"id":"f6","dur":1.8,"note":"用课上的语言总结：校门没有截断出身的箭头，只是把分化推到了申请和录取。越早的关口，筛掉的人越多，也越看不见。还不知道的是：没申请的 1,649 人，是因为负担、信息还是偏好？后面几章从机制上看。","src":"社会学读法 · 数据事实：E51 E76–E79 · 概念：UCUG3801 Lecture 4（地位获得模型）· 解释为本组的理论联系","strap":"","pdf":false}]},{"no":6,"id":"money1","chapter":"c2","speaker":"M2","budget":65,"title":"一次备齐的钱","redline":"别把标价说成实付；别现场换算成人民币做精确比较（没有登记汇率来源）。","beats":[{"step":1,"id":"m0","dur":3,"note":"（交棒）我是成员 2，负责经济资本。刚才看到，差距主要出现在申请和录取。那么钱在这条路上的哪里起作用？我们从“准备”这道门进去。","src":"证据地图 · 第一章钉上：<b>E51</b> offer 向优势家庭集中 · <b>E76–E79</b> 分化前置在申请与录取","strap":"M2","pdf":false},{"step":2,"id":"m1","dur":2.6,"note":"先看国内参照：读全日制学术硕士，学费原则上限是每年 8,000 元人民币。","src":"","strap":"","pdf":false},{"step":3,"id":"m2","dur":3.2,"note":"去英国读授课型硕士，签证规则先要你证明生活费：在伦敦每月 1,570 英镑，最多算 9 个月，也就是 14,130 英镑。","src":"","strap":"","pdf":false},{"step":4,"id":"m3","dur":2.6,"note":"再加上第一年学费：英国授课硕士年均学费从 1000 名以外的 8,480 英镑到前 100 名的 24,040 英镑。合起来，第一年要提前备好约 2.3 万到 3.8 万英镑。这是按规则做的示意计算，不是某个人的实际花费；两种货币不换算、不比高度。","src":"","strap":"","pdf":false},{"step":5,"id":"m4","dur":2.2,"note":"关键不只是“贵”，而是这笔钱要在申请签证时就拿得出来。它考验的不是家庭一年挣多少，而是家庭手里有多少能马上动用的钱——流动资金。","src":"","strap":"","pdf":false}]},{"no":7,"id":"money2","chapter":"c2","speaker":"M2","budget":45,"title":"分档与出资","redline":"这是“已经出国者”的出资构成，不能推出“没出国的人缺钱”。EMI 在中国精英校内部还缺同队列数据，只能说“提示”。","beats":[{"step":1,"id":"n1","dur":2.8,"note":"第二，“出国”也分档：同是英国授课型硕士，前 100 名院校年均学费 24,040 英镑，1000 名以外 8,480 英镑，差 2.83 倍。家里拿得出多少，影响你去哪一档——这就是 EMI，有效维持的不平等。","src":"<b>E72</b> UK Migration Advisory Committee 2024, Figure 4.12（HESA 2021/22 国际授课型研究生年均学费，按院校排名）· 课程概念 EMI：Lucas 2001，Lecture 4","strap":"","pdf":false},{"step":2,"id":"n2","dur":2.6,"note":"钱从哪里来？江苏已选择海外读研的学士毕业生，2015 到 2018 届都有九成以上把父母或亲友资金列为主要来源，而且逐年上升。注意这是已出国者的构成，不能反推没出国的人缺钱。","src":"<b>E73</b> Yang, Ye &amp; He 2023, Table 2 · 江苏各届已选择海外读研的学士毕业生（加权；可多选；父母、亲属、朋友合并编码）","strap":"","pdf":false}]},{"no":8,"id":"cases","chapter":"c2","speaker":"M2","budget":65,"title":"沿路的真实案例","redline":"C002/C003 不是精英校研究生案例；C029 本科院校 unknown——要说明它们是“机制对照”。","beats":[{"step":1,"id":"k1","dur":2.6,"note":"数字之外，我们把收集到的真实案例放回同一条路上：意愿、准备、申请、offer、入学。","src":"案例为公开研究或手册中的个人叙述，说明机制，不代表比例；unknown 字段见 evidence/case-bank.md","strap":"","pdf":false},{"step":2,"id":"k2","dur":2.6,"note":"在“准备”这一关，钱已经拉开了跨度：Lan 的研究里，一个家庭为六周语言强化做了约 5 万元的预算，另一个家庭为美国航空项目支付了约 68 万元。这两个是本科申请和航空项目的对照，用来说明前期投入的跨度，不是精英校读研样本。","src":"<b>C002 · C003</b> Lan 2019（S046）· 本科申请与航空项目的家庭投入，用作机制对照，不是精英校读研样本","strap":"","pdf":false},{"step":3,"id":"k3","dur":2,"note":"也是在“准备”之后，开场的 S 同学考虑到家庭费用，转向了国内推免。","src":"<b>C028</b> 华中科技大学 OEI&amp;SES 飞跃手册（2020 版）§1.4 pp.20–21 · 是否正式申请、家庭收入均 unknown","strap":"","pdf":false},{"step":4,"id":"k4","dur":2.4,"note":"有人走到了 offer 这一关：Thomas 研究里的 Yuan 拿到了海外录取，但父母了解到高额学费后改变了原先支持的态度，他当时搁置了计划。","src":"<b>C029</b> Thomas 2026（S094）p.1938 · 本人向研究者陈述；本科院校、项目层次、学费金额与后续去向 unknown","strap":"","pdf":false},{"step":5,"id":"k5","dur":2.6,"note":"走到入学的人，也不是没有代价：Liu 访谈的五位 985、211 本科毕业生去英国读硕士，三位主要靠借债，一位靠父母积蓄，一位靠自己工作攒下的储蓄。","src":"<b>C022–C026</b> Liu 2026（S035）Appendix A · 985/211 本科、英国硕士毕业者的主要资金来源；金额与份额 unknown","strap":"","pdf":true},{"step":6,"id":"k6","dur":1.8,"note":"用经济资本的存量和流量来读：海外深造考验的不是一年挣多少，而是能不能一次拿出一大笔钱，而且从准备到入学反复考验。还缺的是同一届里，家庭存款和放弃申请、放弃 offer 的关系。","src":"社会学读法 · 数据事实：E70 E72 E73 · 案例 C022–C029 · 概念：Lecture 5 p.5（存量 / 流量）、Lecture 4（EMI）· 解释为本组的理论联系","strap":"","pdf":false}]},{"no":9,"id":"net","chapter":"c3","speaker":"M3","budget":75,"title":"接触得到，用得上吗","redline":"别说“家庭关系没用”——C005 只说明家人介绍的这家代理信息弱，属于个案机制。E84 没有失败者和工农家庭对照。","beats":[{"step":1,"id":"s0","dur":2.8,"note":"（交棒）我是成员 3，负责社会资本和文化资本。钱是一种资源，但资源还包括“认识谁、知道什么”。我们回到第一道门：意愿。","src":"证据地图 · 第二章钉上：<b>E70–E73</b> 一次备齐 · 家庭出资 · 案例 <b>C002 C003 C029 C022–C026</b>","strap":"M3","pdf":false},{"step":2,"id":"s1","dur":2.6,"note":"先看 Lan 研究里的 Aron，来自小城市。家里的熟人给他推荐了一家留学代理，但这家代理对他要去的地方其实经验有限——家庭网络“接触”到了，信息质量却很弱。","src":"","strap":"","pdf":false},{"step":3,"id":"s2","dur":2.4,"note":"真正帮上忙的，是他在语言学校遇到的同伴，给了他申报的具体信息。用 Nan Lin 的话说，社会资本不是你认识谁，而是网络里的资源能不能被动员起来。接触得到，不等于用得上。","src":"","strap":"","pdf":false},{"step":4,"id":"s3","dur":2.8,"note":"精英高校本身也提供网络。北大研究访谈了 36 位拿到无条件 offer 的学生、观察了 11 场活动：信息来自同伴、校友、讲座和海报，活动还在传递“应该去哪里”的规范——这就是 Bourdieu 说的制度惯习。","src":"<b>E84</b> Liu, Huang &amp; Shen 2022：北大 36 名已获无条件海外 offer 者访谈 + 11 场活动观察（受访者家庭均属优势阶层）· <b>E83</b> Li, Shen &amp; Xie 2021 · 概念：Bourdieu（文化资本、制度惯习）","strap":"","pdf":false},{"step":5,"id":"s4","dur":1.8,"note":"但这些资源对每个人都“在那儿”，用不用得上，取决于你有没有被带进这套升学脚本。需要说明：这项研究只访谈了成功者，而且都来自优势家庭，所以它告诉我们机制，不告诉我们比例。","src":"<b>E84</b> Liu, Huang &amp; Shen 2022：北大 36 名已获无条件海外 offer 者访谈 + 11 场活动观察（受访者家庭均属优势阶层）· <b>E83</b> Li, Shen &amp; Xie 2021 · 概念：Bourdieu（文化资本、制度惯习）","strap":"","pdf":false}]},{"no":10,"id":"fork","chapter":"c3","speaker":"M3","budget":85,"title":"同一所学校，两条路","redline":"别说“C030 因为家里有钱拿到常春藤”——家庭背景 unknown；也别把 13/10 当作录取结果。","beats":[{"step":1,"id":"r1","dur":2.6,"note":"第二个场景：同一所学校的学生，会被分到两条路上。这是一所中美合作办学的大学，研究者访谈了 23 名有深造计划的本科生。","src":"","strap":"","pdf":false},{"step":2,"id":"r2","dur":2.8,"note":"其中 13 人选择海外方向，10 人选择境内——5 人是境内合作办学项目，5 人是境内其他项目。注意这是他们选择的方向，不是录取结果。","src":"","strap":"","pdf":false},{"step":3,"id":"r3","dur":2.8,"note":"往上走的一位，把合办校学习和自己的海外竞争力联系起来，拿到了美国常春藤 offer。往下走的也有理由：一位计算机方向的同学和传统高校的朋友比课程，觉得不匹配；一位想学翻译的同学比较了中文教学、成本和国内认可，倾向国内硕士。","src":"","strap":"","pdf":false},{"step":4,"id":"r4","dur":1.8,"note":"要诚实：他们的家庭收入、GPA、奖助都不知道，而且这是合办校，不是传统 985。它说明的是：信息、比较对象和成本感知会把同一个校园里的人分流——横向分化的一个提示。","src":"","strap":"","pdf":true},{"step":5,"id":"r5","dur":1.8,"note":"用 Lin 和 Bourdieu 来读：社会资本要能被动员才算数，文化资本包括知道“该去哪里、怎么申请”。所以出身影响的还有信息和目标，常常表现成“我自己选的”。边界是：这些多是成功者访谈和个案，只说明机制，不给比例。","src":"社会学读法 · 案例 C005 C030–C032 · 证据 E83–E85 · 概念：Lecture 4 pp.18–23（Lin）、p.29（Bourdieu）· 解释为本组的理论联系","strap":"","pdf":false}]},{"no":11,"id":"coexist","chapter":"c4","speaker":"M4","budget":110,"title":"成绩与家庭并存","redline":"别说“收入升一档，概率高 75.5%”（这是 odds，不是概率）；别比较 4.014 和 1.755 谁更重要。","beats":[{"step":1,"id":"g0","dur":2.8,"note":"（交棒）我是成员 4。讲到这里，大家最自然的反驳是：拿 offer，靠的不就是成绩吗？我们回到 offer 这道门，看成绩和家庭的关系。","src":"证据地图 · 第三章钉上：<b>E83–E85</b> 可接触 ≠ 可动员 · 案例 <b>C005 C030–C032</b>","strap":"M4","pdf":false},{"step":2,"id":"g1","dur":2,"note":"这个问题很合理。所以我们要看的是：在同时考虑成绩的时候，家庭背景还剩下多少作用。","src":"","strap":"","pdf":false},{"step":3,"id":"g2","dur":3,"note":"北大的模型同时放进三样：本科 GPA、短期海外经历、自评家庭经济档位，三样都显著：GPA 每高 1 分几率比 4.014，有海外经历 2.174，家庭经济每升一档 1.755。单位不同，不能说“GPA 比家庭重要两倍多”。","src":"","strap":"","pdf":false},{"step":4,"id":"g3","dur":2.8,"note":"重点在这里：在 GPA 和海外经历相同的同学之间比较，家庭经济每高一档，拿到海外 offer 的几率仍然乘以 1.755——是几率，不是概率。成绩和家庭并存，不是谁取代谁。","src":"","strap":"","pdf":false},{"step":5,"id":"g4","dur":2.8,"note":"再看 BCSPS 的另一组分析，以国内读研作参照：β 大于 0，就是比起国内读研更可能去海外。控制 211 和成绩后，家庭收入和父母教育的 β 都显著为正；“直接工作”没有这种梯度。它和第一章同属 BCSPS，不算独立复制。","src":"<b>E61</b> 李忠路 2016, Table 7 Model 2 · BCSPS 2010 / 2012 届，N = 4,177 · 多分类 logit，参照组 = 国内读研，控制 211 与成绩 · 与第一章漏斗同属 BCSPS 体系（2006 级重叠）","strap":"","pdf":false},{"step":6,"id":"g5","dur":3,"note":"为什么海外路径更放大家庭？第一章那篇论文对比了两种评审：国内考研以标准化考试为主，家庭 SES 的系数接近 0；海外申请是整体评估，申请和录取都明显大于 0。作者认为考试削弱了家庭作用；我们联系 Bourdieu：整体评估更容易把文化和经济资本兑换成“优秀”。但路径是自选的，这不是因果效应。","src":"<b>E77 · E78</b> Hu, Kao &amp; Wu 2020, Fig. 4（logit，平衡读研倾向；按原图读图重绘，附表 A4 未取得）· BCSPS 2006 级 · 路径为学生自选，不识别评审方式的因果效应","strap":"","pdf":false}]},{"no":12,"id":"merit","chapter":"c4","speaker":"M4","budget":85,"title":"成绩从哪里来","redline":"别说“美国研究证明中国也一样”——只说机制相同，不搬效应量。S 与 Casper 不是匹配对照。","beats":[{"step":1,"id":"h1","dur":2.6,"note":"第二个问题：就算控制了成绩，成绩本身是中立的吗？海外申请看重的“成就信号”——GPA、语言、科研、竞赛、交换——是从哪里来的？","src":"","strap":"","pdf":false},{"step":2,"id":"h2","dur":3.2,"note":"三项研究都不是关于出国读研，但机制相同：中国高考分省加入英语听力，城乡入学差距相对扩大约 30%；美国低收入学生重考 SAT 更少，可解释约一成的收入入学差距；常春藤加顶尖私立校，同分时前 1% 家庭入学率是中产的两倍以上。只比机制，不搬效应量。","src":"","strap":"","pdf":false},{"step":3,"id":"h3","dur":2.4,"note":"所以，“只看成绩”并不自动中立。开场的 S 同学说明，成绩够了也不能保证出国；而 Liu 研究里职校背景的 Casper，靠向亲友借款、动用家庭储蓄和留学期间打工，读完了英国硕士——有人在付出更高的代价。","src":"<b>C028</b> 华科飞跃手册 2020 · <b>C027</b> Casper，Liu 2026（S035）正文 pp.7–8、Appendix A #2 · 学历与基线未匹配，不是因果对照","strap":"","pdf":true},{"step":4,"id":"h4","dur":1.8,"note":"在模型里，成绩是“后致”，家庭是“先赋”：两者同时起作用，成绩本身也被家庭资源浇灌，整体评估又给家庭资源更多兑换空间——“只看成绩”并不自动中立。回答不了的是：同一个人申请难度相近的国内外项目，结果会不会不同。","src":"社会学读法 · 数据事实：E20 E61 E77 E78 · 机制对照 E115 E117 E118 · 概念：Lecture 4（地位获得、人力资本、文化资本）· 解释为本组的理论联系","strap":"","pdf":false}]},{"no":13,"id":"timing","chapter":"c5","speaker":"M5","budget":65,"title":"资助什么时候到","redline":"别说“复旦北大报销制导致大批贫困生放弃”——我们只有规则文本，没有放弃人数。别说“HAIL 证明中国提前承诺能让寒门出国翻倍”。","beats":[{"step":1,"id":"i0","dur":2.8,"note":"（交棒）我是成员 5，讲制度支持，并做总结。前面看到，钱、关系、成绩都在起作用。那学校的资助能不能补上？我们先看资助“什么时候到账”。","src":"证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌","strap":"M5","pdf":false},{"step":2,"id":"i1","dur":2.6,"note":"把这条路拉直成一条时间线，这是一次校级交流：入选、出发缴费、交流期、回国，最后资助到账。","src":"","strap":"","pdf":false},{"step":3,"id":"i2","dur":3,"note":"北大资助 1 万或 2 万元，交流结束后一次发放；复旦赴美交流资助回国后评估发放，还要求 GPA 3.8、托福 110。红色这段就是学生先自己垫付的现金缺口。我们只有规则、没有放弃人数，所以“最缺现金的人先退出”是机制风险，不是实测。","src":"","strap":"","pdf":false},{"step":4,"id":"i3","dur":2,"note":"这不是中国独有的问题：英国 Turing 计划的首年评估里，96% 参与调查的高校说用到了计划外的资金。","src":"<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为参与调查的高等教育机构口径","strap":"","pdf":false},{"step":5,"id":"i4","dur":3,"note":"如果倒过来，出发前就确定呢？美国密歇根的 HAIL 实验在申请前承诺学费保障，目标学校申请率从 26% 升到 68%，入学率从 12% 升到 27%。这是美国本科实验，我们只借机制：确定性和时间点本身就是公平问题。","src":"<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量","strap":"","pdf":false}]},{"no":14,"id":"works","chapter":"c5","speaker":"M5","budget":60,"title":"什么有效","redline":"别说“密歇根 HAIL 证明中国高校提前承诺就能让寒门出国翻倍”。C001 是海外本科个案，含竞赛与捐赠者接触。","beats":[{"step":1,"id":"j1","dur":2.6,"note":"那什么样的支持真的有效？我们对照了欧美的一批实验和准实验研究。有效的一侧有共同点：无条件、提前告知的学费承诺；个性化的净价信息加免申请费；按经济需要发的助学金；从高中延续到大学的持续辅导。","src":"","strap":"","pdf":false},{"step":2,"id":"j2","dur":2.6,"note":"总体无效的是规模大但很“轻”的干预：大规模宣传、提醒短信、在线模块加短信。更值得警惕的是绑定本州公立校的择优补贴，反而让部分高分学生放弃毕业率更高的学校。","src":"","strap":"","pdf":false},{"step":3,"id":"j3","dur":2.2,"note":"这些都是欧美本科研究，只比机制。一个正面个案是 Xin Yang：福建县域农业家庭，拿到麦考瑞全额资助和持续支持，2026 年毕业——当然这是海外本科个案，他本来也有竞赛经历。","src":"<b>C001</b> Macquarie University 校方报道（S047–S049）· 海外本科个案；实际岗位与工资 unknown","strap":"","pdf":true},{"step":4,"id":"j4","dur":1.8,"note":"制度可以截断这些箭头，也可能强化它们：钱出发前到还是回国后到，决定了谁能参与。先垫付后报销会先筛掉最缺现金的人，这是机制推断；国内资助能缩小多少差距，还没有评估数据。","src":"社会学读法 · 数据事实：E92 E102 E106 E109 · 概念：Lecture 5 p.5（存量 / 流量）· 解释为本组的理论联系（机制推断）","strap":"","pdf":false}]},{"no":15,"id":"equal","chapter":"fin","speaker":"M5","budget":45,"title":"部分均衡器（拓展与批判）","redline":"别说“精英大学没用”；E114 是进入精英大学的收益，E122 是美国数据。","beats":[{"step":1,"id":"x1","dur":3,"note":"最后做拓展和批判：精英大学是“伟大的均衡器”吗？在进大学这一步，它确实有拉平作用：中国研究发现，刚过精英大学分数线入读，成年收入排名提高近 20 个百分位；美国同一所大学里学生的收入差距也远小于跨校差距。","src":"","strap":"","pdf":false},{"step":2,"id":"x2","dur":2.8,"note":"但台阶没有消失，而是“搬”到了下一道门：申请、录取、海外 offer，家庭背景再次拉开距离。精英大学是部分均衡器，不是终点线。","src":"","strap":"","pdf":false},{"step":3,"id":"x3","dur":2.6,"note":"所以我们改写三个常见说法：精英大学是彻底拉平器——其实是部分均衡、不平等位移；成绩是纯粹个人努力——先赋资源会渗进成就信号；有资助项目就等于机会均等——先垫付后报销会带来二次筛选。","src":"Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）","strap":"","pdf":false}]},{"no":16,"id":"end","chapter":"fin","speaker":"M5","budget":50,"title":"三层结论","redline":"第三层只说“待检验”，不要说成“已经发现”。","beats":[{"step":1,"id":"z1","dur":3.2,"note":"最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。","src":"","strap":"","pdf":false},{"step":2,"id":"z2","dur":3,"note":"再把镜头拉回开场的地位获得模型：这条路就是“本人教育”那一格的内部。结论分三层。第一层是实线，证据最直接：同校内部 offer 仍有家庭梯度，分化出现在申请和录取，控制成绩后家庭仍显著；入学关没有检出，所以是灰色。","src":"","strap":"","pdf":false},{"step":3,"id":"z3","dur":2,"note":"第二层是机制，虚线：海外路径要求提前备齐资金、高度依赖家庭出资；社会资本要被动员才有用；“成绩”本身含有前期投入；资助如果出发后才到，可能先筛掉最缺现金的人。这些从“意愿”和“准备”两道门进来。","src":"","strap":"","pdf":false},{"step":4,"id":"z4","dur":2,"note":"第三层是问号，还不能下结论：精英校内部谁去了哪一档（EMI）、社会文化资本的独立作用、国内资助的缩差效果。模型最后一段——海外学历怎样转成职业地位——也超出了我们的研究。","src":"","strap":"","pdf":true},{"step":5,"id":"z5","dur":2.8,"note":"一句话总结：考进精英大学缩小了起点差距，但没有拉平出国深造的机会——家庭背景的作用前移到了申请与录取，并与成绩同时起作用。谢谢大家，欢迎提问。（停在此帧进入 Q&A）","src":"","strap":"","pdf":false}]},{"no":17,"id":"credits","chapter":"fin","speaker":"M5","budget":0,"title":"参考文献","redline":"","beats":[{"step":1,"id":"c1","dur":3,"note":"（Q&A 期间停在结论帧；需要展示来源时翻到本页。按 Q 打开 Q&A 预案。）","src":"","strap":"","pdf":false}]}]};
+  const spkMap = Object.fromEntries(PRE_DATA.team.map((m) => [m.id, m]));
+  let preFilter = 'ALL';
+  let preQuery = '';
+
+  function renderPreScenes() {
+    const list = document.getElementById('pre-scenes-list');
+    const countEl = document.getElementById('pre-count');
+    if (!list) return;
+    const q = preQuery.trim().toLowerCase();
+    const filtered = PRE_DATA.scenes.filter((s) => {
+      if (preFilter !== 'ALL' && s.speaker !== preFilter) return false;
+      if (!q) return true;
+      const hay = [
+        s.title, s.id, s.speaker, s.redline,
+        (PRE_DATA.chapters[s.chapter] || {}).t || '',
+        ...s.beats.map((b) => b.id + ' ' + b.note + ' ' + b.src + ' ' + b.strap)
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    if (countEl) countEl.textContent = String(filtered.length);
+    const esc = (str) => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    list.innerHTML = filtered.map((s) => {
+      const m = spkMap[s.speaker] || { no: '?', module: '' };
+      const ch = (PRE_DATA.chapters[s.chapter] || {}).t || s.chapter;
+      const words = s.beats.reduce((a, b) => a + (b.note ? b.note.length : 0), 0);
+      const beatsHtml = s.beats.map((b) => `
+        <div class="beat-row">
+          <div class="beat-meta">
+            <strong>${esc(b.id)}</strong>
+            <span>第 ${b.step}/${s.beats.length} 拍</span>
+            <span>动画 ${b.dur}s</span>
+            ${b.pdf ? '<span class="tag" style="font-size:10px;padding:1px 5px;width:fit-content;">PDF停帧</span>' : ''}
+          </div>
+          <div>
+            <div>${esc(b.note) || '<span style="color:var(--ink-3)">（无口播 / 过渡画面）</span>'}</div>
+            ${b.src ? `<div class="beat-src">来源：${esc(b.src)}</div>` : ''}
+            ${b.strap ? `<div class="beat-strap">交棒名条：${esc(b.strap)}</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+      return `
+        <details class="pre-scene" ${filtered.length <= 3 ? 'open' : ''}>
+          <summary>
+            <div class="row" style="gap:8px;align-items:center;">
+              <span class="tag accent">S${s.no}</span>
+              <strong style="font-size:15px;">${esc(s.title)}</strong>
+              <span class="tag">${esc(ch)}</span>
+            </div>
+            <div class="row" style="gap:8px;align-items:center;font-size:12.5px;color:var(--ink-3);">
+              <span class="tag">成员 ${m.no} · ${esc(m.module)}</span>
+              <span>${s.budget ? s.budget + 's' : '不计时'}</span>
+              <span>${s.beats.length} 拍 · ${words} 字</span>
+            </div>
+          </summary>
+          <div class="pre-scene-body">
+            ${s.redline ? `<div class="pre-redline"><strong>⚠ 别这样说（红线提醒）：</strong>${esc(s.redline)}</div>` : ''}
+            <div class="beat-list">${beatsHtml}</div>
+          </div>
+        </details>
+      `;
+    }).join('') || '<p style="color:var(--ink-3);font-size:14px;">没有匹配的场景或讲稿。</p>';
+  }
+
+  const spkChips = document.getElementById('pre-spk-chips');
+  function setPreSpeaker(spk) {
+    preFilter = spk;
+    if (spkChips) {
+      spkChips.querySelectorAll('button[data-spk]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.spk === spk));
+      });
+    }
+    renderPreScenes();
+  }
+  if (spkChips) {
+    spkChips.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-spk]');
+      if (b) setPreSpeaker(b.dataset.spk);
+    });
+  }
+  const paceBar = document.getElementById('pre-pace-bar');
+  if (paceBar) {
+    paceBar.addEventListener('click', (e) => {
+      const seg = e.target.closest('[data-spk]');
+      if (seg) setPreSpeaker(preFilter === seg.dataset.spk ? 'ALL' : seg.dataset.spk);
+    });
+  }
+  const preSearch = document.getElementById('pre-search');
+  if (preSearch) {
+    preSearch.addEventListener('input', (e) => { preQuery = e.target.value; renderPreScenes(); });
+  }
+  const expAll = document.getElementById('pre-expand-all');
+  const colAll = document.getElementById('pre-collapse-all');
+  if (expAll) expAll.addEventListener('click', () => document.querySelectorAll('#pre-scenes-list details').forEach((d) => d.open = true));
+  if (colAll) colAll.addEventListener('click', () => document.querySelectorAll('#pre-scenes-list details').forEach((d) => d.open = false));
+  renderPreScenes();
+
 })();
 </script>
 </body>

@@ -1,0 +1,6 @@
+model,n,added_covariates,family_economic_resources_or,family_resources_robust_se,family_resources_p,gpa_or,gpa_robust_se,gpa_p,prior_short_term_abroad_or,prior_abroad_robust_se,prior_abroad_p,evidence_id,source_id,source_locator
+1,1367,家庭经济资源与父母学历及职业阶层,1.662,0.235,<0.01,,,,,,,E20,S021,Table 3 p.1607
+2,1367,户籍或地理出身,1.657,0.235,<0.01,,,,,,,E20,S021,Table 3 p.1607
+3,1367,性别,1.673,0.238,<0.01,,,,,,,E20,S021,Table 3 p.1607
+4,1367,四年 GPA,1.719,0.249,<0.01,5.410,1.397,<0.01,,,,E20,S021,Table 3 p.1607
+5,1367,本科期间既往短期海外经历,1.755,0.271,<0.01,4.014,1.052,<0.01,2.174,0.322,<0.01,E20,S021,Table 3 p.1607

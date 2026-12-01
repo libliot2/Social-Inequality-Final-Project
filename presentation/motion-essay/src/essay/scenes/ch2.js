@@ -1,18 +1,18 @@
 // 第二章 · 钱：一次备齐（成员 2）——门槛 → 分档与出资 → 沿路的真实案例
 import {
   h, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, rect, arrow, count,
-  C, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM,
+  C, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM, lens,
 } from './kit.js';
 
 const SRC_M = '<b>E71</b> 财政部等 2013（全日制学硕学费原则上限，2014 秋起）· <b>E70</b> UK Appendix Student（2026-11-30 起，伦敦 £1,570 / 月，最多 9 个月；CAS 所列未缴学费另计）· <b>E72</b> UK MAC 2024 · 首年合计为示意计算，不同币种未换汇';
 
 export const money1 = {
-  id: 'money1', chapter: 'c2', speaker: 'M2', budget: 70, src: SRC_M,
+  id: 'money1', chapter: 'c2', speaker: 'M2', budget: 65, src: SRC_M,
   beats: [
     { id: 'm0', dur: 3.0, strap: 'M2', src: '证据地图 · 第一章钉上：<b>E51</b> offer 向优势家庭集中 · <b>E76–E79</b> 分化前置在申请与录取', note: '（交棒）我是成员 2，负责经济资本。刚才看到，差距主要出现在申请和录取。那么钱在这条路上的哪里起作用？我们从“准备”这道门进去。' },
     { id: 'm1', dur: 2.6, note: '先看国内参照：读全日制学术硕士，学费原则上限是每年 8,000 元人民币。' },
     { id: 'm2', dur: 3.2, note: '去英国读授课型硕士，签证规则先要你证明生活费：在伦敦每月 1,570 英镑，最多算 9 个月，也就是 14,130 英镑。' },
-    { id: 'm3', dur: 2.6, note: '再加上第一年还没交的学费。英国授课硕士的年均学费，从排名 1000 名以外的 8,480 英镑，到前 100 名的 24,040 英镑。合起来，第一年大约要提前备好 2.3 万到 3.8 万英镑。这是我们按规则做的示意计算，不是某个学生的实际花费；两种货币我们没有换算，也不比高度。' },
+    { id: 'm3', dur: 2.6, note: '再加上第一年学费：英国授课硕士年均学费从 1000 名以外的 8,480 英镑到前 100 名的 24,040 英镑。合起来，第一年要提前备好约 2.3 万到 3.8 万英镑。这是按规则做的示意计算，不是某个人的实际花费；两种货币不换算、不比高度。' },
     { id: 'm4', dur: 2.2, note: '关键不只是“贵”，而是这笔钱要在申请签证时就拿得出来。它考验的不是家庭一年挣多少，而是家庭手里有多少能马上动用的钱——流动资金。' },
   ],
   redline: '别把标价说成实付；别现场换算成人民币做精确比较（没有登记汇率来源）。',
@@ -86,10 +86,10 @@ export const money1 = {
 // ---- tiers & who pays -----------------------------------------------------------
 const BAR_SCALE = 460 / E.E72.top100;
 export const money2 = {
-  id: 'money2', chapter: 'c2', speaker: 'M2', budget: 50,
+  id: 'money2', chapter: 'c2', speaker: 'M2', budget: 45,
   beats: [
-    { id: 'n1', dur: 2.8, src: '<b>E72</b> UK Migration Advisory Committee 2024, Figure 4.12（HESA 2021/22 国际授课型研究生年均学费，按院校排名）· 课程概念 EMI：Lucas 2001，Lecture 4', note: '第二点：“出国”本身也分档。同样是英国国际授课型硕士，排名前 100 的院校年均学费 24,040 英镑，1000 名以外是 8,480 英镑，差 2.83 倍。家里拿得出多少，会影响你去哪一档。这就是课上讲的 EMI，有效维持的不平等：不平等不一定体现在“能不能出国”，也体现在“去哪一档”。' },
-    { id: 'n2', dur: 2.6, src: '<b>E73</b> Yang, Ye &amp; He 2023, Table 2 · 江苏各届已选择海外读研的学士毕业生（加权；可多选；父母、亲属、朋友合并编码）', note: '钱从哪里来？江苏的毕业生调查里，已经选择海外读研的学士毕业生，把父母或亲友资金列为主要来源的比例，2015 到 2018 届都在 91% 以上，而且逐年上升。出国读研，本质上是一项家庭投资。注意这是已出国者的构成，不能反推没出国的人缺钱。' },
+    { id: 'n1', dur: 2.8, src: '<b>E72</b> UK Migration Advisory Committee 2024, Figure 4.12（HESA 2021/22 国际授课型研究生年均学费，按院校排名）· 课程概念 EMI：Lucas 2001，Lecture 4', note: '第二，“出国”也分档：同是英国授课型硕士，前 100 名院校年均学费 24,040 英镑，1000 名以外 8,480 英镑，差 2.83 倍。家里拿得出多少，影响你去哪一档——这就是 EMI，有效维持的不平等。' },
+    { id: 'n2', dur: 2.6, src: '<b>E73</b> Yang, Ye &amp; He 2023, Table 2 · 江苏各届已选择海外读研的学士毕业生（加权；可多选；父母、亲属、朋友合并编码）', note: '钱从哪里来？江苏已选择海外读研的学士毕业生，2015 到 2018 届都有九成以上把父母或亲友资金列为主要来源，而且逐年上升。注意这是已出国者的构成，不能反推没出国的人缺钱。' },
   ],
   redline: '这是“已经出国者”的出资构成，不能推出“没出国的人缺钱”。EMI 在中国精英校内部还缺同队列数据，只能说“提示”。',
   mount(ctx) {
@@ -161,13 +161,14 @@ export const money2 = {
 
 // ---- cases along the road -----------------------------------------------------
 export const cases = {
-  id: 'cases', chapter: 'c2', speaker: 'M2', budget: 60,
+  id: 'cases', chapter: 'c2', speaker: 'M2', budget: 65,
   beats: [
     { id: 'k1', dur: 2.6, src: '案例为公开研究或手册中的个人叙述，说明机制，不代表比例；unknown 字段见 evidence/case-bank.md', note: '数字之外，我们把收集到的真实案例放回同一条路上：意愿、准备、申请、offer、入学。' },
     { id: 'k2', dur: 2.6, src: '<b>C002 · C003</b> Lan 2019（S046）· 本科申请与航空项目的家庭投入，用作机制对照，不是精英校读研样本', note: '在“准备”这一关，钱已经拉开了跨度：Lan 的研究里，一个家庭为六周语言强化做了约 5 万元的预算，另一个家庭为美国航空项目支付了约 68 万元。这两个是本科申请和航空项目的对照，用来说明前期投入的跨度，不是精英校读研样本。' },
     { id: 'k3', dur: 2.0, src: '<b>C028</b> 华中科技大学 OEI&amp;SES 飞跃手册（2020 版）§1.4 pp.20–21 · 是否正式申请、家庭收入均 unknown', note: '也是在“准备”之后，开场的 S 同学考虑到家庭费用，转向了国内推免。' },
     { id: 'k4', dur: 2.4, src: '<b>C029</b> Thomas 2026（S094）p.1938 · 本人向研究者陈述；本科院校、项目层次、学费金额与后续去向 unknown', note: '有人走到了 offer 这一关：Thomas 研究里的 Yuan 拿到了海外录取，但父母了解到高额学费后改变了原先支持的态度，他当时搁置了计划。' },
-    { id: 'k5', dur: 2.6, src: '<b>C022–C026</b> Liu 2026（S035）Appendix A · 985/211 本科、英国硕士毕业者的主要资金来源；金额与份额 unknown', note: '走到入学的人，也不是没有代价：Liu 访谈的五位 985、211 本科毕业生去英国读硕士，三位主要靠借债，一位靠父母积蓄，一位靠自己工作攒下的储蓄。' },
+    { id: 'k5', pdf: true, dur: 2.6, src: '<b>C022–C026</b> Liu 2026（S035）Appendix A · 985/211 本科、英国硕士毕业者的主要资金来源；金额与份额 unknown', note: '走到入学的人，也不是没有代价：Liu 访谈的五位 985、211 本科毕业生去英国读硕士，三位主要靠借债，一位靠父母积蓄，一位靠自己工作攒下的储蓄。' },
+    { id: 'k6', dur: 1.8, src: "社会学读法 · 数据事实：E70 E72 E73 · 案例 C022–C029 · 概念：Lecture 5 p.5（存量 / 流量）、Lecture 4（EMI）· 解释为本组的理论联系", note: '用经济资本的存量和流量来读：海外深造考验的不是一年挣多少，而是能不能一次拿出一大笔钱，而且从准备到入学反复考验。还缺的是同一届里，家庭存款和放弃申请、放弃 offer 的关系。' },
   ],
   redline: 'C002/C003 不是精英校研究生案例；C029 本科院校 unknown——要说明它们是“机制对照”。',
   mount(ctx) {
@@ -197,6 +198,7 @@ export const cases = {
     const fund = put(F, 'div.card', { x: 1560, y: 156, w: 300, h: 262, html: `<div style="padding:18px 20px"><div class="kick">985/211 本科 → 英国硕士</div><div class="small" style="margin:4px 0 12px">主要资金来源（Appendix A）</div>
       ${[['#B4412E', '债务', 'C022 · C023 · C026', 3], ['#C27A12', '父母积蓄', 'C025', 1], ['#17202B', '个人储蓄', 'C024', 1]].map(([c, t, id, n]) => `<div style="display:flex;align-items:center;gap:10px;margin:10px 0"><span style="display:flex;gap:5px">${`<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`.repeat(n)}</span><b style="font:700 22px/1 var(--sans)">${t}</b><span class="mono" style="font-size:12px;color:#6A7380">${id}</span></div>`).join('')}</div>` });
     const cost = put(F, 'div.hand.s', { x: 1560, y: 684, html: '借债 · 积蓄 · 自己的储蓄' });
+    const lz = lens(F, 'k6', { ch: "第二章", title: "海外深造先考验家庭<mark>拿得出</mark>多少钱，而不只是<mark>付得起</mark>", see: "首年须提前备好约 £2.3 万–3.8 万（按规则示意计算，E70 E72）；江苏已选择海外读研的毕业生，九成以上主要靠父母或亲友出资（E73）<br>案例：拿到 offer 后因学费搁置（C029），借债读完（C022–C026）", concept: "<b>经济资本</b>：存量（可马上动用的财富）≠ 流量（每年的收入）· Lecture 5；<b>EMI</b>：同样出国，价位也分档", read: "海外路径把家庭的流动资产变成门槛，而且从“准备”到“入学”反复起作用", open: "同一所精英校、同一届里，家庭流动资产与放弃申请、放弃 offer 的关系：缺同队列数据" });
     return (T) => {
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
@@ -216,6 +218,7 @@ export const cases = {
       io(yuanU, T.P('k4', 0.7, 1), exit, { blur: 0 });
       io(fund, T.P('k5', 0.05, 0.5), exit, { dy: -30 });
       wipe(cost, T.P('k5', 0.55, 0.95, ease.linear) * (1 - exit));
+      lz(T, exit);
     };
   },
 };

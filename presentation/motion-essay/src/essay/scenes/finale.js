@@ -10,12 +10,12 @@ import { TEAM, GROUP } from '../team.js';
 const GATE1 = 760, GATE2 = 1400, GROUND = 880;
 
 export const equal = {
-  id: 'equal', chapter: 'fin', speaker: 'M5', budget: 50,
+  id: 'equal', chapter: 'fin', speaker: 'M5', budget: 45,
   src: '<b>E114</b> Jia, Li &amp; Meng 2025（中国，精英大学分数线断点回归）· <b>E122</b> Chetty et al. 2020（美国行政数据）· <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · 台阶为示意',
   beats: [
-    { id: 'x1', dur: 3.0, note: '最后做一点拓展和批判：精英大学到底是不是“伟大的均衡器”？在进大学这一步，它确实有很强的拉平作用。中国的断点回归研究发现，刚好过精英大学分数线、入读精英大学，能把成年后的收入排名提高近 20 个百分位；美国数据也显示，同一所大学里学生之间的收入差距，远小于跨学校的差距。' },
-    { id: 'x2', dur: 2.8, note: '但我们的证据显示，台阶并没有消失，而是“搬”到了下一道门：毕业之后的申请、录取、海外 offer，家庭背景再次拉开距离。所以与其说精英大学是终点线上的拉平器，不如说它是一个“部分均衡器”——不平等没有消失，而是位移到了下一道关口。' },
-    { id: 'x3', dur: 2.6, src: 'Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）', note: '由此，我们想改写三个常见说法。第一，“精英大学是彻底的拉平器”——更准确地说是部分均衡，不平等发生了位移。第二，“成绩就是纯粹的个人努力”——先赋的家庭资源会提前渗进成绩这类成就信号。第三，“有资助项目就等于机会均等”——如果要先垫付、后报销，制度本身会带来二次筛选。' },
+    { id: 'x1', dur: 3.0, note: '最后做拓展和批判：精英大学是“伟大的均衡器”吗？在进大学这一步，它确实有拉平作用：中国研究发现，刚过精英大学分数线入读，成年收入排名提高近 20 个百分位；美国同一所大学里学生的收入差距也远小于跨校差距。' },
+    { id: 'x2', dur: 2.8, note: '但台阶没有消失，而是“搬”到了下一道门：申请、录取、海外 offer，家庭背景再次拉开距离。精英大学是部分均衡器，不是终点线。' },
+    { id: 'x3', dur: 2.6, src: 'Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）', note: '所以我们改写三个常见说法：精英大学是彻底拉平器——其实是部分均衡、不平等位移；成绩是纯粹个人努力——先赋资源会渗进成就信号；有资助项目就等于机会均等——先垫付后报销会带来二次筛选。' },
   ],
   redline: '别说“精英大学没用”；E114 是进入精英大学的收益，E122 是美国数据。',
   mount(ctx) {
@@ -112,19 +112,25 @@ export const equal = {
   },
 };
 
+// line style of each tier's arrows on the model (solid / dashed / question)
+const SW = [
+  '<i style="display:inline-block;width:40px;height:5px;border-radius:3px;background:#C27A12;vertical-align:middle"></i>',
+  '<i style="display:inline-block;width:40px;height:0;border-top:4px dashed #C27A12;vertical-align:middle"></i>',
+  '<b style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px dashed #9AA0A8;color:#6A7380;font:700 16px/1 var(--num)">?</b>',
+];
 const TIERS = [
   ['第一层 · 强观察', '直接证据', ['同一所精英校内部，海外 offer 仍有家庭梯度（E51 · E20）', '分化前置在申请与录取两关（E76–E78）', '控制成绩后，家庭背景仍显著（E20 · E61）']],
   ['第二层 · 机制', '多源支持', ['资金要一次备齐，主要靠家庭（E70–E73）', '可接触 ≠ 可动员（E83–E85）', '“成绩”被提前浇灌（E115 · E117 · E118）', '资助到账时间带来二次筛选（E92 · E109 · E102）']],
   ['第三层 · 待检验', '诚实边界', ['去哪一档（EMI）：缺同队列、分家庭背景的数据', '社会、文化资本的独立作用', '国内高校资助能缩小多少差距']],
 ];
 export const end = {
-  id: 'end', chapter: 'fin', speaker: 'M5', budget: 40,
+  id: 'end', chapter: 'fin', speaker: 'M5', budget: 50,
   src: '完整证据与分层依据：evidence/evidence-master.md（E01–E123）· analysis/group-research-synthesis.md §二',
   beats: [
-    { id: 'z1', dur: 3.2, note: '最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。我们把结论按证据强度分成三层。' },
-    { id: 'z2', dur: 1.8, note: '第一层，证据最直接：同一所精英大学内部，海外 offer 仍有家庭梯度；北京高校的数据显示，分化前置在申请和录取两关；控制成绩之后，家庭背景依然显著。' },
-    { id: 'z3', dur: 1.8, note: '第二层，是机制：海外路径要求提前备齐资金，而且高度依赖家庭出资；社会资本要被动员才有用；“成绩”本身含有前期投入；资助如果出发后才到，可能先筛掉最缺现金的人。' },
-    { id: 'z4', dur: 1.8, pdf: true, note: '第三层，是我们还不能下结论的：精英校内部不同家庭的学生去了哪一档项目，也就是 EMI，还缺同一批人的数据；家庭社会、文化资本的独立作用，以及国内高校资助到底能缩小多少差距，都有待检验。' },
+    { id: 'z1', dur: 3.2, note: '最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。' },
+    { id: 'z2', dur: 3.0, note: '再把镜头拉回开场的地位获得模型：这条路就是“本人教育”那一格的内部。结论分三层。第一层是实线，证据最直接：同校内部 offer 仍有家庭梯度，分化出现在申请和录取，控制成绩后家庭仍显著；入学关没有检出，所以是灰色。' },
+    { id: 'z3', dur: 2.0, note: '第二层是机制，虚线：海外路径要求提前备齐资金、高度依赖家庭出资；社会资本要被动员才有用；“成绩”本身含有前期投入；资助如果出发后才到，可能先筛掉最缺现金的人。这些从“意愿”和“准备”两道门进来。' },
+    { id: 'z4', dur: 2.0, pdf: true, note: '第三层是问号，还不能下结论：精英校内部谁去了哪一档（EMI）、社会文化资本的独立作用、国内资助的缩差效果。模型最后一段——海外学历怎样转成职业地位——也超出了我们的研究。' },
     { id: 'z5', dur: 2.8, hud: false, note: '一句话总结：考进精英大学缩小了起点差距，但没有拉平出国深造的机会——家庭背景的作用前移到了申请与录取，并与成绩同时起作用。谢谢大家，欢迎提问。（停在此帧进入 Q&A）' },
   ],
   redline: '第三层只说“待检验”，不要说成“已经发现”。',
@@ -132,11 +138,40 @@ export const end = {
     const { front, view } = ctx;
     const F = h('div.layer');
     front.append(F);
-    const st = slot(F, [['z1', '回到整条路：<mark>三层结论</mark>']], { y: 96 });
+    const st = slot(F, [['z1', '回到整条路：<mark>三层结论</mark>'], ['z2', '回到地位获得模型：出身的箭头在<mark>门后</mark>重新进来']], { y: 96 });
+    // the status-attainment model again: the road now sits inside the "education" box
+    const MD = h('div.layer');
+    F.append(MD);
+    const msv = svgLayer(MD);
+    const RY = 400, GXm = { will: 734, prep: 846, apply: 958, offer: 1070, enroll: 1182, end: 1286 };
+    const uBox = rect(msv, 596, 312, 728, 168, { rx: 18, fill: 'rgba(251,248,242,.35)', stroke: C.ink, 'stroke-width': 2.5 });
+    const uLbl = put(MD, 'div.kick', { x: 960, y: 284, anchor: 'tc', html: '<b>本人教育 · U</b> · 放大成五道关口' });
+    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:18px 20px;text-align:center"><div style="font:700 32px/1.1 var(--serif)">${title}</div><div class="mono" style="font-size:15px;color:#6A7380;margin-top:10px;letter-spacing:.06em">${sub}</div></div>` });
+    const oBox = box(110, '家庭出身', 'V · X · 先赋');
+    const dBox = box(1520, '职业地位', 'W · Y · 后致');
+    const inArr = arrow(msv, 404, RY - 6, 590, RY - 6, { color: C.amber, bend: 0, width: 4 });
+    const outArr = line(msv, 1330, RY - 6, 1512, RY - 6, { stroke: '#9AA0A8', 'stroke-width': 3, 'stroke-dasharray': '6 7' });
+    const outQ = put(MD, 'div', { x: 1421, y: 330, anchor: 'bc', html: '<div style="text-align:center;font:500 17px/1.35 var(--sans);color:#6A7380"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #9AA0A8;font:700 17px/1 var(--num);margin-bottom:6px">?</b><br>超出本研究</div>' });
+    const bus = path(msv, `M255,458 L255,540 L${GXm.enroll},540`, { stroke: '#9A5F0C', 'stroke-width': 2.5 });
+    const busL = put(MD, 'div', { x: 268, y: 498, html: '<span style="font:500 15px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">出身在门后重新进入</span>' });
+    const up = (x, kind) => {
+      const g = s('g', { style: 'visibility:hidden' });
+      const col = kind === 'ns' ? '#A9AEB4' : C.amber;
+      g.append(s('line', { x1: x, y1: 540, x2: x, y2: 432, stroke: col, 'stroke-width': kind === 'solid' ? 5 : 3.5, 'stroke-dasharray': kind === 'solid' ? '0' : kind === 'dash' ? '9 7' : '3 6', 'stroke-linecap': 'round' }));
+      g.append(s('path', { d: `M${x - 9},${445} L${x},${430} L${x + 9},${445}`, fill: 'none', stroke: col, 'stroke-width': kind === 'solid' ? 4 : 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      msv.append(g);
+      return g;
+    };
+    const tag = (x, code, word, cls) => put(MD, 'div', { x, y: 552, anchor: 'tc', html: `<div style="text-align:center"><div class="mono" style="font-size:12.5px;color:#6A7380;letter-spacing:.02em">${code}</div><div style="font:700 16px/1.2 var(--sans);margin-top:4px" class="${cls}">${word}</div></div>` });
+    const A1 = [up(GXm.apply, 'solid'), up(GXm.offer, 'solid'), up(GXm.enroll, 'ns')];
+    const T1 = [tag(GXm.apply, 'E76–E77', '显著', 'amber'), tag(GXm.offer, 'E20 E51 E78', '显著', 'amber'), tag(GXm.enroll, 'E79', '未检出', 'muted')];
+    const A2 = [up(GXm.will, 'dash'), up(GXm.prep, 'dash')];
+    const T2 = [tag(GXm.will, 'E83–E85', '机制', 'amber'), tag(GXm.prep, 'E70–E73', '机制', 'amber')];
+    const emiQ = put(MD, 'div', { x: GXm.end + 8, y: 300, anchor: 'bc', html: '<div style="text-align:center;font:500 16px/1.35 var(--sans);color:#6A7380"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #9AA0A8;font:700 17px/1 var(--num);margin-bottom:4px">?</b><br>去哪一档（EMI）</div>' });
     const cols = TIERS.map((t, k) => put(F, 'div', {
       x: 110 + k * 576, y: 648, w: 548, h: 250,
       style: `border-radius:14px;padding:18px 22px;${k === 2 ? 'border:2px dashed #9AA0A8;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
-      html: `<div style="display:flex;align-items:baseline;gap:12px"><b style="font:700 28px/1 var(--serif)">${t[0]}</b><span class="kick">${t[1]}</span></div>
+      html: `<div style="display:flex;align-items:center;gap:12px">${SW[k]}<b style="font:700 28px/1 var(--serif)">${t[0]}</b><span class="kick">${t[1]}</span></div>
         <ul style="margin:14px 0 0;padding-left:20px;font:400 19px/1.55 var(--sans);color:#394350">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
     }));
     const band = put(F, 'div', { x: 0, y: 640, w: 1920, h: 440, style: 'background:#11161D' });
@@ -147,9 +182,27 @@ export const end = {
       view.alpha = 1;
       st(T, T.P('z5', 0, 0.3));
       const tiers = ['z2', 'z3', 'z4'];
-      cols.forEach((c, k) => io(c, T.P(tiers[k], 0.05, 0.6), 0, { dy: 30 }));
-      const b = T.P('z5', 0, 0.55, ease.inOut);
-      fade(band, b > 0 ? 1 : 0); band.style.transform = `translateY(${(1 - b) * 440}px)`;
+      cols.forEach((c, k) => io(c, T.P(tiers[k], k ? 0.05 : 0.6, k ? 0.6 : 0.95), 0, { dy: 30 }));
+      // model frame grows around the shrinking road (map key z2 → 'model')
+      const mf = T.P('z2', 0.35, 0.7);
+      fade(uBox, mf); uBox.style.visibility = mf > 0 ? 'visible' : 'hidden';
+      io(uLbl, T.P('z2', 0.45, 0.75), 0, { blur: 0 });
+      io(oBox, T.P('z2', 0.4, 0.7), 0, { dx: -30, dy: 0 });
+      io(dBox, T.P('z2', 0.45, 0.75), 0, { dx: 30, dy: 0 });
+      inArr.set(T.P('z2', 0.55, 0.72));
+      const b = T.P('z2', 0.6, 0.85, ease.inOut);
+      draw(bus, b); bus.style.visibility = b > 0 ? 'visible' : 'hidden';
+      io(busL, T.P('z2', 0.75, 0.95), 0, { blur: 0 });
+      A1.forEach((g, i) => { const p = T.P('z2', 0.8 + i * 0.05, 0.95 + i * 0.02); g.style.visibility = p > 0 ? 'visible' : 'hidden'; g.style.opacity = String(p); g.setAttribute('transform', `translate(0,${(1 - p) * 30})`); });
+      T1.forEach((e, i) => io(e, T.P('z2', 0.85 + i * 0.04, 1), 0, { blur: 0, dy: 8 }));
+      A2.forEach((g, i) => { const p = T.P('z3', 0.1 + i * 0.1, 0.5 + i * 0.1); g.style.visibility = p > 0 ? 'visible' : 'hidden'; g.style.opacity = String(p); g.setAttribute('transform', `translate(0,${(1 - p) * 30})`); });
+      T2.forEach((e, i) => io(e, T.P('z3', 0.3 + i * 0.1, 0.7 + i * 0.1), 0, { blur: 0, dy: 8 }));
+      const q = T.P('z4', 0.1, 0.5);
+      outArr.style.opacity = String(q); outArr.style.visibility = q > 0 ? 'visible' : 'hidden';
+      io(outQ, T.P('z4', 0.2, 0.6), 0, { blur: 0, s0: 0.8 });
+      io(emiQ, T.P('z4', 0.3, 0.7), 0, { blur: 0, s0: 0.8 });
+      const bz = T.P('z5', 0, 0.55, ease.inOut);
+      fade(band, bz > 0 ? 1 : 0); band.style.transform = `translateY(${(1 - bz) * 440}px)`;
       const inner = band.firstChild; inner.style.opacity = String(T.P('z5', 0.4, 0.9));
     };
   },
@@ -164,7 +217,7 @@ export const credits = {
     const { over, night } = ctx;
     const O = h('div.layer');
     over.append(O);
-    const S0 = apply(LAYOUT.board, 856, 790);
+    const S0 = [960, 396]; // the iris closes on the "education" box of the model
     const head = put(O, 'div', { x: 110, y: 84, html: '<div class="kick" style="color:#F0B95A">REFERENCES · 参考文献与证据编号</div><div style="font:700 40px/1.2 var(--serif);color:#F3EEE4;margin-top:12px">门后的台阶</div>' });
     const col = (groups) => groups.map(([g, items]) => `<div style="margin-bottom:14px"><div class="mono" style="font-size:13px;letter-spacing:.16em;color:#F0B95A;margin-bottom:6px">${g}</div>${items.map(([sid, txt, eids]) => `<div style="font:400 13.5px/1.45 var(--sans);color:rgba(243,238,228,.86);margin-bottom:5px">${txt} <span class="mono" style="color:rgba(243,238,228,.45);font-size:11.5px">${sid} → ${eids}</span></div>`).join('')}</div>`).join('');
     const c1 = put(O, 'div', { x: 110, y: 200, w: 600, html: col(REFS.slice(0, 3)) });

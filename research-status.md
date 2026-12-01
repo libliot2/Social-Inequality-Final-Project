@@ -62,6 +62,6 @@
 | --- | --- |
 | Group Research Synthesis 人工签核（当前节点） | 五人小组复核 [小组综合决策包](analysis/group-research-synthesis.md#六进入-presentation-production-前的人工签核清单)，正式拍板唯一 **Central Argument** 与 **Research Conclusions**，补齐五人实名分工表（占 20% 个人得分）并确认 Member 1 开篇案例归属 |
 | Presentation Production（下一阶段） | 依据前置蓝图制作 14–16 页主干 PPT（+ Backup Slides）、绘制 5 张统一风格图表、分派 Q1–Q7 主答人并完成 2 次掐表全真彩排（控制在 15.5–16.0 分钟） |
-| Presentation Production · 动态视觉短片初版（已完成，待小组审阅） | [《门后的台阶》](presentation/motion-essay/README.md)：17 个场景、65 拍的连续动态短片，现场逐拍放映 + 演讲者视图，可导出 MP4 与 PDF；采用决策包主推论点与三层结论，数字由脚本回查 Evidence Master。待办：在 `src/essay/team.js` 填写五人姓名并重跑字体子集化、确认开篇案例 C028 或 C033、两次计时彩排 |
+| Presentation Production · 动态视觉短片初版（已完成，待小组审阅） | [《门后的台阶》](presentation/motion-essay/README.md)：17 个场景、74 拍的连续动态短片，现场逐拍放映 + 演讲者视图，可导出 MP4 与 PDF；采用决策包主推论点与三层结论，数字由脚本回查 Evidence Master。2026-12-01 第二轮修订：地位获得模型拆成三拍并在终章回收、补 BCSPS 数据与方法说明、按原文 Fig. 4–5 重绘家庭 SES 系数图（E76–E79 补核写回 Evidence Master）、每章末加“社会学读法”卡，共 74 拍、口播预算 16:30。待办：在 `src/essay/team.js` 填写五人姓名并重跑字体子集化、确认开篇案例 C028 或 C033、取得 Hu 等附表 A4/A5 核对读图值、两次计时彩排 |
 
 **待小组或人工确认**　除最终论点、结论与实名分工外，继续确认公开仓库归档许可（尤其是课程 PDF 和网站快照），并决定将分支 `research/group-synthesis-pre-presentation` 通过 PR 合并回 `main`。 [资料审计](analysis/repository-audit.md#公开范围与权利复核)

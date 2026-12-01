@@ -1,7 +1,7 @@
 // 第三章 · 接触得到，用得上吗（成员 3）——Aron 的关系网 → 校园网络与惯习 → 合办校的分流
 import {
   h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, circ, arrow,
-  C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E,
+  C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E, lens,
 } from './kit.js';
 
 const SRC_ARON = '<b>C005</b> Aron（Lan 2019 化名，S046）· 小城市出身；融资、录用与长期结果 unknown · 概念：Nan Lin（社会资本）';
@@ -20,12 +20,12 @@ const campusPts = Array.from({ length: NC }, (_, i) => { const c = CL[i % 4]; co
 const inScript = Array.from({ length: NC }, (_, i) => (i * 37) % 10 < 6);
 
 export const net = {
-  id: 'net', chapter: 'c3', speaker: 'M3', budget: 80, src: SRC_ARON,
+  id: 'net', chapter: 'c3', speaker: 'M3', budget: 75, src: SRC_ARON,
   beats: [
     { id: 's0', dur: 2.8, strap: 'M3', src: '证据地图 · 第二章钉上：<b>E70–E73</b> 一次备齐 · 家庭出资 · 案例 <b>C002 C003 C029 C022–C026</b>', note: '（交棒）我是成员 3，负责社会资本和文化资本。钱是一种资源，但资源还包括“认识谁、知道什么”。我们回到第一道门：意愿。' },
     { id: 's1', dur: 2.6, note: '先看 Lan 研究里的 Aron，来自小城市。家里的熟人给他推荐了一家留学代理，但这家代理对他要去的地方其实经验有限——家庭网络“接触”到了，信息质量却很弱。' },
     { id: 's2', dur: 2.4, note: '真正帮上忙的，是他在语言学校遇到的同伴，给了他申报的具体信息。用 Nan Lin 的话说，社会资本不是你认识谁，而是网络里的资源能不能被动员起来。接触得到，不等于用得上。' },
-    { id: 's3', dur: 2.8, src: SRC_CAMPUS, note: '精英高校本身也提供网络。北大的研究访谈了 36 位已经拿到无条件 offer 的学生，并观察了 11 场活动：大家通过同伴、校友、讲座和海报获取信息，校园活动还在传递“应该去哪里、去哪种学校”的规范——这就是 Bourdieu 说的制度惯习。' },
+    { id: 's3', dur: 2.8, src: SRC_CAMPUS, note: '精英高校本身也提供网络。北大研究访谈了 36 位拿到无条件 offer 的学生、观察了 11 场活动：信息来自同伴、校友、讲座和海报，活动还在传递“应该去哪里”的规范——这就是 Bourdieu 说的制度惯习。' },
     { id: 's4', dur: 1.8, src: SRC_CAMPUS, note: '但这些资源对每个人都“在那儿”，用不用得上，取决于你有没有被带进这套升学脚本。需要说明：这项研究只访谈了成功者，而且都来自优势家庭，所以它告诉我们机制，不告诉我们比例。' },
   ],
   redline: '别说“家庭关系没用”——C005 只说明家人介绍的这家代理信息弱，属于个案机制。E84 没有失败者和工农家庭对照。',
@@ -135,8 +135,9 @@ export const fork = {
   beats: [
     { id: 'r1', dur: 2.6, note: '第二个场景：同一所学校的学生，会被分到两条路上。这是一所中美合作办学的大学，研究者访谈了 23 名有深造计划的本科生。' },
     { id: 'r2', dur: 2.8, note: '其中 13 人选择海外方向，10 人选择境内——5 人是境内合作办学项目，5 人是境内其他项目。注意这是他们选择的方向，不是录取结果。' },
-    { id: 'r3', dur: 2.8, note: '往上走的一位，把在合办校学习和自己的海外竞争力联系起来，最后拿到了美国常春藤院校的 offer。往下走的人也有清楚的理由：一位计算机方向的学生，和在国内传统高校读书的朋友比较课程，觉得本校课程和自己想发展的方向不够匹配；一位想学翻译的同学，比较了中文教学、成本效益和国内认可，倾向读国内硕士。' },
-    { id: 'r4', dur: 1.8, note: '这里要诚实：他们的家庭收入、GPA、奖助我们都不知道，而且这是合办校，不是传统 985。我们用它说明：同一个校园里，信息、比较对象和对成本的感知，会把人分流——这种分流，就是课上说的横向分化的一个提示。' },
+    { id: 'r3', dur: 2.8, note: '往上走的一位，把合办校学习和自己的海外竞争力联系起来，拿到了美国常春藤 offer。往下走的也有理由：一位计算机方向的同学和传统高校的朋友比课程，觉得不匹配；一位想学翻译的同学比较了中文教学、成本和国内认可，倾向国内硕士。' },
+    { id: 'r4', pdf: true, dur: 1.8, note: '要诚实：他们的家庭收入、GPA、奖助都不知道，而且这是合办校，不是传统 985。它说明的是：信息、比较对象和成本感知会把同一个校园里的人分流——横向分化的一个提示。' },
+    { id: 'r5', dur: 1.8, src: "社会学读法 · 案例 C005 C030–C032 · 证据 E83–E85 · 概念：Lecture 4 pp.18–23（Lin）、p.29（Bourdieu）· 解释为本组的理论联系", note: '用 Lin 和 Bourdieu 来读：社会资本要能被动员才算数，文化资本包括知道“该去哪里、怎么申请”。所以出身影响的还有信息和目标，常常表现成“我自己选的”。边界是：这些多是成功者访谈和个案，只说明机制，不给比例。' },
   ],
   redline: '别说“C030 因为家里有钱拿到常春藤”——家庭背景 unknown；也别把 13/10 当作录取结果。',
   mount(ctx) {
@@ -179,6 +180,7 @@ export const fork = {
       .key('r2', fRoads, { a: 0.3, b: 1, stagger: 0.45, order: 'index', view, arc: 30 });
     if (ctx.next) camp.key(ctx.next, 'fade', { a: 0.1, b: 0.5 });
 
+    const lz = lens(F, 'r5', { ch: "第三章", title: "资源“在那儿”还不够，要能<mark>被动员</mark>、被带进<mark>升学脚本</mark>", see: "Aron：家庭网络接触到代理，有用信息来自同伴（C005）；北大成功者的信息来自同伴、校友与活动（E84）<br>合办校 23 名有深造计划者：13 人海外、10 人境内（E85）", concept: "<b>社会资本</b>（Lin）：可接触 ≠ 可动员；<b>文化资本与惯习</b>（Bourdieu）：知道“该去哪里、怎么申请”", read: "出身影响的不只是钱，还有信息与“理所当然”的目标；分流因此常常看起来像“自己的选择”", open: "家庭社会、文化资本的独立作用：现有证据多为成功者访谈与个案，无法给出比例" });
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'will', 5); view.m = c.m; view.alpha = c.a; }
       const exit = T.P(ctx.next, 0, 0.3);
@@ -194,6 +196,7 @@ export const fork = {
       unk.forEach((u, i) => stamp(u, T.P('r4', 0.05 + i * 0.12, 0.35 + i * 0.12) * (1 - exit), -5));
       wipe(not985, T.P('r4', 0.4, 0.8, ease.linear) * (1 - exit));
       io(lat, T.P('r4', 0.6, 1), exit, { blur: 0 });
+      lz(T, exit);
     };
   },
 };

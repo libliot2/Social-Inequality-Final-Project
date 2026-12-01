@@ -1,21 +1,24 @@
 // 第四章 · 是成绩，还是家庭（成员 4）——三个几率比 → 锁定成绩 → BCSPS 分岔 → 成绩从哪里来
 import {
   h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, arrow, count,
-  C, ease, clamp, lerp, smooth, slot, note, camDiveIn, camPullOut, E,
+  C, ease, clamp, lerp, smooth, slot, note, camDiveIn, camPullOut, E, lens, forest,
 } from './kit.js';
 
 const SRC20 = '<b>E20</b> Shen et al. 2022, Table 3 Model 5 · 北大 2017 届，N = 1,367 · 获至少一个海外 offer 的几率比（odds ratio），三项均 p &lt; 0.01 · 核查状态 Partially Verified';
 const SRC61 = '<b>E61</b> 李忠路 2016, Table 7 Model 2 · BCSPS 2010 / 2012 届，N = 4,177 · 多分类 logit，参照组 = 国内读研，控制 211 与成绩 · 与第一章漏斗同属 BCSPS 体系（2006 级重叠）';
 const SRCUP = '<b>E115</b> Li, Meng, Mu &amp; Wang 2024（高考英语听力，DID）· <b>E118</b> Goodman, Gurantz &amp; Smith 2020（SAT 重考，RD）· <b>E117</b> Chetty, Deming &amp; Friedman 2026（Ivy-Plus）· 跨国跨阶段：只作机制对照';
 
+const SRCHU = '<b>E77 · E78</b> Hu, Kao &amp; Wu 2020, Fig. 4（logit，平衡读研倾向；按原图读图重绘，附表 A4 未取得）· BCSPS 2006 级 · 路径为学生自选，不识别评审方式的因果效应';
+
 export const coexist = {
-  id: 'coexist', chapter: 'c4', speaker: 'M4', budget: 100, src: SRC20,
+  id: 'coexist', chapter: 'c4', speaker: 'M4', budget: 110, src: SRC20,
   beats: [
     { id: 'g0', dur: 2.8, strap: 'M4', src: '证据地图 · 第三章钉上：<b>E83–E85</b> 可接触 ≠ 可动员 · 案例 <b>C005 C030–C032</b>', note: '（交棒）我是成员 4。讲到这里，大家最自然的反驳是：拿 offer，靠的不就是成绩吗？我们回到 offer 这道门，看成绩和家庭的关系。' },
     { id: 'g1', dur: 2.0, note: '这个问题很合理。所以我们要看的是：在同时考虑成绩的时候，家庭背景还剩下多少作用。' },
-    { id: 'g2', dur: 3.0, note: '北大的回归模型同时放进了三样东西：本科 GPA、有没有本科期间的短期海外经历、以及自评的家庭经济档位。三样都显著。GPA 每高 1 分，几率比是 4.014；有短期海外经历是 2.174；家庭经济每升一档是 1.755。三者的单位完全不同，所以不能说“GPA 比家庭重要两倍多”。' },
-    { id: 'g3', dur: 2.8, note: '我们的重点在这里：把 GPA 和海外经历“锁住”，也就是在这两项相同的同学之间比较，家庭经济每高一档，拿到海外 offer 的几率仍然乘以 1.755。注意是几率，不是概率。成绩和家庭是并存的，不是谁取代谁。' },
-    { id: 'g4', dur: 2.8, src: SRC61, note: '再看北京高校 BCSPS 的另一组分析，以国内读研作参照。控制了学校是不是 211 和成绩之后，家庭收入和父母教育仍然显著地把人推向海外读研；而“直接工作 vs 国内读研”就没有这种梯度。也就是说，海外这条路，比国内读研更放大家庭背景。它和第一章的漏斗同属 BCSPS 体系，所以我们不把它算作独立的重复验证。' },
+    { id: 'g2', dur: 3.0, note: '北大的模型同时放进三样：本科 GPA、短期海外经历、自评家庭经济档位，三样都显著：GPA 每高 1 分几率比 4.014，有海外经历 2.174，家庭经济每升一档 1.755。单位不同，不能说“GPA 比家庭重要两倍多”。' },
+    { id: 'g3', dur: 2.8, note: '重点在这里：在 GPA 和海外经历相同的同学之间比较，家庭经济每高一档，拿到海外 offer 的几率仍然乘以 1.755——是几率，不是概率。成绩和家庭并存，不是谁取代谁。' },
+    { id: 'g4', dur: 2.8, src: SRC61, note: '再看 BCSPS 的另一组分析，以国内读研作参照：β 大于 0，就是比起国内读研更可能去海外。控制 211 和成绩后，家庭收入和父母教育的 β 都显著为正；“直接工作”没有这种梯度。它和第一章同属 BCSPS，不算独立复制。' },
+    { id: 'g5', dur: 3.0, src: SRCHU, note: '为什么海外路径更放大家庭？第一章那篇论文对比了两种评审：国内考研以标准化考试为主，家庭 SES 的系数接近 0；海外申请是整体评估，申请和录取都明显大于 0。作者认为考试削弱了家庭作用；我们联系 Bourdieu：整体评估更容易把文化和经济资本兑换成“优秀”。但路径是自选的，这不是因果效应。' },
   ],
   redline: '别说“收入升一档，概率高 75.5%”（这是 odds，不是概率）；别比较 4.014 和 1.755 谁更重要。',
   mount(ctx) {
@@ -27,6 +30,7 @@ export const coexist = {
       ['g2', '三样东西<mark>同时</mark>显著'],
       ['g3', '成绩相同时，家庭经济每高一档，几率 <mark>× 1.755</mark>'],
       ['g4', '海外这条路，比国内读研更<mark>放大家庭背景</mark>'],
+      ['g5', '考试为主 vs 整体评估：<mark>评审方式</mark>不同，家庭的影响也不同'],
     ]);
     const bubble = put(F, 'div.bubble', { x: 960, y: 520, anchor: 'cc', html: '拿 offer，靠的不就是成绩吗？' });
     const bubK = put(F, 'div.kick', { x: 960, y: 380, anchor: 'tc', html: '最自然的反驳' });
@@ -58,14 +62,36 @@ export const coexist = {
     const oN = put(F, 'div.card', { x: O[0], y: O[1], anchor: 'cr', w: 300, html: '<div style="padding:18px 22px"><div class="kick">BCSPS 2010 / 2012 届</div><div style="font:700 28px/1.3 var(--serif);margin-top:8px">毕业去向</div><div class="small">N = 4,177</div></div>' });
     const eN = ['海外读研', '国内读研 <span class="lbl s">（参照组）</span>', '直接工作'].map((t, j) => put(F, 'div', { x: ends[j][0] + 20, y: ends[j][1], anchor: 'cl', html: `<span style="font:700 34px/1 var(--serif)">${t}</span>` }));
     const chipsUp = put(F, 'div', { x: 1260, y: 330, anchor: 'cl', html: `<span class="chip amber">家庭收入（对数） β = +${E.E61.incomeB.toFixed(3)}***</span><br><span class="chip amber" style="margin-top:10px">父母大专及以上 β = +${E.E61.parentEduB.toFixed(3)}***</span>` });
+    const bRead = put(F, 'div.hand.s', { x: 1260, y: 430, html: 'β &gt; 0：比起国内读研，更可能去海外' });
     const chipsDn = put(F, 'div', { x: 1260, y: 790, anchor: 'cl', html: '<span class="chip unk">收入、父母教育：无显著梯度</span>' });
     const fnote = note(F, 110, 870, '多分类 logit，控制 211 与成绩 · 与第一章漏斗同属 BCSPS 体系 → 互补切片，不算独立复制', 900);
+    // g5: exam route vs holistic route, redrawn from Hu, Kao & Wu Fig. 4
+    const FW = 620, fmin = -0.2, fmax = 1.5;
+    const frow = (lbl, sub, v, col, tag, tagCls) => `<div style="display:grid;grid-template-columns:300px ${FW}px 170px;align-items:center;gap:24px;padding:16px 0;border-top:1.5px solid #E2D9C6">
+      <div><div style="font:700 27px/1.2 var(--serif)">${lbl}</div><div class="small" style="font-size:17px;margin-top:4px">${sub}</div></div>
+      <div>${forest(v, { w: FW, min: fmin, max: fmax, color: col, hgt: 30 })}</div><span class="chip ${tagCls}" style="font-size:16px;justify-self:start">${tag}</span></div>`;
+    const fig = put(F, 'div.card', { x: 110, y: 216, w: 1180, html: `<div style="padding:22px 32px 26px"><div class="kick"><b>同一批 BCSPS 学生</b> · 家庭 SES 的系数 · 平衡读研倾向后</div>
+      <div style="margin-top:14px"><div class="mono" style="font-size:14px;letter-spacing:.14em;color:#6A7380;margin:6px 0 2px">国内 · 考研（标准化考试为主）</div>
+      ${frow('报名考研', '有读研意向者中', E.E77.gsee, '#8C9096', '≈ 0 · 不显著', 'unk')}
+      ${frow('考研后录取', '参加考研者中', E.E77.gseeAdmit, '#6A7380', '微弱正向', '')}
+      <div class="mono" style="font-size:14px;letter-spacing:.14em;color:#9A5F0C;margin:18px 0 2px">海外 · 申请（整体评估）</div>
+      ${frow('申请海外项目', '有读研意向者中', E.E77.apply, '#C27A12', '显著 &gt; 0', 'amber')}
+      ${frow('海外获录取', '申请者中', E.E77.admit, '#C27A12', '显著 &gt; 0', 'amber')}</div>
+      <div class="mono" style="font-size:13px;color:#6A7380;margin-top:14px">按原文 Fig. 4 读图重绘：点 = 估计值，横线 = 95% 置信区间，竖线 = 0 · 不标具体数值</div></div>` });
+    const authorC = put(F, 'div.card', { x: 1320, y: 216, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>作者解释</b></div><div style="font:500 23px/1.5 var(--sans);margin-top:10px;color:#394350">以考试为主的评审，可能<b>削弱</b>家庭背景的作用</div></div>` });
+    const ourC = put(F, 'div.card', { x: 1320, y: 410, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>我们的理论联系</b> · Bourdieu</div><div style="font:500 23px/1.5 var(--sans);margin-top:10px;color:#394350">整体评估还看经历、推荐信与文书，更容易把家庭的<b class="amber">文化与经济资本</b>兑换成“优秀”</div></div>` });
+    const capC = put(F, 'div', { x: 1320, y: 640, w: 490, html: `<div class="chip red" style="white-space:normal;line-height:1.45;font-size:18px;border-radius:12px;padding:12px 16px">走哪条路是学生自己选的 → 这是路径比较，不是评审方式的因果效应</div>` });
 
     return (T) => {
       const cam = camDiveIn(T, 'g1', 'offer', 6);
       view.m = cam.m; view.alpha = T.started('g1') ? cam.a : 0;
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
+      const out5 = Math.max(exit, T.P('g5', 0, 0.3));
+      io(fig, T.P('g5', 0.15, 0.55), exit, { dy: 30 });
+      io(authorC, T.P('g5', 0.55, 0.8), exit, { dx: 24, dy: 0 });
+      io(ourC, T.P('g5', 0.7, 0.92), exit, { dx: 24, dy: 0 });
+      io(capC, T.P('g5', 0.85, 1), exit, { blur: 0 });
       const bOut = T.P('g2', 0, 0.3);
       io(bubble, T.P('g1', 0.45, 0.85), bOut, { dy: 30, s0: 0.9 });
       io(bubK, T.P('g1', 0.6, 0.95), bOut, { blur: 0 });
@@ -85,12 +111,13 @@ export const coexist = {
       wipe(units, T.P('g2', 0.75, 1, ease.linear) * (1 - T.P('g3', 0, 0.3)));
       io(pv, T.P('g2', 0.8, 1), out4, { blur: 0 });
       io(cmp, T.P('g3', 0.4, 0.9), out4, { dy: 30 });
-      br.forEach((b, j) => { const p = T.P('g4', 0.15 + j * 0.08, 0.6 + j * 0.08, ease.inOut); draw(b, p); b.style.visibility = p > 0 ? 'visible' : 'hidden'; b.style.opacity = String(1 - exit); });
-      io(oN, T.P('g4', 0.1, 0.4), exit, { dx: -20, dy: 0 });
-      eN.forEach((e, j) => io(e, T.P('g4', 0.5 + j * 0.06, 0.8 + j * 0.05), exit, { blur: 0 }));
-      io(chipsUp, T.P('g4', 0.7, 1), exit, { blur: 0 });
-      io(chipsDn, T.P('g4', 0.8, 1), exit, { blur: 0 });
-      io(fnote, T.P('g4', 0.8, 1), exit, { blur: 0 });
+      br.forEach((b, j) => { const p = T.P('g4', 0.15 + j * 0.08, 0.6 + j * 0.08, ease.inOut); draw(b, p); b.style.visibility = p > 0 ? 'visible' : 'hidden'; b.style.opacity = String(1 - out5); });
+      io(oN, T.P('g4', 0.1, 0.4), out5, { dx: -20, dy: 0 });
+      eN.forEach((e, j) => io(e, T.P('g4', 0.5 + j * 0.06, 0.8 + j * 0.05), out5, { blur: 0 }));
+      io(chipsUp, T.P('g4', 0.7, 1), out5, { blur: 0 });
+      wipe(bRead, T.P('g4', 0.85, 1, ease.linear) * (1 - out5));
+      io(chipsDn, T.P('g4', 0.8, 1), out5, { blur: 0 });
+      io(fnote, T.P('g4', 0.8, 1), out5, { blur: 0 });
     };
   },
 };
@@ -98,11 +125,12 @@ export const coexist = {
 // ---- merit is pre-shaped ------------------------------------------------------
 const TANK = { x: 760, y: 520, w: 400, h: 340 };
 export const merit = {
-  id: 'merit', chapter: 'c4', speaker: 'M4', budget: 80, src: SRCUP,
+  id: 'merit', chapter: 'c4', speaker: 'M4', budget: 85, src: SRCUP,
   beats: [
     { id: 'h1', dur: 2.6, note: '第二个问题：就算控制了成绩，成绩本身是中立的吗？海外申请看重的“成就信号”——GPA、语言、科研、竞赛、交换——是从哪里来的？' },
-    { id: 'h2', dur: 3.2, note: '下面三项研究都不是关于出国读研的，但揭示的是同一个机制。第一，中国高考在 1999 到 2003 年分省加入英语听力，农村考生排名下降，城乡大学入学差距相对扩大了约 30%。第二，美国 SAT：低收入学生重考得更少，研究估计消除重考率差异，可以缩小大约一成的收入入学差距。第三，美国常春藤加顶尖私立校：同样的 SAT 分数，父母收入前 1% 的学生入学率是中产家庭的两倍以上。我们只比机制，不搬效应量。' },
-    { id: 'h3', dur: 2.4, src: '<b>C028</b> 华科飞跃手册 2020 · <b>C027</b> Casper，Liu 2026（S035）正文 pp.7–8、Appendix A #2 · 学历与基线未匹配，不是因果对照', note: '所以，“只看成绩”并不自动中立。开场的 S 同学说明，成绩够了也不能保证出国；而 Liu 研究里职校背景的 Casper，靠向亲友借款、动用家庭储蓄和留学期间打工，读完了英国硕士——有人在付出更高的代价。' },
+    { id: 'h2', dur: 3.2, note: '三项研究都不是关于出国读研，但机制相同：中国高考分省加入英语听力，城乡入学差距相对扩大约 30%；美国低收入学生重考 SAT 更少，可解释约一成的收入入学差距；常春藤加顶尖私立校，同分时前 1% 家庭入学率是中产的两倍以上。只比机制，不搬效应量。' },
+    { id: 'h3', pdf: true, dur: 2.4, src: '<b>C028</b> 华科飞跃手册 2020 · <b>C027</b> Casper，Liu 2026（S035）正文 pp.7–8、Appendix A #2 · 学历与基线未匹配，不是因果对照', note: '所以，“只看成绩”并不自动中立。开场的 S 同学说明，成绩够了也不能保证出国；而 Liu 研究里职校背景的 Casper，靠向亲友借款、动用家庭储蓄和留学期间打工，读完了英国硕士——有人在付出更高的代价。' },
+    { id: 'h4', dur: 1.8, src: "社会学读法 · 数据事实：E20 E61 E77 E78 · 机制对照 E115 E117 E118 · 概念：Lecture 4（地位获得、人力资本、文化资本）· 解释为本组的理论联系", note: '在模型里，成绩是“后致”，家庭是“先赋”：两者同时起作用，成绩本身也被家庭资源浇灌，整体评估又给家庭资源更多兑换空间——“只看成绩”并不自动中立。回答不了的是：同一个人申请难度相近的国内外项目，结果会不会不同。' },
   ],
   redline: '别说“美国研究证明中国也一样”——只说机制相同，不搬效应量。S 与 Casper 不是匹配对照。',
   mount(ctx) {
@@ -143,6 +171,7 @@ export const merit = {
     const pC = put(F, 'div.card', { x: 1250, y: 540, w: 560, html: '<div style="padding:22px 26px"><div class="kick"><b>C027</b> · Casper</div><div style="font:500 22px/1.55 var(--sans);margin-top:10px">职业院校背景 → 向亲友借款、动用家庭储蓄、留学期间兼职<br>→ 读完<b>英国硕士</b></div></div>' });
     const pn = put(F, 'div.hand.s.ink', { x: 1250, y: 760, html: '有人在付出更高的代价' });
 
+    const lz = lens(F, 'h4', { ch: "第四章", title: "成绩和家庭<mark>同时</mark>起作用，“成绩”本身也带着<mark>家庭的印记</mark>", see: "北大：控制 GPA 与海外经历后，家庭经济每高一档，offer 几率 × 1.755（E20）<br>BCSPS：考研路径家庭 SES ≈ 0，海外路径显著（E77 E78）；上游研究：成绩信号受家庭资源影响（E115 E117 E118）", concept: "<b>先赋与后致</b>（Blau–Duncan）；<b>人力资本</b>（Becker）；<b>文化资本</b>（Bourdieu）", read: "“只看成绩”并不自动中立：后致的成绩里含有先赋的投入，整体评估又给家庭资源更多兑换空间", open: "同一学生申请难度相近的国内、海外项目，结果会不会不同？路径自选，现有研究无法识别" });
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'offer', 5); view.m = c.m; view.alpha = c.a; }
       const exit = T.P(ctx.next, 0, 0.3);
@@ -173,6 +202,7 @@ export const merit = {
       io(pS, T.P('h3', 0.05, 0.45), exit, { dx: -30, dy: 0 });
       io(pC, T.P('h3', 0.25, 0.65), exit, { dx: 30, dy: 0 });
       wipe(pn, T.P('h3', 0.65, 1, ease.linear) * (1 - exit));
+      lz(T, exit);
     };
   },
 };

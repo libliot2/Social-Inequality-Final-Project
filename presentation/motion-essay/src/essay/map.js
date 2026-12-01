@@ -1,8 +1,10 @@
 // The evidence map: one road, five gates. It is the spine of the film.
-// It grows out of the status-attainment diagram, shrinks to a progress road at
-// the bottom of the screen while a chapter plays, opens full-screen at every
-// chapter hand-off (pinning what the last chapter found), and ends as the
-// full evidence board for the conclusions.
+// It grows out of the status-attainment diagram (the "education" box opened
+// up), shrinks to a progress road at the bottom of the screen while a chapter
+// plays, opens full-screen at every chapter hand-off (pinning what the last
+// chapter found and asking which arrow of the model the chapter tests), shows
+// the full evidence board, and finally shrinks back into the education box of
+// the same model for the conclusions.
 import { h, s, clamp, lerp, ease, smooth, I, zoomAt, compose, apply, css, lerpView, draw } from './core.js';
 import { put, rise, svis } from './fx.js';
 
@@ -25,7 +27,9 @@ export const LAYOUT = {
   hud: { a: 0.34, e: 960 * 0.66, f: 1034 - 0.34 * ROAD_Y },
   road: I,
   board: { a: 0.8, e: 192, f: 392 - 0.8 * ROAD_Y },
+  model: { a: 0.4, e: 960 - 0.4 * 965, f: 400 - 0.4 * ROAD_Y }, // the road inside the "education" box of the finale model
 };
+const SMALL = (mode) => mode === 'hud' || mode === 'model'; // modes that use the compact labels
 // screen position of a gate (on the road line) in a layout
 export const gateXY = (key, layout = 'full') => apply(LAYOUT[layout], GX[key], ROAD_Y);
 
@@ -37,7 +41,7 @@ export const pullP = (p) => ease.inOut(clamp((p - PULL_START) / (1 - PULL_START)
 
 // map choreography
 const KEYS = [
-  { beat: 'w3', a: 0.38, b: 1, to: 'full', via: 'emerge', F: [960, 445], k: 4.2 },
+  { beat: 'wz', a: 0.05, b: 0.95, to: 'full', via: 'emerge', F: [960, 445], k: 4.2 },
   { beat: 't1', to: 'top' },
   { beat: 'a1', to: 'hud', via: 'dive', F: 'offer', k: 6 },
   { beat: 'm0', to: 'full', via: 'pull', F: 'apply', k: 5 },
@@ -51,16 +55,17 @@ const KEYS = [
   { beat: 'i1', to: 'hud', via: 'line' },
   { beat: 'x1', to: 'hidden', b: 0.4 },
   { beat: 'z1', to: 'board', via: 'pull', F: 'apply', k: 2.6 },
+  { beat: 'z2', to: 'model', b: 0.6 },
   { beat: 'c1', to: 'hidden', b: 0.5 },
 ];
 
 // chapter scope bands (also used as "you are here" on the progress road)
 const BANDS = [
   { from: 'a1', to: 'm0', g: ['apply', 'enroll'], hub: null },
-  { from: 'm0', to: 's0', g: ['prep', 'enroll'], hub: 'm0', title: '第二章 · 钱：一次备齐', no: 2 },
-  { from: 's0', to: 'g0', g: ['will', 'apply'], hub: 's0', title: '第三章 · 接触得到，用得上吗', no: 3 },
-  { from: 'g0', to: 'i0', g: ['prep', 'offer'], hub: 'g0', title: '第四章 · 是成绩，还是家庭', no: 4 },
-  { from: 'i0', to: 'x1', g: ['prep', 'prep'], hub: 'i0', title: '第五章 · 钱什么时候到', no: 5 },
+  { from: 'm0', to: 's0', g: ['prep', 'enroll'], hub: 'm0', title: '第二章 · 钱：一次备齐', no: 2, ask: '出身会不会经由<b>家庭的钱</b>，从“准备”到“入学”重新起作用？', concept: '经济资本' },
+  { from: 's0', to: 'g0', g: ['will', 'apply'], hub: 's0', title: '第三章 · 接触得到，用得上吗', no: 3, ask: '出身会不会经由<b>认识谁、知道什么</b>，影响“意愿”到“申请”？', concept: '社会资本 · 文化资本' },
+  { from: 'g0', to: 'i0', g: ['prep', 'offer'], hub: 'g0', title: '第四章 · 是成绩，还是家庭', no: 4, ask: '到了 offer：看的是<b>成绩（后致）</b>，还是<b>出身（先赋）</b>？', concept: '先赋与后致 · 人力资本' },
+  { from: 'i0', to: 'x1', g: ['prep', 'prep'], hub: 'i0', title: '第五章 · 钱什么时候到', no: 5, ask: '学校的资助，能不能<b>截断</b>这些箭头？', concept: '制度与机会结构' },
 ];
 
 // evidence pins (above the road) and case pins (below)
@@ -189,8 +194,9 @@ export function createMap(layer, tl) {
   });
 
   // chapter title shown at each hand-off
-  const ctitle = put(root, 'div.st.m', { x: 960, y: 170, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
-  const ckick = put(root, 'div.kick', { x: 960, y: 128, anchor: 'tc' });
+  const ctitle = put(root, 'div.st.m', { x: 960, y: 162, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
+  const ckick = put(root, 'div.kick', { x: 960, y: 122, anchor: 'tc' });
+  const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: 'white-space:nowrap;font:400 23px/1.3 var(--sans);color:#394350' });
 
   let lastTitle = -1;
   function layoutAt(T) {
@@ -203,7 +209,7 @@ export function createMap(layer, tl) {
     const p = T.L(key.beat, key.a ?? 0, key.b ?? 1);
     const from = LAYOUT[prevMode] || I, to = LAYOUT[key.to] || I;
     const aFrom = prevMode === 'hidden' ? 0 : 1, aTo = key.to === 'hidden' ? 0 : 1;
-    const hudFrom = prevMode === 'hud' ? 1 : 0, hudTo = key.to === 'hud' ? 1 : 0;
+    const hudFrom = SMALL(prevMode) ? 1 : 0, hudTo = SMALL(key.to) ? 1 : 0;
     if (key.via === 'dive') {
       const F = apply(from, GX[key.F], ROAD_Y);
       if (p < DIVE_END) return { m: compose(zoomAt(F, key.k ** ease.inOut(diveP(p))), from), alpha: 1 - smooth(0.25, 0.62, p), hudW: hudFrom, mode: prevMode, p };
@@ -243,7 +249,7 @@ export function createMap(layer, tl) {
     hudStart.style.opacity = hudEnd.style.opacity = String(w);
     ticks.style.opacity = String(0.35 * (1 - w));
     // pins: only in full / top / board views
-    const pinMode = L.mode === 'full' || L.mode === 'top' || L.mode === 'board' ? 1 : 0;
+    const pinMode = L.mode === 'full' || L.mode === 'top' || L.mode === 'board' || L.mode === 'model' ? 1 : 0;
     const showPins = pinMode * (1 - w);
     const st = (id) => has(id) && T.started(id);
     const tier = st('z2') ? (st('z3') ? (st('z4') ? 3 : 2) : 1) : 0;
@@ -267,9 +273,15 @@ export function createMap(layer, tl) {
     for (const b of bands) if (b.hub && T.started(b.hub)) hub = b;
     const nx = hub ? nextOf(hub.hub) : null;
     const tv = hub ? T.P(hub.hub, 0.45, 0.85) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0;
-    if (hub && hub.no !== lastTitle) { ctitle.innerHTML = hub.title; ckick.innerHTML = `CHAPTER 0${hub.no} · 第${'一二三四五'[hub.no - 1]}章`; lastTitle = hub.no; }
+    if (hub && hub.no !== lastTitle) {
+      ctitle.innerHTML = hub.title;
+      ckick.innerHTML = `CHAPTER 0${hub.no} · 第${'一二三四五'[hub.no - 1]}章`;
+      cask.innerHTML = `<span style="font:500 15px/1 var(--mono);letter-spacing:.14em;color:#9A5F0C;margin-right:14px">地位获得模型 · 本章追问</span>${hub.ask}<span class="chip amber" style="font-size:16px;margin-left:16px;padding:5px 12px">${hub.concept}</span>`;
+      lastTitle = hub.no;
+    }
     rise(ctitle, tv, { dy: 16 });
     rise(ckick, tv, { dy: 10, blur: 0 });
+    rise(cask, hub ? T.P(hub.hub, 0.6, 0.95) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 8, blur: 0 });
     // S: walks during k3, then stays; red trail at the end
     const hasK3 = has('k3');
     const walk = hasK3 ? T.P('k3', 0.05, 0.95, ease.inOut) : 0;
@@ -283,6 +295,7 @@ export function createMap(layer, tl) {
     sLbl.style.opacity = String((hasK3 ? T.P('k3', 0.7, 1) : 0) * (1 - w));
     draw(sRed, has('z1') ? T.P('z1', 0.5, 1, ease.inOut) : 0);
     sRed.style.visibility = st('z1') ? 'visible' : 'hidden';
+    sRed.style.opacity = String(1 - w);
   }
 
   const nextIdx = {};

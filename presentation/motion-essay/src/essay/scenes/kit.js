@@ -1,6 +1,7 @@
 // Shared building blocks for scenes.
 import { I, zoomAt, ease, smooth, clamp } from '../core.js';
-import { put, io, hls, rise } from '../fx.js';
+import { h } from '../core.js';
+import { put, io, hls, rise, fade } from '../fx.js';
 import { gateXY, DIVE_END, diveP, pullP } from '../map.js';
 
 export * from '../core.js';
@@ -53,3 +54,49 @@ export function win(el, T, inId, outId, a = 0.2, b = 0.7, o) {
 }
 
 export { rise, clamp };
+
+// "Sociological reading": a pause at the end of each chapter. One headline,
+// then four rows that keep apart what the data show, which course concept is
+// used, whose interpretation it is (the authors' or ours), and what is still
+// unknown. The scene behind is veiled, not removed, so the frame stays in place.
+const LENS_ROWS = {
+  see: ['看到', 'DATA · 数据事实'],
+  concept: ['概念', 'CONCEPT · 课程概念'],
+  read: ['解释', 'READING'],
+  open: ['未知', 'OPEN · 待检验'],
+};
+export function lens(parent, id, { ch, title, see, concept, read, readBy = '我们的理论联系', open }) {
+  const L = h('div.layer');
+  parent.append(L);
+  const veil = put(L, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:rgba(233,226,212,.9)' });
+  const panel = put(L, 'div', { x: 104, y: 92, w: 1712, h: 830, style: 'background:#F7F3EB;border-radius:20px;border:1px solid rgba(60,45,20,.12);box-shadow:0 30px 60px -40px rgba(50,35,10,.5)' });
+  const head = put(L, 'div', { x: 160, y: 140, w: 1600, html: `<div class="kick"><b>社会学读法</b> · SOCIOLOGICAL READING · ${ch}</div><div class="st m" style="margin-top:20px">${title}</div>` });
+  const rows = [['see', see], ['concept', concept], ['read', read], ['open', open]].map(([k, txt], i) => put(L, 'div', {
+    x: 160, y: 318 + i * 150, w: 1600,
+    html: `<div style="display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;border-top:${k === 'open' ? '2px dashed #C9C0B0' : '1.5px solid #D9D0C1'};padding-top:22px">
+      <div><div style="font:700 32px/1 var(--serif);color:${k === 'open' ? '#6A7380' : '#17202B'}">${LENS_ROWS[k][0]}</div>
+      <div style="font:500 13px/1.3 var(--mono);letter-spacing:.12em;color:#9A5F0C;margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
+      <div style="font:400 25px/1.5 var(--sans);color:${k === 'open' ? '#6A7380' : '#394350'}">${txt}</div></div>`,
+  }));
+  return (T, out = 0) => {
+    const v = T.P(id, 0, 0.35) * (1 - out);
+    fade(veil, v);
+    io(panel, T.P(id, 0.04, 0.4), out, { dy: 24, blur: 0, s0: 0.985 });
+    io(head, T.P(id, 0.12, 0.5), out, { dy: 18 });
+    hls(head, T.P(id, 0.45, 0.8));
+    rows.forEach((r, i) => io(r, T.P(id, 0.28 + i * 0.12, 0.6 + i * 0.12), out, { dy: 16, blur: 4 }));
+  };
+}
+
+// A family-SES coefficient redrawn from a published figure: point = estimate,
+// bar = 95% CI, vertical line = 0. Values are read off the figure, so no number
+// is printed. Returns an inline SVG string.
+export function forest([est, lo, hi], { w = 250, max = 1.5, min = 0, hgt = 34, color = '#C27A12' } = {}) {
+  const x = (v) => 14 + ((v - min) / (max - min)) * (w - 28);
+  return `<svg width="${w}" height="${hgt}" style="display:block;overflow:visible">
+    <line x1="${x(min)}" y1="${hgt / 2}" x2="${x(max)}" y2="${hgt / 2}" stroke="#D9D0C1" stroke-width="1.5"/>
+    <line x1="${x(0)}" y1="3" x2="${x(0)}" y2="${hgt - 3}" stroke="#17202B" stroke-width="2"/>
+    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="12" fill="#6A7380" font-family="Essay Mono">0</text>
+    <line x1="${x(lo)}" y1="${hgt / 2}" x2="${x(hi)}" y2="${hgt / 2}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="${x(est)}" cy="${hgt / 2}" r="7.5" fill="${color}" stroke="#FBF8F2" stroke-width="2"/></svg>`;
+}

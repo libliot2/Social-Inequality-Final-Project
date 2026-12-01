@@ -9,7 +9,11 @@ export const E = {
   // ---- Chapter 1: phenomenon ---------------------------------------------------
   E51: { n: 1417, advantaged: [69.7, 86.5], workerFarmer: [18.6, 7.3] }, // 受访者 → 获海外 offer 者（构成比）
   E20: { n: 1367, response: 46.1, econOR: 1.755, gpaOR: 4.014, abroadOR: 2.174 },
-  E76: { tracked: 1926, applied: 277, admitted: 251, enrolled: 216, admitRate: 90.6, enrollRate: 86.1 },
+  E76: { tracked: 1926, applied: 277, admitted: 251, enrolled: 216, admitRate: 90.6, enrollRate: 86., baseline: 2279, schools: 15, strata: 6 },
+  // Hu, Kao & Wu 2020: SES index items, controls, and family-SES logit coefficients read off Fig. 4 / Fig. 5
+  // as [estimate, CI low, CI high] — approximate, used only to place the redrawn marks, never printed
+  E77: { sesItems: 5, controls: 13, apply: [1.2, 1.0, 1.4], admit: [0.8, 0.6, 1.1], gsee: [0, -0.07, 0.07], gseeAdmit: [0.1, 0.02, 0.2] },
+  E78: { admit: [0.8, 0.6, 1.1] },
   // ---- Chapter 2: economic capital --------------------------------------------
   E71: { domesticCap: 8000 },                                // 元 / 生·年，全日制学硕原则上限
   E70: { londonMonthly: 1570, months: 9 },                    // £ / 月，2026-11-30 起；最多 9 个月

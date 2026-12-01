@@ -4,14 +4,14 @@
 
 整场展示是一部为现场口播服务的连续动态短片（Interactive Motion Essay），不是翻页幻灯片：
 
-- 17 个场景、65 拍，排在一条时间轴上。讲者每按一次翻页笔，播放一拍（1.6–3.6 秒），然后停住讲解。
+- 17 个场景、74 拍，排在一条时间轴上。讲者每按一次翻页笔，播放一拍（1.6–3.6 秒），然后停住讲解。
 - 同一份 MotionHarness 场景代码产出现场放映、整片视频和 PDF。
-- 设计依据与逐镜头表见 [DESIGN.md](DESIGN.md)。
+- 设计依据与逐镜头表见 [DESIGN.md](DESIGN.md)；第二轮修订（地位获得模型、BCSPS 方法与系数图、每章“社会学读法”卡）见其第〇节。
 
 | 产物 | 用途 | 怎么得到 |
 | --- | --- | --- |
 | 现场放映 `player/` | 上台：翻页笔逐拍播放；按 P 打开演讲者视图 | `python3 tools/serve.py` → <http://127.0.0.1:8766/player/> |
-| 整片视频 `exports/essay-film-*.mp4` | 备用（电脑跑不动时）、发群预览；每拍停 1 秒，约 3 分 53 秒 | `mh render exports/essay-film-v2.mp4 --json '{"quality":"balanced"}'` |
+| 整片视频 `exports/essay-film-*.mp4` | 备用（电脑跑不动时）、发群预览；每拍停 1 秒，约 4 分 25 秒 | `mh render exports/essay-film-v3.mp4 --json '{"quality":"balanced"}'` |
 | 上传版 PDF `exports/essay-scenes.pdf` | 课前上传的 “slides”：每个场景的停帧，每页自带论断与来源 | `node tools/export-pdf.mjs exports/essay-scenes.pdf --final` |
 | 逐拍 PDF `exports/essay-beats.pdf` | 讲义 / 排练对照：每拍一页 | `node tools/export-pdf.mjs exports/essay-beats.pdf` |
 
@@ -64,7 +64,7 @@ python3 presentation/motion-essay/tools/serve.py
 
    源字体不进 git（100 MB 以上），下载地址见 [assets/fonts/README.md](assets/fonts/README.md)。
 3. **核对数字。** 运行 `node presentation/motion-essay/tools/check-data.mjs`，应显示 `57 values found, 0 missing`。
-4. **彩排两次并计时。** 口播预算 15:50（成员 1–5：200 / 180 / 165 / 180 / 225 秒），超过 16 分钟时计时变黄，超过 17 分钟变红。
+4. **彩排两次并计时。** 口播预算 16:30（成员 1–5：240 / 175 / 160 / 195 / 220 秒），超过 16 分钟时计时变黄，超过 17 分钟变红。
 
 ## 改内容
 
@@ -105,6 +105,8 @@ assets/fonts/             子集化后的 WOFF2 字体与 OFL 许可
 - **中心论点与三层结论。** 片中采用 [决策包](../../analysis/group-research-synthesis.md) 的主推方案；小组签核时如有改动，需要同步改 `end` 场景与讲稿。
 - **开篇案例。** 片中采用 C028（S 同学，贯穿全片）。若成员 1 补采精英校个案 C033，需要替换开场与终章的 S 路径。
 - **展示语言。** 当前为中文。英文版需要另做讲稿与字幕层。
+- **系数小图。** f2、f3、g5 的家庭 SES 系数图按 Hu, Kao &amp; Wu (2020) Fig. 4 / Fig. 5 读图重绘，只画位置、不写数值；精确值在期刊在线附表 A4 / A5，未取得。如能取得附表，请核对 `src/essay/data.js` 中 E77 / E78 的读图近似值。
+- **成员 1 时长。** 成员 1 讲模型和 BCSPS 方法，预算 240 秒，是五人中最长；如需平衡，fm 方法拍可改由成员 4 讲（g5 用的是同一套方法）。
 - **画面里的示意部分。** 开场与终章的台阶、漏斗前消散的淡青色点，都明确标注为示意、不是数据。如小组认为不妥，可以删去。
 
 ## 字体与许可

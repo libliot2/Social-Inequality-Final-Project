@@ -89,6 +89,30 @@ export function type(e, p, caret = true) {
   const n = Math.round(e._full.length * clamp(p));
   e.textContent = e._full.slice(0, n) + (caret && p > 0 && p < 1 ? '▍' : '');
 }
+// typewriter that keeps inline markup (underlines, bold): characters are
+// wrapped in spans once, then revealed in order
+export function typeRich(e, p) {
+  if (!e._chars) {
+    const chars = [];
+    const walk = (n) => {
+      [...n.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const ch of c.textContent) { const sp = document.createElement('span'); sp.textContent = ch; frag.append(sp); chars.push(sp); }
+          c.replaceWith(frag);
+        } else walk(c);
+      });
+    };
+    walk(e);
+    e._chars = chars; e._n = -1;
+  }
+  if (!vis(e, p)) return;
+  e.style.opacity = '1';
+  const n = Math.round(e._chars.length * clamp(p));
+  if (n === e._n) return;
+  e._n = n;
+  e._chars.forEach((sp, i) => { sp.style.visibility = i < n ? 'visible' : 'hidden'; });
+}
 export function count(e, p, v0, v1, f = (v) => Math.round(v).toLocaleString('en-US')) {
   e.textContent = f(lerp(v0, v1, p));
 }

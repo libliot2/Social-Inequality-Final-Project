@@ -1,10 +1,12 @@
 // Shared building blocks for scenes.
 import { I, zoomAt, ease, smooth, clamp } from '../core.js';
 import { h } from '../core.js';
+import { L } from '../lang.js';
 import { put, io, hls, rise, fade } from '../fx.js';
 import { gateXY, DIVE_END, diveP, pullP } from '../map.js';
 
 export * from '../core.js';
+export { L, EN, LANG } from '../lang.js';
 export * from '../fx.js';
 export { form } from '../dots.js';
 export { gateXY, GATES, ROAD_Y, LAYOUT, DIVE_END, PULL_START, diveP, pullP } from '../map.js';
@@ -60,18 +62,18 @@ export { rise, clamp };
 // used, whose interpretation it is (the authors' or ours), and what is still
 // unknown. The scene behind is veiled, not removed, so the frame stays in place.
 const LENS_ROWS = {
-  see: ['看到', 'DATA · 数据事实'],
-  concept: ['概念', 'CONCEPT · 课程概念'],
-  read: ['解释', 'READING'],
-  open: ['未知', 'OPEN · 待检验'],
+  see: [L('看到', 'We see'), L('DATA · 数据事实', 'DATA · FACTS')],
+  concept: [L('概念', 'Concept'), L('CONCEPT · 课程概念', 'CONCEPT · FROM CLASS')],
+  read: [L('解释', 'Reading'), 'READING'],
+  open: [L('未知', 'Still open'), L('OPEN · 待检验', 'OPEN · TO BE TESTED')],
 };
-export function lens(parent, id, { ch, title, see, concept, read, readBy = '我们的理论联系', open }) {
-  const L = h('div.layer');
-  parent.append(L);
-  const veil = put(L, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:rgba(233,226,212,.9)' });
-  const panel = put(L, 'div', { x: 104, y: 92, w: 1712, h: 830, style: 'background:#F7F3EB;border-radius:20px;border:1px solid rgba(60,45,20,.12);box-shadow:0 30px 60px -40px rgba(50,35,10,.5)' });
-  const head = put(L, 'div', { x: 160, y: 140, w: 1600, html: `<div class="kick"><b>社会学读法</b> · SOCIOLOGICAL READING · ${ch}</div><div class="st m" style="margin-top:20px">${title}</div>` });
-  const rows = [['see', see], ['concept', concept], ['read', read], ['open', open]].map(([k, txt], i) => put(L, 'div', {
+export function lens(parent, id, { ch, title, see, concept, read, readBy = L('我们的理论联系', 'OUR THEORETICAL LINK'), open }) {
+  const Ly = h('div.layer');
+  parent.append(Ly);
+  const veil = put(Ly, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:rgba(233,226,212,.9)' });
+  const panel = put(Ly, 'div', { x: 104, y: 92, w: 1712, h: 830, style: 'background:#F7F3EB;border-radius:20px;border:1px solid rgba(60,45,20,.12);box-shadow:0 30px 60px -40px rgba(50,35,10,.5)' });
+  const head = put(Ly, 'div', { x: 160, y: 140, w: 1600, html: `<div class="kick"><b>${L('社会学读法', 'Sociological reading')}</b>${L(' · SOCIOLOGICAL READING', '')} · ${ch}</div><div class="st m" style="margin-top:20px">${title}</div>` });
+  const rows = [['see', see], ['concept', concept], ['read', read], ['open', open]].map(([k, txt], i) => put(Ly, 'div', {
     x: 160, y: 318 + i * 150, w: 1600,
     html: `<div style="display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;border-top:${k === 'open' ? '2px dashed #C9C0B0' : '1.5px solid #D9D0C1'};padding-top:22px">
       <div><div style="font:700 32px/1 var(--serif);color:${k === 'open' ? '#6A7380' : '#17202B'}">${LENS_ROWS[k][0]}</div>

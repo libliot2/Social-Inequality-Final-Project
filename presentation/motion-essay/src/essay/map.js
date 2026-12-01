@@ -7,16 +7,17 @@
 // the same model for the conclusions.
 import { h, s, clamp, lerp, ease, smooth, I, zoomAt, compose, apply, css, lerpView, draw } from './core.js';
 import { put, rise, svis } from './fx.js';
+import { L, EN } from './lang.js';
 
 export const ROAD_Y = 560;
 export const START_X = 150;
 export const END_X = 1780;
 export const GATES = [
-  { key: 'will', name: '意愿', no: '01', x: 400 },
-  { key: 'prep', name: '准备', no: '02', x: 680 },
-  { key: 'apply', name: '申请', no: '03', x: 960 },
-  { key: 'offer', name: 'offer', no: '04', x: 1240 },
-  { key: 'enroll', name: '入学', no: '05', x: 1520 },
+  { key: 'will', name: L('意愿', 'Aspire'), no: '01', x: 400 },
+  { key: 'prep', name: L('准备', 'Prepare'), no: '02', x: 680 },
+  { key: 'apply', name: L('申请', 'Apply'), no: '03', x: 960 },
+  { key: 'offer', name: L('offer', 'Offer'), no: '04', x: 1240 },
+  { key: 'enroll', name: L('入学', 'Enroll'), no: '05', x: 1520 },
 ];
 const GX = Object.fromEntries(GATES.map((g) => [g.key, g.x]));
 GX.start = START_X; GX.end = END_X;
@@ -62,28 +63,44 @@ const KEYS = [
 // chapter scope bands (also used as "you are here" on the progress road)
 const BANDS = [
   { from: 'a1', to: 'm0', g: ['apply', 'enroll'], hub: null },
-  { from: 'm0', to: 's0', g: ['prep', 'enroll'], hub: 'm0', title: '第二章 · 钱：一次备齐', no: 2, ask: '出身会不会经由<b>家庭的钱</b>，从“准备”到“入学”重新起作用？', concept: '经济资本' },
-  { from: 's0', to: 'g0', g: ['will', 'apply'], hub: 's0', title: '第三章 · 接触得到，用得上吗', no: 3, ask: '出身会不会经由<b>认识谁、知道什么</b>，影响“意愿”到“申请”？', concept: '社会资本 · 文化资本' },
-  { from: 'g0', to: 'i0', g: ['prep', 'offer'], hub: 'g0', title: '第四章 · 是成绩，还是家庭', no: 4, ask: '到了 offer：看的是<b>成绩（后致）</b>，还是<b>出身（先赋）</b>？', concept: '先赋与后致 · 人力资本' },
-  { from: 'i0', to: 'x1', g: ['prep', 'prep'], hub: 'i0', title: '第五章 · 钱什么时候到', no: 5, ask: '学校的资助，能不能<b>截断</b>这些箭头？', concept: '制度与机会结构' },
+  { from: 'm0', to: 's0', g: ['prep', 'enroll'], hub: 'm0', no: 2,
+    title: L('第二章 · 钱：一次备齐', 'Chapter 2 · Money, all at once'),
+    ask: L('出身会不会经由<b>家庭的钱</b>，从“准备”到“入学”重新起作用？', 'Does origin re-enter through <b>family money</b>, from “prepare” to “enroll”?'),
+    concept: L('经济资本', 'Economic capital'),
+    lh: L('签证要我证明账上<b>现在</b>就有钱……我的存款：一本翻烂的单词书。', 'The visa wants proof the money is in my account <b>now</b>. My savings: one dog-eared vocabulary book.') },
+  { from: 's0', to: 'g0', g: ['will', 'apply'], hub: 's0', no: 3,
+    title: L('第三章 · 接触得到，用得上吗', 'Chapter 3 · Within reach, but usable?'),
+    ask: L('出身会不会经由<b>认识谁、知道什么</b>，影响“意愿”到“申请”？', 'Does origin shape “aspire” to “apply” through <b>who and what you know</b>?'),
+    concept: L('社会资本 · 文化资本', 'Social · cultural capital'),
+    lh: L('学长说“去问中介”，学姐说“千万别问中介”……那我问谁？', 'One senior says “ask an agent.” Another says “never ask an agent.” So… who do I ask?') },
+  { from: 'g0', to: 'i0', g: ['prep', 'offer'], hub: 'g0', no: 4,
+    title: L('第四章 · 是成绩，还是家庭', 'Chapter 4 · Merit or family?'),
+    ask: L('到了 offer：看的是<b>成绩（后致）</b>，还是<b>出身（先赋）</b>？', 'At the offer gate: is it <b>merit (achieved)</b> or <b>origin (ascribed)</b>?'),
+    concept: L('先赋与后致 · 人力资本', 'Ascribed vs achieved · human capital'),
+    lh: L('GPA 我卷到了。可申请表上“海外交流经历”那一栏……空着。', 'My GPA is fine. The “overseas exchange” box on the form, though… is empty.') },
+  { from: 'i0', to: 'x1', g: ['prep', 'prep'], hub: 'i0', no: 5,
+    title: L('第五章 · 钱什么时候到', 'Chapter 5 · When does the money arrive?'),
+    ask: L('学校的资助，能不能<b>截断</b>这些箭头？', 'Can university aid <b>cut</b> these arrows?'),
+    concept: L('制度与机会结构', 'Institutions & opportunity structure'),
+    lh: L('学校说交流资助“回国后发放”——那出发前的机票钱，先找谁借？', 'The school says exchange aid is paid “after you return.” So who lends me the plane fare?') },
 ];
 
 // evidence pins (above the road) and case pins (below)
 const PINS = [
-  { id: 'e76', gate: 'apply', lvl: 0, up: true, tag: 'E76–E79', txt: '分化前置在申请与录取', show: 'm0', tier: 1 },
-  { id: 'e51', gate: 'offer', lvl: 0, up: true, tag: 'E51', txt: 'offer 向优势家庭集中', show: 'm0', tier: 1 },
-  { id: 'e70', gate: 'prep', lvl: 0, up: true, tag: 'E70–E73', txt: '一次备齐 · 家庭出资', show: 's0', tier: 2 },
-  { id: 'c23', gate: 'prep', lvl: 0, up: false, tag: 'C002 · C003', txt: '前期投入', show: 's0', dx: -40, kase: true },
-  { id: 'c29', gate: 'offer', lvl: 0, up: false, tag: 'C029', txt: '录取后搁置', show: 's0', kase: true },
-  { id: 'c22', gate: 'enroll', lvl: 0, up: false, tag: 'C022–C026', txt: '借债与积蓄', show: 's0', kase: true },
-  { id: 'e83', gate: 'will', lvl: 0, up: true, tag: 'E83–E85', txt: '可接触 ≠ 可动员', show: 'g0', tier: 2 },
-  { id: 'c05', gate: 'will', lvl: 0, up: false, tag: 'C005 · C030–C032', txt: '同伴与分流', show: 'g0', kase: true },
-  { id: 'e20', gate: 'offer', lvl: 1, up: true, tag: 'E20 · E61', txt: '成绩与家庭并存', show: 'i0', tier: 1 },
-  { id: 'e115', gate: 'start', lvl: 1, up: true, tag: 'E115 · E117 · E118', txt: '成绩被提前浇灌', show: 'i0', tier: 2, dx: 70 },
-  { id: 'c27', gate: 'enroll', lvl: 1, up: false, tag: 'C027', txt: '借款 + 兼职', show: 'i0', kase: true },
-  { id: 'e92', gate: 'prep', lvl: 1, up: true, tag: 'E92 · E109 · E102', txt: '资助出发后才到', show: 'z1', tier: 2 },
-  { id: 'c01', gate: 'end', lvl: 0, up: false, tag: 'C001', txt: '全额资助 + 持续支持', show: 'z1', kase: true, dx: -40 },
-  { id: 'tbd', gate: 'end', lvl: 0, up: true, tag: 'EMI ?', txt: '去哪一档：待检验', show: 'z4', tbd: true, dx: -50 },
+  { id: 'e76', gate: 'apply', lvl: 0, up: true, tag: 'E76–E79', txt: L('分化前置在申请与录取', 'Gap front-loaded: apply & admit'), show: 'm0', tier: 1 },
+  { id: 'e51', gate: 'offer', lvl: 0, up: true, tag: 'E51', txt: L('offer 向优势家庭集中', 'Offers skew to advantaged families'), show: 'm0', tier: 1 },
+  { id: 'e70', gate: 'prep', lvl: 0, up: true, tag: 'E70–E73', txt: L('一次备齐 · 家庭出资', 'Funds up front · family-paid'), show: 's0', tier: 2 },
+  { id: 'c23', gate: 'prep', lvl: 0, up: false, tag: 'C002 · C003', txt: L('前期投入', 'Early spending'), show: 's0', dx: -40, kase: true },
+  { id: 'c29', gate: 'offer', lvl: 0, up: false, tag: 'C029', txt: L('录取后搁置', 'Offer put on hold'), show: 's0', kase: true },
+  { id: 'c22', gate: 'enroll', lvl: 0, up: false, tag: 'C022–C026', txt: L('借债与积蓄', 'Debt and savings'), show: 's0', kase: true },
+  { id: 'e83', gate: 'will', lvl: 0, up: true, tag: 'E83–E85', txt: L('可接触 ≠ 可动员', 'Reachable ≠ mobilized'), show: 'g0', tier: 2 },
+  { id: 'c05', gate: 'will', lvl: 0, up: false, tag: 'C005 · C030–C032', txt: L('同伴与分流', 'Peers and sorting'), show: 'g0', kase: true },
+  { id: 'e20', gate: 'offer', lvl: 1, up: true, tag: 'E20 · E61', txt: L('成绩与家庭并存', 'Merit and family coexist'), show: 'i0', tier: 1 },
+  { id: 'e115', gate: 'start', lvl: 1, up: true, tag: 'E115 · E117 · E118', txt: L('成绩被提前浇灌', 'Merit shaped upstream'), show: 'i0', tier: 2, dx: 70 },
+  { id: 'c27', gate: 'enroll', lvl: 1, up: false, tag: 'C027', txt: L('借款 + 兼职', 'Loans + part-time work'), show: 'i0', kase: true },
+  { id: 'e92', gate: 'prep', lvl: 1, up: true, tag: 'E92 · E109 · E102', txt: L('资助出发后才到', 'Aid arrives after departure'), show: 'z1', tier: 2 },
+  { id: 'c01', gate: 'end', lvl: 0, up: false, tag: 'C001', txt: L('全额资助 + 持续支持', 'Full funding + support'), show: 'z1', kase: true, dx: -40 },
+  { id: 'tbd', gate: 'end', lvl: 0, up: true, tag: 'EMI ?', txt: L('去哪一档：待检验', 'Which tier? To be tested'), show: 'z4', tbd: true, dx: -50 },
 ];
 
 // S's walk: road to the prep gate, then down the branch to the recommendation track
@@ -131,7 +148,7 @@ export function createMap(layer, tl) {
   const sBranch = s('path', { d: `M${S_PATH[1]} C${S_PATH[2]} ${S_PATH[3]} ${S_PATH[4]}`, pathLength: 1, fill: 'none', stroke: '#9AA0A8', 'stroke-width': 3, 'stroke-dasharray': '1 1' });
   const sRed = s('path', { d: S_D, pathLength: 1, fill: 'none', stroke: '#B4412E', 'stroke-width': 5, 'stroke-linecap': 'round' });
   const sLbl = s('text', { x: S_PATH[4][0] + 24, y: S_PATH[4][1] + 8, 'font-size': 22, fill: '#394350', 'font-weight': 500 });
-  sLbl.textContent = '本校推免';
+  sLbl.textContent = L('本校推免', 'Home-school place');
   svg.append(sBranch, sRed, sLbl);
 
   // start gate (the elite university) and the end flag
@@ -142,13 +159,13 @@ export function createMap(layer, tl) {
     s('rect', { x: START_X + 26, y: ROAD_Y - 96, width: 14, height: 140 }),
   ]);
   const startLbl = s('text', { x: START_X, y: ROAD_Y + 92, 'text-anchor': 'middle', class: 'gname', style: 'font-size:26px' });
-  startLbl.textContent = '精英高校';
+  startLbl.textContent = L('精英高校', 'Elite university');
   const endG = s('g', {}, [
     s('line', { x1: END_X, y1: ROAD_Y + 20, x2: END_X, y2: ROAD_Y - 130, stroke: '#17202B', 'stroke-width': 4 }),
     s('path', { d: `M${END_X},${ROAD_Y - 130} L${END_X + 58},${ROAD_Y - 112} L${END_X},${ROAD_Y - 94}Z`, fill: '#C27A12' }),
   ]);
   const endLbl = s('text', { x: END_X, y: ROAD_Y + 92, 'text-anchor': 'middle', class: 'gname', style: 'font-size:26px' });
-  endLbl.textContent = '海外深造';
+  endLbl.textContent = L('海外深造', 'Study abroad');
   svg.append(start, startLbl, endG, endLbl);
 
   // gates
@@ -169,9 +186,9 @@ export function createMap(layer, tl) {
     return { ...g, grp, name, no, hud };
   });
   const hudStart = s('text', { x: START_X, y: ROAD_Y + 110, 'text-anchor': 'middle', class: 'hudname', opacity: 0 });
-  hudStart.textContent = '校门';
+  hudStart.textContent = L('校门', 'Gate');
   const hudEnd = s('text', { x: END_X, y: ROAD_Y + 110, 'text-anchor': 'middle', class: 'hudname', opacity: 0 });
-  hudEnd.textContent = '海外';
+  hudEnd.textContent = L('海外', 'Abroad');
   svg.append(hudStart, hudEnd);
 
   // S dot
@@ -196,7 +213,14 @@ export function createMap(layer, tl) {
   // chapter title shown at each hand-off
   const ctitle = put(root, 'div.st.m', { x: 960, y: 162, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
   const ckick = put(root, 'div.kick', { x: 960, y: 122, anchor: 'tc' });
-  const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: 'white-space:nowrap;font:400 23px/1.3 var(--sans);color:#394350' });
+  const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#394350` });
+  // Li Hua (fictional) leaves a note at every hand-off: the chapter question in a student's words
+  const lhNote = put(root, 'div', { x: 1450, y: 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
+  lhNote.innerHTML = `<div class="tape" style="left:128px;top:-15px;transform:rotate(-4deg);width:110px;height:28px"></div>
+    <div style="font:500 13px/1 var(--mono);letter-spacing:.14em;color:#8A6A10">${L('李华的小纸条', 'A NOTE FROM LI HUA')}</div>
+    <div class="lht" style="font:400 ${EN ? 22 : 25}px/1.4 var(--hand);color:#2B2A26;margin-top:10px;white-space:normal"></div>
+    <div style="font:400 13px/1 var(--mono);color:#8A6A10;margin-top:10px;text-align:right">${L('— 李华（虚构人物）', '— Li Hua (fictional)')}</div>`;
+  const lhText = lhNote.querySelector('.lht');
 
   let lastTitle = -1;
   function layoutAt(T) {
@@ -236,20 +260,20 @@ export function createMap(layer, tl) {
   const state = { m: I, alpha: 0, hudW: 0, mode: 'hidden' };
 
   function update(T) {
-    const L = layoutAt(T);
-    Object.assign(state, L);
-    root.style.visibility = L.alpha > 0.002 ? 'visible' : 'hidden';
-    if (L.alpha <= 0.002) { root.style.opacity = '0'; return; } // opacity hides children that set their own visibility
-    root.style.transform = css(L.m);
-    root.style.opacity = String(L.alpha);
-    const w = L.hudW;
+    const Lo = layoutAt(T);
+    Object.assign(state, Lo);
+    root.style.visibility = Lo.alpha > 0.002 ? 'visible' : 'hidden';
+    if (Lo.alpha <= 0.002) { root.style.opacity = '0'; return; } // opacity hides children that set their own visibility
+    root.style.transform = css(Lo.m);
+    root.style.opacity = String(Lo.alpha);
+    const w = Lo.hudW;
     // full labels vs hud labels
     gates.forEach((g) => { g.name.style.opacity = String(1 - w); g.no.style.opacity = String(1 - w); g.hud.style.opacity = String(w); });
     startLbl.style.opacity = endLbl.style.opacity = String(1 - w);
     hudStart.style.opacity = hudEnd.style.opacity = String(w);
     ticks.style.opacity = String(0.35 * (1 - w));
     // pins: only in full / top / board views
-    const pinMode = L.mode === 'full' || L.mode === 'top' || L.mode === 'board' || L.mode === 'model' ? 1 : 0;
+    const pinMode = Lo.mode === 'full' || Lo.mode === 'top' || Lo.mode === 'board' || Lo.mode === 'model' ? 1 : 0;
     const showPins = pinMode * (1 - w);
     const st = (id) => has(id) && T.started(id);
     const tier = st('z2') ? (st('z3') ? (st('z4') ? 3 : 2) : 1) : 0;
@@ -275,13 +299,15 @@ export function createMap(layer, tl) {
     const tv = hub ? T.P(hub.hub, 0.45, 0.85) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0;
     if (hub && hub.no !== lastTitle) {
       ctitle.innerHTML = hub.title;
-      ckick.innerHTML = `CHAPTER 0${hub.no} · 第${'一二三四五'[hub.no - 1]}章`;
-      cask.innerHTML = `<span style="font:500 15px/1 var(--mono);letter-spacing:.14em;color:#9A5F0C;margin-right:14px">地位获得模型 · 本章追问</span>${hub.ask}<span class="chip amber" style="font-size:16px;margin-left:16px;padding:5px 12px">${hub.concept}</span>`;
+      ckick.innerHTML = L(`CHAPTER 0${hub.no} · 第${'一二三四五'[hub.no - 1]}章`, `CHAPTER 0${hub.no}`);
+      cask.innerHTML = `<span style="font:500 15px/1 var(--mono);letter-spacing:.14em;color:#9A5F0C;margin-right:14px">${L('地位获得模型 · 本章追问', 'STATUS ATTAINMENT · THIS CHAPTER ASKS')}</span>${hub.ask}<span class="chip amber" style="font-size:16px;margin-left:16px;padding:5px 12px">${hub.concept}</span>`;
+      lhText.innerHTML = hub.lh || '';
       lastTitle = hub.no;
     }
     rise(ctitle, tv, { dy: 16 });
     rise(ckick, tv, { dy: 10, blur: 0 });
     rise(cask, hub ? T.P(hub.hub, 0.6, 0.95) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 8, blur: 0 });
+    rise(lhNote, hub ? T.P(hub.hub, 0.72, 1) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.25) : 1) : 0, { dy: 26, blur: 0, s0: 0.92 });
     // S: walks during k3, then stays; red trail at the end
     const hasK3 = has('k3');
     const walk = hasK3 ? T.P('k3', 0.05, 0.95, ease.inOut) : 0;

@@ -2,7 +2,8 @@
 // bar and the documentary name strap shown when a member takes over.
 import { h, clamp } from './core.js';
 import { put, rise, fade } from './fx.js';
-import { CHAPTERS, member } from './team.js';
+import { CHAPTERS, member, memberLabel } from './team.js';
+import { L } from './lang.js';
 
 export function createHud(layer, scenes, tl) {
   const chap = put(layer, 'div.hud-chap', { html: '<span class="k"></span><span class="t"></span>' });
@@ -69,8 +70,8 @@ export function createHud(layer, scenes, tl) {
       const mm = member(sid);
       if (sid !== lastStrap) {
         strap.querySelector('.no').textContent = mm.no;
-        strap.querySelector('.nm').innerHTML = `成员 ${mm.no}${mm.name ? '　' + mm.name : '<i>姓名</i>'}`;
-        strap.querySelector('.rl').innerHTML = `${mm.module} · 负责${mm.part}<br>收集案例 <b>${mm.cases}</b> · 核查证据 <b>${mm.checked}</b>`;
+        strap.querySelector('.nm').innerHTML = `${memberLabel(mm)}${mm.name ? '　' + mm.name : `<i>${L('姓名', 'name')}</i>`}`;
+        strap.querySelector('.rl').innerHTML = L(`${mm.module} · 负责${mm.part}<br>收集案例 <b>${mm.cases}</b> · 核查证据 <b>${mm.checked}</b>`, `${mm.module} · presents ${mm.part}<br>Cases <b>${mm.cases}</b> · Evidence checked <b>${mm.checked}</b>`);
         lastStrap = sid;
       }
       const next = tl.beats[b.index + 1];

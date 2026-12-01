@@ -1,53 +1,53 @@
 // 第五章 · 钱什么时候到（成员 5）——资助时间线与现金缺口 → 什么有效
 import {
   h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow,
-  C, ease, clamp, lerp, smooth, slot, note, E, lens,
+  C, ease, clamp, lerp, smooth, slot, note, E, lens, L, EN,
 } from './kit.js';
 
-const SRC_T = '<b>E109</b> 北京大学 2026–27 海外学习项目资助通知 · <b>E92</b> 复旦鸿文赴美交流资助 2026 · 规则文本只证明“何时发放”，不证明本土缩差效果';
+const SRC_T = L('<b>E109</b> 北京大学 2026–27 海外学习项目资助通知 · <b>E92</b> 复旦鸿文赴美交流资助 2026 · 规则文本只证明“何时发放”，不证明本土缩差效果', '<b>E109</b> Peking University 2026–27 overseas study funding notice · <b>E92</b> Fudan Hongwen US exchange grant 2026 · the rules show when aid is paid, not whether it narrows gaps');
 const AX = 560; // timeline axis y (same as the map road)
 const NODES = [
-  { x: 260, t: '入选' }, { x: 600, t: '出发 · 缴费' }, { x: 1180, t: '回国' }, { x: 1560, t: '资助到账' },
+  { x: 260, t: L('入选', 'Selected') }, { x: 600, t: L('出发 · 缴费', 'Depart · pay') }, { x: 1180, t: L('回国', 'Return') }, { x: 1560, t: L('资助到账', 'Aid arrives') },
 ];
 
 export const timing = {
   id: 'timing', chapter: 'c5', speaker: 'M5', budget: 65, src: SRC_T,
   beats: [
-    { id: 'i0', dur: 2.8, strap: 'M5', src: '证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌', note: '（交棒）我是成员 5，讲制度支持，并做总结。前面看到，钱、关系、成绩都在起作用。那学校的资助能不能补上？我们先看资助“什么时候到账”。' },
-    { id: 'i1', dur: 2.6, note: '把这条路拉直成一条时间线，这是一次校级交流：入选、出发缴费、交流期、回国，最后资助到账。' },
-    { id: 'i2', dur: 3.0, note: '北大资助 1 万或 2 万元，交流结束后一次发放；复旦赴美交流资助回国后评估发放，还要求 GPA 3.8、托福 110。红色这段就是学生先自己垫付的现金缺口。我们只有规则、没有放弃人数，所以“最缺现金的人先退出”是机制风险，不是实测。' },
-    { id: 'i3', dur: 2.0, src: '<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为参与调查的高等教育机构口径', note: '这不是中国独有的问题：英国 Turing 计划的首年评估里，96% 参与调查的高校说用到了计划外的资金。' },
-    { id: 'i4', dur: 3.0, src: '<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量', note: '如果倒过来，出发前就确定呢？美国密歇根的 HAIL 实验在申请前承诺学费保障，目标学校申请率从 26% 升到 68%，入学率从 12% 升到 27%。这是美国本科实验，我们只借机制：确定性和时间点本身就是公平问题。' },
+    { id: 'i0', dur: 2.8, strap: 'M5', src: L('证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌', 'Evidence map · pinned from Ch. 4: <b>E20 · E61</b> merit and family coexist · <b>E115 E117 E118</b> merit shaped upstream'), note: L('（交棒）我是成员 5，讲制度支持，并做总结。前面看到，钱、关系、成绩都在起作用。那学校的资助能不能补上？我们先看资助“什么时候到账”。', '(Hand-off) I’m Member 5, on institutional support, and I’ll close. Money, networks and grades all matter. Can university aid make up the difference? First: when does the aid arrive?') },
+    { id: 'i1', dur: 2.6, note: L('把这条路拉直成一条时间线，这是一次校级交流：入选、出发缴费、交流期、回国，最后资助到账。', 'Straighten the road into a timeline of one university exchange: selected, depart and pay, the exchange, return — and finally the aid arrives.') },
+    { id: 'i2', dur: 3.0, note: L('北大资助 1 万或 2 万元，交流结束后一次发放；复旦赴美交流资助回国后评估发放，还要求 GPA 3.8、托福 110。红色这段就是学生先自己垫付的现金缺口。我们只有规则、没有放弃人数，所以“最缺现金的人先退出”是机制风险，不是实测。', 'PKU pays its grant after the exchange; Fudan pays after return, and asks for a 3.8 GPA and TOEFL 110. The red band is cash students must front. We have rules, not dropout counts — so this is a mechanism risk, not a measurement.') },
+    { id: 'i3', dur: 2.0, src: L('<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为参与调查的高等教育机构口径', '<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% refers to higher-education providers that took part in the survey'), note: L('这不是中国独有的问题：英国 Turing 计划的首年评估里，96% 参与调查的高校说用到了计划外的资金。', 'This is not only a Chinese problem: in the first-year evaluation of the UK Turing Scheme, 96 percent of surveyed universities said they had to use unplanned funds.') },
+    { id: 'i4', dur: 3.0, src: L('<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量', '<b>E106</b> Dynarski et al. 2021 (HAIL: high-achieving low-income Michigan high-school students, school-level random assignment) · mechanism only; effect sizes not transferred to China'), note: L('如果倒过来，出发前就确定呢？美国密歇根的 HAIL 实验在申请前承诺学费保障，目标学校申请率从 26% 升到 68%，入学率从 12% 升到 27%。这是美国本科实验，我们只借机制：确定性和时间点本身就是公平问题。', 'Flip the order: Michigan’s HAIL experiment promised free tuition before students applied. Applications rose from 26 to 68 percent, enrollment from 12 to 27. It is a US undergraduate study; we borrow only the lesson that certainty and timing matter.') },
   ],
-  redline: '别说“复旦北大报销制导致大批贫困生放弃”——我们只有规则文本，没有放弃人数。别说“HAIL 证明中国提前承诺能让寒门出国翻倍”。',
+  redline: L('别说“复旦北大报销制导致大批贫困生放弃”——我们只有规则文本，没有放弃人数。别说“HAIL 证明中国提前承诺能让寒门出国翻倍”。', 'Do not say PKU’s and Fudan’s reimbursement rules made many poor students give up — we have rules, not dropout counts. Do not say HAIL proves an early guarantee would double study abroad for poor Chinese students.'),
   mount(ctx) {
     const { front, back, view } = ctx;
     const F = h('div.layer'), B = h('div.layer');
     front.append(F); back.append(B);
     const st = slot(F, [
-      ['i1', '一次校级交流：钱<mark>什么时候</mark>到？'],
-      ['i2', '资助在<mark>出发之后</mark>才到'],
-      ['i4', '确定性和时间点，本身就是<mark>公平问题</mark>'],
+      ['i1', L('一次校级交流：钱<mark>什么时候</mark>到？', 'One exchange: <mark>when</mark> does the money arrive?')],
+      ['i2', L('资助在<mark>出发之后</mark>才到', 'The aid arrives <mark>after departure</mark>')],
+      ['i4', L('确定性和时间点，本身就是<mark>公平问题</mark>', 'Certainty and timing are <mark>equity issues</mark>')],
     ]);
     const sv = svgLayer(B);
     const axis = path(sv, `M150,${AX} L1780,${AX}`, { stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
     const span = put(B, 'div', { x: 600, y: AX - 10, w: 580, h: 20, style: 'background:rgba(42,117,133,.14);border-radius:10px' });
-    const spanL = put(F, 'div.lbl.s', { x: 890, y: AX - 46, anchor: 'tc', html: '交流期' });
+    const spanL = put(F, 'div.lbl.s', { x: 890, y: AX - 46, anchor: 'tc', html: L('交流期', 'The exchange') });
     const nodes = NODES.map((n, j) => {
       const dot = circ(sv, n.x, AX, j === 3 ? 13 : 10, { fill: j === 3 ? C.amber : C.ink });
-      const lbl = put(F, 'div', { x: n.x, y: AX + 30, anchor: 'tc', html: `<div style="font:700 28px/1 var(--serif);text-align:center">${n.t}</div>` });
+      const lbl = put(F, 'div', { x: n.x, y: AX + 30, anchor: 'tc', html: `<div style="font:700 ${EN ? 25 : 28}px/1 var(--serif);text-align:center">${n.t}</div>` });
       return { dot, lbl };
     });
     const gap = put(B, 'div', { x: 600, y: AX + 80, w: 960, h: 70, style: 'background:repeating-linear-gradient(-45deg,#B4412E 0 14px,#C55A47 14px 28px);border-radius:6px;transform-origin:0 50%' });
-    const gapL = put(F, 'div', { x: 620, y: AX + 115, anchor: 'cl', html: '<span style="font:700 24px/1 var(--sans);color:#fff">学生先自己垫付的现金缺口</span>' });
-    const pku = put(F, 'div.card', { x: 150, y: 196, w: 620, h: 210, html: `<div style="padding:22px 26px"><div class="kick"><b>E109</b> · 北京大学 · 2026–27 海外学习项目资助</div><div style="font:700 30px/1.4 var(--serif);margin-top:12px">资助 1 万 / 2 万元，<br><span class="red">交流结束后</span>一次发放</div></div>` });
-    const fdu = put(F, 'div.card', { x: 800, y: 196, w: 620, h: 210, html: `<div style="padding:22px 26px"><div class="kick"><b>E92</b> · 复旦 · 鸿文赴美交流资助 2026</div><div style="font:700 30px/1.4 var(--serif);margin-top:12px"><span class="red">回国后</span>统一评估发放</div><div class="lbl s" style="margin-top:8px">门槛：GPA ≥ 3.8 · TOEFL ≥ 110 / IELTS ≥ 7.0</div></div>` });
-    const risk = put(F, 'div.hand', { x: 150, y: 760, html: '最缺现金的人，可能先退出' });
-    const risk2 = put(F, 'div.small', { x: 154, y: 812, html: '机制风险，非实测：我们没有放弃人数' });
-    const turing = put(F, 'div.card', { x: 1450, y: 196, w: 360, h: 210, html: `<div style="padding:22px 24px"><div class="kick"><b>E102</b> · 英国 Turing 评估</div><div class="num" style="font-size:72px;margin-top:10px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px">高校调查参与者动用了计划外资金</div></div>` });
+    const gapL = put(F, 'div', { x: 620, y: AX + 115, anchor: 'cl', html: `<span style="font:700 24px/1 var(--sans);color:#fff">${L('学生先自己垫付的现金缺口', 'Cash the student must front')}</span>` });
+    const pku = put(F, 'div.card', { x: 150, y: 196, w: 620, h: 210, html: `<div style="padding:22px 26px"><div class="kick"><b>E109</b> · ${L('北京大学 · 2026–27 海外学习项目资助', 'PEKING UNIVERSITY · OVERSEAS STUDY GRANT 2026–27')}</div><div style="font:700 ${EN ? 27 : 30}px/1.4 var(--serif);margin-top:12px">${L('资助 1 万 / 2 万元，<br><span class="red">交流结束后</span>一次发放', '¥10,000 / ¥20,000, paid in one sum<br><span class="red">after the exchange ends</span>')}</div></div>` });
+    const fdu = put(F, 'div.card', { x: 800, y: 196, w: 620, h: 210, html: `<div style="padding:22px 26px"><div class="kick"><b>E92</b> · ${L('复旦 · 鸿文赴美交流资助 2026', 'FUDAN · HONGWEN US EXCHANGE GRANT 2026')}</div><div style="font:700 ${EN ? 27 : 30}px/1.4 var(--serif);margin-top:12px">${L('<span class="red">回国后</span>统一评估发放', 'Assessed and paid <span class="red">after return</span>')}</div><div class="lbl s" style="margin-top:8px">${L('门槛', 'Eligibility')}: GPA ≥ 3.8 · TOEFL ≥ 110 / IELTS ≥ 7.0</div></div>` });
+    const risk = put(F, 'div.hand', { x: 150, y: 760, html: L('最缺现金的人，可能先退出', 'the most cash-poor may drop out first') });
+    const risk2 = put(F, 'div.small', { x: 154, y: 812, html: L('机制风险，非实测：我们没有放弃人数', 'a mechanism risk, not measured: we have no dropout counts') });
+    const turing = put(F, 'div.card', { x: 1450, y: 196, w: 360, h: 210, html: `<div style="padding:22px 24px"><div class="kick"><b>E102</b> · ${L('英国 Turing 评估', 'UK TURING EVALUATION')}</div><div class="num" style="font-size:72px;margin-top:10px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px">${L('高校调查参与者动用了计划外资金', 'of surveyed universities used unplanned funds')}</div></div>` });
     const early = put(B, 'div', { x: 300, y: AX + 80, w: 300, h: 70, style: 'background:#2A7585;border-radius:6px;transform-origin:100% 50%' });
-    const earlyL = put(F, 'div', { x: 450, y: AX + 115, anchor: 'cc', html: '<span style="font:700 24px/1 var(--sans);color:#fff">出发前就到账</span>' });
-    const hail = put(F, 'div.card', { x: 1150, y: 730, w: 660, h: 190, html: `<div style="padding:20px 26px"><div class="kick"><b>E106</b> · HAIL · 美国本科随机实验</div><div style="font:700 26px/1.4 var(--serif);margin-top:10px">申请前就承诺学费保障</div><div style="display:flex;gap:30px;margin-top:10px;font:500 20px/1.2 var(--sans)"><span>申请率 <b class="num" style="font-size:34px">26% → 68%</b></span><span>入学率 <b class="num" style="font-size:34px">12% → 27%</b></span></div></div>` });
+    const earlyL = put(F, 'div', { x: 450, y: AX + 115, anchor: 'cc', html: `<span style="font:700 24px/1 var(--sans);color:#fff">${L('出发前就到账', 'Paid before departure')}</span>` });
+    const hail = put(F, 'div.card', { x: 1150, y: 730, w: 660, h: 190, html: `<div style="padding:20px 26px"><div class="kick"><b>E106</b> · HAIL · ${L('美国本科随机实验', 'US UNDERGRADUATE RCT')}</div><div style="font:700 26px/1.4 var(--serif);margin-top:10px">${L('申请前就承诺学费保障', 'Free tuition promised before applying')}</div><div style="display:flex;gap:30px;margin-top:10px;font:500 20px/1.2 var(--sans)"><span>${L('申请率', 'Applied')} <b class="num" style="font-size:34px">26% → 68%</b></span><span>${L('入学率', 'Enrolled')} <b class="num" style="font-size:34px">12% → 27%</b></span></div></div>` });
     // the student
     const stu = s('g', {}, [circ(sv, 0, 0, 12, { fill: C.teal }), circ(sv, 0, 0, 21, { fill: 'none', stroke: C.teal, 'stroke-width': 2.5 })]);
     sv.append(stu);
@@ -101,57 +101,65 @@ export const timing = {
 
 // ---- what works -----------------------------------------------------------------
 const YES = [
-  ['无条件、提前告知的学费承诺', 'E106 · E112'],
-  ['个性化净价信息 + 免申请费', 'E104'],
-  ['按经济需要发放的助学金', 'E120'],
-  ['从高中延续到大学的持续辅导', 'E111'],
+  [L('无条件、提前告知的学费承诺', 'Unconditional tuition promise, told early'), 'E106 · E112'],
+  [L('个性化净价信息 + 免申请费', 'Personal net-price info + fee waivers'), 'E104'],
+  [L('按经济需要发放的助学金', 'Need-based grants'), 'E120'],
+  [L('从高中延续到大学的持续辅导', 'Coaching from high school into college'), 'E111'],
 ];
 const NO = [
-  ['大规模个性化宣传', 'E105', '≈ 0'],
-  ['填表提醒短信', 'E110', '≈ 0'],
-  ['在线模块 + 短信辅导', 'E123', '≈ 0'],
-  ['绑定本州公立校的择优补贴', 'E119', '毕业率 ↓'],
+  [L('大规模个性化宣传', 'Mass personalized outreach'), 'E105', '≈ 0'],
+  [L('填表提醒短信', 'Form-filing text reminders'), 'E110', '≈ 0'],
+  [L('在线模块 + 短信辅导', 'Online modules + text coaching'), 'E123', '≈ 0'],
+  [L('绑定本州公立校的择优补贴', 'Merit aid tied to in-state publics'), 'E119', L('毕业率 ↓', 'grad. rate ↓')],
 ];
 export const works = {
   id: 'works', chapter: 'c5', speaker: 'M5', budget: 60,
-  src: '有效：<b>E106</b> Dynarski 2021 · <b>E112</b> Burland 2023 · <b>E104</b> Hoxby &amp; Turner 2013 · <b>E120</b> Denning 2019 · <b>E111</b> Barr &amp; Castleman 2025 ｜ 总体无效 / 反效果：<b>E105</b> Gurantz 2021 · <b>E110</b> Bird 2021 · <b>E123</b> Oreopoulos 2020 · <b>E119</b> Cohodes &amp; Goodman 2014',
+  src: L('有效：<b>E106</b> Dynarski 2021 · <b>E112</b> Burland 2023 · <b>E104</b> Hoxby &amp; Turner 2013 · <b>E120</b> Denning 2019 · <b>E111</b> Barr &amp; Castleman 2025 ｜ 总体无效 / 反效果：<b>E105</b> Gurantz 2021 · <b>E110</b> Bird 2021 · <b>E123</b> Oreopoulos 2020 · <b>E119</b> Cohodes &amp; Goodman 2014', 'Effective: <b>E106</b> Dynarski 2021 · <b>E112</b> Burland 2023 · <b>E104</b> Hoxby &amp; Turner 2013 · <b>E120</b> Denning 2019 · <b>E111</b> Barr &amp; Castleman 2025 ｜ no overall effect / backfired: <b>E105</b> Gurantz 2021 · <b>E110</b> Bird 2021 · <b>E123</b> Oreopoulos 2020 · <b>E119</b> Cohodes &amp; Goodman 2014'),
   beats: [
-    { id: 'j1', dur: 2.6, note: '那什么样的支持真的有效？我们对照了欧美的一批实验和准实验研究。有效的一侧有共同点：无条件、提前告知的学费承诺；个性化的净价信息加免申请费；按经济需要发的助学金；从高中延续到大学的持续辅导。' },
-    { id: 'j2', dur: 2.6, note: '总体无效的是规模大但很“轻”的干预：大规模宣传、提醒短信、在线模块加短信。更值得警惕的是绑定本州公立校的择优补贴，反而让部分高分学生放弃毕业率更高的学校。' },
-    { id: 'j3', pdf: true, dur: 2.2, src: '<b>C001</b> Macquarie University 校方报道（S047–S049）· 海外本科个案；实际岗位与工资 unknown', note: '这些都是欧美本科研究，只比机制。一个正面个案是 Xin Yang：福建县域农业家庭，拿到麦考瑞全额资助和持续支持，2026 年毕业——当然这是海外本科个案，他本来也有竞赛经历。' },
-    { id: 'j4', dur: 1.8, src: "社会学读法 · 数据事实：E92 E102 E106 E109 · 概念：Lecture 5 p.5（存量 / 流量）· 解释为本组的理论联系（机制推断）", note: '制度可以截断这些箭头，也可能强化它们：钱出发前到还是回国后到，决定了谁能参与。先垫付后报销会先筛掉最缺现金的人，这是机制推断；国内资助能缩小多少差距，还没有评估数据。' },
+    { id: 'j1', dur: 2.6, note: L('那什么样的支持真的有效？我们对照了欧美的一批实验和准实验研究。有效的一侧有共同点：无条件、提前告知的学费承诺；个性化的净价信息加免申请费；按经济需要发的助学金；从高中延续到大学的持续辅导。', 'What works? Western experiments point the same way: early, unconditional tuition promises; personal net-price information with fee waivers; need-based grants; and coaching that lasts from school into college.') },
+    { id: 'j2', dur: 2.6, note: L('总体无效的是规模大但很“轻”的干预：大规模宣传、提醒短信、在线模块加短信。更值得警惕的是绑定本州公立校的择优补贴，反而让部分高分学生放弃毕业率更高的学校。', 'What shows no overall effect is big but light: mass outreach, text reminders, online modules with texts. Worse, merit aid tied to in-state public colleges led some high scorers to skip schools with higher graduation rates.') },
+    { id: 'j3', pdf: true, dur: 2.2, src: L('<b>C001</b> Macquarie University 校方报道（S047–S049）· 海外本科个案；实际岗位与工资 unknown', '<b>C001</b> Macquarie University reports (S047–S049) · an overseas undergraduate case; actual job and pay unknown'), note: L('这些都是欧美本科研究，只比机制。一个正面个案是 Xin Yang：福建县域农业家庭，拿到麦考瑞全额资助和持续支持，2026 年毕业——当然这是海外本科个案，他本来也有竞赛经历。', 'These are Western undergraduate studies; we compare mechanisms only. One positive case: Xin Yang, from a farming family in rural Fujian, won full funding and ongoing support at Macquarie and graduated in 2026.') },
+    { id: 'j4', dur: 1.8, src: L('社会学读法 · 数据事实：E92 E102 E106 E109 · 概念：Lecture 5 p.5（存量 / 流量）· 解释为本组的理论联系（机制推断）', 'Sociological reading · facts: E92 E102 E106 E109 · concept: Lecture 5 p.5 (stock / flow) · the reading is our theoretical link (a mechanism inference)'), note: L('制度可以截断这些箭头，也可能强化它们：钱出发前到还是回国后到，决定了谁能参与。先垫付后报销会先筛掉最缺现金的人，这是机制推断；国内资助能缩小多少差距，还没有评估数据。', 'Institutions can cut these arrows or deepen them. When the money arrives decides who can take part; pay-first may screen out the cash-poor. That is an inference — the effect of Chinese university aid has not been evaluated.') },
   ],
-  redline: '别说“密歇根 HAIL 证明中国高校提前承诺就能让寒门出国翻倍”。C001 是海外本科个案，含竞赛与捐赠者接触。',
+  redline: L('别说“密歇根 HAIL 证明中国高校提前承诺就能让寒门出国翻倍”。C001 是海外本科个案，含竞赛与捐赠者接触。', 'Do not say Michigan’s HAIL proves early guarantees would double study abroad for poor Chinese students. C001 is an overseas undergraduate case with competition experience and donor contact.'),
   mount(ctx) {
     const { front, back } = ctx;
     const F = h('div.layer'), B = h('div.layer');
     front.append(F); back.append(B);
     const st = slot(F, [
-      ['j1', '什么样的支持<mark>真的有效</mark>？'],
-      ['j2', '有效的是确定、前置、持续，<mark>不是“提醒一下”</mark>'],
-      ['j3', '资助打开入口，<mark>持续支持</mark>让人走完'],
+      ['j1', L('什么样的支持<mark>真的有效</mark>？', 'What support <mark>actually works</mark>?')],
+      ['j2', L('有效的是确定、前置、持续，<mark>不是“提醒一下”</mark>', 'Certain, early, sustained — <mark>not a quick reminder</mark>')],
+      ['j3', L('资助打开入口，<mark>持续支持</mark>让人走完', 'Aid opens the door; <mark>sustained support</mark> carries you through')],
     ]);
     const BOARD = h('div.layer');
     F.append(BOARD);
-    const hY = put(BOARD, 'div', { x: 140, y: 214, html: '<span class="kick"><b>有效</b></span><span style="font:700 30px/1 var(--serif);margin-left:14px">确定 · 前置 · 持续</span>' });
-    const hN = put(BOARD, 'div', { x: 1020, y: 214, html: '<span class="kick">总体无效 / 反效果</span><span style="font:700 30px/1 var(--serif);margin-left:14px;color:#6A7380">规模大，但“轻”</span>' });
+    const hY = put(BOARD, 'div', { x: 140, y: 214, html: `<span class="kick"><b>${L('有效', 'WORKS')}</b></span><span style="font:700 30px/1 var(--serif);margin-left:14px">${L('确定 · 前置 · 持续', 'certain · early · sustained')}</span>` });
+    const hN = put(BOARD, 'div', { x: 1020, y: 214, html: `<span class="kick">${L('总体无效 / 反效果', 'NO OVERALL EFFECT / BACKFIRED')}</span><span style="font:700 30px/1 var(--serif);margin-left:14px;color:#6A7380">${L('规模大，但“轻”', 'big but light')}</span>` });
     const row = (x, k, t, id, right, kind) => put(BOARD, 'div.card', { x, y: 270 + k * 142, w: 760, h: 122, html: `<div style="display:flex;align-items:center;height:100%;padding:0 26px;gap:18px">
       <span style="display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;background:${kind === 'yes' ? '#17202B' : '#E9E2D4'};color:${kind === 'yes' ? '#F3EEE4' : '#6A7380'};font:700 20px/1 var(--num)">${kind === 'yes' ? '✓' : '–'}</span>
-      <div style="flex:1"><div style="font:700 28px/1.25 var(--serif);color:${kind === 'yes' ? '#17202B' : '#394350'}">${t}</div><div class="mono" style="font-size:14px;color:#6A7380;margin-top:6px">${id}</div></div>
+      <div style="flex:1"><div style="font:700 ${EN ? 25 : 28}px/1.25 var(--serif);color:${kind === 'yes' ? '#17202B' : '#394350'}">${t}</div><div class="mono" style="font-size:14px;color:#6A7380;margin-top:6px">${id}</div></div>
       ${right ? `<span class="stamp ${right.includes('↓') ? '' : 'grey'}" style="font-size:22px">${right}</span>` : ''}</div>` });
     const yes = YES.map(([t, id], k) => row(140, k, t, id, null, 'yes'));
     const no = NO.map(([t, id, r], k) => row(1020, k, t, id, r, 'no'));
-    const mech = put(BOARD, 'div.chip.unk', { x: 960, y: 852, anchor: 'tc', html: '欧美本科研究：只比机制，不把效应量搬到中国的海外硕博', style: 'font-size:16px' });
+    const mech = put(BOARD, 'div.chip.unk', { x: 960, y: 852, anchor: 'tc', html: L('欧美本科研究：只比机制，不把效应量搬到中国的海外硕博', 'Western undergraduate studies: compare mechanisms; do not transfer effect sizes to Chinese postgraduates'), style: 'font-size:16px' });
     const file = put(F, 'div.file', { x: 470, y: 280, w: 980, h: 470 });
     file.innerHTML = `<div class="tape" style="left:420px;top:-16px;transform:rotate(2deg)"></div><div style="padding:34px 42px">
-      <div class="fh">CASE FILE · C001 · XIN YANG（RITCHIE）· 麦考瑞大学校方报道</div>
+      <div class="fh">${L('CASE FILE · C001 · XIN YANG（RITCHIE）· 麦考瑞大学校方报道', 'CASE FILE · C001 · XIN YANG (RITCHIE) · MACQUARIE UNIVERSITY REPORTS')}</div>
       <div class="fl" style="margin-top:24px">
-        <span>背景</span><div>福建县域农业家庭 · 高中机器人社团，2018 年比赛获第二名</div>
-        <span>支持</span><div>全额资助（学费 + 生活费）· 过渡课程 · 语言辅导 · 同伴与教师支持</div>
-        <span>结果</span><div>2026 年 4 月毕业，获求职支持（校方报道）</div>
-        <span>边界</span><div>海外<b>本科</b>个案 · 有竞赛经历与捐赠者接触 · 实际岗位和工资 unknown</div>
+        <span>${L('背景', 'BACKGROUND')}</span><div>${L('福建县域农业家庭 · 高中机器人社团，2018 年比赛获第二名', 'Farming family, rural Fujian county · high-school robotics club, 2nd place in a 2018 contest')}</div>
+        <span>${L('支持', 'SUPPORT')}</span><div>${L('全额资助（学费 + 生活费）· 过渡课程 · 语言辅导 · 同伴与教师支持', 'Full scholarship (fees + living) · bridging course · language tutoring · peer and staff support')}</div>
+        <span>${L('结果', 'OUTCOME')}</span><div>${L('2026 年 4 月毕业，获求职支持（校方报道）', 'Graduated April 2026, with job-search support (university report)')}</div>
+        <span>${L('边界', 'LIMITS')}</span><div>${L('海外<b>本科</b>个案 · 有竞赛经历与捐赠者接触 · 实际岗位和工资 unknown', 'An overseas <b>undergraduate</b> case · competition record and donor contact · actual job and pay unknown')}</div>
       </div></div>`;
-    const lz = lens(F, 'j4', { ch: "第五章", title: "资助的<mark>时间点</mark>本身，就是一个公平问题", see: "北大、复旦的交流资助在交流结束或回国后发放（E109 E92）；英国 Turing 首年 96% 受访高校动用计划外资金（E102）<br>HAIL：申请前就承诺学费，目标学校申请率 26% → 68%（美国本科，E106）", concept: "<b>制度与机会结构</b>：同一个项目，规则的先后决定谁能参与；<b>流动性约束</b>（Lecture 5 存量 / 流量）", read: "先垫付、后报销，可能先筛掉最缺现金的人：这是依据规则的机制推断，不是实测", open: "国内高校资助对家庭背景差距的实际缩小效果：没有评估数据" });
+    const lz = lens(F, 'j4', {
+      ch: L('第五章', 'CHAPTER 5'),
+      title: L('资助的<mark>时间点</mark>本身，就是一个公平问题', 'The <mark>timing</mark> of aid is itself an equity issue'),
+      see: L('北大、复旦的交流资助在交流结束或回国后发放（E109 E92）；英国 Turing 首年 96% 受访高校动用计划外资金（E102）<br>HAIL：申请前就承诺学费，目标学校申请率 26% → 68%（美国本科，E106）', 'PKU and Fudan pay exchange grants after the exchange or after return (E109 E92); in Turing’s first year 96% of surveyed universities used unplanned funds (E102)<br>HAIL: tuition promised before applying; applications to the target school 26% → 68% (US undergraduates, E106)'),
+      concept: L('<b>制度与机会结构</b>：同一个项目，规则的先后决定谁能参与；<b>流动性约束</b>（Lecture 5 存量 / 流量）', '<b>Institutions and opportunity structure</b>: in the same programme, the order of the rules decides who can join; <b>liquidity constraints</b> (Lecture 5, stock / flow)'),
+      read: L('先垫付、后报销，可能先筛掉最缺现金的人：这是依据规则的机制推断，不是实测', 'Pay first, reimburse later may screen out the most cash-poor first — a mechanism inferred from the rules, not a measurement'),
+      readBy: L('我们的理论联系（机制推断）', 'OUR LINK (MECHANISM INFERENCE)'),
+      open: L('国内高校资助对家庭背景差距的实际缩小效果：没有评估数据', 'How much Chinese university aid actually narrows family-background gaps: no evaluation data'),
+    });
     return (T) => {
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);

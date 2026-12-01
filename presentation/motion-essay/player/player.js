@@ -10,12 +10,28 @@ import { createEssay, TL } from '../src/essay/engine.js';
 import { HOLD } from '../src/essay/timeline.js';
 import { SCENES } from '../src/essay/scenes/index.js';
 import { QA } from '../src/essay/qa.js';
-import { CHAPTERS, member } from '../src/essay/team.js';
+import { CHAPTERS, member, memberLabel, GROUP } from '../src/essay/team.js';
+import { L, EN } from '../src/essay/lang.js';
 
 const qs = new URLSearchParams(location.search);
 const MODE = qs.has('presenter') ? 'presenter' : qs.has('embed') ? 'embed' : 'main';
 const LITE = qs.has('lite');
+const LANGQ = EN ? '&lang=en' : ''; // carried into presenter / preview windows
 document.documentElement.dataset.mode = MODE;
+if (EN) {
+  document.documentElement.lang = 'en';
+  document.title = `Steps Behind the Gate · ${GROUP.en} · UCUG3801`;
+  const ld = document.getElementById('loading'); if (ld) ld.textContent = 'Loading fonts…';
+  const hp = document.getElementById('help');
+  if (hp) hp.innerHTML = `<h3>Keys</h3><table>
+    <tr><td>→ / Space / PageDown / clicker</td><td>play the next beat</td></tr>
+    <tr><td>← / PageUp</td><td>back one beat (jumps to its still frame)</td></tr>
+    <tr><td><b>P</b></td><td>open the presenter view (new window)</td></tr>
+    <tr><td>F</td><td>full screen</td></tr><tr><td>B or .</td><td>black screen</td></tr>
+    <tr><td>number + Enter</td><td>jump to scene n (number at bottom right)</td></tr>
+    <tr><td>Home / End</td><td>start / conclusion frame (stay here for Q&amp;A)</td></tr><tr><td>?</td><td>this help</td></tr></table>
+    <p>Presenter view also has: T start/pause timer · R reset · Q Q&amp;A prep · + / − script size.<br>On a slow computer add <b>&amp;lite</b> to the address to turn off blur.</p>`;
+}
 const STOPS = TL.stops;
 const BEATS = TL.beats;
 const LAST = STOPS.length - 1;
@@ -109,8 +125,8 @@ let black = false;
 function setBlack(on) { black = on; $('black').classList.toggle('on', on); }
 function openPresenter() {
   const base = location.href.split('#')[0].split('?')[0];
-  presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}#/${BEATS[cur].id}`, 'essay-presenter', 'width=1500,height=940');
-  if (!presenterWin) toast('弹窗被拦截：请允许弹出窗口后再按 P', 3500);
+  presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', 'width=1500,height=940');
+  if (!presenterWin) toast(L('弹窗被拦截：请允许弹出窗口后再按 P', 'Pop-up blocked: allow pop-ups, then press P again'), 3500);
 }
 // scene number n as shown bottom-right (timed scenes), else n-th scene
 function sceneByNumber(n) {
@@ -125,7 +141,7 @@ addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA')) return;
   const k = e.key;
-  if (/^[0-9]$/.test(k)) { typed += k; clearTimeout(typedT); typedT = setTimeout(() => { typed = ''; }, 2000); toast(`跳到场景 ${typed} · 回车确认`); return; }
+  if (/^[0-9]$/.test(k)) { typed += k; clearTimeout(typedT); typedT = setTimeout(() => { typed = ''; }, 2000); toast(L(`跳到场景 ${typed} · 回车确认`, `Go to scene ${typed} · press Enter`)); return; }
   if (k === 'Enter' && typed) { const si = sceneByNumber(+typed); typed = ''; goStop(lastStopOfScene(si)); e.preventDefault(); return; }
   typed = '';
   let handled = true;
@@ -153,32 +169,32 @@ if (MODE === 'main') stage.addEventListener('click', () => next());
 let presenterKey = null;
 function buildPresenter() {
   document.body.classList.add('pv');
-  document.title = '演讲者视图 · ' + document.title;
+  document.title = L('演讲者视图 · ', 'Presenter · ') + document.title;
   const budgets = SCENES.map((s) => s.budget || 0);
   const TOTAL = budgets.reduce((a, b) => a + b, 0);
   const endAt = []; budgets.reduce((a, b, i) => (endAt[i] = a + b), 0);
   const chapLabel = (key) => (CHAPTERS[key] || {}).t || '';
-  const spkLabel = (id) => { const m = member(id); return `成员 ${m.no}${m.name ? ' ' + m.name : ''} · ${m.module}`; };
+  const spkLabel = (id) => { const m = member(id); return `${memberLabel(m)}${m.name ? ' ' + m.name : ''} · ${m.module}`; };
   const pv = document.createElement('div');
   pv.id = 'pv';
   pv.innerHTML = `
     <header>
       <span class="num" id="pv-num"></span><span class="ttl" id="pv-ttl"></span><span class="step" id="pv-step"></span>
-      <span class="spk" id="pv-spk"></span><span class="conn" id="pv-conn">○ 独立排练模式</span><span class="grow"></span>
-      <button data-a="prev">◀</button><button data-a="next" class="primary">下一拍 ▶</button>
-      <button data-a="timer" id="pv-timer">开始计时 ⏱</button><button data-a="reset">重置</button>
+      <span class="spk" id="pv-spk"></span><span class="conn" id="pv-conn">${L('○ 独立排练模式', '○ Rehearsal mode')}</span><span class="grow"></span>
+      <button data-a="prev">◀</button><button data-a="next" class="primary">${L('下一拍 ▶', 'Next ▶')}</button>
+      <button data-a="timer" id="pv-timer">${L('开始计时 ⏱', 'Start timer ⏱')}</button><button data-a="reset">${L('重置', 'Reset')}</button>
       <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
-      <button data-a="black" id="pv-black">黑屏</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
+      <button data-a="black" id="pv-black">${L('黑屏', 'Black')}</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
     </header>
     <main>
       <section class="left">
-        <div class="frame"><span class="tag">NOW</span><iframe id="pv-cur" title="当前"></iframe></div>
+        <div class="frame"><span class="tag">NOW</span><iframe id="pv-cur" title="now"></iframe></div>
         <div class="under">
-          <div class="frame" id="pv-nextwrap"><span class="tag" id="pv-nextlbl">NEXT</span><iframe id="pv-next" title="下一拍"></iframe></div>
+          <div class="frame" id="pv-nextwrap"><span class="tag" id="pv-nextlbl">NEXT</span><iframe id="pv-next" title="next"></iframe></div>
           <div class="clocks">
-            <div><small id="pv-rem-l">本场景剩余</small><span class="big" id="pv-rem">0:00</span></div>
+            <div><small id="pv-rem-l">${L('本场景剩余', 'Scene time left')}</small><span class="big" id="pv-rem">0:00</span></div>
             <div class="bar"><i id="pv-bar"></i></div>
-            <div class="row3"><div><small>总用时 / 目标</small><b id="pv-total">0:00</b></div><div><small>节奏</small><b id="pv-pace">—</b></div><div><small>本人段落</small><b id="pv-seg">0:00</b></div></div>
+            <div class="row3"><div><small>${L('总用时 / 目标', 'Total / target')}</small><b id="pv-total">0:00</b></div><div><small>${L('节奏', 'Pace')}</small><b id="pv-pace">—</b></div><div><small>${L('本人段落', 'My section')}</small><b id="pv-seg">0:00</b></div></div>
             <div class="handoff" id="pv-handoff"></div>
           </div>
         </div>
@@ -190,7 +206,7 @@ function buildPresenter() {
   document.body.append(pv);
   const base = location.href.split('#')[0].split('?')[0];
   const curF = $('pv-cur'), nextF = $('pv-next');
-  curF.src = `${base}?embed&lite#/${BEATS[0].id}`; nextF.src = `${base}?embed&lite#/${BEATS[0].id}`;
+  curF.src = `${base}?embed&lite${LANGQ}#/${BEATS[0].id}`; nextF.src = `${base}?embed&lite${LANGQ}#/${BEATS[0].id}`;
   let font = +(store('mh.pv.font') || 22);
   pv.style.setProperty('--pv-font', font + 'px');
 
@@ -202,7 +218,7 @@ function buildPresenter() {
     d.style.flex = String(s.budget);
     if (i > 0 && SCENES[i - 1].speaker !== s.speaker) d.classList.add('seg');
     d.dataset.i = i;
-    d.title = `${s._timedIndex} · ${s.title} · ${s.speaker} · 预算 ${s.budget}s`;
+    d.title = `${s._timedIndex} · ${s.title} · ${s.speaker} · ${L('预算', 'budget')} ${s.budget}s`;
     d.innerHTML = `<i></i><span>${s._timedIndex} ${s.title}</span><em></em>`;
     d.addEventListener('click', () => goStop(firstStopOfScene(i)));
     tl.append(d);
@@ -210,8 +226,8 @@ function buildPresenter() {
 
   // Q&A
   const qa = $('pv-qa');
-  qa.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Q&amp;A 预案（7 题）</b><span style="font-size:12px;color:#8d949e">Esc 关闭 · 先认边界，再给证据锚点（每题 35–45 秒）</span></div>` +
-    QA.map((x) => `<details><summary>${x.q}</summary><div class="who">主答：${x.who}</div><div class="ans">${x.a}</div><button data-go="${x.go}" style="margin-top:8px">跳到相关场景 ↗</button></details>`).join('');
+  qa.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>${L('Q&amp;A 预案（7 题）', 'Q&amp;A prep (7 questions)')}</b><span style="font-size:12px;color:#8d949e">${L('Esc 关闭 · 先认边界，再给证据锚点（每题 35–45 秒）', 'Esc to close · admit the limit first, then give the evidence anchor (35–45 s each)')}</span></div>` +
+    QA.map((x) => `<details><summary>${x.q}</summary><div class="who">${L('主答', 'Lead')}: ${x.who}</div><div class="ans">${x.a}</div><button data-go="${x.go}" style="margin-top:8px">${L('跳到相关场景 ↗', 'Go to scene ↗')}</button></details>`).join('');
   qa.addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) goStop(lastStopOfScene(SCENES.findIndex((s) => s.id === b.dataset.go))); });
   const toggleQA = (on) => { const v = typeof on === 'boolean' ? on : !qa.classList.contains('on'); qa.classList.toggle('on', v); $('pv-qa-btn').classList.toggle('on', v); };
 
@@ -221,7 +237,7 @@ function buildPresenter() {
   try { const sv = JSON.parse(sessionStorage.getItem('mh.essay.timer') || 'null'); if (sv && sv.per && sv.per.length === N) Object.assign(T, { total: sv.total, per: sv.per, on: sv.on }); } catch (e) { /* ignore */ }
   const save = () => { try { sessionStorage.setItem('mh.essay.timer', JSON.stringify({ total: T.total, per: T.per, on: T.on })); } catch (e) { /* ignore */ } };
   const fmt = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  const setTimer = (on) => { T.on = on; T.last = performance.now(); $('pv-timer').textContent = on ? '暂停 ⏸' : T.total ? '继续 ⏱' : '开始计时 ⏱'; $('pv-timer').classList.toggle('on', on); save(); };
+  const setTimer = (on) => { T.on = on; T.last = performance.now(); $('pv-timer').textContent = on ? L('暂停 ⏸', 'Pause ⏸') : T.total ? L('继续 ⏱', 'Resume ⏱') : L('开始计时 ⏱', 'Start timer ⏱'); $('pv-timer').classList.toggle('on', on); save(); };
   const resetTimer = () => { T.total = 0; T.per = new Array(N).fill(0); setTimer(false); };
   setInterval(() => {
     const now = performance.now();
@@ -229,15 +245,15 @@ function buildPresenter() {
     if (T.on) { const dt = now - T.last; T.total += dt; T.per[si] += dt; }
     T.last = now;
     const b = budgets[si] * 1000, rem = b - T.per[si];
-    if (b) { $('pv-rem-l').textContent = rem >= 0 ? '本场景剩余' : '本场景超时'; $('pv-rem').textContent = (rem < 0 ? '+' : '') + fmt(Math.abs(rem)); $('pv-rem').className = 'big ' + (rem < 0 ? 'bad' : rem < 10000 ? 'warn' : 'good'); }
-    else { $('pv-rem-l').textContent = '本场景（不计时）'; $('pv-rem').textContent = fmt(T.per[si]); $('pv-rem').className = 'big'; }
+    if (b) { $('pv-rem-l').textContent = rem >= 0 ? L('本场景剩余', 'Scene time left') : L('本场景超时', 'Scene over time'); $('pv-rem').textContent = (rem < 0 ? '+' : '') + fmt(Math.abs(rem)); $('pv-rem').className = 'big ' + (rem < 0 ? 'bad' : rem < 10000 ? 'warn' : 'good'); }
+    else { $('pv-rem-l').textContent = L('本场景（不计时）', 'Scene (untimed)'); $('pv-rem').textContent = fmt(T.per[si]); $('pv-rem').className = 'big'; }
     const r = b ? T.per[si] / b : 0;
     $('pv-bar').style.width = Math.min(100, r * 100) + '%';
     $('pv-bar').style.background = r > 1 ? '#ff7a6e' : r > 0.85 ? '#f5c04a' : '#6fd08c';
     $('pv-total').textContent = `${fmt(T.total)} / ${fmt(TOTAL * 1000)}`;
     $('pv-total').className = T.total > 17 * 60000 ? 'bad' : T.total > 16 * 60000 ? 'warn' : '';
     const pace = T.total - endAt[si] * 1000;
-    $('pv-pace').textContent = !T.total ? '—' : pace > 0 ? `落后 ${fmt(pace)}` : `富余 ${fmt(-pace)}`;
+    $('pv-pace').textContent = !T.total ? '—' : pace > 0 ? L(`落后 ${fmt(pace)}`, `behind ${fmt(pace)}`) : L(`富余 ${fmt(-pace)}`, `ahead ${fmt(-pace)}`);
     $('pv-pace').className = !T.total ? '' : pace > 15000 ? 'bad' : pace > 0 ? 'warn' : 'good';
     const spk = SCENES[si].speaker;
     let segUsed = 0, segBudget = 0;
@@ -265,19 +281,19 @@ function buildPresenter() {
     const newScene = nk !== cur && nb.scene !== b.scene;
     const newSpeaker = newScene && SCENES[nb.scene].speaker !== sc.speaker;
     $('pv-nextwrap').classList.toggle('newslide', newScene);
-    $('pv-nextlbl').textContent = nk === cur ? 'END' : newSpeaker ? `交棒 → ${spkLabel(SCENES[nb.scene].speaker)}` : newScene ? `下一场景 · ${SCENES[nb.scene].title}` : `下一拍 ${nb.step + 1} / ${sc.beats.length}`;
+    $('pv-nextlbl').textContent = nk === cur ? 'END' : newSpeaker ? L(`交棒 → ${spkLabel(SCENES[nb.scene].speaker)}`, `Hand-off → ${spkLabel(SCENES[nb.scene].speaker)}`) : newScene ? L(`下一场景 · ${SCENES[nb.scene].title}`, `Next scene · ${SCENES[nb.scene].title}`) : L(`下一拍 ${nb.step + 1} / ${sc.beats.length}`, `Next beat ${nb.step + 1} / ${sc.beats.length}`);
     $('pv-num').textContent = sc._timedIndex ? `${sc._timedIndex} / ${SCENES.filter((s) => s.budget).length}` : '—';
     $('pv-ttl').textContent = `${chapLabel(sc.chapter)} ｜ ${sc.title}`;
-    $('pv-step').textContent = `第 ${b.step + 1} / ${sc.beats.length} 拍 · 全片 ${cur + 1} / ${BEATS.length}`;
+    $('pv-step').textContent = L(`第 ${b.step + 1} / ${sc.beats.length} 拍 · 全片 ${cur + 1} / ${BEATS.length}`, `beat ${b.step + 1} / ${sc.beats.length} · film ${cur + 1} / ${BEATS.length}`);
     $('pv-spk').textContent = spkLabel(sc.speaker);
     const nxt = SCENES[b.scene + 1];
     const ho = $('pv-handoff');
-    if (nxt && nxt.speaker !== sc.speaker && b.step === sc.beats.length - 1) { ho.textContent = `本拍讲完交给 ${spkLabel(nxt.speaker)}`; ho.classList.add('on'); } else ho.classList.remove('on');
-    const words = sc.beats.map((x) => x.note || '').join('').length;
-    notesEl.innerHTML = `<div class="hdr"><span>讲稿 · ${sc.title} · ${spkLabel(sc.speaker)}</span><span>预算 ${sc.budget || 0}s · ${words} 字</span></div>` +
+    if (nxt && nxt.speaker !== sc.speaker && b.step === sc.beats.length - 1) { ho.textContent = L(`本拍讲完交给 ${spkLabel(nxt.speaker)}`, `After this beat, hand over to ${spkLabel(nxt.speaker)}`); ho.classList.add('on'); } else ho.classList.remove('on');
+    const words = EN ? sc.beats.map((x) => x.note || '').join(' ').split(/\s+/).filter(Boolean).length : sc.beats.map((x) => x.note || '').join('').length;
+    notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span>${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
       sc.beats.map((x, k) => `<p class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}"><span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}</span>${x.note || ''}</p>`).join('') +
-      (sc.redline ? `<div class="red">⚠ 别这样说：${sc.redline}</div>` : '') +
-      (sc.id === 'end' ? '<p style="color:#8d949e;font-size:.7em">讲完停在最后一拍进入 Q&amp;A · 按 Q 打开预案</p>' : '');
+      (sc.redline ? `<div class="red">⚠ ${L('别这样说', 'Don’t say')}: ${sc.redline}</div>` : '') +
+      (sc.id === 'end' ? `<p style="color:#8d949e;font-size:.7em">${L('讲完停在最后一拍进入 Q&amp;A · 按 Q 打开预案', 'Stay on the last beat for Q&amp;A · press Q for the prep')}</p>` : '');
     const c = notesEl.querySelector('p.cur'); if (c) notesEl.scrollTo({ top: Math.max(0, c.offsetTop - notesEl.clientHeight * 0.2), behavior: 'smooth' });
     if (!T.on && !T.total && cur > 0) setTimer(true);
   }
@@ -288,10 +304,10 @@ function buildPresenter() {
   addEventListener('message', (e) => { if (e.data && e.data.type === 'essay:ack') lastAck = Date.now(); });
   setInterval(() => {
     const c = $('pv-conn');
-    if (!window.opener || window.opener.closed) { c.textContent = '○ 独立排练模式'; c.className = 'conn'; return; }
+    if (!window.opener || window.opener.closed) { c.textContent = L('○ 独立排练模式', '○ Rehearsal mode'); c.className = 'conn'; return; }
     post(window.opener, { type: 'essay:hello' });
     const ok = Date.now() - lastAck < 4000;
-    c.textContent = ok ? '● 观众窗口已连接' : '○ 正在连接…'; c.className = 'conn' + (ok ? ' on' : '');
+    c.textContent = ok ? L('● 观众窗口已连接', '● Audience window connected') : L('○ 正在连接…', '○ Connecting…'); c.className = 'conn' + (ok ? ' on' : '');
   }, 1500);
 
   pv.querySelector('header').addEventListener('click', (e) => {
@@ -331,7 +347,7 @@ else {
 if (MODE === 'main') {
   let seen = false;
   try { seen = sessionStorage.getItem('mh.essay.hint') === '1'; sessionStorage.setItem('mh.essay.hint', '1'); } catch (e) { /* ignore */ }
-  if (!seen) setTimeout(() => toast('→ / 空格：下一拍 · P：演讲者视图 · F：全屏 · ?：帮助', 3200), 900);
+  if (!seen) setTimeout(() => toast(L('→ / 空格：下一拍 · P：演讲者视图 · F：全屏 · ?：帮助', '→ / Space: next beat · P: presenter view · F: full screen · ?: help'), 3200), 900);
 }
 if (MODE === 'embed') addEventListener('hashchange', () => goStop(fromHash(), { silent: true }));
 window.player = { goStop, next, prev, renderAt: (x) => render(x), state: () => ({ cur, t, beat: BEATS[cur].id }) };

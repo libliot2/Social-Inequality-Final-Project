@@ -1,8 +1,9 @@
 // Export one PNG per beat stop with `mh preview`, then print them to a PDF with
 // headless Chrome. Run from the project directory:
-//   node tools/export-pdf.mjs [output.pdf] [--final]
+//   node tools/export-pdf.mjs [output.pdf] [--final] [--en]
 // --final keeps the last beat of every scene plus beats marked `pdf: true`
 // (the upload version: each page carries its own headline and source line).
+// --en exports the English film (mh.json entry is switched and restored).
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,6 +11,11 @@ import { buildTimeline } from '../src/essay/timeline.js';
 
 const args = process.argv.slice(2);
 const FINAL = args.includes('--final');
+const EN = args.includes('--en');
+const mhPath = new URL('../mh.json', import.meta.url);
+const mhOrig = readFileSync(mhPath, 'utf8');
+if (EN) { const j = JSON.parse(mhOrig); j.entry = 'src/scene-en.js'; writeFileSync(mhPath, JSON.stringify(j, null, 2) + '\n'); }
+process.on('exit', () => { if (EN) writeFileSync(mhPath, mhOrig); });
 const out = resolve(args.find((a) => !a.startsWith('--')) || (FINAL ? 'exports/essay-scenes.pdf' : 'exports/essay-beats.pdf'));
 const tl = buildTimeline();
 const beats = FINAL

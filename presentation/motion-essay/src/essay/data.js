@@ -1,3 +1,5 @@
+import { L } from './lang.js';
+
 // Every number shown on screen comes from here. Each entry names its Evidence
 // ID in evidence/evidence-master.md; tools/check-data.mjs re-reads that file and
 // fails if a value is no longer found in its entry.
@@ -52,44 +54,45 @@ export function cells(pcts, total = 100) {
   return base;
 }
 
-// Titles as recorded in evidence/source-registry.md
+// Titles as recorded in evidence/source-registry.md (Chinese-language sources keep
+// their original title; the English film adds a translated title in brackets)
 export const REFS = [
-  ['北大与北京高校', [
+  [L('北大与北京高校', 'Peking University and Beijing colleges'), [
     ['S021', 'Shen, Liu, Liu & Huang (2022). Elite Mobility and Conversions of Different Forms of Capital: An Investigation of Patterns of Study Abroad amongst Elite Graduates from Peking University in China.', 'E20 · E51'],
     ['S095', 'Hu, Kao & Wu (2020). Can greater reliance on test scores ameliorate the association between family background and access to post-collegiate education? Survey evidence from the Beijing College Students Panel Survey.', 'E76–E79'],
-    ['S081', '李忠路（2016）. 家庭背景、学业表现与研究生教育机会获得.', 'E61'],
-    ['S096 · S098', '清华大学（2025）就业数据新鲜出炉，看看清华毕业生都在哪儿？；北京交通大学（2025）2024 届毕业生就业质量年度报告.', 'E80 · E82'],
+    ['S081', L('李忠路（2016）. 家庭背景、学业表现与研究生教育机会获得.', 'Li, Zhonglu (2016). 家庭背景、学业表现与研究生教育机会获得 [Family background, academic performance and access to graduate education]. Society.'), 'E61'],
+    ['S096 · S098', L('清华大学（2025）就业数据新鲜出炉，看看清华毕业生都在哪儿？；北京交通大学（2025）2024 届毕业生就业质量年度报告.', 'Tsinghua University (2025). Graduate destination data [in Chinese]; Beijing Jiaotong University (2025). 2024 Graduate Employment Quality Report [in Chinese].'), 'E80 · E82'],
   ]],
-  ['经济资本', [
-    ['S087 · S088', 'UK Home Office. Immigration Rules: Appendix Student；Statement of changes to the Immigration Rules: HC 584 (2026).', 'E70'],
-    ['S089 · S090', '财政部等（2013）关于完善研究生教育投入机制的意见；UK Migration Advisory Committee (2024). Graduate route: rapid review.', 'E71 · E72'],
+  [L('经济资本', 'Economic capital'), [
+    ['S087 · S088', 'UK Home Office. Immigration Rules: Appendix Student; Statement of changes to the Immigration Rules: HC 584 (2026).', 'E70'],
+    ['S089 · S090', L('财政部等（2013）关于完善研究生教育投入机制的意见；UK Migration Advisory Committee (2024). Graduate route: rapid review.', 'Ministry of Finance et al. (2013). Opinions on improving the funding mechanism for graduate education [in Chinese]; UK Migration Advisory Committee (2024). Graduate route: rapid review.'), 'E71 · E72'],
     ['S020', 'Yang, Ye & He (2023). Global pathways: new evidence on the international graduate school choice of Chinese outbound students.', 'E73'],
   ]],
-  ['案例', [
-    ['S093', '华中科技大学 OEI&SES 飞跃手册编委会（2020）. 华中科技大学 OEI&SES 飞跃手册（2020 版）§1.4.', 'C028'],
+  [L('案例', 'Cases'), [
+    ['S093', L('华中科技大学 OEI&SES 飞跃手册编委会（2020）. 华中科技大学 OEI&SES 飞跃手册（2020 版）§1.4.', 'HUST OEI & SES Editorial Board (2020). HUST OEI & SES Study-Abroad Handbook, 2020 edition, §1.4 [in Chinese].'), 'C028'],
     ['S046', 'Lan (2019). State-mediated Brokerage System in China’s Self-funded Study Abroad Market.', 'C002 · C003 · C005'],
     ['S094', 'Thomas (2026). The Gendered Ways Families Reduce International Migration and Mobility.', 'C029'],
     ['S035', 'Liu (2026). Navigating structure and agency: disadvantaged Chinese students’ motivations for international education mobility.', 'C022–C027'],
-    ['S047–S049', 'Macquarie University. Xin Yang’s Journey；Ritchie’s Odyssey: A Scholarship Story.', 'C001'],
+    ['S047–S049', 'Macquarie University. Xin Yang’s Journey; Ritchie’s Odyssey: A Scholarship Story.', 'C001'],
   ]],
-  ['社会与文化资本', [
-    ['S100 · S101', 'Li, Shen & Xie (2021). Why students leave Chinese elite universities for doctoral studies abroad；Liu, Huang & Shen (2022). Building Halos.', 'E83 · E84'],
+  [L('社会与文化资本', 'Social and cultural capital'), [
+    ['S100 · S101', 'Li, Shen & Xie (2021). Why students leave Chinese elite universities for doctoral studies abroad; Liu, Huang & Shen (2022). Building Halos.', 'E83 · E84'],
     ['S102', 'Lai & Jung (2025). Pathways to master’s education.', 'E85 · C030–C032'],
   ]],
-  ['学业与上游筛选', [
+  [L('学业与上游筛选', 'Merit and upstream selection'), [
     ['S132', 'Li, Meng, Mu & Wang (2024). English Language Requirement and Educational Inequality: Evidence from 16 Million College Applicants in China.', 'E115'],
     ['S135', 'Goodman, Gurantz & Smith (2020). Take Two! SAT Retaking and College Enrollment Gaps.', 'E118'],
     ['S134', 'Chetty, Deming & Friedman (2026). Diversifying Society’s Leaders? The Determinants and Causal Effects of Admission to Highly Selective Private Colleges.', 'E117'],
-    ['S131 · S139', 'Jia, Li & Meng (2025). Elite College Education and Social Mobility in China；Chetty, Friedman, Saez, Turner & Yagan (2020). Income Segregation and Intergenerational Mobility Across Colleges in the United States.', 'E114 · E122'],
+    ['S131 · S139', 'Jia, Li & Meng (2025). Elite College Education and Social Mobility in China; Chetty, Friedman, Saez, Turner & Yagan (2020). Income Segregation and Intergenerational Mobility Across Colleges in the United States.', 'E114 · E122'],
   ]],
-  ['制度支持', [
-    ['S126 · S109', '北京大学 2026–27 EAP 学生海外学习项目资助通知；复旦鸿文赴美交流资助 2026.', 'E109 · E92'],
+  [L('制度支持', 'Institutional support'), [
+    ['S126 · S109', L('北京大学 2026–27 EAP 学生海外学习项目资助通知；复旦鸿文赴美交流资助 2026.', 'Peking University (2026). EAP overseas study funding notice 2026–27 [in Chinese]; Fudan University (2026). Hongwen US exchange grant [in Chinese].'), 'E109 · E92'],
     ['S119', 'DfE. Turing Scheme evaluation of year 1.', 'E102'],
-    ['S123 · S129 · S121', 'Dynarski et al. (2021). Closing the Gap；Burland et al. (2023). The Power of Certainty；Hoxby & Turner (2013). Expanding College Opportunities for High-Achieving, Low-Income Students.', 'E106 · E112 · E104'],
-    ['S137 · S128', 'Denning, Marx & Turner (2019). ProPelled；Barr & Castleman (2025). Increasing Degree Attainment among Low-Income Students.', 'E120 · E111'],
-    ['S122 · S127 · S140 · S136', 'Gurantz et al. (2021)；Bird et al. (2021). Nudging at scale；Oreopoulos et al. (2020)；Cohodes & Goodman (2014). Merit Aid, College Quality, and College Completion.', 'E105 · E110 · E123 · E119'],
+    ['S123 · S129 · S121', 'Dynarski et al. (2021). Closing the Gap; Burland et al. (2023). The Power of Certainty; Hoxby & Turner (2013). Expanding College Opportunities for High-Achieving, Low-Income Students.', 'E106 · E112 · E104'],
+    ['S137 · S128', 'Denning, Marx & Turner (2019). ProPelled; Barr & Castleman (2025). Increasing Degree Attainment among Low-Income Students.', 'E120 · E111'],
+    ['S122 · S127 · S140 · S136', 'Gurantz et al. (2021); Bird et al. (2021). Nudging at scale; Oreopoulos et al. (2020); Cohodes & Goodman (2014). Merit Aid, College Quality, and College Completion.', 'E105 · E110 · E123 · E119'],
   ]],
-  ['课程概念', [
-    ['S091 · S092', 'UCUG3801 Lecture 4–5：Blau & Duncan 地位获得模型与 Wisconsin 模型；人力、社会（Lin）与文化（Bourdieu）资本；EMI（Lucas）与 MMI。', '概念'],
+  [L('课程概念', 'Course concepts'), [
+    ['S091 · S092', L('UCUG3801 Lecture 4–5：Blau & Duncan 地位获得模型与 Wisconsin 模型；人力、社会（Lin）与文化（Bourdieu）资本；EMI（Lucas）与 MMI。', 'UCUG3801 Lectures 4–5: Blau & Duncan status attainment model and the Wisconsin model; human, social (Lin) and cultural (Bourdieu) capital; EMI (Lucas) and MMI.'), L('概念', 'concepts')],
   ]],
 ];

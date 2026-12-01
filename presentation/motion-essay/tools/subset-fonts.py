@@ -34,6 +34,7 @@ JOBS = [
     ("NotoSansSC.ttf", "essay-sans.woff2", ascii_set + extra + cjk, True),
     ("LXGWWenKai-Regular.ttf", "essay-hand.woff2", ascii_set + extra + cjk, False),
     ("Inter.ttf", "essay-num.woff2", latin_only, True),
+    ("SourceSerif4.ttf", "essay-latin-serif.woff2", latin_only, True),  # English film: Latin serif with proper quotes
     ("IBMPlexMono-Regular.ttf", "essay-mono.woff2", latin_only, False),
     ("IBMPlexMono-Medium.ttf", "essay-mono-500.woff2", latin_only, False),
 ]

@@ -13,13 +13,14 @@ export const FONT_FACES = `
 @font-face{font-family:"Essay Serif";src:url(${font('essay-serif.woff2')}) format("woff2");font-weight:200 900;font-display:block}
 @font-face{font-family:"Essay Sans";src:url(${font('essay-sans.woff2')}) format("woff2");font-weight:100 900;font-display:block}
 @font-face{font-family:"Essay Hand";src:url(${font('essay-hand.woff2')}) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Essay Latin Serif";src:url(${font('essay-latin-serif.woff2')}) format("woff2");font-weight:200 900;font-display:block}
 @font-face{font-family:"Essay Num";src:url(${font('essay-num.woff2')}) format("woff2");font-weight:100 900;font-display:block}
 @font-face{font-family:"Essay Mono";src:url(${font('essay-mono.woff2')}) format("woff2");font-weight:400;font-display:block}
 @font-face{font-family:"Essay Mono";src:url(${font('essay-mono-500.woff2')}) format("woff2");font-weight:500 700;font-display:block}
 `;
 
 export const FONT_LIST = ['700 20px "Essay Serif"', '900 20px "Essay Serif"', '400 20px "Essay Sans"', '700 20px "Essay Sans"',
-  '400 20px "Essay Hand"', '700 20px "Essay Num"', '400 20px "Essay Mono"', '500 20px "Essay Mono"'];
+  '400 20px "Essay Hand"', '700 20px "Essay Num"', '700 20px "Essay Latin Serif"', '400 20px "Essay Mono"', '500 20px "Essay Mono"'];
 
 export const CSS = FONT_FACES + `
 .essay{--paper:#F3EEE4;--paper2:#E9E2D4;--card:#FBF8F2;--ink:#17202B;--ink2:#394350;--ink3:#6A7380;--ink4:#9AA0A8;--rule:#D9D0C1;
@@ -64,6 +65,17 @@ export const CSS = FONT_FACES + `
 .essay .hand{font:400 33px/1.25 var(--hand);color:var(--red);white-space:nowrap}
 .essay .hand.s{font-size:27px}.essay .hand.ink{color:var(--ink2)}
 .essay .amber{color:var(--amber-d)}.essay .teal{color:var(--teal-d)}.essay .red{color:var(--red)}.essay .muted{color:var(--ink3)}
+
+/* English: Latin text runs wider than Chinese, so the type scale steps down */
+.essay.en{--serif:"Essay Latin Serif","Essay Serif","Noto Serif SC","Songti SC",serif;
+  --sans:"Essay Num","Essay Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.essay.en .st{font-size:48px;line-height:1.2;letter-spacing:-.003em}
+.essay.en .st.xl{font-size:58px}.essay.en .st.l{font-size:52px}.essay.en .st.m{font-size:42px}.essay.en .st.s{font-size:33px}
+.essay.en .kick{letter-spacing:.11em}
+.essay.en .lbl{font-size:22px}.essay.en .lbl.s{font-size:18.5px}.essay.en .lbl.l{font-size:26px}
+.essay.en .small{font-size:17.5px;line-height:1.45}
+.essay.en .hand{font-size:30px}.essay.en .hand.s{font-size:24px}
+.essay.en .bubble{font-size:48px}
 
 /* objects */
 .essay .card{background:var(--card);border:1px solid rgba(60,45,20,.14);border-radius:14px;

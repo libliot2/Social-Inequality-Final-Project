@@ -11,13 +11,15 @@ import { createDots } from './dots.js';
 import { createMap } from './map.js';
 import { createHud } from './hud.js';
 import { FX } from './fx.js';
+import { LANG } from './lang.js';
 
 export { TL };
 
 export function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
   FX.blur = lite ? 0 : 1;
   const style = h('style', { text: CSS });
-  const E = h('div.essay');
+  const E = h('div.essay' + (LANG === 'en' ? '.en' : ''));
+  E.setAttribute('lang', LANG === 'en' ? 'en' : 'zh-CN');
   root.append(style, E);
   const layer = (cls, z) => { const d = h('div.layer' + (cls ? '.' + cls : '')); d.style.zIndex = z; E.append(d); return d; };
   layer('paperbg', 0);
@@ -89,7 +91,7 @@ export function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
   }
 
   const ready = document.fonts && document.fonts.load
-    ? Promise.all(FONT_LIST.map((f) => document.fonts.load(f, '门后的台阶 0123'))).catch(() => {})
+    ? Promise.all(FONT_LIST.map((f) => document.fonts.load(f, '门后的台阶 Steps 0123'))).catch(() => {})
     : Promise.resolve();
 
   return {

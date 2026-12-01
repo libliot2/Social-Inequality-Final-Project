@@ -37,6 +37,10 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 
 **五个模块的现有材料已接入。** Member 1 已进入背景与现象模块，Member 2 仍维护经济资本第一轮综合，Member 3–5 的原稿与正式专项已接入统一证据库。现有直接材料最一致地支持部分海外申请、offer 阶段的家庭梯度；院校制度的补偿效应、offer 后现金流与机会质量仍需验证。项目处于 Focused Research，最终论点及结论待小组讨论。[整合审计](analysis/targeted-research-integration.md) · [研究状态](research-status.md)
 
+## 展示框架准备
+
+[Presentation Evidence Matrix](presentation/evidence-matrix.md)汇总五项研究的展示证据。[Storyline V0.1](presentation/storyline-v0.1.md)含 16 分钟安排，可从中进入图表数据、真实案例与候选论点。
+
 ## 后续研究工作流
 
 Focused Research & Targeted Research → Evidence Verification & Integration → Sub-topic Research Synthesis → Group Research Synthesis → Presentation Production。

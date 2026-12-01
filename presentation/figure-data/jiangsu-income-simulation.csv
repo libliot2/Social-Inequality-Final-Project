@@ -1,0 +1,4 @@
+scenario,income_band_shift,predicted_overseas_postgraduate_probability_pct,change_vs_baseline_pp,model_people_n,choice_observations_n,evidence_id,source_id,source_locator
+收入下调一档,-1,2.2,-0.6,247311,741933,E19,S020,Figure 4 scenario 2
+基准,0,2.8,0.0,247311,741933,E19,S020,Figure 4 scenario 2
+收入上调一档,1,4.3,1.5,247311,741933,E19,S020,Figure 4 scenario 2

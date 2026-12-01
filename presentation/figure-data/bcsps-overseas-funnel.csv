@@ -1,0 +1,5 @@
+stage,people,previous_stage_n,rate_from_previous_stage_pct,tracked_cohort_n,pct_of_tracked_cohort,overseas_applicants_n,pct_of_overseas_applicants,evidence_id,source_id,source_locator
+追踪到第三波的学生,1926,,,1926,100.00,,,E76,S095,§3.1 p.8
+申请海外研究生项目,277,1926,14.38,1926,14.38,277,100.00,E76,S095,§3.1 p.8
+获得至少一项海外录取,251,277,90.61,1926,13.03,277,90.61,E76,S095,§3.1 p.8
+实际入学,216,251,86.06,1926,11.21,277,77.98,E76,S095,§3.1 p.8

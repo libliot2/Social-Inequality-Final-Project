@@ -43,6 +43,10 @@ Fact Verification 指前期核查阶段已完成。证据库现维护 E01–E113
 
 跨模块初步综合已完成，四个竞争性论点供下一轮小组讨论。正文、证据及原稿的映射见[整合审计](analysis/targeted-research-integration.md)、[跨模块综合](analysis/cross-module-synthesis.md)和[方法复核](analysis/methodological-review.md#member-35-专项核查)。
 
+## Presentation Framework Design 准备
+
+[证据包](presentation/evidence-matrix.md)与 [Storyline V0.1](presentation/storyline-v0.1.md)已整理，供五位成员审查。复核 S021 Table 2–3（E51/E20，两项同源）和 S095 的阶段计数和模型边界（E76–E79）。S021 出版 PDF 直取受限，通过可检索表项比对，E20 维持 Partially Verified。小组下一步对齐两项候选论点的取证范围，确认主讲案例和图表，以及 16 分钟安排。第一轮专项与最终论点的状态沿用上文。
+
 ## 已确定的研究决策
 
 - 最终主题聚焦进入中国精英高校之后的海外深造机会。核心问题是家庭社会经济背景如何影响这些机会。 [最终主题与核心问题](README.md#最终研究主题)

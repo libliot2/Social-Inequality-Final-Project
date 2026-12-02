@@ -57,6 +57,9 @@ export function rise(e, p, { dy = 18, dx = 0, blur = 5, s0 = 0.985 } = {}) {
   e.style.opacity = String(clamp(p * 1.15));
   tf(e, (dx || dy ? `translate(${dx * k}px,${dy * k}px)` : '') + (s0 !== 1 ? ` scale(${lerp(s0, 1, p)})` : ''));
   e.style.filter = blur && FX.blur && k > 0.01 ? `blur(${blur * k * FX.blur}px)` : '';
+  // panels (cards, case files) unfold top-down as they rise instead of only fading
+  if (e._panel === undefined) e._panel = e.classList.contains('card') || e.classList.contains('file');
+  if (e._panel) e.style.clipPath = p >= 1 ? '' : `inset(-40px -40px ${((1 - ease.inOut(clamp(p))) * 100).toFixed(2)}% -40px)`;
 }
 // headline reveal: a soft-edged mask sweeps left to right while the line
 // settles upward (reads as the line being "written in", not faded in)

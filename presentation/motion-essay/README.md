@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | 现场放映 `player/` | 上台：翻页笔逐拍播放；按 P 打开演讲者视图 | `python3 tools/serve.py` → <http://127.0.0.1:8766/player/>（英文版加 `?lang=en`） |
 | 整片视频 `exports/essay-film-{zh,en}-*.mp4` | 备用（电脑跑不动时）、发群预览；每拍停 1 秒，约 4 分 29 秒 | 中文：`mh render exports/essay-film-zh.mp4 --json '{"quality":"balanced"}'`；英文先 `node tools/lang.mjs en`，渲染完再 `node tools/lang.mjs zh` |
-| 上传版 PDF `exports/essay-scenes-{zh,en}-*.pdf` | 课前上传的 “slides”：每个场景的停帧，每页自带论断与来源（26 页） | `node tools/export-pdf.mjs exports/essay-scenes-zh.pdf --final`；英文加 `--en` |
+| 上传版 PDF `exports/essay-scenes-{zh,en}-*.pdf` | 课前上传的 “slides”：每个场景停帧 + 关键图表拍，每页自带论断与来源（40 页） | `node tools/export-pdf.mjs exports/essay-scenes-zh.pdf --final`；英文加 `--en` |
 | 逐拍 PDF `exports/essay-beats-*.pdf` | 讲义 / 排练对照：每拍一页 | `node tools/export-pdf.mjs exports/essay-beats.pdf`（英文加 `--en`） |
 
 `exports/` 不进 git，需要时用上面的命令重新生成（导出不会覆盖同名文件，换个文件名即可）。

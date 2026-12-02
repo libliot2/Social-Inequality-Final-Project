@@ -87,20 +87,20 @@ const BANDS = [
 
 // evidence pins (above the road) and case pins (below)
 const PINS = [
-  { id: 'e76', gate: 'apply', lvl: 0, up: true, tag: 'E76–E79', txt: L('分化前置在申请与录取', 'Gap front-loaded: apply & admit'), show: 'm0', tier: 1 },
-  { id: 'e51', gate: 'offer', lvl: 0, up: true, tag: 'E51', txt: L('offer 向优势家庭集中', 'Offers skew to advantaged families'), show: 'm0', tier: 1 },
-  { id: 'e70', gate: 'prep', lvl: 0, up: true, tag: 'E70–E73', txt: L('一次备齐 · 家庭出资', 'Funds up front · family-paid'), show: 's0', tier: 2 },
-  { id: 'c23', gate: 'prep', lvl: 0, up: false, tag: 'C002 · C003', txt: L('前期投入', 'Early spending'), show: 's0', dx: -40, kase: true },
-  { id: 'c29', gate: 'offer', lvl: 0, up: false, tag: 'C029', txt: L('录取后搁置', 'Offer put on hold'), show: 's0', kase: true },
-  { id: 'c22', gate: 'enroll', lvl: 0, up: false, tag: 'C022–C026', txt: L('借债与积蓄', 'Debt and savings'), show: 's0', kase: true },
-  { id: 'e83', gate: 'will', lvl: 0, up: true, tag: 'E83–E85', txt: L('可接触 ≠ 可动员', 'Reachable ≠ mobilized'), show: 'g0', tier: 2 },
-  { id: 'c05', gate: 'will', lvl: 0, up: false, tag: 'C005 · C030–C032', txt: L('同伴与分流', 'Peers and sorting'), show: 'g0', kase: true },
-  { id: 'e20', gate: 'offer', lvl: 1, up: true, tag: 'E20 · E61', txt: L('成绩与家庭并存', 'Merit and family coexist'), show: 'i0', tier: 1 },
-  { id: 'e115', gate: 'start', lvl: 1, up: true, tag: 'E115 · E117 · E118', txt: L('成绩被提前浇灌', 'Merit shaped upstream'), show: 'i0', tier: 2, dx: 70 },
-  { id: 'c27', gate: 'enroll', lvl: 1, up: false, tag: 'C027', txt: L('借款 + 兼职', 'Loans + part-time work'), show: 'i0', kase: true },
-  { id: 'e92', gate: 'prep', lvl: 1, up: true, tag: 'E92 · E109 · E102', txt: L('资助出发后才到', 'Aid arrives after departure'), show: 'z1', tier: 2 },
-  { id: 'c01', gate: 'end', lvl: 0, up: false, tag: 'C001', txt: L('全额资助 + 持续支持', 'Full funding + support'), show: 'z1', kase: true, dx: -40 },
-  { id: 'tbd', gate: 'end', lvl: 0, up: true, tag: 'EMI ?', txt: L('去哪一档：待检验', 'Which tier? To be tested'), show: 'z4', tbd: true, dx: -50 },
+  { id: 'e76', gate: 'apply', lvl: 0, up: true, tag: 'E76–E79', txt: L('分化前置在申请与录取', 'Front-loaded: apply & admit'), show: 'm0', tier: 1, dx: EN ? -20 : 0 },
+  { id: 'e51', gate: 'offer', lvl: 0, up: true, tag: 'E51', txt: L('offer 向优势家庭集中', 'Offers skew advantaged'), show: 'm0', tier: 1, dx: EN ? 76 : 0 },
+  { id: 'e70', gate: 'prep', lvl: EN ? 1 : 0, up: true, tag: 'E70–E73', txt: L('一次备齐 · 家庭出资', 'Up-front · family-paid'), show: 's0', tier: 2 },
+  { id: 'c23', gate: 'prep', lvl: EN ? 1 : 0, up: false, tag: 'C002 · C003', txt: L('前期投入', 'Early spending'), show: 's0', dx: EN ? -16 : -40, kase: true },
+  { id: 'c29', gate: 'offer', lvl: 0, up: false, tag: 'C029', txt: L('录取后搁置', 'Offer on hold'), show: 's0', kase: true },
+  { id: 'c22', gate: 'enroll', lvl: 0, up: false, tag: 'C022–C026', txt: L('借债与积蓄', 'Debt & savings'), show: 's0', dx: EN ? -24 : 0, kase: true },
+  { id: 'e83', gate: 'will', lvl: 0, up: true, tag: 'E83–E85', txt: L('可接触 ≠ 可动员', 'Reachable ≠ usable'), show: 'g0', tier: 2 },
+  { id: 'c05', gate: 'will', lvl: 0, up: false, tag: 'C005 · C030–C032', txt: L('同伴与分流', 'Peers & sorting'), show: 'g0', dx: EN ? -20 : 0, kase: true },
+  { id: 'e20', gate: 'offer', lvl: 1, up: true, tag: 'E20 · E61', txt: L('成绩与家庭并存', 'Merit & family coexist'), show: 'i0', tier: 1, dx: EN ? 40 : 0 },
+  { id: 'e115', gate: 'start', lvl: 1, up: true, tag: 'E115 · E117 · E118', txt: L('成绩被提前浇灌', 'Merit shaped upstream'), show: 'i0', tier: 2, dx: EN ? 90 : 70 },
+  { id: 'c27', gate: 'enroll', lvl: 1, up: false, tag: 'C027', txt: L('借款 + 兼职', 'Loans + part-time'), show: 'i0', dx: EN ? -50 : 0, kase: true },
+  { id: 'e92', gate: 'prep', lvl: EN ? 2 : 1, up: true, tag: 'E92 · E109 · E102', txt: L('资助出发后才到', 'Aid arrives after departure'), show: 'z1', tier: 2 },
+  { id: 'c01', gate: 'end', lvl: EN ? 1 : 0, up: false, tag: 'C001', txt: L('全额资助 + 持续支持', 'Full funding + support'), show: 'z1', kase: true, dx: EN ? -56 : -40 },
+  { id: 'tbd', gate: 'end', lvl: 0, up: true, tag: 'EMI ?', txt: L('去哪一档：待检验', 'Which tier? To be tested'), show: 'z4', tbd: true, dx: EN ? -64 : -50 },
 ];
 
 // S's walk: road to the prep gate, then down the branch to the recommendation track
@@ -215,8 +215,8 @@ export function createMap(layer, tl) {
   const ckick = put(root, 'div.kick', { x: 960, y: 122, anchor: 'tc' });
   const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#394350` });
   // Li Hua (fictional) leaves a note at every hand-off: the chapter question in a student's words
-  const lhNote = put(root, 'div', { x: 1450, y: 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
-  lhNote.innerHTML = `<div class="tape" style="left:128px;top:-15px;transform:rotate(-4deg);width:110px;height:28px"></div>
+  const lhNote = put(root, 'div', { x: EN ? 1468 : 1450, y: EN ? 804 : 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
+  lhNote.innerHTML = `<div class="tape" style="left:128px;top:-13px;transform:rotate(-4deg);width:110px;height:26px"></div>
     <div style="font:500 13px/1 var(--mono);letter-spacing:.14em;color:#8A6A10">${L('李华的小纸条', 'A NOTE FROM LI HUA')}</div>
     <div class="lht" style="font:400 ${EN ? 22 : 25}px/1.4 var(--hand);color:#2B2A26;margin-top:10px;white-space:normal"></div>
     <div style="font:400 13px/1 var(--mono);color:#8A6A10;margin-top:10px;text-align:right">${L('— 李华（虚构人物）', '— Li Hua (fictional)')}</div>`;

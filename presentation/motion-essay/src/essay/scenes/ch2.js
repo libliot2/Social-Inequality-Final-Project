@@ -27,16 +27,16 @@ export const money1 = {
     ]);
     const sv = svgLayer(B);
     // left: domestic
-    const kL = put(F, 'div.kick', { x: 150, y: 260, html: L('国内 · 全日制学术硕士', 'CHINA · FULL-TIME ACADEMIC MASTER’S') });
+    const kL = put(F, 'div.kick', { x: 150, y: 214, html: L('国内 · 全日制学术硕士', 'CHINA · FULL-TIME ACADEMIC MASTER’S') });
     const base = line(sv, 140, 800, 640, 800, { stroke: C.ink, 'stroke-width': 2 });
     const brickL = put(B, 'div', { x: 150, y: 764, w: 340, h: 34, style: 'background:#394350;border-radius:4px' });
     const nL = put(F, 'div.num', { x: 146, y: 620, html: '¥8,000', style: 'font-size:76px' });
     const sL = put(F, 'div.lbl.s', { x: 150, y: 708, html: L('每年 · 学费原则上限（2014 秋起）', 'per year · tuition cap (from autumn 2014)') });
     // divider + note
-    const div = line(sv, 770, 270, 770, 820, { stroke: C.rule, 'stroke-width': 2, 'stroke-dasharray': '6 8' });
+    const div = line(sv, 770, 224, 770, 820, { stroke: C.rule, 'stroke-width': 2, 'stroke-dasharray': '6 8' });
     const hc = put(F, 'div.hand.s', { x: 770, y: 860, anchor: 'tc', html: L('不同币种，不比高度', 'different currencies — don’t compare heights') });
     // right: UK stack
-    const kR = put(F, 'div.kick', { x: 880, y: 260, html: L('英国 · 授课型硕士 · 学生签证', 'UK · TAUGHT MASTER’S · STUDENT VISA') });
+    const kR = put(F, 'div.kick', { x: 880, y: 214, html: L('英国 · 授课型硕士 · 学生签证', 'UK · TAUGHT MASTER’S · STUDENT VISA') });
     const base2 = line(sv, 870, 800, 1800, 800, { stroke: C.ink, 'stroke-width': 2 });
     const months = Array.from({ length: 9 }, (_, j) => put(B, 'div', { x: 880, y: 800 - (j + 1) * 40, w: 300, h: 36, html: `<span style="font:500 15px/36px var(--mono);color:#F3EEE4;padding-left:14px;letter-spacing:.06em">£1,570 · ${L(`第 ${j + 1} 月`, `month ${j + 1}`)}</span>`, style: 'background:#394350;border-radius:4px' }));
     const mCount = put(F, 'div', { x: 1230, y: 560, html: `<div class="num" style="font-size:60px">£14,130</div><div class="lbl s" style="margin-top:10px">${L('伦敦生活费证明：£1,570 / 月 × 最多 9 个月', 'London living costs to prove: £1,570 / month × up to 9 months')}</div>` });
@@ -44,8 +44,8 @@ export const money1 = {
     const total = put(F, 'div', { x: 1230, y: 300, html: `<div class="kick">${L('首年须提前备齐 · 合计约', 'NEEDED UP FRONT FOR YEAR ONE · ABOUT')}</div><div class="num" style="font-size:62px;margin-top:12px">£${SIM.firstYearLow.toLocaleString('en-US')} – £${SIM.firstYearHigh.toLocaleString('en-US')}</div>` });
     const sim = put(F, 'div.stamp', { x: 1240, y: 452, html: L('示意计算<small>SIMULATED</small>', 'SIMULATED<small>FROM THE RULES</small>') });
     // m4: account frame + mini timeline
-    const acct = put(B, 'div', { x: 858, y: 286, w: 344, h: 530, style: 'border:3px dashed #B4412E;border-radius:14px' });
-    const acctL = put(F, 'div.chip.red', { x: 1030, y: 270, anchor: 'tc', html: L('签证申请时，账户里就要有', 'must be in the account at visa time'), style: 'font-size:17px' });
+    const acct = put(B, 'div', { x: 858, y: 282, w: 344, h: 534, style: 'border:3px dashed #B4412E;border-radius:14px' });
+    const acctL = put(F, 'div.chip.red', { x: 1030, y: 264, anchor: 'tc', html: L('签证申请时，账户里就要有', 'must be in the account at visa time'), style: 'font-size:17px' });
     const tl = put(F, 'div', { x: 1240, y: 690, w: 560, html: `<div style="display:flex;align-items:center;gap:10px;font:500 18px/1 var(--sans);color:#394350">
       <span>${L('申请', 'Apply')}</span><i style="flex:1;height:2px;background:#9AA0A8"></i><span>${L('录取 · CAS', 'Offer · CAS')}</span><i style="flex:1;height:2px;background:#9AA0A8"></i>
       <span style="color:#B4412E;font-weight:700;border-bottom:3px solid #B4412E;padding-bottom:4px">${L('签证申请', 'Visa')}</span><i style="flex:1;height:2px;background:#9AA0A8"></i><span>${L('出发', 'Depart')}</span></div>
@@ -183,20 +183,21 @@ export const cases = {
       ['k4', L('拿到 offer，也可能被<mark>学费</mark>叫停', 'An offer can still be stopped by <mark>fees</mark>')],
       ['k5', L('走到最后的人，也带着<mark>代价</mark>', 'Those who make it carry <mark>a cost</mark>')],
     ]);
+    const rH = EN ? 250 : 236;
     const receipt = (x, id, lines, amount, foot) => put(F, 'div', {
-      x, y: 196, w: 196, h: 236,
+      x, y: EN ? 184 : 196, w: EN ? 214 : 196, h: rH,
       style: 'background:#FFFDF8;box-shadow:0 18px 30px -20px rgba(40,30,10,.5);clip-path:polygon(0 0,100% 0,100% 94%,92% 100%,84% 94%,76% 100%,68% 94%,60% 100%,52% 94%,44% 100%,36% 94%,28% 100%,20% 94%,12% 100%,4% 94%,0 100%)',
-      html: `<div style="padding:16px 16px 0;font:400 14px/1.55 var(--mono);color:#394350"><div style="letter-spacing:.12em;color:#6A7380">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 30px/1 var(--num);color:#17202B">${amount}</div><div style="margin-top:8px;font-size:12px;color:#6A7380">${foot}</div></div>`,
+      html: `<div style="padding:16px 16px 0;font:400 14px/1.5 var(--mono);color:#394350"><div style="letter-spacing:.12em;color:#6A7380">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 ${EN ? 25 : 30}px/1 var(--num);color:#17202B;white-space:nowrap">${amount}</div><div style="margin-top:8px;font-size:12px;color:#6A7380">${foot}</div></div>`,
     });
-    const r1 = receipt(466, 'C002', L('6 周语言强化<br>学费 + 食宿', '6-week language course<br>fees + board'), L('≈ ¥5 万', '≈ ¥50,000'), L('2015 预算 · 美国本科申请', '2015 budget · US undergrad'));
-    const r2 = receipt(690, 'C003', L('美国航空项目<br>学费 · 住宿 · 执照转换', 'US aviation programme<br>fees · housing · licence'), L('≈ ¥68 万', '≈ ¥680,000'), L('经中介 + 顾问核查', 'via agent + adviser'));
+    const r1 = receipt(EN ? 452 : 466, 'C002', L('6 周语言强化<br>学费 + 食宿', '6-week language course<br>fees + board'), L('≈ ¥5 万', '≈ ¥50,000'), L('2015 预算 · 美国本科申请', '2015 budget · US undergrad'));
+    const r2 = receipt(EN ? 682 : 690, 'C003', L('美国航空项目<br>学费 · 住宿 · 执照转换', 'US aviation programme<br>fees · housing · licence'), L('≈ ¥68 万', '≈ ¥680,000'), L('经中介 + 顾问核查', 'via agent + adviser'));
     const rn = note(F, 130, 236, L('本科申请 / 航空项目的家庭投入<br>用作机制对照，不是精英校读研样本', 'Family spending on undergrad / aviation<br>applications: a mechanism contrast,<br>not elite-university postgraduates'), 300);
     const sNote = put(F, 'div.hand.s.ink', { x: 846, y: 852, html: L('C028 · 考虑家庭费用后转向推免', 'C028 · turned to a home place over family cost') });
-    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:13px;color:#6A7380;margin-top:18px">C029 · Yuan</div></div>` });
-    const hold = put(F, 'div.stamp', { x: 1150, y: 300, html: L('搁置<small>ON HOLD</small>', 'ON HOLD<small>FEES</small>') });
+    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:13px;color:#6A7380;margin-top:34px">C029 · Yuan</div></div>` });
+    const hold = put(F, 'div.stamp', { x: 1152, y: 256, html: L('搁置<small>ON HOLD</small>', 'ON HOLD<small>FEES</small>') });
     const yuan = put(F, 'div.small', { x: 1150, y: 684, w: 330, html: L('<b style="color:#17202B">Yuan</b>：获录取后，父母了解到高额学费，改变了原先支持的态度，计划搁置<br><span class="mono" style="font-size:13px">本人叙述 · 大意</span>', '<b style="color:#17202B">Yuan</b>: admitted, then his parents learned the fees and withdrew their support; the plan was put on hold<br><span class="mono" style="font-size:13px">own account · paraphrased</span>') });
     const yuanU = put(F, 'div.chip.unk', { x: 1150, y: 816, html: L('本科院校 · 学费 · 后续 unknown', 'university · fees · later path: unknown'), style: 'font-size:15px' });
-    const fund = put(F, 'div.card', { x: 1560, y: 156, w: 300, h: 262, html: `<div style="padding:18px 20px"><div class="kick">${L('985/211 本科 → 英国硕士', '985/211 → UK MASTER’S')}</div><div class="small" style="margin:4px 0 12px">${L('主要资金来源（Appendix A）', 'main funding source (Appendix A)')}</div>
+    const fund = put(F, 'div.card', { x: 1546, y: 156, w: 320, h: 262, html: `<div style="padding:18px 20px"><div class="kick">${L('985/211 本科 → 英国硕士', '985/211 → UK MASTER’S')}</div><div class="small" style="margin:4px 0 12px">${L('主要资金来源（Appendix A）', 'main funding source (Appendix A)')}</div>
       ${[['#B4412E', L('债务', 'Debt'), 'C022 · C023 · C026', 3], ['#C27A12', L('父母积蓄', 'Parents’ savings'), 'C025', 1], ['#17202B', L('个人储蓄', 'Own savings'), 'C024', 1]].map(([c, t, id, n]) => `<div style="display:flex;align-items:center;gap:10px;margin:10px 0"><span style="display:flex;gap:5px">${`<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`.repeat(n)}</span><b style="font:700 ${EN ? 19 : 22}px/1 var(--sans)">${t}</b><span class="mono" style="font-size:12px;color:#6A7380">${id}</span></div>`).join('')}</div>` });
     const cost = put(F, 'div.hand.s', { x: 1560, y: 684, html: L('借债 · 积蓄 · 自己的储蓄', 'debt · savings · own earnings') });
     const lz = lens(F, 'k6', {
@@ -215,7 +216,7 @@ export const cases = {
         if (!p) { fade(r, 0); return; }
         fade(r, 1 - exit);
         r.style.transform = `translateY(${-40 * (1 - p)}px)`;
-        r.style.maxHeight = (236 * p).toFixed(1) + 'px'; r.style.overflow = 'hidden';
+        r.style.maxHeight = (rH * p).toFixed(1) + 'px'; r.style.overflow = 'hidden';
       });
       io(rn, T.P('k2', 0.6, 1), exit, { blur: 0 });
       wipe(sNote, T.P('k3', 0.6, 1, ease.linear) * (1 - exit));

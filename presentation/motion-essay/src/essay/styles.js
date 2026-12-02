@@ -135,4 +135,6 @@ export const CSS = FONT_FACES + `
 .essay .pin.tbd{border-style:dashed;background:rgba(251,248,242,.6);color:var(--ink3)}
 .essay .pin.tbd i{background:var(--ink4)}
 .essay .pin.glow{box-shadow:0 0 0 3px var(--hi),0 10px 22px -16px rgba(40,30,10,.6)}
+.essay.en .pin{font-size:15px;padding:6px 10px 6px 8px;gap:7px}
+.essay.en .pin i{font-size:12px;padding:3px 5px}
 `;

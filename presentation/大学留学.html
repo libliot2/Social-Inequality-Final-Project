@@ -902,6 +902,8 @@ const CSS = FONT_FACES + `
 .essay .pin.tbd{border-style:dashed;background:rgba(251,248,242,.6);color:var(--ink3)}
 .essay .pin.tbd i{background:var(--ink4)}
 .essay .pin.glow{box-shadow:0 0 0 3px var(--hi),0 10px 22px -16px rgba(40,30,10,.6)}
+.essay.en .pin{font-size:15px;padding:6px 10px 6px 8px;gap:7px}
+.essay.en .pin i{font-size:12px;padding:3px 5px}
 `;
 
 exports.FONT_FACES = FONT_FACES;
@@ -1039,10 +1041,10 @@ const why = {
   id: 'why', chapter: 'pro', speaker: 'M1', budget: 65,
   src: '',
   beats: [
-    { id: 'w1', dur: 2.8, strap: 'M1', src: L('<b>E80</b> 清华大学 2024 届本科毕业生出国（境）深造 18.4%（校方发布）· <b>E82</b> 北京交通大学 2024 届就业质量年度报告：625 / 3,840', '<b>E80</b> Tsinghua University: 18.4% of its 2024 bachelor’s graduates went on to study abroad (university release) · <b>E82</b> Beijing Jiaotong University 2024 employment report: 625 / 3,840'), note: L('我是成员 1。海外深造已是精英高校的主要去向之一：清华 2024 届 18.4%，北交大 16.28%。注意，这是总体比例，没按家庭背景拆。', 'I’m Member 1. Study abroad is now a main path for elite graduates: 18.4 percent of Tsinghua’s 2024 class, 16.28 percent at Beijing Jiaotong — overall shares, not yet split by family background.') },
-    { id: 'w2', dur: 2.0, src: L('研究问题 · 研究对象：中国精英高校本科生及毕业生', 'Research question · population: undergraduates and graduates of Chinese elite universities'), note: L('所以我们的核心问题是：即使学生已经进入中国的精英高校，家庭社会经济背景是否、以及如何继续影响海外深造的机会？', 'So our core question: even after students enter China’s elite universities, does family socioeconomic background still shape their chances of postgraduate study abroad — and how?') },
+    { id: 'w1', dur: 2.8, pdf: true, strap: 'M1', src: L('<b>E80</b> 清华大学 2024 届本科毕业生出国（境）深造 18.4%（校方发布）· <b>E82</b> 北京交通大学 2024 届就业质量年度报告：625 / 3,840', '<b>E80</b> Tsinghua University: 18.4% of its 2024 bachelor’s graduates went on to study abroad (university release) · <b>E82</b> Beijing Jiaotong University 2024 employment report: 625 / 3,840'), note: L('我是成员 1。海外深造已是精英高校的主要去向之一：清华 2024 届 18.4%，北交大 16.28%。注意，这是总体比例，没按家庭背景拆。', 'I’m Member 1. Study abroad is now a main path for elite graduates: 18.4 percent of Tsinghua’s 2024 class, 16.28 percent at Beijing Jiaotong — overall shares, not yet split by family background.') },
+    { id: 'w2', dur: 2.0, pdf: true, src: L('研究问题 · 研究对象：中国精英高校本科生及毕业生', 'Research question · population: undergraduates and graduates of Chinese elite universities'), note: L('所以我们的核心问题是：即使学生已经进入中国的精英高校，家庭社会经济背景是否、以及如何继续影响海外深造的机会？', 'So our core question: even after students enter China’s elite universities, does family socioeconomic background still shape their chances of postgraduate study abroad — and how?') },
     { id: 'w3', dur: 3.2, pdf: true, src: L('课程概念 · 地位获得模型：Blau &amp; Duncan (1967)，The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5', 'Course concept · status attainment model: Blau &amp; Duncan (1967), The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5'), note: L('骨架是课上的地位获得模型：父亲的教育和职业是“先赋”的出身，本人教育和职业是“后致”的成就。出身可以经过教育起作用，也可以绕过教育。课程追问：教育在传递优势，还是在打破它？', 'Our skeleton is the status attainment model: father’s education and job are ascribed origin; one’s own education and jobs are achieved status. Origin works through education or around it. So: does education pass on advantage, or break it?') },
-    { id: 'wq', dur: 2.8, src: L('课程概念 · Wisconsin 模型（Sewell 等）：在出身与教育之间加入学业成绩、重要他人、教育抱负 · UCUG3801 Lecture 4 pp.8–9', 'Course concept · Wisconsin model (Sewell et al.): adds academic performance, significant others and educational aspirations between origin and education · UCUG3801 Lecture 4 pp.8–9'), note: L('Wisconsin 模型在中间加了成绩、重要他人和抱负。我们的问题在“本人教育”这一格：都进了精英高校，出身的箭头会停在校门口吗？', 'The Wisconsin model adds grades, significant others and aspirations. Our question sits inside the education box: everyone here got into an elite university — does the arrow from origin stop at the gate?') },
+    { id: 'wq', dur: 2.8, pdf: true, src: L('课程概念 · Wisconsin 模型（Sewell 等）：在出身与教育之间加入学业成绩、重要他人、教育抱负 · UCUG3801 Lecture 4 pp.8–9', 'Course concept · Wisconsin model (Sewell et al.): adds academic performance, significant others and educational aspirations between origin and education · UCUG3801 Lecture 4 pp.8–9'), note: L('Wisconsin 模型在中间加了成绩、重要他人和抱负。我们的问题在“本人教育”这一格：都进了精英高校，出身的箭头会停在校门口吗？', 'The Wisconsin model adds grades, significant others and aspirations. Our question sits inside the education box: everyone here got into an elite university — does the arrow from origin stop at the gate?') },
     { id: 'wz', dur: 2.6, src: L('课程概念 · 地位获得模型 → 本研究把“本人教育”拆成五个教育转折点', 'Course concept · status attainment model → this study splits “education” into five transitions'), note: L('我们把这一格放大成五道关口：意愿、准备、申请、offer、入学。每一章都问：出身从哪道门重新进来？', 'We open that box into five gates: aspire, prepare, apply, offer, enroll. Every chapter asks: through which gate does origin come back in?') },
     { id: 'w4', dur: 2.2, src: L('课程概念 · Lecture 4–5：人力资本（Becker）、社会资本（Lin）、文化资本（Bourdieu）；有效维持的不平等 EMI（Lucas）', 'Course concepts · Lectures 4–5: human capital (Becker), social capital (Lin), cultural capital (Bourdieu); effectively maintained inequality, EMI (Lucas)'), note: L('三个课堂概念：地位获得模型是骨架；人力、社会、文化资本是引擎；EMI 是标尺——不只问能不能出国，还问去哪一档。', 'Three course concepts: status attainment is the skeleton; human, social and cultural capital the engine; EMI the yardstick — not only whether you go, but which tier.') },
   ],
@@ -1081,7 +1083,7 @@ const why = {
     // w2 question
     const qk = put(F, 'div.kick', { x: 960, y: 300, anchor: 'tc', html: L('RESEARCH QUESTION · <b>研究问题</b>', '<b>RESEARCH QUESTION</b>') });
     const q = put(F, 'div.st.xl', { x: 960, y: 350, w: 1560, anchor: 'tc', style: 'text-align:center', html: L('即使已经进入<em>精英高校</em>，<br><span class="tq">家庭社会经济背景</span>如何影响<mark>海外深造的机会</mark>？', 'Even after entering an <em>elite university</em>,<br>how does <span class="tq">family socioeconomic background</span> shape <mark>access to study abroad</mark>?') });
-    const qe = put(F, 'div.small', { x: 960, y: 560, w: 1300, anchor: 'tc', style: 'text-align:center;font-family:var(--mono);font-size:17px', html: 'How does family socioeconomic background shape students’ access to overseas postgraduate education, even after they have entered elite Chinese universities?' });
+    const qe = put(F, 'div.small', { x: 960, y: EN ? 592 : 560, w: 1300, anchor: 'tc', style: 'text-align:center;font-family:var(--mono);font-size:17px', html: L('How does family socioeconomic background shape students’ access to overseas postgraduate education, even after they have entered elite Chinese universities?', 'Population: undergraduates and graduates of elite Chinese universities · overseas postgraduate access') });
 
     // w3–wz: the status-attainment model, held on screen, then the zoom into "education"
     const BD = h('div.layer');
@@ -1114,9 +1116,9 @@ const why = {
     // wq: the Wisconsin layer + our question
     const wis = put(BD, 'div', { x: 566, y: 445, anchor: 'cc', w: 200, html: `<div style="border:2px dashed #9A5F0C;border-radius:14px;background:rgba(251,248,242,.96);padding:14px 12px;display:flex;flex-direction:column;gap:10px;align-items:center">
       ${[L('学业成绩', 'Grades'), L('重要他人', 'Significant others'), L('教育抱负', 'Aspirations')].map((x) => `<span class="chip amber" style="font-size:19px">${x}</span>`).join('')}</div>` });
-    const wisK = put(BD, 'div', { x: 566, y: 300, anchor: 'bc', html: L('<div class="kick" style="text-align:center"><b>WISCONSIN 模型</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:17px">出身还经由社会心理因素起作用</div>', '<div class="kick" style="text-align:center"><b>WISCONSIN MODEL</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:17px">origin also works through social-psychological factors</div>') });
+    const wisK = put(BD, 'div', { x: 566, y: EN ? 338 : 300, w: EN ? 270 : undefined, anchor: 'bc', html: L('<div class="kick" style="text-align:center"><b>WISCONSIN 模型</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:17px">出身还经由社会心理因素起作用</div>', '<div class="kick" style="text-align:center"><b>WISCONSIN MODEL</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:16.5px;line-height:1.35">origin also works through<br>social-psychological factors</div>') });
     const uRing = rect(bsv, 960 - 228, 445 - 78, 456, 156, { rx: 18, fill: 'none', stroke: '#F7E27A', 'stroke-width': 10, opacity: 0 });
-    const uNote = put(BD, 'div.hand', { x: 905, y: 520, anchor: 'tc', html: L('都进了精英高校：这一格的起点一样了？', 'everyone got into an elite university: an equal start?'), style: 'font-size:28px' });
+    const uNote = put(BD, 'div.hand', { x: 960, y: 546, anchor: 'tc', html: L('都进了精英高校：这一格的起点一样了？', 'everyone got into an elite university: an equal start?'), style: 'font-size:28px' });
     const ask = put(F, 'div', { x: 110, y: 772, w: 1700, html: `<div style="display:flex;gap:18px;align-items:center;font:500 24px/1.4 var(--sans);color:#394350"><span class="chip ink" style="font-size:18px">${L('我们的研究', 'Our study')}</span><span>${L('只看“本人教育”这一格内部：毕业后的<b>海外深造</b>，是否仍随家庭出身而不同', 'looks inside the “education” box only: does <b>study abroad</b> after graduation still vary with family origin?')}</span></div>` });
 
     // w4 concept cards + marks on the map
@@ -1189,7 +1191,7 @@ const why = {
 const team = {
   id: 'team', chapter: 'pro', speaker: 'M1', budget: 25,
   beats: [
-    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例；姓名与贡献在小组签核后填写（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('我们沿着这条路分工，每人负责一段、收集各自的案例；共同完成了 123 条证据核查、统一图表、Q&A 分工和两次计时彩排。（每人一句话说自己做了什么）', 'We split the work along this road, one stretch and one set of cases each; together we checked 123 evidence entries, unified the visuals, shared the Q&A and rehearsed twice. (Each member: one sentence on what you did.)') },
+    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('我们沿着这条路分工，每人负责一段、收集各自的案例；共同完成了 123 条证据核查、统一图表、Q&A 分工和两次计时彩排。（每人一句话说自己做了什么）', 'We split the work along this road, one stretch and one set of cases each; together we checked 123 evidence entries, unified the visuals, shared the Q&A and rehearsed twice. (Each member: one sentence on what you did.)') },
   ],
   redline: L('每人一句话讲清楚“我做了什么”，不要只念模块名。', 'Each person says in one sentence what they did — not just the module name.'),
   mount(ctx) {
@@ -1241,11 +1243,11 @@ const { put, io, hls, rise, fade } = require("src/essay/fx.js");
 const { gateXY, DIVE_END, diveP, pullP } = require("src/essay/map.js");
 
 Object.assign(exports, require("src/essay/core.js"));
-const __re_k5fqwn = require("src/essay/lang.js"); exports.L = __re_k5fqwn.L; exports.EN = __re_k5fqwn.EN; exports.LANG = __re_k5fqwn.LANG;
+const __re_mmtpft = require("src/essay/lang.js"); exports.L = __re_mmtpft.L; exports.EN = __re_mmtpft.EN; exports.LANG = __re_mmtpft.LANG;
 Object.assign(exports, require("src/essay/fx.js"));
-const __re_4a78t4 = require("src/essay/dots.js"); exports.form = __re_4a78t4.form;
-const __re_fp1omb = require("src/essay/map.js"); exports.gateXY = __re_fp1omb.gateXY; exports.GATES = __re_fp1omb.GATES; exports.ROAD_Y = __re_fp1omb.ROAD_Y; exports.LAYOUT = __re_fp1omb.LAYOUT; exports.DIVE_END = __re_fp1omb.DIVE_END; exports.PULL_START = __re_fp1omb.PULL_START; exports.diveP = __re_fp1omb.diveP; exports.pullP = __re_fp1omb.pullP;
-const __re_axc4jz = require("src/essay/data.js"); exports.E = __re_axc4jz.E; exports.SIM = __re_axc4jz.SIM; exports.cells = __re_axc4jz.cells;
+const __re_6veip3 = require("src/essay/dots.js"); exports.form = __re_6veip3.form;
+const __re_1172h9 = require("src/essay/map.js"); exports.gateXY = __re_1172h9.gateXY; exports.GATES = __re_1172h9.GATES; exports.ROAD_Y = __re_1172h9.ROAD_Y; exports.LAYOUT = __re_1172h9.LAYOUT; exports.DIVE_END = __re_1172h9.DIVE_END; exports.PULL_START = __re_1172h9.PULL_START; exports.diveP = __re_1172h9.diveP; exports.pullP = __re_1172h9.pullP;
+const __re_nh1jsb = require("src/essay/data.js"); exports.E = __re_nh1jsb.E; exports.SIM = __re_nh1jsb.SIM; exports.cells = __re_nh1jsb.cells;
 
 // Camera: this scene's content dives in from a map gate during beat `id`.
 // Must use the same k as the map key for that beat.
@@ -1783,20 +1785,20 @@ const BANDS = [
 
 // evidence pins (above the road) and case pins (below)
 const PINS = [
-  { id: 'e76', gate: 'apply', lvl: 0, up: true, tag: 'E76–E79', txt: L('分化前置在申请与录取', 'Gap front-loaded: apply & admit'), show: 'm0', tier: 1 },
-  { id: 'e51', gate: 'offer', lvl: 0, up: true, tag: 'E51', txt: L('offer 向优势家庭集中', 'Offers skew to advantaged families'), show: 'm0', tier: 1 },
-  { id: 'e70', gate: 'prep', lvl: 0, up: true, tag: 'E70–E73', txt: L('一次备齐 · 家庭出资', 'Funds up front · family-paid'), show: 's0', tier: 2 },
-  { id: 'c23', gate: 'prep', lvl: 0, up: false, tag: 'C002 · C003', txt: L('前期投入', 'Early spending'), show: 's0', dx: -40, kase: true },
-  { id: 'c29', gate: 'offer', lvl: 0, up: false, tag: 'C029', txt: L('录取后搁置', 'Offer put on hold'), show: 's0', kase: true },
-  { id: 'c22', gate: 'enroll', lvl: 0, up: false, tag: 'C022–C026', txt: L('借债与积蓄', 'Debt and savings'), show: 's0', kase: true },
-  { id: 'e83', gate: 'will', lvl: 0, up: true, tag: 'E83–E85', txt: L('可接触 ≠ 可动员', 'Reachable ≠ mobilized'), show: 'g0', tier: 2 },
-  { id: 'c05', gate: 'will', lvl: 0, up: false, tag: 'C005 · C030–C032', txt: L('同伴与分流', 'Peers and sorting'), show: 'g0', kase: true },
-  { id: 'e20', gate: 'offer', lvl: 1, up: true, tag: 'E20 · E61', txt: L('成绩与家庭并存', 'Merit and family coexist'), show: 'i0', tier: 1 },
-  { id: 'e115', gate: 'start', lvl: 1, up: true, tag: 'E115 · E117 · E118', txt: L('成绩被提前浇灌', 'Merit shaped upstream'), show: 'i0', tier: 2, dx: 70 },
-  { id: 'c27', gate: 'enroll', lvl: 1, up: false, tag: 'C027', txt: L('借款 + 兼职', 'Loans + part-time work'), show: 'i0', kase: true },
-  { id: 'e92', gate: 'prep', lvl: 1, up: true, tag: 'E92 · E109 · E102', txt: L('资助出发后才到', 'Aid arrives after departure'), show: 'z1', tier: 2 },
-  { id: 'c01', gate: 'end', lvl: 0, up: false, tag: 'C001', txt: L('全额资助 + 持续支持', 'Full funding + support'), show: 'z1', kase: true, dx: -40 },
-  { id: 'tbd', gate: 'end', lvl: 0, up: true, tag: 'EMI ?', txt: L('去哪一档：待检验', 'Which tier? To be tested'), show: 'z4', tbd: true, dx: -50 },
+  { id: 'e76', gate: 'apply', lvl: 0, up: true, tag: 'E76–E79', txt: L('分化前置在申请与录取', 'Front-loaded: apply & admit'), show: 'm0', tier: 1, dx: EN ? -20 : 0 },
+  { id: 'e51', gate: 'offer', lvl: 0, up: true, tag: 'E51', txt: L('offer 向优势家庭集中', 'Offers skew advantaged'), show: 'm0', tier: 1, dx: EN ? 76 : 0 },
+  { id: 'e70', gate: 'prep', lvl: EN ? 1 : 0, up: true, tag: 'E70–E73', txt: L('一次备齐 · 家庭出资', 'Up-front · family-paid'), show: 's0', tier: 2 },
+  { id: 'c23', gate: 'prep', lvl: EN ? 1 : 0, up: false, tag: 'C002 · C003', txt: L('前期投入', 'Early spending'), show: 's0', dx: EN ? -16 : -40, kase: true },
+  { id: 'c29', gate: 'offer', lvl: 0, up: false, tag: 'C029', txt: L('录取后搁置', 'Offer on hold'), show: 's0', kase: true },
+  { id: 'c22', gate: 'enroll', lvl: 0, up: false, tag: 'C022–C026', txt: L('借债与积蓄', 'Debt & savings'), show: 's0', dx: EN ? -24 : 0, kase: true },
+  { id: 'e83', gate: 'will', lvl: 0, up: true, tag: 'E83–E85', txt: L('可接触 ≠ 可动员', 'Reachable ≠ usable'), show: 'g0', tier: 2 },
+  { id: 'c05', gate: 'will', lvl: 0, up: false, tag: 'C005 · C030–C032', txt: L('同伴与分流', 'Peers & sorting'), show: 'g0', dx: EN ? -20 : 0, kase: true },
+  { id: 'e20', gate: 'offer', lvl: 1, up: true, tag: 'E20 · E61', txt: L('成绩与家庭并存', 'Merit & family coexist'), show: 'i0', tier: 1, dx: EN ? 40 : 0 },
+  { id: 'e115', gate: 'start', lvl: 1, up: true, tag: 'E115 · E117 · E118', txt: L('成绩被提前浇灌', 'Merit shaped upstream'), show: 'i0', tier: 2, dx: EN ? 90 : 70 },
+  { id: 'c27', gate: 'enroll', lvl: 1, up: false, tag: 'C027', txt: L('借款 + 兼职', 'Loans + part-time'), show: 'i0', dx: EN ? -50 : 0, kase: true },
+  { id: 'e92', gate: 'prep', lvl: EN ? 2 : 1, up: true, tag: 'E92 · E109 · E102', txt: L('资助出发后才到', 'Aid arrives after departure'), show: 'z1', tier: 2 },
+  { id: 'c01', gate: 'end', lvl: EN ? 1 : 0, up: false, tag: 'C001', txt: L('全额资助 + 持续支持', 'Full funding + support'), show: 'z1', kase: true, dx: EN ? -56 : -40 },
+  { id: 'tbd', gate: 'end', lvl: 0, up: true, tag: 'EMI ?', txt: L('去哪一档：待检验', 'Which tier? To be tested'), show: 'z4', tbd: true, dx: EN ? -64 : -50 },
 ];
 
 // S's walk: road to the prep gate, then down the branch to the recommendation track
@@ -1911,8 +1913,8 @@ function createMap(layer, tl) {
   const ckick = put(root, 'div.kick', { x: 960, y: 122, anchor: 'tc' });
   const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#394350` });
   // Li Hua (fictional) leaves a note at every hand-off: the chapter question in a student's words
-  const lhNote = put(root, 'div', { x: 1450, y: 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
-  lhNote.innerHTML = `<div class="tape" style="left:128px;top:-15px;transform:rotate(-4deg);width:110px;height:28px"></div>
+  const lhNote = put(root, 'div', { x: EN ? 1468 : 1450, y: EN ? 804 : 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
+  lhNote.innerHTML = `<div class="tape" style="left:128px;top:-13px;transform:rotate(-4deg);width:110px;height:26px"></div>
     <div style="font:500 13px/1 var(--mono);letter-spacing:.14em;color:#8A6A10">${L('李华的小纸条', 'A NOTE FROM LI HUA')}</div>
     <div class="lht" style="font:400 ${EN ? 22 : 25}px/1.4 var(--hand);color:#2B2A26;margin-top:10px;white-space:normal"></div>
     <div style="font:400 13px/1 var(--mono);color:#8A6A10;margin-top:10px;text-align:right">${L('— 李华（虚构人物）', '— Li Hua (fictional)')}</div>`;
@@ -2060,7 +2062,7 @@ const E = {
   // ---- Chapter 1: phenomenon ---------------------------------------------------
   E51: { n: 1417, advantaged: [69.7, 86.5], workerFarmer: [18.6, 7.3] }, // 受访者 → 获海外 offer 者（构成比）
   E20: { n: 1367, response: 46.1, econOR: 1.755, gpaOR: 4.014, abroadOR: 2.174 },
-  E76: { tracked: 1926, applied: 277, admitted: 251, enrolled: 216, admitRate: 90.6, enrollRate: 86., baseline: 2279, schools: 15, strata: 6 },
+  E76: { tracked: 1926, applied: 277, admitted: 251, enrolled: 216, admitRate: 90.6, enrollRate: 86.1, baseline: 2279, schools: 15, strata: 6 },
   // Hu, Kao & Wu 2020: SES index items, controls, and family-SES logit coefficients read off Fig. 4 / Fig. 5
   // as [estimate, CI low, CI high] — approximate, used only to place the redrawn marks, never printed
   E77: { sesItems: 5, controls: 13, apply: [1.2, 1.0, 1.4], admit: [0.8, 0.6, 1.1], gsee: [0, -0.07, 0.07], gseeAdmit: [0.1, 0.02, 0.2] },
@@ -2190,10 +2192,10 @@ exports.default = {
   id: 'open', chapter: 'pro', speaker: 'M1', budget: 55,
   beats: [
     { id: 'o0', dur: 1.6, hud: false, note: L('（全黑，一个光点）大家好，我们是第六组。先请出一位老朋友。', '(Dark screen, one light.) Hello, we are Group 6. First, an old friend.') },
-    { id: 'oL', dur: 3.0, hud: false, src: L('李华：高考英语书面表达题里的常客，虚构人物，不设案例号；本片用他串联叙事，所有证据另有出处', 'Li Hua: the stock name in Chinese English-exam writing prompts; fictional, no case number. He threads the story; all evidence has its own source'), note: L('李华。考过高考英语的都给他写过信——“假如你是李华”。这次，他自己想出国读研了。李华是虚构的，证据全是真的。', 'Meet Li Hua: every Chinese English exam says “Suppose you are Li Hua”, and he is always writing to a foreign pen pal. Now he wants to study abroad himself. He is fictional; our evidence is real.') },
+    { id: 'oL', dur: 3.0, hud: false, pdf: true, src: L('李华：高考英语书面表达题里的常客，虚构人物，不设案例号；本片用他串联叙事，所有证据另有出处', 'Li Hua: the stock name in Chinese English-exam writing prompts; fictional, no case number. He threads the story; all evidence has its own source'), note: L('李华。考过高考英语的都给他写过信——“假如你是李华”。这次，他自己想出国读研了。李华是虚构的，证据全是真的。', 'Meet Li Hua: every Chinese English exam says “Suppose you are Li Hua”, and he is always writing to a foreign pen pal. Now he wants to study abroad himself. He is fictional; our evidence is real.') },
     { id: 'o1', dur: 2.6, src: SRC_C028, note: L('现实里的“李华”之一：手册里的 S 同学，华科光电本科，专业约前 10%，考过语言，交换过一学期——按标准答案，他准备好了。', 'One real Li Hua is “S”, from a student handbook: an optoelectronics student at HUST, top 10% of his major, language test done, a semester abroad. By the textbook, he was ready.') },
     { id: 'o2', dur: 3.4, src: SRC_C028, note: L('但在岔路口，他放弃了出国。他列出的重要理由之一，是不想让家里承担较大费用；他也比较了科研和读博前景，最后拿了本校推免。', 'But at the fork he stayed. One main reason he gave: not wanting his family to bear a large cost. He also weighed research and PhD prospects, and took a home-school master’s place.') },
-    { id: 'o3', dur: 2.0, src: SRC_C028, note: L('他是否正式申请、家庭收入多少，都是 unknown。个案不证明比例，只引出问题：成绩够了，家庭还起作用吗？', 'Whether he applied and what his family earns are unknown. One case proves no proportion; it only raises the question: when grades are enough, does family still matter?') },
+    { id: 'o3', dur: 2.0, pdf: true, src: SRC_C028, note: L('他是否正式申请、家庭收入多少，都是 unknown。个案不证明比例，只引出问题：成绩够了，家庭还起作用吗？', 'Whether he applied and what his family earns are unknown. One case proves no proportion; it only raises the question: when grades are enough, does family still matter?') },
     { id: 'o4', dur: 3.6, hud: false, pdf: true, note: L('（片名）S 只是穿过这扇门的人群中的一个。我们的题目：门后的台阶。', '(Title) S is one face in the crowd walking through this gate. Our title: Steps Behind the Gate.') },
     { id: 'o5', dur: 2.8, src: L('示意图：点的颜色代表家庭背景（琥珀 = 优势家庭，青蓝 = 工农家庭，墨色 = 其他 / 未分类）；台阶高度不是数据，下面逐章用证据检验', 'Illustration: dot colour = family background (amber = advantaged, teal = worker or farmer families, ink = other / unclassified). Step heights are not data; each chapter tests this with evidence'), note: L('一句话预告：同一扇校门之后，大家并不站在同一级台阶上。下面用数据检验。', 'Our claim in one line: behind the same gate, students do not stand on the same step. Now, the data.') },
   ],
@@ -2577,7 +2579,7 @@ const cluster = (x0, k) => { const c = k % 20, r = Math.floor(k / 20); return [x
 const funnel = {
   id: 'funnel', chapter: 'c1', speaker: 'M1', budget: 75, src: SRC76,
   beats: [
-    { id: 'f1', dur: 3.0, src: L('<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS（S051）：北京 15 校，按人口比例概率抽样，6 层（北大、清华、人大各成一层）· 2006 级基线 2,279 人，2011 年第三波 1,926 人', '<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS (S051): 15 Beijing universities, probability-proportional-to-size sampling in 6 strata (PKU, Tsinghua, Renmin each a stratum) · 2006 cohort: 2,279 at baseline, 1,926 at wave 3 (2011)'), note: L('第二组证据：BCSPS 北京大学生追踪调查，15 所高校，2006 级追踪到 1,926 人。同一批人反复访问，所以能看到每个人停在哪一关。', 'Second source: BCSPS, a panel survey of 15 Beijing universities; 1,926 students of the 2006 cohort were tracked to 2011, so we can see where each one stops. One dot, one student.') },
+    { id: 'f1', dur: 3.0, pdf: true, src: L('<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS（S051）：北京 15 校，按人口比例概率抽样，6 层（北大、清华、人大各成一层）· 2006 级基线 2,279 人，2011 年第三波 1,926 人', '<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS (S051): 15 Beijing universities, probability-proportional-to-size sampling in 6 strata (PKU, Tsinghua, Renmin each a stratum) · 2006 cohort: 2,279 at baseline, 1,926 at wave 3 (2011)'), note: L('第二组证据：BCSPS 北京大学生追踪调查，15 所高校，2006 级追踪到 1,926 人。同一批人反复访问，所以能看到每个人停在哪一关。', 'Second source: BCSPS, a panel survey of 15 Beijing universities; 1,926 students of the 2006 cohort were tracked to 2011, so we can see where each one stops. One dot, one student.') },
     { id: 'fm', dur: 3.0, pdf: true, src: L('<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · 家庭 SES 为验证性因子分析合成指数 · logit 与线性概率模型 · 按“是否寻求读研”的预测概率加权', '<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · family SES is a confirmatory-factor-analysis index · logit and linear probability models · weighted by the predicted probability of seeking graduate study'), note: L('怎么判断和家庭有关？家庭 SES 由五项合成；控制高考分、GPA 等 13 项；再加权拉平读研意愿。看系数：横线是置信区间，不碰 0 就显著。', 'How do we know it is family? SES is an index of five items; thirteen controls, from gaokao score to GPA; and weighting evens out who wanted graduate school. Read the bar: clear of zero means significant.') },
     { id: 'f2', dur: 2.8, src: SRC76 + L(' · 系数小图按原文 Fig. 4 读图重绘（附表 A4 未取得）', ' · coefficient mark redrawn from Fig. 4 (Appendix Table A4 not obtained)'), note: L('第一关申请：277 人申请海外项目。条件相近时，家庭 SES 系数明显大于 0。', 'Gate one: 277 of 1,926 applied abroad. Among similar students, the family-SES coefficient is clearly above zero.') },
     { id: 'f3', dur: 2.4, src: SRC76 + L(' · 系数小图按原文 Fig. 5（联合序贯权重）读图重绘', ' · coefficient mark redrawn from Fig. 5 (joint sequential weights)'), note: L('第二关录取：251 人获录取，占申请者 90.6%；只看申请者，系数仍大于 0。', 'Gate two: 251 admitted, 90.6 percent of applicants — and among applicants the coefficient is still above zero.') },
@@ -2633,9 +2635,9 @@ const funnel = {
       ev(GX[1], L('家庭 SES → 获录取', 'Family SES → admitted'), true, forest(E.E78.admit, { w: 264 }), L('仅申请者 · Fig. 5 读图重绘', 'applicants only · redrawn, Fig. 5')),
       ev(GX[2], L('家庭 SES → 入学', 'Family SES → enrolled'), false, nsAxis, L('仅获录取者 · §4.3 两种设定', 'admits only · §4.3, two models')),
     ];
-    const hNs = put(F, 'div.hand', { x: 1420, y: 872, html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
-    const hPre = put(F, 'div.hand', { x: 150, y: 806, html: L('负担不起的人，可能在申请前就退出', 'those who can’t afford it may leave before applying') });
-    const ill = put(F, 'div.chip.unk', { x: 150, y: 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:15px' });
+    const hNs = put(F, 'div.hand', { x: EN ? 1810 : 1420, y: 872, anchor: EN ? 'tr' : 'tl', html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
+    const hPre = put(F, 'div.hand', { x: 150, y: EN ? 792 : 806, html: L('负担不起的人，可能在申请前就退出', 'those who can’t afford it<br>may leave before applying'), style: EN ? 'font-size:24px;line-height:1.3' : undefined });
+    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:15px' });
 
     const coh = dots.group('cohort', N);
     const pos0 = form(N, (i) => {
@@ -2749,16 +2751,16 @@ const money1 = {
     ]);
     const sv = svgLayer(B);
     // left: domestic
-    const kL = put(F, 'div.kick', { x: 150, y: 260, html: L('国内 · 全日制学术硕士', 'CHINA · FULL-TIME ACADEMIC MASTER’S') });
+    const kL = put(F, 'div.kick', { x: 150, y: 214, html: L('国内 · 全日制学术硕士', 'CHINA · FULL-TIME ACADEMIC MASTER’S') });
     const base = line(sv, 140, 800, 640, 800, { stroke: C.ink, 'stroke-width': 2 });
     const brickL = put(B, 'div', { x: 150, y: 764, w: 340, h: 34, style: 'background:#394350;border-radius:4px' });
     const nL = put(F, 'div.num', { x: 146, y: 620, html: '¥8,000', style: 'font-size:76px' });
     const sL = put(F, 'div.lbl.s', { x: 150, y: 708, html: L('每年 · 学费原则上限（2014 秋起）', 'per year · tuition cap (from autumn 2014)') });
     // divider + note
-    const div = line(sv, 770, 270, 770, 820, { stroke: C.rule, 'stroke-width': 2, 'stroke-dasharray': '6 8' });
+    const div = line(sv, 770, 224, 770, 820, { stroke: C.rule, 'stroke-width': 2, 'stroke-dasharray': '6 8' });
     const hc = put(F, 'div.hand.s', { x: 770, y: 860, anchor: 'tc', html: L('不同币种，不比高度', 'different currencies — don’t compare heights') });
     // right: UK stack
-    const kR = put(F, 'div.kick', { x: 880, y: 260, html: L('英国 · 授课型硕士 · 学生签证', 'UK · TAUGHT MASTER’S · STUDENT VISA') });
+    const kR = put(F, 'div.kick', { x: 880, y: 214, html: L('英国 · 授课型硕士 · 学生签证', 'UK · TAUGHT MASTER’S · STUDENT VISA') });
     const base2 = line(sv, 870, 800, 1800, 800, { stroke: C.ink, 'stroke-width': 2 });
     const months = Array.from({ length: 9 }, (_, j) => put(B, 'div', { x: 880, y: 800 - (j + 1) * 40, w: 300, h: 36, html: `<span style="font:500 15px/36px var(--mono);color:#F3EEE4;padding-left:14px;letter-spacing:.06em">£1,570 · ${L(`第 ${j + 1} 月`, `month ${j + 1}`)}</span>`, style: 'background:#394350;border-radius:4px' }));
     const mCount = put(F, 'div', { x: 1230, y: 560, html: `<div class="num" style="font-size:60px">£14,130</div><div class="lbl s" style="margin-top:10px">${L('伦敦生活费证明：£1,570 / 月 × 最多 9 个月', 'London living costs to prove: £1,570 / month × up to 9 months')}</div>` });
@@ -2766,8 +2768,8 @@ const money1 = {
     const total = put(F, 'div', { x: 1230, y: 300, html: `<div class="kick">${L('首年须提前备齐 · 合计约', 'NEEDED UP FRONT FOR YEAR ONE · ABOUT')}</div><div class="num" style="font-size:62px;margin-top:12px">£${SIM.firstYearLow.toLocaleString('en-US')} – £${SIM.firstYearHigh.toLocaleString('en-US')}</div>` });
     const sim = put(F, 'div.stamp', { x: 1240, y: 452, html: L('示意计算<small>SIMULATED</small>', 'SIMULATED<small>FROM THE RULES</small>') });
     // m4: account frame + mini timeline
-    const acct = put(B, 'div', { x: 858, y: 286, w: 344, h: 530, style: 'border:3px dashed #B4412E;border-radius:14px' });
-    const acctL = put(F, 'div.chip.red', { x: 1030, y: 270, anchor: 'tc', html: L('签证申请时，账户里就要有', 'must be in the account at visa time'), style: 'font-size:17px' });
+    const acct = put(B, 'div', { x: 858, y: 282, w: 344, h: 534, style: 'border:3px dashed #B4412E;border-radius:14px' });
+    const acctL = put(F, 'div.chip.red', { x: 1030, y: 264, anchor: 'tc', html: L('签证申请时，账户里就要有', 'must be in the account at visa time'), style: 'font-size:17px' });
     const tl = put(F, 'div', { x: 1240, y: 690, w: 560, html: `<div style="display:flex;align-items:center;gap:10px;font:500 18px/1 var(--sans);color:#394350">
       <span>${L('申请', 'Apply')}</span><i style="flex:1;height:2px;background:#9AA0A8"></i><span>${L('录取 · CAS', 'Offer · CAS')}</span><i style="flex:1;height:2px;background:#9AA0A8"></i>
       <span style="color:#B4412E;font-weight:700;border-bottom:3px solid #B4412E;padding-bottom:4px">${L('签证申请', 'Visa')}</span><i style="flex:1;height:2px;background:#9AA0A8"></i><span>${L('出发', 'Depart')}</span></div>
@@ -2905,20 +2907,21 @@ const cases = {
       ['k4', L('拿到 offer，也可能被<mark>学费</mark>叫停', 'An offer can still be stopped by <mark>fees</mark>')],
       ['k5', L('走到最后的人，也带着<mark>代价</mark>', 'Those who make it carry <mark>a cost</mark>')],
     ]);
+    const rH = EN ? 250 : 236;
     const receipt = (x, id, lines, amount, foot) => put(F, 'div', {
-      x, y: 196, w: 196, h: 236,
+      x, y: EN ? 184 : 196, w: EN ? 214 : 196, h: rH,
       style: 'background:#FFFDF8;box-shadow:0 18px 30px -20px rgba(40,30,10,.5);clip-path:polygon(0 0,100% 0,100% 94%,92% 100%,84% 94%,76% 100%,68% 94%,60% 100%,52% 94%,44% 100%,36% 94%,28% 100%,20% 94%,12% 100%,4% 94%,0 100%)',
-      html: `<div style="padding:16px 16px 0;font:400 14px/1.55 var(--mono);color:#394350"><div style="letter-spacing:.12em;color:#6A7380">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 30px/1 var(--num);color:#17202B">${amount}</div><div style="margin-top:8px;font-size:12px;color:#6A7380">${foot}</div></div>`,
+      html: `<div style="padding:16px 16px 0;font:400 14px/1.5 var(--mono);color:#394350"><div style="letter-spacing:.12em;color:#6A7380">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 ${EN ? 25 : 30}px/1 var(--num);color:#17202B;white-space:nowrap">${amount}</div><div style="margin-top:8px;font-size:12px;color:#6A7380">${foot}</div></div>`,
     });
-    const r1 = receipt(466, 'C002', L('6 周语言强化<br>学费 + 食宿', '6-week language course<br>fees + board'), L('≈ ¥5 万', '≈ ¥50,000'), L('2015 预算 · 美国本科申请', '2015 budget · US undergrad'));
-    const r2 = receipt(690, 'C003', L('美国航空项目<br>学费 · 住宿 · 执照转换', 'US aviation programme<br>fees · housing · licence'), L('≈ ¥68 万', '≈ ¥680,000'), L('经中介 + 顾问核查', 'via agent + adviser'));
+    const r1 = receipt(EN ? 452 : 466, 'C002', L('6 周语言强化<br>学费 + 食宿', '6-week language course<br>fees + board'), L('≈ ¥5 万', '≈ ¥50,000'), L('2015 预算 · 美国本科申请', '2015 budget · US undergrad'));
+    const r2 = receipt(EN ? 682 : 690, 'C003', L('美国航空项目<br>学费 · 住宿 · 执照转换', 'US aviation programme<br>fees · housing · licence'), L('≈ ¥68 万', '≈ ¥680,000'), L('经中介 + 顾问核查', 'via agent + adviser'));
     const rn = note(F, 130, 236, L('本科申请 / 航空项目的家庭投入<br>用作机制对照，不是精英校读研样本', 'Family spending on undergrad / aviation<br>applications: a mechanism contrast,<br>not elite-university postgraduates'), 300);
     const sNote = put(F, 'div.hand.s.ink', { x: 846, y: 852, html: L('C028 · 考虑家庭费用后转向推免', 'C028 · turned to a home place over family cost') });
-    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:13px;color:#6A7380;margin-top:18px">C029 · Yuan</div></div>` });
-    const hold = put(F, 'div.stamp', { x: 1150, y: 300, html: L('搁置<small>ON HOLD</small>', 'ON HOLD<small>FEES</small>') });
+    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:13px;color:#6A7380;margin-top:34px">C029 · Yuan</div></div>` });
+    const hold = put(F, 'div.stamp', { x: 1152, y: 256, html: L('搁置<small>ON HOLD</small>', 'ON HOLD<small>FEES</small>') });
     const yuan = put(F, 'div.small', { x: 1150, y: 684, w: 330, html: L('<b style="color:#17202B">Yuan</b>：获录取后，父母了解到高额学费，改变了原先支持的态度，计划搁置<br><span class="mono" style="font-size:13px">本人叙述 · 大意</span>', '<b style="color:#17202B">Yuan</b>: admitted, then his parents learned the fees and withdrew their support; the plan was put on hold<br><span class="mono" style="font-size:13px">own account · paraphrased</span>') });
     const yuanU = put(F, 'div.chip.unk', { x: 1150, y: 816, html: L('本科院校 · 学费 · 后续 unknown', 'university · fees · later path: unknown'), style: 'font-size:15px' });
-    const fund = put(F, 'div.card', { x: 1560, y: 156, w: 300, h: 262, html: `<div style="padding:18px 20px"><div class="kick">${L('985/211 本科 → 英国硕士', '985/211 → UK MASTER’S')}</div><div class="small" style="margin:4px 0 12px">${L('主要资金来源（Appendix A）', 'main funding source (Appendix A)')}</div>
+    const fund = put(F, 'div.card', { x: 1546, y: 156, w: 320, h: 262, html: `<div style="padding:18px 20px"><div class="kick">${L('985/211 本科 → 英国硕士', '985/211 → UK MASTER’S')}</div><div class="small" style="margin:4px 0 12px">${L('主要资金来源（Appendix A）', 'main funding source (Appendix A)')}</div>
       ${[['#B4412E', L('债务', 'Debt'), 'C022 · C023 · C026', 3], ['#C27A12', L('父母积蓄', 'Parents’ savings'), 'C025', 1], ['#17202B', L('个人储蓄', 'Own savings'), 'C024', 1]].map(([c, t, id, n]) => `<div style="display:flex;align-items:center;gap:10px;margin:10px 0"><span style="display:flex;gap:5px">${`<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`.repeat(n)}</span><b style="font:700 ${EN ? 19 : 22}px/1 var(--sans)">${t}</b><span class="mono" style="font-size:12px;color:#6A7380">${id}</span></div>`).join('')}</div>` });
     const cost = put(F, 'div.hand.s', { x: 1560, y: 684, html: L('借债 · 积蓄 · 自己的储蓄', 'debt · savings · own earnings') });
     const lz = lens(F, 'k6', {
@@ -2937,7 +2940,7 @@ const cases = {
         if (!p) { fade(r, 0); return; }
         fade(r, 1 - exit);
         r.style.transform = `translateY(${-40 * (1 - p)}px)`;
-        r.style.maxHeight = (236 * p).toFixed(1) + 'px'; r.style.overflow = 'hidden';
+        r.style.maxHeight = (rH * p).toFixed(1) + 'px'; r.style.overflow = 'hidden';
       });
       io(rn, T.P('k2', 0.6, 1), exit, { blur: 0 });
       wipe(sNote, T.P('k3', 0.6, 1, ease.linear) * (1 - exit));
@@ -2981,7 +2984,7 @@ const net = {
   beats: [
     { id: 's0', dur: 2.8, strap: 'M3', src: L('证据地图 · 第二章钉上：<b>E70–E73</b> 一次备齐 · 家庭出资 · 案例 <b>C002 C003 C029 C022–C026</b>', 'Evidence map · pinned from Ch. 2: <b>E70–E73</b> funds up front, family-paid · cases <b>C002 C003 C029 C022–C026</b>'), note: L('（交棒）我是成员 3，负责社会资本和文化资本。钱是一种资源，但资源还包括“认识谁、知道什么”。我们回到第一道门：意愿。', '(Hand-off) I’m Member 3, on social and cultural capital. Money is one resource; so are who you know and what you know. Back to the first gate: aspiration.') },
     { id: 's1', dur: 2.6, note: L('先看 Lan 研究里的 Aron，来自小城市。家里的熟人给他推荐了一家留学代理，但这家代理对他要去的地方其实经验有限——家庭网络“接触”到了，信息质量却很弱。', 'Take Aron, from a small city, in Lan’s study. A family acquaintance recommended a study-abroad agent — but the agent knew little about his destination. The family network reached help; the information was weak.') },
-    { id: 's2', dur: 2.4, note: L('真正帮上忙的，是他在语言学校遇到的同伴，给了他申报的具体信息。用 Nan Lin 的话说，社会资本不是你认识谁，而是网络里的资源能不能被动员起来。接触得到，不等于用得上。', 'What really helped were peers at his language school, who gave him concrete application advice. In Nan Lin’s terms, social capital is not who you know, but which resources in the network can be mobilized. Reachable is not usable.') },
+    { id: 's2', dur: 2.4, pdf: true, note: L('真正帮上忙的，是他在语言学校遇到的同伴，给了他申报的具体信息。用 Nan Lin 的话说，社会资本不是你认识谁，而是网络里的资源能不能被动员起来。接触得到，不等于用得上。', 'What really helped were peers at his language school, who gave him concrete application advice. In Nan Lin’s terms, social capital is not who you know, but which resources in the network can be mobilized. Reachable is not usable.') },
     { id: 's3', dur: 2.8, src: SRC_CAMPUS, note: L('精英高校本身也提供网络。北大研究访谈了 36 位拿到无条件 offer 的学生、观察了 11 场活动：信息来自同伴、校友、讲座和海报，活动还在传递“应该去哪里”的规范——这就是 Bourdieu 说的制度惯习。', 'Elite universities supply networks too. A PKU study interviewed 36 students with unconditional offers and observed 11 events: information came from peers, alumni, talks and posters, and the events also taught norms about where one should go — what Bourdieu calls institutional habitus.') },
     { id: 's4', dur: 1.8, src: SRC_CAMPUS, note: L('但这些资源对每个人都“在那儿”，用不用得上，取决于你有没有被带进这套升学脚本。需要说明：这项研究只访谈了成功者，而且都来自优势家庭，所以它告诉我们机制，不告诉我们比例。', 'These resources are “there” for everyone; whether you can use them depends on being drawn into this script. Note: the study only interviewed successful students, all from advantaged families — it shows a mechanism, not a proportion.') },
   ],
@@ -3092,11 +3095,11 @@ const fork = {
   beats: [
     { id: 'r1', dur: 2.6, note: L('第二个场景：同一所学校的学生，会被分到两条路上。这是一所中美合作办学的大学，研究者访谈了 23 名有深造计划的本科生。', 'Second scene: students of one university sorted onto two roads. This is a Sino-US joint university; researchers interviewed 23 undergraduates planning further study.') },
     { id: 'r2', dur: 2.8, note: L('其中 13 人选择海外方向，10 人选择境内——5 人是境内合作办学项目，5 人是境内其他项目。注意这是他们选择的方向，不是录取结果。', 'Thirteen chose to go abroad, ten to stay in China — five in domestic joint programmes, five elsewhere. These are chosen directions, not admission results.') },
-    { id: 'r3', dur: 2.8, note: L('往上走的一位，把合办校学习和自己的海外竞争力联系起来，拿到了美国常春藤 offer。往下走的也有理由：一位计算机方向的同学和传统高校的朋友比课程，觉得不匹配；一位想学翻译的同学比较了中文教学、成本和国内认可，倾向国内硕士。', 'Upward, one student linked the joint university to his edge abroad and won an Ivy League offer. Downward, a computing student found the courses a poor fit next to friends at traditional universities, and a would-be translator weighed teaching language, cost and recognition, and chose home.') },
+    { id: 'r3', dur: 2.8, note: L('往上走的一位，把合办校学习和自己的海外竞争力联系起来，拿到了美国常春藤 offer。往下走的也有理由：一位计算机方向的同学和传统高校的朋友比课程，觉得不匹配；一位想学翻译的同学比较了中文教学、成本和国内认可，倾向国内硕士。', 'Upward, one student linked the joint university to their edge abroad and won an Ivy League offer. Downward, a computing student found the courses a poor fit next to friends at traditional universities, and a would-be translator weighed teaching language, cost and recognition, and chose home.') },
     { id: 'r4', pdf: true, dur: 1.8, note: L('要诚实：他们的家庭收入、GPA、奖助都不知道，而且这是合办校，不是传统 985。它说明的是：信息、比较对象和成本感知会把同一个校园里的人分流——横向分化的一个提示。', 'We do not know their income, GPA or aid, and this is a joint university, not a traditional 985. It shows how information, comparisons and perceived cost sort one campus.') },
     { id: 'r5', dur: 1.8, src: L('社会学读法 · 案例 C005 C030–C032 · 证据 E83–E85 · 概念：Lecture 4 pp.18–23（Lin）、p.29（Bourdieu）· 解释为本组的理论联系', 'Sociological reading · cases C005 C030–C032 · evidence E83–E85 · concepts: Lecture 4 pp.18–23 (Lin), p.29 (Bourdieu) · the reading is our theoretical link'), note: L('用 Lin 和 Bourdieu 来读：社会资本要能被动员才算数，文化资本包括知道“该去哪里、怎么申请”。所以出身影响的还有信息和目标，常常表现成“我自己选的”。边界是：这些多是成功者访谈和个案，只说明机制，不给比例。', 'With Lin and Bourdieu: social capital counts only when mobilized, and cultural capital includes knowing where to go and how to apply. So origin shapes information and goals — which often looks like “my own choice”. These are mechanisms, not proportions.') },
   ],
-  redline: L('别说“C030 因为家里有钱拿到常春藤”——家庭背景 unknown；也别把 13/10 当作录取结果。', 'Do not say C030 got into the Ivy League because his family was rich — background unknown; and 13/10 are choices, not admissions.'),
+  redline: L('别说“C030 因为家里有钱拿到常春藤”——家庭背景 unknown；也别把 13/10 当作录取结果。', 'Do not say C030 got into the Ivy League because their family was rich — background unknown; and 13/10 are choices, not admissions.'),
   mount(ctx) {
     const { front, back, dots, view } = ctx;
     const F = h('div.layer'), B = h('div.layer');
@@ -3117,7 +3120,7 @@ const fork = {
     const loL = put(F, 'div', { x: 1780, y: 862, anchor: 'tr', html: `<span style="font:700 34px/1 var(--serif)">${L('境内', 'In China')}</span> <span class="num" style="font-size:40px;margin:0 10px">10</span><span class="lbl s">${L('合作办学 5 · 其他 5', 'joint programmes 5 · other 5')}</span>` });
     const choice = put(F, 'div.chip.unk', { x: 110, y: 760, html: L('选择方向 ≠ 录取结果', 'chosen direction ≠ admission result'), style: 'font-size:16px' });
     const voice = (x, y, w, id, html) => put(F, 'div.card', { x, y, w, html: `<div style="padding:18px 22px"><div class="kick"><b>${id}</b> · ${L('本人叙述（大意）', 'OWN ACCOUNT (PARAPHRASED)')}</div><div style="font:500 ${EN ? 19 : 22}px/1.5 var(--sans);margin-top:10px;color:#17202B">${html}</div></div>` });
-    const v1 = voice(1020, 330, 560, 'C030', L('把在合办校学习和自己的<b>海外竞争力</b>联系起来 → 拿到美国常春藤院校 offer', 'Linked the joint university to his <b>competitiveness abroad</b> → offer from a US Ivy League school'));
+    const v1 = voice(1020, 330, 560, 'C030', L('把在合办校学习和自己的<b>海外竞争力</b>联系起来 → 拿到美国常春藤院校 offer', 'Linked the joint university to their <b>competitiveness abroad</b> → offer from a US Ivy League school'));
     const v2 = voice(860, 620, 440, 'C031', L('计算机方向：和<b>传统高校的朋友</b>比较课程，觉得方向不够匹配 → 倾向国内', 'Computing: compared courses with <b>friends at traditional universities</b>, found a poor fit → leaned domestic'));
     const v3 = voice(1330, 620, 440, 'C032', L('想学翻译：比较中文教学、<b>成本效益</b>、国内认可 → 倾向国内硕士', 'Translation: weighed Chinese-medium teaching, <b>value for money</b>, recognition at home → domestic master’s'));
     const unk = [v1, v2, v3].map((v) => put(v, 'div.stamp.grey', { html: L('unknown<small>家庭 · GPA · 奖助</small>', 'unknown<small>family · GPA · aid</small>'), style: 'font-size:16px;right:-14px;bottom:-30px;background:rgba(243,238,228,.85)' }));
@@ -3185,8 +3188,8 @@ const coexist = {
     { id: 'g0', dur: 2.8, strap: 'M4', src: L('证据地图 · 第三章钉上：<b>E83–E85</b> 可接触 ≠ 可动员 · 案例 <b>C005 C030–C032</b>', 'Evidence map · pinned from Ch. 3: <b>E83–E85</b> reachable ≠ mobilized · cases <b>C005 C030–C032</b>'), note: L('（交棒）我是成员 4。讲到这里，大家最自然的反驳是：拿 offer，靠的不就是成绩吗？我们回到 offer 这道门，看成绩和家庭的关系。', '(Hand-off) I’m Member 4. By now the obvious objection is: isn’t an offer just about grades? Let’s go back to the offer gate and look at grades and family together.') },
     { id: 'g1', dur: 2.0, note: L('这个问题很合理。所以我们要看的是：在同时考虑成绩的时候，家庭背景还剩下多少作用。', 'A fair question. So the test is: once grades are taken into account, how much does family background still matter?') },
     { id: 'g2', dur: 3.0, note: L('北大的模型同时放进三样：本科 GPA、短期海外经历、自评家庭经济档位，三样都显著：GPA 每高 1 分几率比 4.014，有海外经历 2.174，家庭经济每升一档 1.755。单位不同，不能说“GPA 比家庭重要两倍多”。', 'The PKU model includes GPA, short-term time abroad and self-rated family income — all significant: odds ratios of 4.014 per GPA point, 2.174 for time abroad, 1.755 per income tier. Different units, so no ranking.') },
-    { id: 'g3', dur: 2.8, note: L('重点在这里：在 GPA 和海外经历相同的同学之间比较，家庭经济每高一档，拿到海外 offer 的几率仍然乘以 1.755——是几率，不是概率。成绩和家庭并存，不是谁取代谁。', 'Here is the key: among students with the same GPA and time abroad, each step up in family income still multiplies the odds of an overseas offer by 1.755 — odds, not probability. Merit and family coexist; neither replaces the other.') },
-    { id: 'g4', dur: 2.8, src: SRC61, note: L('再看 BCSPS 的另一组分析，以国内读研作参照：β 大于 0，就是比起国内读研更可能去海外。控制 211 和成绩后，家庭收入和父母教育的 β 都显著为正；“直接工作”没有这种梯度。它和第一章同属 BCSPS，不算独立复制。', 'A second BCSPS analysis compares study abroad with study at home: a positive beta means likelier abroad. With 211 status and grades controlled, income and parents’ education are both positive and significant; going to work shows no such gradient. Same panel — not a replication.') },
+    { id: 'g3', dur: 2.8, pdf: true, note: L('重点在这里：在 GPA 和海外经历相同的同学之间比较，家庭经济每高一档，拿到海外 offer 的几率仍然乘以 1.755——是几率，不是概率。成绩和家庭并存，不是谁取代谁。', 'Here is the key: among students with the same GPA and time abroad, each step up in family income still multiplies the odds of an overseas offer by 1.755 — odds, not probability. Merit and family coexist; neither replaces the other.') },
+    { id: 'g4', dur: 2.8, pdf: true, src: SRC61, note: L('再看 BCSPS 的另一组分析，以国内读研作参照：β 大于 0，就是比起国内读研更可能去海外。控制 211 和成绩后，家庭收入和父母教育的 β 都显著为正；“直接工作”没有这种梯度。它和第一章同属 BCSPS，不算独立复制。', 'A second BCSPS analysis compares study abroad with study at home: a positive beta means likelier abroad. With 211 status and grades controlled, income and parents’ education are both positive and significant; going to work shows no such gradient. Same panel — not a replication.') },
     { id: 'g5', dur: 3.0, src: SRCHU, note: L('为什么海外路径更放大家庭？第一章那篇论文对比了两种评审：国内考研以标准化考试为主，家庭 SES 的系数接近 0；海外申请是整体评估，申请和录取都明显大于 0。作者认为考试削弱了家庭作用；我们联系 Bourdieu：整体评估更容易把文化和经济资本兑换成“优秀”。但路径是自选的，这不是因果效应。', 'Why does going abroad amplify family more? The Chapter 1 paper compares two kinds of review. On China’s exam route the family-SES coefficient is near zero; on the holistic overseas route it is clearly positive. The authors credit the test; we link it to Bourdieu — holistic review converts cultural and economic capital into “excellence”. But routes are self-chosen: this is not causal.') },
   ],
   redline: L('别说“收入升一档，概率高 75.5%”（这是 odds，不是概率）；别比较 4.014 和 1.755 谁更重要。', 'Do not say “one income tier raises the probability by 75.5%” (these are odds); do not rank 4.014 against 1.755.'),
@@ -3403,7 +3406,7 @@ const timing = {
     { id: 'i0', dur: 2.8, strap: 'M5', src: L('证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌', 'Evidence map · pinned from Ch. 4: <b>E20 · E61</b> merit and family coexist · <b>E115 E117 E118</b> merit shaped upstream'), note: L('（交棒）我是成员 5，讲制度支持，并做总结。前面看到，钱、关系、成绩都在起作用。那学校的资助能不能补上？我们先看资助“什么时候到账”。', '(Hand-off) I’m Member 5, on institutional support, and I’ll close. Money, networks and grades all matter. Can university aid make up the difference? First: when does the aid arrive?') },
     { id: 'i1', dur: 2.6, note: L('把这条路拉直成一条时间线，这是一次校级交流：入选、出发缴费、交流期、回国，最后资助到账。', 'Straighten the road into a timeline of one university exchange: selected, depart and pay, the exchange, return — and finally the aid arrives.') },
     { id: 'i2', dur: 3.0, note: L('北大资助 1 万或 2 万元，交流结束后一次发放；复旦赴美交流资助回国后评估发放，还要求 GPA 3.8、托福 110。红色这段就是学生先自己垫付的现金缺口。我们只有规则、没有放弃人数，所以“最缺现金的人先退出”是机制风险，不是实测。', 'PKU pays its grant after the exchange; Fudan pays after return, and asks for a 3.8 GPA and TOEFL 110. The red band is cash students must front. We have rules, not dropout counts — so this is a mechanism risk, not a measurement.') },
-    { id: 'i3', dur: 2.0, src: L('<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为参与调查的高等教育机构口径', '<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% refers to higher-education providers that took part in the survey'), note: L('这不是中国独有的问题：英国 Turing 计划的首年评估里，96% 参与调查的高校说用到了计划外的资金。', 'This is not only a Chinese problem: in the first-year evaluation of the UK Turing Scheme, 96 percent of surveyed universities said they had to use unplanned funds.') },
+    { id: 'i3', dur: 2.0, pdf: true, src: L('<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为高等教育阶段（HE）参与调查的学生口径', '<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% of surveyed higher-education student participants'), note: L('这不是中国独有的问题：英国 Turing 计划的首年评估里，96% 参与调查的高等教育学生说动用了计划外的资金。', 'This is not only a Chinese problem: in the first-year evaluation of the UK Turing Scheme, 96 percent of surveyed university students said they had to use additional, unplanned funds.') },
     { id: 'i4', dur: 3.0, src: L('<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量', '<b>E106</b> Dynarski et al. 2021 (HAIL: high-achieving low-income Michigan high-school students, school-level random assignment) · mechanism only; effect sizes not transferred to China'), note: L('如果倒过来，出发前就确定呢？美国密歇根的 HAIL 实验在申请前承诺学费保障，目标学校申请率从 26% 升到 68%，入学率从 12% 升到 27%。这是美国本科实验，我们只借机制：确定性和时间点本身就是公平问题。', 'Flip the order: Michigan’s HAIL experiment promised free tuition before students applied. Applications rose from 26 to 68 percent, enrollment from 12 to 27. It is a US undergraduate study; we borrow only the lesson that certainty and timing matter.') },
   ],
   redline: L('别说“复旦北大报销制导致大批贫困生放弃”——我们只有规则文本，没有放弃人数。别说“HAIL 证明中国提前承诺能让寒门出国翻倍”。', 'Do not say PKU’s and Fudan’s reimbursement rules made many poor students give up — we have rules, not dropout counts. Do not say HAIL proves an early guarantee would double study abroad for poor Chinese students.'),
@@ -3431,7 +3434,7 @@ const timing = {
     const fdu = put(F, 'div.card', { x: 800, y: 196, w: 620, h: 210, html: `<div style="padding:22px 26px"><div class="kick"><b>E92</b> · ${L('复旦 · 鸿文赴美交流资助 2026', 'FUDAN · HONGWEN US EXCHANGE GRANT 2026')}</div><div style="font:700 ${EN ? 27 : 30}px/1.4 var(--serif);margin-top:12px">${L('<span class="red">回国后</span>统一评估发放', 'Assessed and paid <span class="red">after return</span>')}</div><div class="lbl s" style="margin-top:8px">${L('门槛', 'Eligibility')}: GPA ≥ 3.8 · TOEFL ≥ 110 / IELTS ≥ 7.0</div></div>` });
     const risk = put(F, 'div.hand', { x: 150, y: 760, html: L('最缺现金的人，可能先退出', 'the most cash-poor may drop out first') });
     const risk2 = put(F, 'div.small', { x: 154, y: 812, html: L('机制风险，非实测：我们没有放弃人数', 'a mechanism risk, not measured: we have no dropout counts') });
-    const turing = put(F, 'div.card', { x: 1450, y: 196, w: 360, h: 210, html: `<div style="padding:22px 24px"><div class="kick"><b>E102</b> · ${L('英国 Turing 评估', 'UK TURING EVALUATION')}</div><div class="num" style="font-size:72px;margin-top:10px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px">${L('高校调查参与者动用了计划外资金', 'of surveyed universities used unplanned funds')}</div></div>` });
+    const turing = put(F, 'div.card', { x: 1450, y: 196, w: 360, h: 210, html: `<div style="padding:22px 24px"><div class="kick"><b>E102</b> · ${L('英国 Turing 评估', 'UK TURING EVALUATION')}</div><div class="num" style="font-size:72px;margin-top:10px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px">${L('受访高等教育学生<br>动用了计划外资金', 'of surveyed university students used unplanned funds')}</div></div>` });
     const early = put(B, 'div', { x: 300, y: AX + 80, w: 300, h: 70, style: 'background:#2A7585;border-radius:6px;transform-origin:100% 50%' });
     const earlyL = put(F, 'div', { x: 450, y: AX + 115, anchor: 'cc', html: `<span style="font:700 24px/1 var(--sans);color:#fff">${L('出发前就到账', 'Paid before departure')}</span>` });
     const hail = put(F, 'div.card', { x: 1150, y: 730, w: 660, h: 190, html: `<div style="padding:20px 26px"><div class="kick"><b>E106</b> · HAIL · ${L('美国本科随机实验', 'US UNDERGRADUATE RCT')}</div><div style="font:700 26px/1.4 var(--serif);margin-top:10px">${L('申请前就承诺学费保障', 'Free tuition promised before applying')}</div><div style="display:flex;gap:30px;margin-top:10px;font:500 20px/1.2 var(--sans)"><span>${L('申请率', 'Applied')} <b class="num" style="font-size:34px">26% → 68%</b></span><span>${L('入学率', 'Enrolled')} <b class="num" style="font-size:34px">12% → 27%</b></span></div></div>` });
@@ -3504,7 +3507,7 @@ const works = {
   src: L('有效：<b>E106</b> Dynarski 2021 · <b>E112</b> Burland 2023 · <b>E104</b> Hoxby &amp; Turner 2013 · <b>E120</b> Denning 2019 · <b>E111</b> Barr &amp; Castleman 2025 ｜ 总体无效 / 反效果：<b>E105</b> Gurantz 2021 · <b>E110</b> Bird 2021 · <b>E123</b> Oreopoulos 2020 · <b>E119</b> Cohodes &amp; Goodman 2014', 'Effective: <b>E106</b> Dynarski 2021 · <b>E112</b> Burland 2023 · <b>E104</b> Hoxby &amp; Turner 2013 · <b>E120</b> Denning 2019 · <b>E111</b> Barr &amp; Castleman 2025 ｜ no overall effect / backfired: <b>E105</b> Gurantz 2021 · <b>E110</b> Bird 2021 · <b>E123</b> Oreopoulos 2020 · <b>E119</b> Cohodes &amp; Goodman 2014'),
   beats: [
     { id: 'j1', dur: 2.6, note: L('那什么样的支持真的有效？我们对照了欧美的一批实验和准实验研究。有效的一侧有共同点：无条件、提前告知的学费承诺；个性化的净价信息加免申请费；按经济需要发的助学金；从高中延续到大学的持续辅导。', 'What works? Western experiments point the same way: early, unconditional tuition promises; personal net-price information with fee waivers; need-based grants; and coaching that lasts from school into college.') },
-    { id: 'j2', dur: 2.6, note: L('总体无效的是规模大但很“轻”的干预：大规模宣传、提醒短信、在线模块加短信。更值得警惕的是绑定本州公立校的择优补贴，反而让部分高分学生放弃毕业率更高的学校。', 'What shows no overall effect is big but light: mass outreach, text reminders, online modules with texts. Worse, merit aid tied to in-state public colleges led some high scorers to skip schools with higher graduation rates.') },
+    { id: 'j2', dur: 2.6, pdf: true, note: L('总体无效的是规模大但很“轻”的干预：大规模宣传、提醒短信、在线模块加短信。更值得警惕的是绑定本州公立校的择优补贴，反而让部分高分学生放弃毕业率更高的学校。', 'What shows no overall effect is big but light: mass outreach, text reminders, online modules with texts. Worse, merit aid tied to in-state public colleges led some high scorers to skip schools with higher graduation rates.') },
     { id: 'j3', pdf: true, dur: 2.2, src: L('<b>C001</b> Macquarie University 校方报道（S047–S049）· 海外本科个案；实际岗位与工资 unknown', '<b>C001</b> Macquarie University reports (S047–S049) · an overseas undergraduate case; actual job and pay unknown'), note: L('这些都是欧美本科研究，只比机制。一个正面个案是 Xin Yang：福建县域农业家庭，拿到麦考瑞全额资助和持续支持，2026 年毕业——当然这是海外本科个案，他本来也有竞赛经历。', 'These are Western undergraduate studies; we compare mechanisms only. One positive case: Xin Yang, from a farming family in rural Fujian, won full funding and ongoing support at Macquarie and graduated in 2026.') },
     { id: 'j4', dur: 1.8, src: L('社会学读法 · 数据事实：E92 E102 E106 E109 · 概念：Lecture 5 p.5（存量 / 流量）· 解释为本组的理论联系（机制推断）', 'Sociological reading · facts: E92 E102 E106 E109 · concept: Lecture 5 p.5 (stock / flow) · the reading is our theoretical link (a mechanism inference)'), note: L('制度可以截断这些箭头，也可能强化它们：钱出发前到还是回国后到，决定了谁能参与。先垫付后报销会先筛掉最缺现金的人，这是机制推断；国内资助能缩小多少差距，还没有评估数据。', 'Institutions can cut these arrows or deepen them. When the money arrives decides who can take part; pay-first may screen out the cash-poor. That is an inference — the effect of Chinese university aid has not been evaluated.') },
   ],
@@ -3541,7 +3544,7 @@ const works = {
     const lz = lens(F, 'j4', {
       ch: L('第五章', 'CHAPTER 5'),
       title: L('资助的<mark>时间点</mark>本身，就是一个公平问题', 'The <mark>timing</mark> of aid is itself an equity issue'),
-      see: L('北大、复旦的交流资助在交流结束或回国后发放（E109 E92）；英国 Turing 首年 96% 受访高校动用计划外资金（E102）<br>HAIL：申请前就承诺学费，目标学校申请率 26% → 68%（美国本科，E106）', 'PKU and Fudan pay exchange grants after the exchange or after return (E109 E92); in Turing’s first year 96% of surveyed universities used unplanned funds (E102)<br>HAIL: tuition promised before applying; applications to the target school 26% → 68% (US undergraduates, E106)'),
+      see: L('北大、复旦的交流资助在交流结束或回国后发放（E109 E92）；英国 Turing 首年 96% 受访高等教育学生动用计划外资金（E102）<br>HAIL：申请前就承诺学费，目标学校申请率 26% → 68%（美国本科，E106）', 'PKU and Fudan pay exchange grants after the exchange or after return (E109 E92); in Turing’s first year 96% of surveyed university students used unplanned funds (E102)<br>HAIL: tuition promised before applying; applications to the target school 26% → 68% (US undergraduates, E106)'),
       concept: L('<b>制度与机会结构</b>：同一个项目，规则的先后决定谁能参与；<b>流动性约束</b>（Lecture 5 存量 / 流量）', '<b>Institutions and opportunity structure</b>: in the same programme, the order of the rules decides who can join; <b>liquidity constraints</b> (Lecture 5, stock / flow)'),
       read: L('先垫付、后报销，可能先筛掉最缺现金的人：这是依据规则的机制推断，不是实测', 'Pay first, reimburse later may screen out the most cash-poor first — a mechanism inferred from the rules, not a measurement'),
       readBy: L('我们的理论联系（机制推断）', 'OUR LINK (MECHANISM INFERENCE)'),
@@ -3581,8 +3584,8 @@ const equal = {
   id: 'equal', chapter: 'fin', speaker: 'M5', budget: 45,
   src: L('<b>E114</b> Jia, Li &amp; Meng 2025（中国，精英大学分数线断点回归）· <b>E122</b> Chetty et al. 2020（美国行政数据）· <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · 台阶为示意', '<b>E114</b> Jia, Li &amp; Meng 2025 (China, regression discontinuity at the elite-university cutoff) · <b>E122</b> Chetty et al. 2020 (US administrative data) · <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · steps are an illustration'),
   beats: [
-    { id: 'x1', dur: 3.0, note: L('最后做拓展和批判：精英大学是“伟大的均衡器”吗？在进大学这一步，它确实有拉平作用：中国研究发现，刚过精英大学分数线入读，成年收入排名提高近 20 个百分位；美国同一所大学里学生的收入差距也远小于跨校差距。', 'Extensions and critique: are elite universities great equalizers? At entry, partly yes: just clearing China’s elite cutoff raises adult income rank by nearly 20 percentiles, and in the US gaps within a college are far smaller than between colleges.') },
-    { id: 'x2', dur: 2.8, note: L('但台阶没有消失，而是“搬”到了下一道门：申请、录取、海外 offer，家庭背景再次拉开距离。精英大学是部分均衡器，不是终点线。', 'But the steps did not vanish — they moved to the next gate: applying, admission, the overseas offer, where family background opens the distance again. Elite universities are partial equalizers, not finish lines.') },
+    { id: 'x1', dur: 3.0, pdf: true, note: L('最后做拓展和批判：精英大学是“伟大的均衡器”吗？在进大学这一步，它确实有拉平作用：中国研究发现，刚过精英大学分数线入读，成年收入排名提高近 20 个百分位；美国同一所大学里学生的收入差距也远小于跨校差距。', 'Extensions and critique: are elite universities great equalizers? At entry, partly yes: just clearing China’s elite cutoff raises adult income rank by nearly 20 percentiles, and in the US gaps within a college are far smaller than between colleges.') },
+    { id: 'x2', dur: 2.8, pdf: true, note: L('但台阶没有消失，而是“搬”到了下一道门：申请、录取、海外 offer，家庭背景再次拉开距离。精英大学是部分均衡器，不是终点线。', 'But the steps did not vanish — they moved to the next gate: applying, admission, the overseas offer, where family background opens the distance again. Elite universities are partial equalizers, not finish lines.') },
     { id: 'x3', dur: 2.6, src: L('Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）', 'Extensions · basis: analysis/group-research-synthesis.md §3 (E114 E122 / E115 E117 E118 / E92 E102 E106 E109)'), note: L('所以我们改写三个常见说法：精英大学是彻底拉平器——其实是部分均衡、不平等位移；成绩是纯粹个人努力——先赋资源会渗进成就信号；有资助项目就等于机会均等——先垫付后报销会带来二次筛选。', 'So we rewrite three claims. Elite universities fully level the field — no, inequality relocates. Merit is pure effort — no, ascribed resources seep in. An aid programme means equal opportunity — no, pay-first creates a second screen.') },
   ],
   redline: L('别说“精英大学没用”；E114 是进入精英大学的收益，E122 是美国数据。', 'Never say elite universities are useless; E114 is the gain from entering one, and E122 is US data.'),
@@ -3695,7 +3698,7 @@ const end = {
   id: 'end', chapter: 'fin', speaker: 'M5', budget: 55,
   src: L('完整证据与分层依据：evidence/evidence-master.md（E01–E123）· analysis/group-research-synthesis.md §二', 'Full evidence and tiering: evidence/evidence-master.md (E01–E123) · analysis/group-research-synthesis.md §2'),
   beats: [
-    { id: 'z1', dur: 3.2, note: L('最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。', 'Finally, back to the road, with every piece of evidence and every case we pinned. The red line is the road S took.') },
+    { id: 'z1', dur: 3.2, pdf: true, note: L('最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。', 'Finally, back to the road, with every piece of evidence and every case we pinned. The red line is the road S took.') },
     { id: 'z2', dur: 3.0, note: L('再把镜头拉回开场的地位获得模型：这条路就是“本人教育”那一格的内部。结论分三层。第一层是实线，证据最直接：同校内部 offer 仍有家庭梯度，分化出现在申请和录取，控制成绩后家庭仍显著；入学关没有检出，所以是灰色。', 'Pull back to the opening model: this road is the inside of the education box. Tier one, solid arrows: within one university, offers follow family background; sorting appears at applying and admission; family matters with grades controlled. Enrollment shows nothing, so it is grey.') },
     { id: 'z3', dur: 2.0, note: L('第二层是机制，虚线：海外路径要求提前备齐资金、高度依赖家庭出资；社会资本要被动员才有用；“成绩”本身含有前期投入；资助如果出发后才到，可能先筛掉最缺现金的人。这些从“意愿”和“准备”两道门进来。', 'Tier two, dashed: mechanisms — money up front, mobilized networks, merit with early investment, and aid timing. They enter through “aspire” and “prepare”.') },
     { id: 'z4', dur: 2.0, pdf: true, note: L('第三层是问号，还不能下结论：精英校内部谁去了哪一档（EMI）、社会文化资本的独立作用、国内资助的缩差效果。模型最后一段——海外学历怎样转成职业地位——也超出了我们的研究。', 'Tier three, question marks: which tier students reach (EMI), the separate role of social and cultural capital, and whether Chinese aid narrows gaps. How a foreign degree becomes occupational status lies beyond our study.') },
@@ -3714,7 +3717,7 @@ const end = {
     const RY = 400, GXm = { will: 734, prep: 846, apply: 958, offer: 1070, enroll: 1182, end: 1286 };
     const uBox = rect(msv, 596, 312, 728, 168, { rx: 18, fill: 'rgba(251,248,242,.35)', stroke: C.ink, 'stroke-width': 2.5 });
     const uLbl = put(MD, 'div.kick', { x: 960, y: 284, anchor: 'tc', html: L('<b>本人教育 · U</b> · 放大成五道关口', '<b>OWN EDUCATION · U</b> · OPENED INTO FIVE GATES') });
-    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:18px 20px;text-align:center"><div style="font:700 32px/1.1 var(--serif)">${title}</div><div class="mono" style="font-size:15px;color:#6A7380;margin-top:10px;letter-spacing:.06em">${sub}</div></div>` });
+    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:${EN ? '16px 18px' : '18px 20px'};text-align:center"><div style="font:700 ${EN ? 27 : 32}px/1.15 var(--serif)">${title}</div><div class="mono" style="font-size:15px;color:#6A7380;margin-top:${EN ? 8 : 10}px;letter-spacing:.06em">${sub}</div></div>` });
     const oBox = box(110, L('家庭出身', 'Family origin'), L('V · X · 先赋', 'V · X · ascribed'));
     const dBox = box(1520, L('职业地位', 'Occupational status'), L('W · Y · 后致', 'W · Y · achieved'));
     const inArr = arrow(msv, 404, RY - 6, 590, RY - 6, { color: C.amber, bend: 0, width: 4 });
@@ -3737,10 +3740,10 @@ const end = {
     const T2 = [tag(GXm.will, 'E83–E85', L('机制', 'mechanism'), 'amber'), tag(GXm.prep, 'E70–E73', L('机制', 'mechanism'), 'amber')];
     const emiQ = put(MD, 'div', { x: GXm.end + 8, y: 300, anchor: 'bc', html: L('<div style="text-align:center;font:500 16px/1.35 var(--sans);color:#6A7380"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #9AA0A8;font:700 17px/1 var(--num);margin-bottom:4px">?</b><br>去哪一档（EMI）</div>', '<div style="text-align:center;font:500 16px/1.35 var(--sans);color:#6A7380"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #9AA0A8;font:700 17px/1 var(--num);margin-bottom:4px">?</b><br>which tier (EMI)</div>') });
     const cols = TIERS.map((t, k) => put(F, 'div', {
-      x: 110 + k * 576, y: 648, w: 548, h: 250,
-      style: `border-radius:14px;padding:18px 22px;${k === 2 ? 'border:2px dashed #9AA0A8;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
-      html: `<div style="display:flex;align-items:center;gap:12px">${SW[k]}<b style="font:700 28px/1 var(--serif)">${t[0]}</b><span class="kick">${t[1]}</span></div>
-        <ul style="margin:14px 0 0;padding-left:20px;font:400 19px/1.55 var(--sans);color:#394350">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
+      x: 110 + k * 576, y: EN ? 634 : 648, w: 548, h: EN ? 274 : 250,
+      style: `border-radius:14px;padding:${EN ? '16px 20px' : '18px 22px'};${k === 2 ? 'border:2px dashed #9AA0A8;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
+      html: `<div style="display:flex;align-items:center;gap:${EN ? 10 : 12}px">${SW[k]}<b style="font:700 ${EN ? 23 : 28}px/1.1 var(--serif);white-space:nowrap">${t[0]}</b><span class="kick" style="${EN ? 'font-size:13px;letter-spacing:.08em;white-space:nowrap' : ''}">${t[1]}</span></div>
+        <ul style="margin:${EN ? '12px' : '14px'} 0 0;padding-left:20px;font:400 ${EN ? 17.5 : 19}px/${EN ? 1.48 : 1.55} var(--sans);color:#394350">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
     }));
     const band = put(F, 'div', { x: 0, y: 640, w: 1920, h: 440, style: 'background:#11161D' });
     band.innerHTML = `<div style="padding:52px 110px 0"><div class="kick" style="color:#F0B95A">${L('一句话结论 · CENTRAL ARGUMENT', 'CENTRAL ARGUMENT')}</div>

@@ -13,8 +13,8 @@ export const equal = {
   id: 'equal', chapter: 'fin', speaker: 'M5', budget: 45,
   src: L('<b>E114</b> Jia, Li &amp; Meng 2025（中国，精英大学分数线断点回归）· <b>E122</b> Chetty et al. 2020（美国行政数据）· <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · 台阶为示意', '<b>E114</b> Jia, Li &amp; Meng 2025 (China, regression discontinuity at the elite-university cutoff) · <b>E122</b> Chetty et al. 2020 (US administrative data) · <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · steps are an illustration'),
   beats: [
-    { id: 'x1', dur: 3.0, note: L('最后做拓展和批判：精英大学是“伟大的均衡器”吗？在进大学这一步，它确实有拉平作用：中国研究发现，刚过精英大学分数线入读，成年收入排名提高近 20 个百分位；美国同一所大学里学生的收入差距也远小于跨校差距。', 'Extensions and critique: are elite universities great equalizers? At entry, partly yes: just clearing China’s elite cutoff raises adult income rank by nearly 20 percentiles, and in the US gaps within a college are far smaller than between colleges.') },
-    { id: 'x2', dur: 2.8, note: L('但台阶没有消失，而是“搬”到了下一道门：申请、录取、海外 offer，家庭背景再次拉开距离。精英大学是部分均衡器，不是终点线。', 'But the steps did not vanish — they moved to the next gate: applying, admission, the overseas offer, where family background opens the distance again. Elite universities are partial equalizers, not finish lines.') },
+    { id: 'x1', dur: 3.0, pdf: true, note: L('最后做拓展和批判：精英大学是“伟大的均衡器”吗？在进大学这一步，它确实有拉平作用：中国研究发现，刚过精英大学分数线入读，成年收入排名提高近 20 个百分位；美国同一所大学里学生的收入差距也远小于跨校差距。', 'Extensions and critique: are elite universities great equalizers? At entry, partly yes: just clearing China’s elite cutoff raises adult income rank by nearly 20 percentiles, and in the US gaps within a college are far smaller than between colleges.') },
+    { id: 'x2', dur: 2.8, pdf: true, note: L('但台阶没有消失，而是“搬”到了下一道门：申请、录取、海外 offer，家庭背景再次拉开距离。精英大学是部分均衡器，不是终点线。', 'But the steps did not vanish — they moved to the next gate: applying, admission, the overseas offer, where family background opens the distance again. Elite universities are partial equalizers, not finish lines.') },
     { id: 'x3', dur: 2.6, src: L('Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）', 'Extensions · basis: analysis/group-research-synthesis.md §3 (E114 E122 / E115 E117 E118 / E92 E102 E106 E109)'), note: L('所以我们改写三个常见说法：精英大学是彻底拉平器——其实是部分均衡、不平等位移；成绩是纯粹个人努力——先赋资源会渗进成就信号；有资助项目就等于机会均等——先垫付后报销会带来二次筛选。', 'So we rewrite three claims. Elite universities fully level the field — no, inequality relocates. Merit is pure effort — no, ascribed resources seep in. An aid programme means equal opportunity — no, pay-first creates a second screen.') },
   ],
   redline: L('别说“精英大学没用”；E114 是进入精英大学的收益，E122 是美国数据。', 'Never say elite universities are useless; E114 is the gain from entering one, and E122 is US data.'),
@@ -127,7 +127,7 @@ export const end = {
   id: 'end', chapter: 'fin', speaker: 'M5', budget: 55,
   src: L('完整证据与分层依据：evidence/evidence-master.md（E01–E123）· analysis/group-research-synthesis.md §二', 'Full evidence and tiering: evidence/evidence-master.md (E01–E123) · analysis/group-research-synthesis.md §2'),
   beats: [
-    { id: 'z1', dur: 3.2, note: L('最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。', 'Finally, back to the road, with every piece of evidence and every case we pinned. The red line is the road S took.') },
+    { id: 'z1', dur: 3.2, pdf: true, note: L('最后，回到这条路，看我们钉上去的全部证据和案例。红线是 S 同学走过的路。', 'Finally, back to the road, with every piece of evidence and every case we pinned. The red line is the road S took.') },
     { id: 'z2', dur: 3.0, note: L('再把镜头拉回开场的地位获得模型：这条路就是“本人教育”那一格的内部。结论分三层。第一层是实线，证据最直接：同校内部 offer 仍有家庭梯度，分化出现在申请和录取，控制成绩后家庭仍显著；入学关没有检出，所以是灰色。', 'Pull back to the opening model: this road is the inside of the education box. Tier one, solid arrows: within one university, offers follow family background; sorting appears at applying and admission; family matters with grades controlled. Enrollment shows nothing, so it is grey.') },
     { id: 'z3', dur: 2.0, note: L('第二层是机制，虚线：海外路径要求提前备齐资金、高度依赖家庭出资；社会资本要被动员才有用；“成绩”本身含有前期投入；资助如果出发后才到，可能先筛掉最缺现金的人。这些从“意愿”和“准备”两道门进来。', 'Tier two, dashed: mechanisms — money up front, mobilized networks, merit with early investment, and aid timing. They enter through “aspire” and “prepare”.') },
     { id: 'z4', dur: 2.0, pdf: true, note: L('第三层是问号，还不能下结论：精英校内部谁去了哪一档（EMI）、社会文化资本的独立作用、国内资助的缩差效果。模型最后一段——海外学历怎样转成职业地位——也超出了我们的研究。', 'Tier three, question marks: which tier students reach (EMI), the separate role of social and cultural capital, and whether Chinese aid narrows gaps. How a foreign degree becomes occupational status lies beyond our study.') },
@@ -146,7 +146,7 @@ export const end = {
     const RY = 400, GXm = { will: 734, prep: 846, apply: 958, offer: 1070, enroll: 1182, end: 1286 };
     const uBox = rect(msv, 596, 312, 728, 168, { rx: 18, fill: 'rgba(251,248,242,.35)', stroke: C.ink, 'stroke-width': 2.5 });
     const uLbl = put(MD, 'div.kick', { x: 960, y: 284, anchor: 'tc', html: L('<b>本人教育 · U</b> · 放大成五道关口', '<b>OWN EDUCATION · U</b> · OPENED INTO FIVE GATES') });
-    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:18px 20px;text-align:center"><div style="font:700 32px/1.1 var(--serif)">${title}</div><div class="mono" style="font-size:15px;color:#6A7380;margin-top:10px;letter-spacing:.06em">${sub}</div></div>` });
+    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:${EN ? '16px 18px' : '18px 20px'};text-align:center"><div style="font:700 ${EN ? 27 : 32}px/1.15 var(--serif)">${title}</div><div class="mono" style="font-size:15px;color:#6A7380;margin-top:${EN ? 8 : 10}px;letter-spacing:.06em">${sub}</div></div>` });
     const oBox = box(110, L('家庭出身', 'Family origin'), L('V · X · 先赋', 'V · X · ascribed'));
     const dBox = box(1520, L('职业地位', 'Occupational status'), L('W · Y · 后致', 'W · Y · achieved'));
     const inArr = arrow(msv, 404, RY - 6, 590, RY - 6, { color: C.amber, bend: 0, width: 4 });
@@ -169,10 +169,10 @@ export const end = {
     const T2 = [tag(GXm.will, 'E83–E85', L('机制', 'mechanism'), 'amber'), tag(GXm.prep, 'E70–E73', L('机制', 'mechanism'), 'amber')];
     const emiQ = put(MD, 'div', { x: GXm.end + 8, y: 300, anchor: 'bc', html: L('<div style="text-align:center;font:500 16px/1.35 var(--sans);color:#6A7380"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #9AA0A8;font:700 17px/1 var(--num);margin-bottom:4px">?</b><br>去哪一档（EMI）</div>', '<div style="text-align:center;font:500 16px/1.35 var(--sans);color:#6A7380"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #9AA0A8;font:700 17px/1 var(--num);margin-bottom:4px">?</b><br>which tier (EMI)</div>') });
     const cols = TIERS.map((t, k) => put(F, 'div', {
-      x: 110 + k * 576, y: 648, w: 548, h: 250,
-      style: `border-radius:14px;padding:18px 22px;${k === 2 ? 'border:2px dashed #9AA0A8;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
-      html: `<div style="display:flex;align-items:center;gap:12px">${SW[k]}<b style="font:700 28px/1 var(--serif)">${t[0]}</b><span class="kick">${t[1]}</span></div>
-        <ul style="margin:14px 0 0;padding-left:20px;font:400 19px/1.55 var(--sans);color:#394350">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
+      x: 110 + k * 576, y: EN ? 634 : 648, w: 548, h: EN ? 274 : 250,
+      style: `border-radius:14px;padding:${EN ? '16px 20px' : '18px 22px'};${k === 2 ? 'border:2px dashed #9AA0A8;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
+      html: `<div style="display:flex;align-items:center;gap:${EN ? 10 : 12}px">${SW[k]}<b style="font:700 ${EN ? 23 : 28}px/1.1 var(--serif);white-space:nowrap">${t[0]}</b><span class="kick" style="${EN ? 'font-size:13px;letter-spacing:.08em;white-space:nowrap' : ''}">${t[1]}</span></div>
+        <ul style="margin:${EN ? '12px' : '14px'} 0 0;padding-left:20px;font:400 ${EN ? 17.5 : 19}px/${EN ? 1.48 : 1.55} var(--sans);color:#394350">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
     }));
     const band = put(F, 'div', { x: 0, y: 640, w: 1920, h: 440, style: 'background:#11161D' });
     band.innerHTML = `<div style="padding:52px 110px 0"><div class="kick" style="color:#F0B95A">${L('一句话结论 · CENTRAL ARGUMENT', 'CENTRAL ARGUMENT')}</div>

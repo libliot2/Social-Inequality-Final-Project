@@ -97,7 +97,7 @@ const cluster = (x0, k) => { const c = k % 20, r = Math.floor(k / 20); return [x
 export const funnel = {
   id: 'funnel', chapter: 'c1', speaker: 'M1', budget: 75, src: SRC76,
   beats: [
-    { id: 'f1', dur: 3.0, src: L('<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS（S051）：北京 15 校，按人口比例概率抽样，6 层（北大、清华、人大各成一层）· 2006 级基线 2,279 人，2011 年第三波 1,926 人', '<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS (S051): 15 Beijing universities, probability-proportional-to-size sampling in 6 strata (PKU, Tsinghua, Renmin each a stratum) · 2006 cohort: 2,279 at baseline, 1,926 at wave 3 (2011)'), note: L('第二组证据：BCSPS 北京大学生追踪调查，15 所高校，2006 级追踪到 1,926 人。同一批人反复访问，所以能看到每个人停在哪一关。', 'Second source: BCSPS, a panel survey of 15 Beijing universities; 1,926 students of the 2006 cohort were tracked to 2011, so we can see where each one stops. One dot, one student.') },
+    { id: 'f1', dur: 3.0, pdf: true, src: L('<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS（S051）：北京 15 校，按人口比例概率抽样，6 层（北大、清华、人大各成一层）· 2006 级基线 2,279 人，2011 年第三波 1,926 人', '<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS (S051): 15 Beijing universities, probability-proportional-to-size sampling in 6 strata (PKU, Tsinghua, Renmin each a stratum) · 2006 cohort: 2,279 at baseline, 1,926 at wave 3 (2011)'), note: L('第二组证据：BCSPS 北京大学生追踪调查，15 所高校，2006 级追踪到 1,926 人。同一批人反复访问，所以能看到每个人停在哪一关。', 'Second source: BCSPS, a panel survey of 15 Beijing universities; 1,926 students of the 2006 cohort were tracked to 2011, so we can see where each one stops. One dot, one student.') },
     { id: 'fm', dur: 3.0, pdf: true, src: L('<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · 家庭 SES 为验证性因子分析合成指数 · logit 与线性概率模型 · 按“是否寻求读研”的预测概率加权', '<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · family SES is a confirmatory-factor-analysis index · logit and linear probability models · weighted by the predicted probability of seeking graduate study'), note: L('怎么判断和家庭有关？家庭 SES 由五项合成；控制高考分、GPA 等 13 项；再加权拉平读研意愿。看系数：横线是置信区间，不碰 0 就显著。', 'How do we know it is family? SES is an index of five items; thirteen controls, from gaokao score to GPA; and weighting evens out who wanted graduate school. Read the bar: clear of zero means significant.') },
     { id: 'f2', dur: 2.8, src: SRC76 + L(' · 系数小图按原文 Fig. 4 读图重绘（附表 A4 未取得）', ' · coefficient mark redrawn from Fig. 4 (Appendix Table A4 not obtained)'), note: L('第一关申请：277 人申请海外项目。条件相近时，家庭 SES 系数明显大于 0。', 'Gate one: 277 of 1,926 applied abroad. Among similar students, the family-SES coefficient is clearly above zero.') },
     { id: 'f3', dur: 2.4, src: SRC76 + L(' · 系数小图按原文 Fig. 5（联合序贯权重）读图重绘', ' · coefficient mark redrawn from Fig. 5 (joint sequential weights)'), note: L('第二关录取：251 人获录取，占申请者 90.6%；只看申请者，系数仍大于 0。', 'Gate two: 251 admitted, 90.6 percent of applicants — and among applicants the coefficient is still above zero.') },
@@ -153,9 +153,9 @@ export const funnel = {
       ev(GX[1], L('家庭 SES → 获录取', 'Family SES → admitted'), true, forest(E.E78.admit, { w: 264 }), L('仅申请者 · Fig. 5 读图重绘', 'applicants only · redrawn, Fig. 5')),
       ev(GX[2], L('家庭 SES → 入学', 'Family SES → enrolled'), false, nsAxis, L('仅获录取者 · §4.3 两种设定', 'admits only · §4.3, two models')),
     ];
-    const hNs = put(F, 'div.hand', { x: 1420, y: 872, html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
-    const hPre = put(F, 'div.hand', { x: 150, y: 806, html: L('负担不起的人，可能在申请前就退出', 'those who can’t afford it may leave before applying') });
-    const ill = put(F, 'div.chip.unk', { x: 150, y: 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:15px' });
+    const hNs = put(F, 'div.hand', { x: EN ? 1810 : 1420, y: 872, anchor: EN ? 'tr' : 'tl', html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
+    const hPre = put(F, 'div.hand', { x: 150, y: EN ? 792 : 806, html: L('负担不起的人，可能在申请前就退出', 'those who can’t afford it<br>may leave before applying'), style: EN ? 'font-size:24px;line-height:1.3' : undefined });
+    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:15px' });
 
     const coh = dots.group('cohort', N);
     const pos0 = form(N, (i) => {

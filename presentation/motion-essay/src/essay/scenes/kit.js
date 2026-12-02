@@ -1,12 +1,12 @@
 // Shared building blocks for scenes.
-import { I, zoomAt, ease, smooth, clamp } from '../core.js';
+import { I, zoomAt, ease, smooth, clamp, lerp, lerpView, compose } from '../core.js';
 import { h } from '../core.js';
 import { L } from '../lang.js';
-import { put, io, hls, rise, fade, reveal } from '../fx.js';
+import { put, io, hls, rise, fade, reveal, vis, FX } from '../fx.js';
 import { gateXY, DIVE_END, diveP, pullP } from '../map.js';
 
 export * from '../core.js';
-export { L, EN, LANG } from '../lang.js';
+export { L, EN, LANG, PRINT } from '../lang.js';
 export * from '../fx.js';
 export { form } from '../dots.js';
 export { gateXY, GATES, ROAD_Y, LAYOUT, DIVE_END, PULL_START, diveP, pullP } from '../map.js';
@@ -25,6 +25,45 @@ export function camPullOut(T, id, gate, k = 5) {
   const p = T.L(id);
   const F = gateXY(gate, 'full');
   return { m: zoomAt(F, k ** -pullP(p)), a: 1 - smooth(0.28, 0.62, p) };
+}
+
+// ---- shot grammar ---------------------------------------------------------
+// Explainer-video rules: a scene keeps one continuous camera, shots hand over
+// without an empty frame, and a held frame never goes fully still.
+
+// Camera rig. keys: [[beatId, a, b, [x, y], k], ...] in time order; each key
+// glides the framing from the previous one to zoomAt([x, y], k) (k = 1 and any
+// point = back to the wide frame).
+export function rig(T, keys) {
+  let m = I;
+  for (const [id, a, b, F, k] of keys) {
+    const p = T.P(id, a, b, ease.inOut);
+    if (p <= 0) break;
+    m = lerpView(m, zoomAt(F, k), p);
+  }
+  return m;
+}
+// Idle drift: a slow, tiny float (≤ 0.8 % scale, ≤ 3 px) on the ambient clock,
+// so the frame breathes while the speaker talks over a hold. w fades it in/out.
+export function drift(T, w = 1) {
+  if (w <= 0.001) return I;
+  const a = T.amb, TAU = Math.PI * 2;
+  const m = zoomAt([960, 540], 1 + w * 0.004 * (1 + Math.sin((a * TAU) / 41)));
+  return { a: m.a, e: m.e + w * 3 * Math.sin((a * TAU) / 29), f: m.f + w * 2 * Math.sin((a * TAU) / 23 + 1) };
+}
+export const withDrift = (T, m, w = 1) => compose(m, drift(T, w));
+// Depth hand-off for a full-frame group: it arrives from slightly in front
+// (larger, soft) and leaves backwards (smaller, soft). Run the outgoing and the
+// incoming group over the same stretch of the next beat so they overlap.
+export function depth(e, p, q = 0, { k = 0.045, blur = 7, origin = '960px 540px' } = {}) {
+  const v = clamp(p * 1.25) * (1 - q);
+  if (!vis(e, v)) return;
+  e.style.opacity = String(v);
+  e.style.transformOrigin = origin;
+  const sc = (1 + k * (1 - p)) * (1 - k * q);
+  e.style.transform = (e._base || '') + ` scale(${sc.toFixed(4)})`;
+  const b = blur * Math.max(1 - p, q) * FX.blur;
+  e.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : '';
 }
 
 // A statement slot: one headline at a time, cross-fading on each listed beat.

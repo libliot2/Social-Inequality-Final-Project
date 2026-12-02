@@ -213,6 +213,7 @@ function buildPresenter() {
         <button data-a="prev">◀</button><button data-a="next" class="primary">${L('下一拍 ▶', 'Next ▶')}</button>
         <button data-a="timer" id="pv-timer">${L('开始计时 ⏱', 'Start timer ⏱')}</button><button data-a="reset">${L('重置', 'Reset')}</button>
         <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
+        <button data-a="edit" id="pv-edit" title="${L('现场编辑讲稿，自动保存在本机（E）', 'Edit script inline, auto-saved locally (E)')}">${L('改稿', 'Edit')}</button>
         <button data-a="lang" id="pv-lang" title="${L('切换至 English（Shift+L）', 'Switch to 中文 (Shift+L)')}">${L('EN', '中文')}</button>
         <button data-a="black" id="pv-black">${L('黑屏', 'Black')}</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
       </div>
@@ -303,8 +304,58 @@ function buildPresenter() {
   }, 250);
   if (T.on || T.total) setTimer(T.on);
 
-  // notes: every beat of the current scene, current beat highlighted
+  // notes: every beat of the current scene, current beat highlighted + inline editing
   const notesEl = $('pv-notes');
+  const NOTES_KEY = 'mh.pv.notes.' + (EN ? 'en' : 'zh');
+  let customNotes = {};
+  try { customNotes = JSON.parse(store(NOTES_KEY) || '{}') || {}; } catch (e) { customNotes = {}; }
+  let editMode = false;
+  const escHtml = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const getNote = (beat) => (Object.prototype.hasOwnProperty.call(customNotes, beat.id) ? customNotes[beat.id] : (beat.note || ''));
+  const saveNotes = () => store(NOTES_KEY, JSON.stringify(customNotes));
+  const countWords = (sc) => {
+    const joined = sc.beats.map((x) => getNote(x)).join(EN ? ' ' : '');
+    return EN ? joined.split(/\s+/).filter(Boolean).length : joined.replace(/\s+/g, '').length;
+  };
+  const fitTA = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.max(44, ta.scrollHeight) + 'px'; };
+  const toggleEdit = (on) => {
+    editMode = typeof on === 'boolean' ? on : !editMode;
+    $('pv-edit').classList.toggle('on', editMode);
+    $('pv-edit').textContent = editMode ? L('完成改稿', 'Done') : L('改稿', 'Edit');
+    update();
+  };
+  notesEl.addEventListener('input', (e) => {
+    const ta = e.target.closest('textarea.note-ed'); if (!ta) return;
+    const bid = ta.dataset.bid;
+    const sc = SCENES[BEATS[cur].scene];
+    const bt = sc.beats.find((x) => x.id === bid);
+    const val = ta.value;
+    if (bt && val === (bt.note || '')) delete customNotes[bid];
+    else customNotes[bid] = val;
+    saveNotes();
+    fitTA(ta);
+    const wc = notesEl.querySelector('#pv-wc');
+    if (wc) wc.textContent = `${L('预算', 'budget')} ${sc.budget || 0}s · ${countWords(sc)} ${L('字', 'words')}`;
+  });
+  notesEl.addEventListener('click', (e) => {
+    const bt = e.target.closest('button[data-ed]'); if (!bt) return;
+    const a = bt.dataset.ed;
+    const sc = SCENES[BEATS[cur].scene];
+    if (a === 'done') toggleEdit(false);
+    else if (a === 'reset-scene') {
+      sc.beats.forEach((x) => delete customNotes[x.id]);
+      saveNotes();
+      update();
+      toast(L('已还原当前场景默认讲稿', 'Restored default script for this scene'));
+    } else if (a === 'copy-all') {
+      const keys = Object.keys(customNotes);
+      if (!keys.length) { toast(L('当前还没有改过的讲稿', 'No custom edits to copy yet')); return; }
+      const txt = keys.map((id) => `[${id}] ${customNotes[id]}`).join('\n\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(L(`已复制 ${keys.length} 条改稿到剪贴板`, `Copied ${keys.length} edited beat(s)`))).catch(() => window.prompt(L('复制以下改稿：', 'Copy edits:'), txt));
+      } else window.prompt(L('复制以下改稿：', 'Copy edits:'), txt);
+    }
+  });
   function update() {
     const b = BEATS[cur], sc = SCENES[b.scene];
     post(curF.contentWindow, { type: 'essay:goto', k: cur });
@@ -322,12 +373,21 @@ function buildPresenter() {
     const nxt = SCENES[b.scene + 1];
     const ho = $('pv-handoff');
     if (nxt && nxt.speaker !== sc.speaker && b.step === sc.beats.length - 1) { ho.textContent = L(`本拍讲完交给 ${spkLabel(nxt.speaker)}（交棒后按 → 进入本章地图）`, `After this beat, hand over to ${spkLabel(nxt.speaker)} — press → for their map`); ho.classList.add('on'); } else ho.classList.remove('on');
-    const words = EN ? sc.beats.map((x) => x.note || '').join(' ').split(/\s+/).filter(Boolean).length : sc.beats.map((x) => x.note || '').join('').length;
-    notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span>${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
-      sc.beats.map((x, k) => `<p class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}"><span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}</span>${x.note || ''}</p>`).join('') +
+    const words = countWords(sc);
+    const edBar = editMode ? `<div class="edbar"><span>${L('编辑模式 · 自动保存在本机（输入时翻页快捷键暂停）', 'Edit mode · auto-saved locally (hotkeys paused while typing)')}</span><span class="edbtns"><button type="button" data-ed="reset-scene">${L('还原本页', 'Reset scene')}</button><button type="button" data-ed="copy-all">${L('复制改稿', 'Copy edits')}</button><button type="button" class="primary" data-ed="done">${L('完成', 'Done')}</button></span></div>` : '';
+    notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span id="pv-wc">${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
+      edBar +
+      sc.beats.map((x, k) => {
+        const isMod = Object.prototype.hasOwnProperty.call(customNotes, x.id);
+        const txt = getNote(x);
+        const tag = `<span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}${isMod ? `<em class="edtag">${L('已改', 'edited')}</em>` : ''}</span>`;
+        const body = editMode ? `<textarea class="note-ed" data-bid="${x.id}" rows="2">${escHtml(txt)}</textarea>` : escHtml(txt);
+        return `<p class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}${editMode ? ' editing' : ''}">${tag}${body}</p>`;
+      }).join('') +
       (sc.redline ? `<div class="red">⚠ ${L('别这样说', 'Don’t say')}: ${sc.redline}</div>` : '') +
       (sc.id === 'end' ? `<p style="color:#8d949e;font-size:.7em">${L('讲完停在最后一拍进入 Q&amp;A · 按 Q 打开预案', 'Stay on the last beat for Q&amp;A · press Q for the prep')}</p>` : '');
-    const c = notesEl.querySelector('p.cur'); if (c) notesEl.scrollTo({ top: Math.max(0, c.offsetTop - notesEl.clientHeight * 0.2), behavior: 'smooth' });
+    if (editMode) notesEl.querySelectorAll('textarea.note-ed').forEach(fitTA);
+    const c = notesEl.querySelector('p.cur'); if (c && !editMode) notesEl.scrollTo({ top: Math.max(0, c.offsetTop - notesEl.clientHeight * 0.2), behavior: 'smooth' });
     if (!T.on && !T.total && cur > 0) setTimer(true);
   }
   document.addEventListener('essay:change', update);
@@ -349,6 +409,7 @@ function buildPresenter() {
     if (a === 'prev') prev(); else if (a === 'next') next();
     else if (a === 'timer') setTimer(!T.on); else if (a === 'reset') resetTimer();
     else if (a === 'smaller' || a === 'bigger') { const curSize = font || Math.round(parseFloat(getComputedStyle(notesEl).fontSize) || 20); font = Math.max(14, Math.min(40, curSize + (a === 'bigger' ? 2 : -2))); pv.style.setProperty('--pv-font', font + 'px'); store('mh.pv.font', String(font)); }
+    else if (a === 'edit') toggleEdit();
     else if (a === 'lang') setLang(!EN);
     else if (a === 'black') { black = !black; post(window.opener, { type: 'essay:black', on: black }); bt.classList.toggle('on', black); }
     else if (a === 'qa') toggleQA();
@@ -358,8 +419,9 @@ function buildPresenter() {
     const k = e.key;
     if (k === 't' || k === 'T') setTimer(!T.on);
     else if (k === 'r' || k === 'R') resetTimer();
+    else if (k === 'e' || k === 'E') toggleEdit();
     else if (k === 'q' || k === 'Q') toggleQA();
-    else if (k === 'Escape') toggleQA(false);
+    else if (k === 'Escape') { toggleQA(false); if (editMode) toggleEdit(false); }
     else if (k === '+' || k === '=') pv.querySelector('[data-a="bigger"]').click();
     else if (k === '-') pv.querySelector('[data-a="smaller"]').click();
     else return;

@@ -84,6 +84,13 @@ body.pv #viewport { display: none; }
 #pv .qa .who { font-size: 12px; color: #f0b95a; margin: 6px 0; }
 #pv .qa .ans { font-size: 15px; line-height: 1.65; color: #d8d2c7; }
 #pv .notes .beat { font-size: 13px; color: #8d949e; display: block; margin-bottom: 4px; letter-spacing: .04em; }
+#pv .notes .edtag { font-style: normal; font-size: 11px; margin-left: 8px; padding: 1px 6px; border-radius: 999px; background: rgba(194,122,18,.22); color: #f0b95a; letter-spacing: .02em; }
+#pv .notes .edbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 8px 10px; border-radius: 8px; background: #232933; border: 1px solid #343d4b; font-size: 12px; color: #b9c0ca; }
+#pv .notes .edbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+#pv .notes .edbtns button { padding: 4px 9px; font-size: 12px; }
+#pv .notes p.editing { opacity: 1; }
+#pv .notes textarea.note-ed { width: 100%; display: block; resize: vertical; background: #14181f; color: #f4efe6; border: 1px solid #3a4250; border-radius: 8px; padding: 8px 11px; font: inherit; font-size: 0.9em; line-height: 1.5; outline: none; }
+#pv .notes textarea.note-ed:focus { border-color: #f0b95a; box-shadow: 0 0 0 2px rgba(240,185,90,.2); }
 #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #8d949e; font: 14px/1 "PingFang SC", sans-serif; letter-spacing: .1em; z-index: 50; transition: opacity .4s; }
 #loading.off { opacity: 0; pointer-events: none; }
 #loading.off { display: none; }

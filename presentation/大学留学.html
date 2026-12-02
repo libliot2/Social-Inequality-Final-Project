@@ -1222,7 +1222,7 @@ const why = {
 const team = {
   id: 'team', chapter: 'pro', speaker: 'M1', budget: 25,
   beats: [
-    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('（手势示意队友）我们五人沿着这条路分工：我先讲现象，Zhiwei 讲经济资本，Qiuyu 讲社会文化资本，Yueyang 检验成绩与家庭，Xiaoyu 讲制度支持并总结；共同完成了 123 条证据核查、视觉统一与彩排。下面各位会在各章交棒时简述各自贡献。', '(Gesture across the team.) We split the road across five members: I’ll start with the pattern, Zhiwei covers money, Qiuyu covers networks, Yueyang tests merit versus family, and Xiaoyu covers university aid and wraps up. Together we checked 123 evidence entries and built these visuals.') },
+    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('（手势示意队友）我们五人沿着这条路分工：我先讲现象，Zhiwei 讲经济资本，Qiuyu 讲社会文化资本，Yueyang 检验成绩与家庭，Xiaoyu 讲制度支持并总结；研究框架、跨案例整合和这套视觉由我们共同完成。下面各位会在各章交棒时简述各自贡献。', '(Gesture across the team.) We split the road across five members: I’ll start with the pattern, Zhiwei covers money, Qiuyu covers networks, Yueyang tests merit versus family, and Xiaoyu covers university aid and wraps up. Together we built the shared framework, cross-case synthesis, and these visuals.') },
   ],
   redline: L('手势示意各位队友；其余四人在各章开头交棒时用一句实名自介交代自己收集的案例与核查范围。', 'Gesture to each teammate here; Members 2–5 introduce themselves by name and highlight their own strand at each chapter hand-off.'),
   mount(ctx) {
@@ -1245,7 +1245,7 @@ const team = {
           <div class="small" style="margin-top:8px;line-height:1.55"><span class="mono" style="font-size:13px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
       });
     });
-    const shared = put(F, 'div.small', { x: 110, y: 866, html: L('<b>共同完成</b>：123 条证据核查 · 视觉与图表统一 · Q&amp;A 分工 · 计时彩排', '<b>Together</b>: verified 123 evidence entries · unified visuals · shared Q&amp;A prep · timed rehearsals'), style: 'font-size:16px' });
+    const shared = put(F, 'div.small', { x: 110, y: 866, html: L('<b>共同工作</b>：研究框架 · 跨案例整合 · 视觉与图表制作 · Q&amp;A 准备', '<b>Group tasks</b>: Research framing · Cross-case synthesis · Visual design · Q&amp;A prep'), style: 'font-size:16px' });
     const legend = put(F, 'div.small', { x: 1810, y: 866, anchor: 'tr', html: L('<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>负责研究的关口（意愿 → 入学）', '<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>gates each member studied (aspire → enroll)'), style: 'font-size:16px' });
     return (T) => {
       // exit: dive into the offer gate with the map

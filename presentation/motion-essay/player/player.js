@@ -128,7 +128,9 @@ let black = false;
 function setBlack(on) { black = on; $('black').classList.toggle('on', on); }
 function openPresenter() {
   const base = location.href.split('#')[0].split('?')[0];
-  presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', 'width=1500,height=940');
+  const pw = Math.min(1440, (screen.availWidth || 1280) - 40);
+  const ph = Math.min(880, (screen.availHeight || 780) - 40);
+  presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', `width=${pw},height=${ph}`);
   if (!presenterWin) toast(L('弹窗被拦截：请允许弹出窗口后再按 P', 'Pop-up blocked: allow pop-ups, then press P again'), 3500);
 }
 // Shift+L (or presenter toolbar button): switch Chinese ↔ English. The language
@@ -203,19 +205,23 @@ function buildPresenter() {
   pv.id = 'pv';
   pv.innerHTML = `
     <header>
-      <span class="num" id="pv-num"></span><span class="ttl" id="pv-ttl"></span><span class="step" id="pv-step"></span>
-      <span class="spk" id="pv-spk"></span><span class="conn" id="pv-conn">${L('○ 独立排练模式', '○ Rehearsal mode')}</span><span class="grow"></span>
-      <button data-a="prev">◀</button><button data-a="next" class="primary">${L('下一拍 ▶', 'Next ▶')}</button>
-      <button data-a="timer" id="pv-timer">${L('开始计时 ⏱', 'Start timer ⏱')}</button><button data-a="reset">${L('重置', 'Reset')}</button>
-      <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
-      <button data-a="lang" id="pv-lang" title="${L('切换至 English（Shift+L）', 'Switch to 中文 (Shift+L)')}">${L('EN', '中文')}</button>
-      <button data-a="black" id="pv-black">${L('黑屏', 'Black')}</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
+      <div class="meta">
+        <span class="num" id="pv-num"></span><span class="ttl" id="pv-ttl"></span><span class="step" id="pv-step"></span>
+        <span class="spk" id="pv-spk"></span><span class="conn" id="pv-conn">${L('○ 独立排练模式', '○ Rehearsal mode')}</span>
+      </div>
+      <div class="ctrls">
+        <button data-a="prev">◀</button><button data-a="next" class="primary">${L('下一拍 ▶', 'Next ▶')}</button>
+        <button data-a="timer" id="pv-timer">${L('开始计时 ⏱', 'Start timer ⏱')}</button><button data-a="reset">${L('重置', 'Reset')}</button>
+        <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
+        <button data-a="lang" id="pv-lang" title="${L('切换至 English（Shift+L）', 'Switch to 中文 (Shift+L)')}">${L('EN', '中文')}</button>
+        <button data-a="black" id="pv-black">${L('黑屏', 'Black')}</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
+      </div>
     </header>
     <main>
       <section class="left">
-        <div class="frame"><span class="tag">NOW</span><iframe id="pv-cur" title="now"></iframe></div>
+        <div class="slot now-slot"><div class="frame"><span class="tag">NOW</span><iframe id="pv-cur" title="now"></iframe></div></div>
         <div class="under">
-          <div class="frame" id="pv-nextwrap"><span class="tag" id="pv-nextlbl">NEXT</span><iframe id="pv-next" title="next"></iframe></div>
+          <div class="slot next-slot"><div class="frame" id="pv-nextwrap"><span class="tag" id="pv-nextlbl">NEXT</span><iframe id="pv-next" title="next"></iframe></div></div>
           <div class="clocks">
             <div><small id="pv-rem-l">${L('本场景剩余', 'Scene time left')}</small><span class="big" id="pv-rem">0:00</span></div>
             <div class="bar"><i id="pv-bar"></i></div>
@@ -232,8 +238,8 @@ function buildPresenter() {
   const base = location.href.split('#')[0].split('?')[0];
   const curF = $('pv-cur'), nextF = $('pv-next');
   curF.src = `${base}?embed&lite${LANGQ}#/${BEATS[0].id}`; nextF.src = `${base}?embed&lite${LANGQ}#/${BEATS[0].id}`;
-  let font = +(store('mh.pv.font') || 22);
-  pv.style.setProperty('--pv-font', font + 'px');
+  let font = +(store('mh.pv.font') || 0);
+  if (font) pv.style.setProperty('--pv-font', font + 'px');
 
   // timeline strip (one block per timed scene, gap between speakers)
   const tl = $('pv-tl');
@@ -342,7 +348,7 @@ function buildPresenter() {
     const a = bt.dataset.a;
     if (a === 'prev') prev(); else if (a === 'next') next();
     else if (a === 'timer') setTimer(!T.on); else if (a === 'reset') resetTimer();
-    else if (a === 'smaller' || a === 'bigger') { font = Math.max(14, Math.min(40, font + (a === 'bigger' ? 2 : -2))); pv.style.setProperty('--pv-font', font + 'px'); store('mh.pv.font', String(font)); }
+    else if (a === 'smaller' || a === 'bigger') { const curSize = font || Math.round(parseFloat(getComputedStyle(notesEl).fontSize) || 20); font = Math.max(14, Math.min(40, curSize + (a === 'bigger' ? 2 : -2))); pv.style.setProperty('--pv-font', font + 'px'); store('mh.pv.font', String(font)); }
     else if (a === 'lang') setLang(!EN);
     else if (a === 'black') { black = !black; post(window.opener, { type: 'essay:black', on: black }); bt.classList.toggle('on', black); }
     else if (a === 'qa') toggleQA();

@@ -92,7 +92,7 @@ const stage = new Uint8Array(N); // 0 none, 1 applied, 2 admitted, 3 enrolled
 order.slice(0, NA).forEach((i, k) => { stage[i] = k < NC ? 3 : k < NB ? 2 : 1; });
 const GX = [780, 1120, 1460];
 const block = (i) => { const c = i % 46, r = Math.floor(i / 46); return [150 + c * 10.6, 300 + r * 10.6]; };
-const cluster = (x0, k) => { const c = k % 20, r = Math.floor(k / 20); return [x0 + c * 12.6, 400 + r * 12.6]; };
+const cluster = (x0, k) => { const c = k % 20, r = Math.floor(k / 20); return [x0 + c * 12.6, 418 + r * 12.6]; };
 
 export const funnel = {
   id: 'funnel', chapter: 'c1', speaker: 'M1', budget: 75, src: SRC76,
@@ -137,10 +137,10 @@ export const funnel = {
     const G = GX.map((x, j) => {
       const g = path(sv, `M${x},${290} L${x},${790}`, { stroke: C.ink, 'stroke-width': 3 });
       const name = put(F, 'div', { x, y: 238, anchor: 'tc', html: `<div style="font:700 32px/1 var(--serif);text-align:center">${[L('申请', 'Apply'), L('获录取', 'Admitted'), L('入学', 'Enrolled')][j]}</div>` });
-      const n = put(F, 'div', { x: x + 40, y: 300, w: EN ? 280 : undefined, html: '' });
+      const n = put(F, 'div', { x: x + 40, y: 292, w: EN ? 300 : undefined, html: '' });
       return { g, name, n };
     });
-    G[0].n.innerHTML = `<div class="num" style="font-size:52px">277</div><div class="small" style="margin-top:6px">${L('/ 1,926 人申请海外研究生项目', '/ 1,926 applied to graduate programmes abroad')}</div>`;
+    G[0].n.innerHTML = `<div class="num" style="font-size:52px">277</div><div class="small" style="margin-top:6px">${L('/ 1,926 人申请海外研究生项目', '/ 1,926 applied abroad (grad)')}</div>`;
     G[1].n.innerHTML = `<div class="num" style="font-size:52px">251</div><div class="small" style="margin-top:6px">${L('/ 277 = <b>90.6%</b> 获录取', '/ 277 = <b>90.6%</b> admitted')}</div>`;
     G[2].n.innerHTML = `<div class="num" style="font-size:52px">216</div><div class="small" style="margin-top:6px">${L('/ 251 = <b>86.1%</b> 入学', '/ 251 = <b>86.1%</b> enrolled')}</div>`;
     // evidence widgets: the family-SES coefficient at each gate

@@ -23,55 +23,68 @@ html[data-mode="embed"] body { background: #f4efe6; }
 
 /* ---------------- presenter view ---------------- */
 body.pv #viewport { display: none; }
-#pv { position: fixed; inset: 0; display: grid; grid-template-rows: 56px 1fr 64px; background: #14171c; color: #e9e4da; }
-#pv header { display: flex; align-items: center; gap: 14px; padding: 0 18px; border-bottom: 1px solid #262b33; }
-#pv header .num { font: 700 20px/1 "Avenir Next", Arial, sans-serif; color: #f0b95a; }
-#pv header .ttl { font-size: 16px; color: #e9e4da; max-width: 560px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#pv header .step { font-size: 13px; color: #8d949e; }
-#pv header .spk { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #262b33; color: #e9e4da; }
-#pv header .grow { flex: 1; }
-#pv header .conn { font-size: 12px; color: #8d949e; }
+#pv { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: 100%; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) 54px; grid-template-columns: minmax(0, 1fr); background: #14171c; color: #e9e4da; }
+#pv > * { min-width: 0; max-width: 100%; }
+#pv header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 14px; border-bottom: 1px solid #262b33; }
+#pv header .meta { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 360px; overflow: hidden; }
+#pv header .ctrls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+#pv header .num { font: 700 18px/1 "Avenir Next", Arial, sans-serif; color: #f0b95a; white-space: nowrap; flex-shrink: 0; }
+#pv header .ttl { font-size: 14.5px; color: #e9e4da; min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pv header .step { font-size: 12.5px; color: #8d949e; white-space: nowrap; flex-shrink: 0; }
+#pv header .spk { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: #262b33; color: #e9e4da; min-width: 0; flex: 0 2 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pv header .conn { font-size: 12px; color: #8d949e; white-space: nowrap; flex-shrink: 0; }
 #pv header .conn.on { color: #6fd08c; }
-#pv button { background: #262b33; color: #e9e4da; border: 1px solid #343a44; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
+#pv button { background: #262b33; color: #e9e4da; border: 1px solid #343a44; border-radius: 7px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
 #pv button.primary { background: #c27a12; border-color: #c27a12; color: #fff; font-weight: 700; }
 #pv button.on { background: #2a7585; border-color: #2a7585; }
-#pv main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; padding: 14px 18px; min-height: 0; }
-#pv .left { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-height: 0; }
-#pv .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #f4efe6; border-radius: 10px; overflow: hidden; border: 2px solid #c27a12; }
+#pv main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px; padding: 12px 14px; min-height: 0; overflow: hidden; }
+#pv .left { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; overflow: hidden; }
+#pv .slot { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; container-type: size; overflow: hidden; }
+#pv .now-slot { flex: 1.45 1 0; }
+#pv .next-slot { width: 100%; height: 100%; }
+#pv .frame { position: relative; width: min(100cqw, calc(100cqh * 16 / 9)); height: min(100cqh, calc(100cqw * 9 / 16)); background: #f4efe6; border-radius: 10px; overflow: hidden; border: 2px solid #c27a12; }
 #pv .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-#pv .tag { position: absolute; left: 10px; top: 8px; z-index: 2; font: 700 11px/1 Arial; letter-spacing: .14em; color: #fff; background: #c27a12; padding: 5px 8px; border-radius: 5px; }
-#pv .under { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; }
+#pv .tag { position: absolute; left: 8px; top: 8px; z-index: 2; font: 700 11px/1.2 Arial; letter-spacing: .1em; color: #fff; background: #c27a12; padding: 4px 7px; border-radius: 5px; max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pv .under { flex: 1 1 0; min-height: 150px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px; min-width: 0; overflow: hidden; }
 #pv .under .frame { border-color: #343a44; }
 #pv .under .frame .tag { background: #343a44; }
 #pv .under .frame.newslide { border-color: #4b8cd6; }
 #pv .under .frame.newslide .tag { background: #4b8cd6; }
-#pv .clocks { background: #1b1f25; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-#pv .clocks small { display: block; font-size: 12px; color: #8d949e; }
-#pv .big { font: 700 46px/1 "Avenir Next", Arial, sans-serif; }
+#pv .clocks { background: #1b1f25; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 0; min-height: 0; overflow-y: auto; }
+#pv .clocks small { display: block; font-size: 11px; color: #8d949e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pv .big { font: 700 clamp(26px, 4vh, 42px)/1 "Avenir Next", Arial, sans-serif; font-variant-numeric: tabular-nums; }
 #pv .good { color: #6fd08c; } #pv .warn { color: #f5c04a; } #pv .bad { color: #ff7a6e; }
-#pv .bar { height: 6px; background: #262b33; border-radius: 3px; overflow: hidden; }
+#pv .bar { height: 6px; background: #262b33; border-radius: 3px; overflow: hidden; flex-shrink: 0; }
 #pv .bar i { display: block; height: 100%; width: 0; background: #6fd08c; }
-#pv .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-#pv .row3 b { font: 700 18px/1.2 "Avenir Next", Arial, sans-serif; }
-#pv .handoff { display: none; background: #2a7585; color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 700; }
+#pv .row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 6px 8px; }
+#pv .row3 > div { min-width: 0; }
+#pv .row3 b { display: block; font: 700 clamp(12px, 1.05vw, 15px)/1.25 "Avenir Next", Arial, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#pv .handoff { display: none; background: #2a7585; color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 700; line-height: 1.35; }
 #pv .handoff.on { display: block; }
-#pv .notes { overflow: auto; background: #1b1f25; border-radius: 10px; padding: 18px 22px; font-size: var(--pv-font, 22px); line-height: 1.6; }
-#pv .notes .hdr { font-size: 13px; color: #8d949e; display: flex; justify-content: space-between; margin-bottom: 10px; }
+#pv .notes { overflow-y: auto; overflow-x: hidden; min-width: 0; min-height: 0; background: #1b1f25; border-radius: 10px; padding: 16px 20px; font-size: var(--pv-font, clamp(16px, 1.5vw, 22px)); line-height: 1.58; word-wrap: break-word; overflow-wrap: break-word; }
+#pv .notes .hdr { font-size: 13px; color: #8d949e; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 #pv .notes p { margin: 0 0 14px; padding-left: 12px; border-left: 3px solid transparent; transition: opacity .2s; }
 #pv .notes p .mk { display: inline-block; min-width: 30px; font: 700 13px/1 Arial; color: #8d949e; margin-right: 6px; }
 #pv .notes p.past { opacity: .38; }
 #pv .notes p.cur { border-left-color: #c27a12; color: #fff; }
 #pv .notes p.future { opacity: .7; }
-#pv .notes .red { margin-top: 18px; padding: 12px 14px; border-radius: 8px; background: rgba(180,65,46,.16); border: 1px solid rgba(180,65,46,.5); font-size: .72em; color: #ffb8ab; }
-#pv footer { display: flex; gap: 3px; padding: 10px 18px; border-top: 1px solid #262b33; }
-#pv footer div { position: relative; background: #1f242b; border-radius: 5px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; min-width: 0; }
+#pv .notes .red { margin-top: 16px; padding: 11px 14px; border-radius: 8px; background: rgba(180,65,46,.16); border: 1px solid rgba(180,65,46,.5); font-size: .72em; color: #ffb8ab; line-height: 1.5; }
+#pv footer { display: flex; gap: 2px; padding: 7px 14px; border-top: 1px solid #262b33; overflow: hidden; }
+#pv footer div { position: relative; background: #1f242b; border-radius: 4px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: center; padding: 0 5px; min-width: 0; }
 #pv footer div i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(111,208,140,.25); width: 0; }
 #pv footer div i.over { background: rgba(255,122,110,.35); }
-#pv footer div span { position: relative; font-size: 11px; color: #c9c3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#pv footer div em { position: relative; font-size: 10px; color: #8d949e; font-style: normal; }
-#pv footer div.cur { outline: 2px solid #c27a12; }
-#pv footer div.seg { margin-left: 8px; }
-#pv .qa { position: fixed; right: 18px; top: 66px; bottom: 74px; width: 46%; background: #1b1f25; border: 1px solid #343a44; border-radius: 12px; padding: 16px 18px; overflow: auto; display: none; z-index: 5; }
+#pv footer div span { position: relative; font-size: 10.5px; color: #c9c3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pv footer div em { position: relative; font-size: 9.5px; color: #8d949e; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pv footer div.cur { outline: 2px solid #c27a12; outline-offset: -2px; }
+#pv footer div.seg { margin-left: 5px; }
+#pv .qa { position: fixed; right: 14px; top: 64px; bottom: 64px; width: min(560px, 48vw); max-width: calc(100vw - 28px); background: #1b1f25; border: 1px solid #343a44; border-radius: 12px; padding: 16px 18px; overflow: auto; display: none; z-index: 5; }
+@media (max-width: 900px) {
+  #pv main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(220px, 44%) minmax(0, 1fr); }
+  #pv .left { flex-direction: row; }
+  #pv .now-slot { flex: 1.2 1 0; }
+  #pv .under { flex: 1 1 0; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  #pv .qa { width: calc(100vw - 28px); }
+}
 #pv .qa.on { display: block; }
 #pv .qa details { border-bottom: 1px solid #262b33; padding: 10px 0; }
 #pv .qa summary { cursor: pointer; font-weight: 700; font-size: 16px; }
@@ -240,7 +253,9 @@ let black = false;
 function setBlack(on) { black = on; $('black').classList.toggle('on', on); }
 function openPresenter() {
   const base = location.href.split('#')[0].split('?')[0];
-  presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', 'width=1500,height=940');
+  const pw = Math.min(1440, (screen.availWidth || 1280) - 40);
+  const ph = Math.min(880, (screen.availHeight || 780) - 40);
+  presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', `width=${pw},height=${ph}`);
   if (!presenterWin) toast(L('弹窗被拦截：请允许弹出窗口后再按 P', 'Pop-up blocked: allow pop-ups, then press P again'), 3500);
 }
 // Shift+L (or presenter toolbar button): switch Chinese ↔ English. The language
@@ -315,19 +330,23 @@ function buildPresenter() {
   pv.id = 'pv';
   pv.innerHTML = `
     <header>
-      <span class="num" id="pv-num"></span><span class="ttl" id="pv-ttl"></span><span class="step" id="pv-step"></span>
-      <span class="spk" id="pv-spk"></span><span class="conn" id="pv-conn">${L('○ 独立排练模式', '○ Rehearsal mode')}</span><span class="grow"></span>
-      <button data-a="prev">◀</button><button data-a="next" class="primary">${L('下一拍 ▶', 'Next ▶')}</button>
-      <button data-a="timer" id="pv-timer">${L('开始计时 ⏱', 'Start timer ⏱')}</button><button data-a="reset">${L('重置', 'Reset')}</button>
-      <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
-      <button data-a="lang" id="pv-lang" title="${L('切换至 English（Shift+L）', 'Switch to 中文 (Shift+L)')}">${L('EN', '中文')}</button>
-      <button data-a="black" id="pv-black">${L('黑屏', 'Black')}</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
+      <div class="meta">
+        <span class="num" id="pv-num"></span><span class="ttl" id="pv-ttl"></span><span class="step" id="pv-step"></span>
+        <span class="spk" id="pv-spk"></span><span class="conn" id="pv-conn">${L('○ 独立排练模式', '○ Rehearsal mode')}</span>
+      </div>
+      <div class="ctrls">
+        <button data-a="prev">◀</button><button data-a="next" class="primary">${L('下一拍 ▶', 'Next ▶')}</button>
+        <button data-a="timer" id="pv-timer">${L('开始计时 ⏱', 'Start timer ⏱')}</button><button data-a="reset">${L('重置', 'Reset')}</button>
+        <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
+        <button data-a="lang" id="pv-lang" title="${L('切换至 English（Shift+L）', 'Switch to 中文 (Shift+L)')}">${L('EN', '中文')}</button>
+        <button data-a="black" id="pv-black">${L('黑屏', 'Black')}</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
+      </div>
     </header>
     <main>
       <section class="left">
-        <div class="frame"><span class="tag">NOW</span><iframe id="pv-cur" title="now"></iframe></div>
+        <div class="slot now-slot"><div class="frame"><span class="tag">NOW</span><iframe id="pv-cur" title="now"></iframe></div></div>
         <div class="under">
-          <div class="frame" id="pv-nextwrap"><span class="tag" id="pv-nextlbl">NEXT</span><iframe id="pv-next" title="next"></iframe></div>
+          <div class="slot next-slot"><div class="frame" id="pv-nextwrap"><span class="tag" id="pv-nextlbl">NEXT</span><iframe id="pv-next" title="next"></iframe></div></div>
           <div class="clocks">
             <div><small id="pv-rem-l">${L('本场景剩余', 'Scene time left')}</small><span class="big" id="pv-rem">0:00</span></div>
             <div class="bar"><i id="pv-bar"></i></div>
@@ -344,8 +363,8 @@ function buildPresenter() {
   const base = location.href.split('#')[0].split('?')[0];
   const curF = $('pv-cur'), nextF = $('pv-next');
   curF.src = `${base}?embed&lite${LANGQ}#/${BEATS[0].id}`; nextF.src = `${base}?embed&lite${LANGQ}#/${BEATS[0].id}`;
-  let font = +(store('mh.pv.font') || 22);
-  pv.style.setProperty('--pv-font', font + 'px');
+  let font = +(store('mh.pv.font') || 0);
+  if (font) pv.style.setProperty('--pv-font', font + 'px');
 
   // timeline strip (one block per timed scene, gap between speakers)
   const tl = $('pv-tl');
@@ -454,7 +473,7 @@ function buildPresenter() {
     const a = bt.dataset.a;
     if (a === 'prev') prev(); else if (a === 'next') next();
     else if (a === 'timer') setTimer(!T.on); else if (a === 'reset') resetTimer();
-    else if (a === 'smaller' || a === 'bigger') { font = Math.max(14, Math.min(40, font + (a === 'bigger' ? 2 : -2))); pv.style.setProperty('--pv-font', font + 'px'); store('mh.pv.font', String(font)); }
+    else if (a === 'smaller' || a === 'bigger') { const curSize = font || Math.round(parseFloat(getComputedStyle(notesEl).fontSize) || 20); font = Math.max(14, Math.min(40, curSize + (a === 'bigger' ? 2 : -2))); pv.style.setProperty('--pv-font', font + 'px'); store('mh.pv.font', String(font)); }
     else if (a === 'lang') setLang(!EN);
     else if (a === 'black') { black = !black; post(window.opener, { type: 'essay:black', on: black }); bt.classList.toggle('on', black); }
     else if (a === 'qa') toggleQA();
@@ -2589,7 +2608,7 @@ const stage = new Uint8Array(N); // 0 none, 1 applied, 2 admitted, 3 enrolled
 order.slice(0, NA).forEach((i, k) => { stage[i] = k < NC ? 3 : k < NB ? 2 : 1; });
 const GX = [780, 1120, 1460];
 const block = (i) => { const c = i % 46, r = Math.floor(i / 46); return [150 + c * 10.6, 300 + r * 10.6]; };
-const cluster = (x0, k) => { const c = k % 20, r = Math.floor(k / 20); return [x0 + c * 12.6, 400 + r * 12.6]; };
+const cluster = (x0, k) => { const c = k % 20, r = Math.floor(k / 20); return [x0 + c * 12.6, 418 + r * 12.6]; };
 
 const funnel = {
   id: 'funnel', chapter: 'c1', speaker: 'M1', budget: 75, src: SRC76,
@@ -2634,10 +2653,10 @@ const funnel = {
     const G = GX.map((x, j) => {
       const g = path(sv, `M${x},${290} L${x},${790}`, { stroke: C.ink, 'stroke-width': 3 });
       const name = put(F, 'div', { x, y: 238, anchor: 'tc', html: `<div style="font:700 32px/1 var(--serif);text-align:center">${[L('申请', 'Apply'), L('获录取', 'Admitted'), L('入学', 'Enrolled')][j]}</div>` });
-      const n = put(F, 'div', { x: x + 40, y: 300, w: EN ? 280 : undefined, html: '' });
+      const n = put(F, 'div', { x: x + 40, y: 292, w: EN ? 300 : undefined, html: '' });
       return { g, name, n };
     });
-    G[0].n.innerHTML = `<div class="num" style="font-size:52px">277</div><div class="small" style="margin-top:6px">${L('/ 1,926 人申请海外研究生项目', '/ 1,926 applied to graduate programmes abroad')}</div>`;
+    G[0].n.innerHTML = `<div class="num" style="font-size:52px">277</div><div class="small" style="margin-top:6px">${L('/ 1,926 人申请海外研究生项目', '/ 1,926 applied abroad (grad)')}</div>`;
     G[1].n.innerHTML = `<div class="num" style="font-size:52px">251</div><div class="small" style="margin-top:6px">${L('/ 277 = <b>90.6%</b> 获录取', '/ 277 = <b>90.6%</b> admitted')}</div>`;
     G[2].n.innerHTML = `<div class="num" style="font-size:52px">216</div><div class="small" style="margin-top:6px">${L('/ 251 = <b>86.1%</b> 入学', '/ 251 = <b>86.1%</b> enrolled')}</div>`;
     // evidence widgets: the family-SES coefficient at each gate

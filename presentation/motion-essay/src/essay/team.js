@@ -21,11 +21,11 @@ export const member = (id) => TEAM.find((m) => m.id === id);
 export const memberLabel = (m) => L(`成员 ${m.no}`, `Member ${m.no}`);
 
 export const CHAPTERS = {
-  pro: { k: 'PROLOGUE', t: L('序章 · 门后的台阶', 'Prologue · Steps Behind the Gate') },
-  c1: { k: 'CHAPTER 01', t: L('第一章 · 门后还有差距吗', 'Ch. 1 · Is there still a gap?') },
-  c2: { k: 'CHAPTER 02', t: L('第二章 · 钱：一次备齐', 'Ch. 2 · Money, all at once') },
-  c3: { k: 'CHAPTER 03', t: L('第三章 · 接触得到，用得上吗', 'Ch. 3 · Within reach, but usable?') },
-  c4: { k: 'CHAPTER 04', t: L('第四章 · 是成绩，还是家庭', 'Ch. 4 · Merit or family?') },
-  c5: { k: 'CHAPTER 05', t: L('第五章 · 钱什么时候到', 'Ch. 5 · When does the money arrive?') },
-  fin: { k: 'FINALE', t: L('终章 · 台阶搬到了哪里', 'Finale · Where did the steps go?') },
+  pro: { k: 'PROLOGUE', t: L('序章 · 门后的台阶', 'Steps Behind the Gate') },
+  c1: { k: 'CHAPTER 01', t: L('第一章 · 门后还有差距吗', 'Is there still a gap?') },
+  c2: { k: 'CHAPTER 02', t: L('第二章 · 钱：一次备齐', 'Money, all at once') },
+  c3: { k: 'CHAPTER 03', t: L('第三章 · 接触得到，用得上吗', 'Within reach, but usable?') },
+  c4: { k: 'CHAPTER 04', t: L('第四章 · 是成绩，还是家庭', 'Merit or family?') },
+  c5: { k: 'CHAPTER 05', t: L('第五章 · 钱什么时候到', 'When does the money arrive?') },
+  fin: { k: 'FINALE', t: L('终章 · 台阶搬到了哪里', 'Where did the steps go?') },
 };

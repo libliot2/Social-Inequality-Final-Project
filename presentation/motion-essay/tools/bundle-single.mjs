@@ -4,7 +4,7 @@
 // without running a local HTTP server.
 //
 // Usage:
-//   node presentation/motion-essay/tools/bundle-single.mjs [output.html]
+//   node presentation/motion-essay/tools/bundle-single.mjs [output.html] [--en]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +14,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PLAYER_DIR = path.join(ROOT, 'player');
 const FONTS_DIR = path.join(ROOT, 'assets', 'fonts');
-const DEFAULT_OUT = path.resolve(ROOT, '..', '门后的台阶-单文件放映版.html');
-const OUT_FILE = path.resolve(process.argv[2] || DEFAULT_OUT);
+const args = process.argv.slice(2);
+const EN_DEFAULT = args.includes('--en');
+const outArg = args.find((a) => !a.startsWith('--'));
+const DEFAULT_OUT = path.resolve(ROOT, '..', EN_DEFAULT ? 'Steps-Behind-the-Gate-EN.html' : '门后的台阶-单文件放映版.html');
+const OUT_FILE = path.resolve(outArg || DEFAULT_OUT);
+let tmpSeq = 0;
 
 // 1. Collect all WOFF2 fonts as base64 data URIs
 const fontFiles = fs.readdirSync(FONTS_DIR).filter((f) => f.endsWith('.woff2')).sort();
@@ -79,7 +83,7 @@ function transformModule(absPath) {
   // Transform: export { a, b as c } from '...'
   code = code.replace(/^export\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]\s*;?/gm, (_, list, spec) => {
     const items = parseNamedList(list);
-    const tmp = `__re_${Math.random().toString(36).slice(2, 8)}`;
+    const tmp = `__re_${++tmpSeq}`;
     const assigns = items.map((x) => `exports.${x.local} = ${tmp}.${x.imported};`).join(' ');
     return `const ${tmp} = ${req(spec)}; ${assigns}`;
   });
@@ -92,7 +96,7 @@ function transformModule(absPath) {
   // Transform: import def, { a, b } from '...'
   code = code.replace(/^import\s+(\w+)\s*,\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]\s*;?/gm, (_, def, list, spec) => {
     const items = parseNamedList(list);
-    const tmp = `__im_${Math.random().toString(36).slice(2, 8)}`;
+    const tmp = `__im_${++tmpSeq}`;
     const binds = [`const ${def} = ${tmp}.default;`].concat(
       items.map((x) => `const ${x.local} = ${tmp}.${x.imported};`)
     );
@@ -156,6 +160,7 @@ for (const [id, code] of modules.entries()) {
 }
 
 const bundleJs = `(function() {
+  ${EN_DEFAULT ? `window.__ESSAY_DEFAULT_LANG__ = 'en';` : ''}
   window.__ESSAY_FONTS__ = ${JSON.stringify(fontMap)};
   var __mods = {\n${moduleEntries.join(',\n')}\n  };
   var __cache = {};

@@ -16,7 +16,8 @@ import { L, EN } from '../src/essay/lang.js';
 const qs = new URLSearchParams(location.search);
 const MODE = qs.has('presenter') ? 'presenter' : qs.has('embed') ? 'embed' : 'main';
 const LITE = qs.has('lite');
-const LANGQ = EN ? '&lang=en' : ''; // carried into presenter / preview windows
+const DEFAULT_EN = globalThis.__ESSAY_DEFAULT_LANG__ === 'en';
+const LANGQ = EN ? (DEFAULT_EN ? '' : '&lang=en') : (DEFAULT_EN ? '&lang=zh' : ''); // carried into presenter / preview windows
 document.documentElement.dataset.mode = MODE;
 if (EN) {
   document.documentElement.lang = 'en';
@@ -27,7 +28,7 @@ if (EN) {
     <tr><td>→ / Space / PageDown / clicker</td><td>play the next beat</td></tr>
     <tr><td>← / PageUp</td><td>back one beat (jumps to its still frame)</td></tr>
     <tr><td><b>P</b></td><td>open the presenter view (new window)</td></tr>
-    <tr><td><b>L</b></td><td>switch English / 中文 (both windows, same beat)</td></tr>
+    <tr><td><b>Shift + L</b></td><td>switch English / 中文 (both windows, same beat)</td></tr>
     <tr><td>F</td><td>full screen</td></tr><tr><td>B or .</td><td>black screen</td></tr>
     <tr><td>number + Enter</td><td>jump to scene n (number at bottom right)</td></tr>
     <tr><td>Home / End</td><td>start / conclusion frame (stay here for Q&amp;A)</td></tr><tr><td>?</td><td>this help</td></tr></table>
@@ -130,12 +131,16 @@ function openPresenter() {
   presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', 'width=1500,height=940');
   if (!presenterWin) toast(L('弹窗被拦截：请允许弹出窗口后再按 P', 'Pop-up blocked: allow pop-ups, then press P again'), 3500);
 }
-// L: switch Chinese ↔ English. The language is fixed when the modules load, so
-// the window reloads at the same beat; the other window (audience / presenter)
-// is told to do the same. The presenter's timer survives (sessionStorage).
+// Shift+L (or presenter toolbar button): switch Chinese ↔ English. The language
+// is fixed when the modules load, so the window reloads at the same beat; the
+// other window (audience / presenter) is told to do the same. Timer survives.
 function langHref(toEn) {
   const p = new URLSearchParams(location.search);
-  if (toEn) p.set('lang', 'en'); else p.delete('lang');
+  if (toEn) {
+    if (DEFAULT_EN) p.delete('lang'); else p.set('lang', 'en');
+  } else {
+    if (DEFAULT_EN) p.set('lang', 'zh'); else p.delete('lang');
+  }
   const q = p.toString().replace(/=(?=&|$)/g, ''); // keep bare flags: ?presenter&lite
   return `${location.href.split('#')[0].split('?')[0]}${q ? '?' + q : ''}#/${BEATS[cur].id}`;
 }
@@ -170,7 +175,7 @@ addEventListener('keydown', (e) => {
     case 'f': case 'F': if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); break;
     case 'b': case 'B': case '.': if (MODE === 'presenter') { black = !black; post(window.opener, { type: 'essay:black', on: black }); } else setBlack(!black); break;
     case 'p': case 'P': if (MODE === 'main') openPresenter(); else handled = false; break;
-    case 'l': case 'L': setLang(!EN); break;
+    case 'l': case 'L': if (e.shiftKey) setLang(!EN); else handled = false; break;
     case '?': case 'h': case 'H': $('help').classList.toggle('on'); break;
     case 'Escape': $('help').classList.remove('on'); handled = false; break;
     default: handled = false;
@@ -190,7 +195,8 @@ function buildPresenter() {
   document.title = L('演讲者视图 · ', 'Presenter · ') + document.title;
   const budgets = SCENES.map((s) => s.budget || 0);
   const TOTAL = budgets.reduce((a, b) => a + b, 0);
-  const endAt = []; budgets.reduce((a, b, i) => (endAt[i] = a + b), 0);
+  const startAt = [], endAt = [];
+  budgets.reduce((a, b, i) => { startAt[i] = a; endAt[i] = a + b; return a + b; }, 0);
   const chapLabel = (key) => (CHAPTERS[key] || {}).t || '';
   const spkLabel = (id) => { const m = member(id); return `${memberLabel(m)}${m.name ? ' ' + m.name : ''} · ${m.module}`; };
   const pv = document.createElement('div');
@@ -202,6 +208,7 @@ function buildPresenter() {
       <button data-a="prev">◀</button><button data-a="next" class="primary">${L('下一拍 ▶', 'Next ▶')}</button>
       <button data-a="timer" id="pv-timer">${L('开始计时 ⏱', 'Start timer ⏱')}</button><button data-a="reset">${L('重置', 'Reset')}</button>
       <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
+      <button data-a="lang" id="pv-lang" title="${L('切换至 English（Shift+L）', 'Switch to 中文 (Shift+L)')}">${L('EN', '中文')}</button>
       <button data-a="black" id="pv-black">${L('黑屏', 'Black')}</button><button data-a="qa" id="pv-qa-btn">Q&amp;A</button>
     </header>
     <main>
@@ -270,7 +277,9 @@ function buildPresenter() {
     $('pv-bar').style.background = r > 1 ? '#ff7a6e' : r > 0.85 ? '#f5c04a' : '#6fd08c';
     $('pv-total').textContent = `${fmt(T.total)} / ${fmt(TOTAL * 1000)}`;
     $('pv-total').className = T.total > 17 * 60000 ? 'bad' : T.total > 16 * 60000 ? 'warn' : '';
-    const pace = T.total - endAt[si] * 1000;
+    const curBeat = BEATS[cur], curScene = SCENES[si];
+    const targetSec = budgets[si] ? startAt[si] + budgets[si] * ((curBeat.step + 0.5) / curScene.beats.length) : endAt[si];
+    const pace = T.total - targetSec * 1000;
     $('pv-pace').textContent = !T.total ? '—' : pace > 0 ? L(`落后 ${fmt(pace)}`, `behind ${fmt(pace)}`) : L(`富余 ${fmt(-pace)}`, `ahead ${fmt(-pace)}`);
     $('pv-pace').className = !T.total ? '' : pace > 15000 ? 'bad' : pace > 0 ? 'warn' : 'good';
     const spk = SCENES[si].speaker;
@@ -306,7 +315,7 @@ function buildPresenter() {
     $('pv-spk').textContent = spkLabel(sc.speaker);
     const nxt = SCENES[b.scene + 1];
     const ho = $('pv-handoff');
-    if (nxt && nxt.speaker !== sc.speaker && b.step === sc.beats.length - 1) { ho.textContent = L(`本拍讲完交给 ${spkLabel(nxt.speaker)}`, `After this beat, hand over to ${spkLabel(nxt.speaker)}`); ho.classList.add('on'); } else ho.classList.remove('on');
+    if (nxt && nxt.speaker !== sc.speaker && b.step === sc.beats.length - 1) { ho.textContent = L(`本拍讲完交给 ${spkLabel(nxt.speaker)}（交棒后按 → 进入本章地图）`, `After this beat, hand over to ${spkLabel(nxt.speaker)} — press → for their map`); ho.classList.add('on'); } else ho.classList.remove('on');
     const words = EN ? sc.beats.map((x) => x.note || '').join(' ').split(/\s+/).filter(Boolean).length : sc.beats.map((x) => x.note || '').join('').length;
     notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span>${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
       sc.beats.map((x, k) => `<p class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}"><span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}</span>${x.note || ''}</p>`).join('') +
@@ -334,6 +343,7 @@ function buildPresenter() {
     if (a === 'prev') prev(); else if (a === 'next') next();
     else if (a === 'timer') setTimer(!T.on); else if (a === 'reset') resetTimer();
     else if (a === 'smaller' || a === 'bigger') { font = Math.max(14, Math.min(40, font + (a === 'bigger' ? 2 : -2))); pv.style.setProperty('--pv-font', font + 'px'); store('mh.pv.font', String(font)); }
+    else if (a === 'lang') setLang(!EN);
     else if (a === 'black') { black = !black; post(window.opener, { type: 'essay:black', on: black }); bt.classList.toggle('on', black); }
     else if (a === 'qa') toggleQA();
     bt.blur();
@@ -365,12 +375,12 @@ else {
 if (MODE === 'main') {
   let seen = false;
   try { seen = sessionStorage.getItem('mh.essay.hint') === '1'; sessionStorage.setItem('mh.essay.hint', '1'); } catch (e) { /* ignore */ }
-  if (!seen) setTimeout(() => toast(L('→ / 空格：下一拍 · P：演讲者视图 · L：English · F：全屏 · ?：帮助', '→ / Space: next beat · P: presenter view · L: 中文 · F: full screen · ?: help'), 3200), 900);
+  if (!seen) setTimeout(() => toast(L('→ / 空格：下一拍 · P：演讲者视图 · Shift+L：English · F：全屏 · ?：帮助', '→ / Space: next beat · P: presenter view · Shift+L: 中文 · F: full screen · ?: help'), 3200), 900);
 }
 if (MODE !== 'embed') {
   let switched = false;
   try { switched = sessionStorage.getItem('mh.essay.langswitch') === '1'; sessionStorage.removeItem('mh.essay.langswitch'); } catch (e) { /* ignore */ }
-  if (switched) setTimeout(() => toast(L('已切换为中文 · 再按 L 切回 English', 'Switched to English · press L again for 中文'), 2200), 300);
+  if (switched) setTimeout(() => toast(L('已切换为中文 · Shift+L 切回 English' + (MODE === 'main' ? ' · F 恢复全屏' : ''), 'Switched to English · Shift+L for 中文' + (MODE === 'main' ? ' · F for full screen' : '')), 2600), 300);
 }
 if (MODE === 'embed') addEventListener('hashchange', () => goStop(fromHash(), { silent: true }));
 window.player = { goStop, next, prev, renderAt: (x) => render(x), state: () => ({ cur, t, beat: BEATS[cur].id }) };

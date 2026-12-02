@@ -7,7 +7,7 @@
 整场展示是一部为现场口播服务的连续动态短片（Interactive Motion Essay），不是翻页幻灯片：
 
 - 17 个场景、75 拍，排在一条时间轴上。讲者每按一次翻页笔，播放一拍（1.6–3.6 秒），然后停住讲解。
-- **中英文两版**共用同一套画面与动画：每句上屏文字和讲稿都写成 `L('中文', 'English')`；放映时网址加 `?lang=en` 即为英文版，放映中按 **L** 随时切换。
+- **中英文两版**共用同一套画面与动画：每句上屏文字和讲稿都写成 `L('中文', 'English')`；放映时网址加 `?lang=en` 即为英文版，放映中按 **Shift + L**（或演讲者视图顶栏语言按钮）随时切换。
 - 同一份 MotionHarness 场景代码产出现场放映、整片视频和 PDF。
 - 设计依据与逐镜头表见 [DESIGN.md](DESIGN.md)。第〇节记录两轮修订：
   - 第二轮：地位获得模型、BCSPS 方法与系数图、每章“社会学读法”卡；
@@ -37,7 +37,7 @@ python3 presentation/motion-essay/tools/serve.py
 | → / 空格 / PageDown / 翻页笔 / 点击画面 | 播放下一拍 |
 | ← / PageUp | 回到上一拍（直接跳到停帧，不倒放） |
 | **P** | 演讲者视图（新窗口，自动沿用当前语言） |
-| **L** | 切换中文 / English：两个窗口一起重新载入，停在同一拍，演讲者计时不丢 |
+| **Shift + L** | 切换中文 / English：两个窗口一起重新载入，停在同一拍，演讲者计时不丢（避免误触单键退出全屏；演讲者视图顶栏也提供按钮） |
 | 数字 + 回车 | 跳到第 n 个场景（画面右下角的编号） |
 | Home / End | 开头 / 结论帧（Q&A 时停在这里） |
 | F / B / ? | 全屏 / 黑屏 / 帮助 |
@@ -69,7 +69,7 @@ python3 presentation/motion-essay/tools/serve.py
 
    源字体不进 git（100 MB 以上），下载地址见 [assets/fonts/README.md](assets/fonts/README.md)。
 2. **核对数字。** 运行 `node presentation/motion-essay/tools/check-data.mjs`，应显示 `77 values found, 0 missing`。
-3. **彩排两次并计时。** 口播预算 16:00，成员 1–5 依次为 250 / 160 / 150 / 175 / 225 秒。讲稿按中文约 5.5 字/秒、英文约 150 词/分钟估算。计时超过 16 分钟变黄，超过 17 分钟变红。
+3. **彩排两次并计时。** 口播预算 16:00，成员 1–5 依次为 262 / 160 / 140 / 165 / 233 秒。讲稿按英文约 137 词/分钟（各场景 122–150 词/分钟，含 5 处简短课堂互动提问）、中文约 5.2 字/秒设计。计时超过 16 分钟变黄，超过 17 分钟变红。
 
 ## 改内容
 
@@ -128,14 +128,20 @@ assets/fonts/             子集化后的 WOFF2 字体与 OFL 许可
   - 985/211 保留原名；
   - 干部 · 管理 · 专业家庭 → “cadre · managerial · professional”。
 - **画面里的示意部分。** 开场与终章的台阶、漏斗前消散的淡青色点，都明确标注为示意、不是数据。如小组认为不妥，可以删去。
-- **单文件放映版。** `presentation/大学留学.html` 由 `tools/bundle-single.mjs` 生成，需按当前版本重新生成（见下）。
+- **单文件放映版。** 仓库提供两份已打包的单文件 HTML，双击即可打开（`Shift+L` 或演讲者视图按钮仍可互切语言）：
+  - 英文默认版（正式展示用）：`presentation/Steps-Behind-the-Gate-EN.html`
+  - 中文默认版：`presentation/大学留学.html`
 
 ## 单文件放映版
 
-不能起本地服务器的电脑上，可以用单文件版直接双击打开（英文版在地址后加 `?lang=en`，或打开后按 L）：
+不能起本地服务器的电脑上，可以用单文件版直接双击打开：
 
 ```bash
-node presentation/motion-essay/tools/bundle-single.mjs presentation/门后的台阶-单文件放映版.html
+# 英文默认版（推荐正式展示）
+node presentation/motion-essay/tools/bundle-single.mjs presentation/Steps-Behind-the-Gate-EN.html --en
+
+# 中文默认版
+node presentation/motion-essay/tools/bundle-single.mjs presentation/大学留学.html
 ```
 
 ## 字体与许可

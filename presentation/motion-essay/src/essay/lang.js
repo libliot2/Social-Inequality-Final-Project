@@ -8,6 +8,7 @@ function pick() {
   if (globalThis.ESSAY_LANG) return globalThis.ESSAY_LANG;
   try { const q = new URLSearchParams(globalThis.location ? globalThis.location.search : '').get('lang'); if (q) return q; } catch (e) { /* no location */ }
   try { if (globalThis.process && globalThis.process.env && globalThis.process.env.ESSAY_LANG) return globalThis.process.env.ESSAY_LANG; } catch (e) { /* no env */ }
+  if (globalThis.__ESSAY_DEFAULT_LANG__) return globalThis.__ESSAY_DEFAULT_LANG__;
   return 'zh';
 }
 export const LANG = pick() === 'en' ? 'en' : 'zh';

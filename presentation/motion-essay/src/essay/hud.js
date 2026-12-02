@@ -70,7 +70,7 @@ export function createHud(layer, scenes, tl) {
       const mm = member(sid);
       if (sid !== lastStrap) {
         strap.querySelector('.no').textContent = mm.no;
-        strap.querySelector('.nm').innerHTML = `${memberLabel(mm)}${mm.name ? '　' + mm.name : `<i>${L('姓名', 'name')}</i>`}`;
+        strap.querySelector('.nm').innerHTML = `${memberLabel(mm)}${mm.name ? L('　', ' · ') + mm.name : `<i>${L('姓名', 'name')}</i>`}`;
         strap.querySelector('.rl').innerHTML = L(`${mm.module} · 负责${mm.part}<br>收集案例 <b>${mm.cases}</b> · 核查证据 <b>${mm.checked}</b>`, `${mm.module} · presents ${mm.part}<br>Cases <b>${mm.cases}</b> · Evidence checked <b>${mm.checked}</b>`);
         lastStrap = sid;
       }

@@ -218,7 +218,7 @@ export function createMap(layer, tl) {
   const lhNote = put(root, 'div', { x: EN ? 1468 : 1450, y: EN ? 804 : 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
   lhNote.innerHTML = `<div class="tape" style="left:128px;top:-13px;transform:rotate(-4deg);width:110px;height:26px"></div>
     <div style="font:500 13px/1 var(--mono);letter-spacing:.14em;color:#8A6A10">${L('李华的小纸条', 'A NOTE FROM LI HUA')}</div>
-    <div class="lht" style="font:400 ${EN ? 22 : 25}px/1.4 var(--hand);color:#2B2A26;margin-top:10px;white-space:normal"></div>
+    <div class="lht" style="font:${EN ? 'italic ' : ''}400 ${EN ? 21 : 25}px/1.42 var(--hand);color:#2B2A26;margin-top:10px;white-space:normal"></div>
     <div style="font:400 13px/1 var(--mono);color:#8A6A10;margin-top:10px;text-align:right">${L('— 李华（虚构人物）', '— Li Hua (fictional)')}</div>`;
   const lhText = lhNote.querySelector('.lht');
 

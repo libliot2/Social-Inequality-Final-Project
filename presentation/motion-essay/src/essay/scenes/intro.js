@@ -12,15 +12,15 @@ const GRID = (x0, y0, n, hiN, i) => {
 };
 
 export const why = {
-  id: 'why', chapter: 'pro', speaker: 'M1', budget: 65,
+  id: 'why', chapter: 'pro', speaker: 'M1', budget: 70,
   src: '',
   beats: [
-    { id: 'w1', dur: 2.8, pdf: true, strap: 'M1', src: L('<b>E80</b> 清华大学 2024 届本科毕业生出国（境）深造 18.4%（校方发布）· <b>E82</b> 北京交通大学 2024 届就业质量年度报告：625 / 3,840', '<b>E80</b> Tsinghua University: 18.4% of its 2024 bachelor’s graduates went on to study abroad (university release) · <b>E82</b> Beijing Jiaotong University 2024 employment report: 625 / 3,840'), note: L('我是成员 1。海外深造已是精英高校的主要去向之一：清华 2024 届 18.4%，北交大 16.28%。注意，这是总体比例，没按家庭背景拆。', 'I’m Member 1. Study abroad is now a main path for elite graduates: 18.4 percent of Tsinghua’s 2024 class, 16.28 percent at Beijing Jiaotong — overall shares, not yet split by family background.') },
-    { id: 'w2', dur: 2.0, pdf: true, src: L('研究问题 · 研究对象：中国精英高校本科生及毕业生', 'Research question · population: undergraduates and graduates of Chinese elite universities'), note: L('所以我们的核心问题是：即使学生已经进入中国的精英高校，家庭社会经济背景是否、以及如何继续影响海外深造的机会？', 'So our core question: even after students enter China’s elite universities, does family socioeconomic background still shape their chances of postgraduate study abroad — and how?') },
-    { id: 'w3', dur: 3.2, pdf: true, src: L('课程概念 · 地位获得模型：Blau &amp; Duncan (1967)，The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5', 'Course concept · status attainment model: Blau &amp; Duncan (1967), The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5'), note: L('骨架是课上的地位获得模型：父亲的教育和职业是“先赋”的出身，本人教育和职业是“后致”的成就。出身可以经过教育起作用，也可以绕过教育。课程追问：教育在传递优势，还是在打破它？', 'Our skeleton is the status attainment model: father’s education and job are ascribed origin; one’s own education and jobs are achieved status. Origin works through education or around it. So: does education pass on advantage, or break it?') },
-    { id: 'wq', dur: 2.8, pdf: true, src: L('课程概念 · Wisconsin 模型（Sewell 等）：在出身与教育之间加入学业成绩、重要他人、教育抱负 · UCUG3801 Lecture 4 pp.8–9', 'Course concept · Wisconsin model (Sewell et al.): adds academic performance, significant others and educational aspirations between origin and education · UCUG3801 Lecture 4 pp.8–9'), note: L('Wisconsin 模型在中间加了成绩、重要他人和抱负。我们的问题在“本人教育”这一格：都进了精英高校，出身的箭头会停在校门口吗？', 'The Wisconsin model adds grades, significant others and aspirations. Our question sits inside the education box: everyone here got into an elite university — does the arrow from origin stop at the gate?') },
-    { id: 'wz', dur: 2.6, src: L('课程概念 · 地位获得模型 → 本研究把“本人教育”拆成五个教育转折点', 'Course concept · status attainment model → this study splits “education” into five transitions'), note: L('我们把这一格放大成五道关口：意愿、准备、申请、offer、入学。每一章都问：出身从哪道门重新进来？', 'We open that box into five gates: aspire, prepare, apply, offer, enroll. Every chapter asks: through which gate does origin come back in?') },
-    { id: 'w4', dur: 2.2, src: L('课程概念 · Lecture 4–5：人力资本（Becker）、社会资本（Lin）、文化资本（Bourdieu）；有效维持的不平等 EMI（Lucas）', 'Course concepts · Lectures 4–5: human capital (Becker), social capital (Lin), cultural capital (Bourdieu); effectively maintained inequality, EMI (Lucas)'), note: L('三个课堂概念：地位获得模型是骨架；人力、社会、文化资本是引擎；EMI 是标尺——不只问能不能出国，还问去哪一档。', 'Three course concepts: status attainment is the skeleton; human, social and cultural capital the engine; EMI the yardstick — not only whether you go, but which tier.') },
+    { id: 'w1', dur: 2.8, pdf: true, strap: 'M1', src: L('<b>E80</b> 清华大学 2024 届本科毕业生出国（境）深造 18.4%（校方发布）· <b>E82</b> 北京交通大学 2024 届就业质量年度报告：625 / 3,840', '<b>E80</b> Tsinghua University: 18.4% of its 2024 bachelor’s graduates went on to study abroad (university release) · <b>E82</b> Beijing Jiaotong University 2024 employment report: 625 / 3,840'), note: L('我是 Zebin Chen。海外深造已是精英高校的主要去向之一：清华 2024 届 18.4%，北交大 16.28%。注意，这是总体比例，还没按家庭背景拆开。', 'I’m Zebin Chen. First, why does this matter? Study abroad is a major track at elite schools: 18.4 percent at Tsinghua, 16.28 percent at Beijing Jiaotong — overall shares, not split by family.') },
+    { id: 'w2', dur: 2.0, pdf: true, src: L('研究问题 · 研究对象：中国精英高校本科生及毕业生', 'Research question · population: undergraduates and graduates of Chinese elite universities'), note: L('所以我们的核心问题是：即使已经进入中国的精英高校，家庭社会经济背景是否、以及如何继续影响海外深造的机会？', 'So our core question: even after students enter an elite Chinese university, how does family background still shape their chance to study abroad?') },
+    { id: 'w3', dur: 3.2, pdf: true, src: L('课程概念 · 地位获得模型：Blau &amp; Duncan (1967)，The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5', 'Course concept · status attainment model: Blau &amp; Duncan (1967), The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5'), note: L('骨架是课上的地位获得模型：父母的教育和职业是“先赋”出身，本人的教育和职业是“后致”成就。课程的核心追问是：教育是在传递出身优势，还是在打破它？', 'Our framework is the status attainment model from class. Parents’ education and job are ascribed origin; your own education and career are achieved. The big course question: does education pass on advantage, or break it?') },
+    { id: 'wq', dur: 2.8, pdf: true, src: L('课程概念 · Wisconsin 模型（Sewell 等）：在出身与教育之间加入学业成绩、重要他人、教育抱负 · UCUG3801 Lecture 4 pp.8–9', 'Course concept · Wisconsin model (Sewell et al.): adds academic performance, significant others and educational aspirations between origin and education · UCUG3801 Lecture 4 pp.8–9'), note: L('Wisconsin 模型在中间加了成绩、重要他人和抱负。我们聚焦“本人教育”这一格：都进了精英高校，出身的箭头会停在校门口吗？', 'The Wisconsin model adds grades, significant others, and aspirations. We zoom right inside “own education.” Everyone here already passed the elite gate — does origin’s arrow stop at the door?') },
+    { id: 'wz', dur: 2.6, src: L('课程概念 · 地位获得模型 → 本研究把“本人教育”拆成五个教育转折点', 'Course concept · status attainment model → this study splits “education” into five transitions'), note: L('我们把这一格放大成五道关口：意愿、准备、申请、offer、入学。每一章都问：家庭背景从哪道门重新进来？', 'We open that box into five gates: aspire, prepare, apply, offer, enroll. Each chapter asks where family background comes back in.') },
+    { id: 'w4', dur: 2.2, src: L('课程概念 · Lecture 4–5：人力资本（Becker）、社会资本（Lin）、文化资本（Bourdieu）；有效维持的不平等 EMI（Lucas）', 'Course concepts · Lectures 4–5: human capital (Becker), social capital (Lin), cultural capital (Bourdieu); effectively maintained inequality, EMI (Lucas)'), note: L('三个课堂概念贯穿全片：地位获得模型是骨架；人力、社会、文化资本是引擎；EMI 是标尺——不只问能不能出国，还问去哪一档。', 'Three course concepts tie us together: status attainment is the skeleton; human, social and cultural capital are the engine; EMI is the yardstick — which tier you reach.') },
   ],
   redline: L('18.4% 是清华总体比例，不分家庭背景；不能说“18.4% 的富家学生”。模型是分析框架，不是我们已经证实的因果路径。', '18.4% is Tsinghua’s overall share, not by family background; never “18.4% of rich students”. The model is an analytical frame, not a causal path we have proven.'),
   mount(ctx) {
@@ -165,9 +165,9 @@ export const why = {
 export const team = {
   id: 'team', chapter: 'pro', speaker: 'M1', budget: 25,
   beats: [
-    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('我们沿着这条路分工，每人负责一段、收集各自的案例；共同完成了 123 条证据核查、统一图表、Q&A 分工和两次计时彩排。（每人一句话说自己做了什么）', 'We split the work along this road, one stretch and one set of cases each; together we checked 123 evidence entries, unified the visuals, shared the Q&A and rehearsed twice. (Each member: one sentence on what you did.)') },
+    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('（手势示意队友）我们五人沿着这条路分工：我先讲现象，Zhiwei 讲经济资本，Qiuyu 讲社会文化资本，Yueyang 检验成绩与家庭，Xiaoyu 讲制度支持并总结；共同完成了 123 条证据核查、视觉统一与彩排。下面各位会在各章交棒时简述各自贡献。', '(Gesture across the team.) We split the road across five members: I’ll start with the pattern, Zhiwei covers money, Qiuyu covers networks, Yueyang tests merit versus family, and Xiaoyu covers university aid and wraps up. Together we checked 123 evidence entries and built these visuals.') },
   ],
-  redline: L('每人一句话讲清楚“我做了什么”，不要只念模块名。', 'Each person says in one sentence what they did — not just the module name.'),
+  redline: L('手势示意各位队友；其余四人在各章开头交棒时用一句实名自介交代自己收集的案例与核查范围。', 'Gesture to each teammate here; Members 2–5 introduce themselves by name and highlight their own strand at each chapter hand-off.'),
   mount(ctx) {
     const { front, view } = ctx;
     const F = h('div.layer');
@@ -188,6 +188,7 @@ export const team = {
           <div class="small" style="margin-top:8px;line-height:1.55"><span class="mono" style="font-size:13px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
       });
     });
+    const shared = put(F, 'div.small', { x: 110, y: 866, html: L('<b>共同完成</b>：123 条证据核查 · 视觉与图表统一 · Q&amp;A 分工 · 计时彩排', '<b>Together</b>: verified 123 evidence entries · unified visuals · shared Q&amp;A prep · timed rehearsals'), style: 'font-size:16px' });
     const legend = put(F, 'div.small', { x: 1810, y: 866, anchor: 'tr', html: L('<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>负责研究的关口（意愿 → 入学）', '<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>gates each member studied (aspire → enroll)'), style: 'font-size:16px' });
     return (T) => {
       // exit: dive into the offer gate with the map
@@ -199,6 +200,7 @@ export const team = {
       }
       st(T);
       cards.forEach((c, i) => io(c, T.P('t1', 0.15 + i * 0.1, 0.55 + i * 0.1), 0, { dy: 60, blur: 4 }));
+      io(shared, T.P('t1', 0.6, 0.9), 0, { blur: 0 });
       io(legend, T.P('t1', 0.6, 0.9), 0, { blur: 0 });
     };
   },

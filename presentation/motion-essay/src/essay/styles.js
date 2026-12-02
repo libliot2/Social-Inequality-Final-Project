@@ -68,13 +68,14 @@ export const CSS = FONT_FACES + `
 
 /* English: Latin text runs wider than Chinese, so the type scale steps down */
 .essay.en{--serif:"Essay Latin Serif","Essay Serif","Noto Serif SC","Songti SC",serif;
-  --sans:"Essay Num","Essay Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+  --sans:"Essay Num","Essay Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --hand:"Essay Latin Serif","Essay Serif",Georgia,serif}
 .essay.en .st{font-size:48px;line-height:1.2;letter-spacing:-.003em}
 .essay.en .st.xl{font-size:58px}.essay.en .st.l{font-size:52px}.essay.en .st.m{font-size:42px}.essay.en .st.s{font-size:33px}
 .essay.en .kick{letter-spacing:.11em}
 .essay.en .lbl{font-size:22px}.essay.en .lbl.s{font-size:18.5px}.essay.en .lbl.l{font-size:26px}
 .essay.en .small{font-size:17.5px;line-height:1.45}
-.essay.en .hand{font-size:30px}.essay.en .hand.s{font-size:24px}
+.essay.en .hand{font-size:27px;font-style:italic;letter-spacing:-.005em}.essay.en .hand.s{font-size:22px}
 .essay.en .bubble{font-size:48px}
 
 /* objects */

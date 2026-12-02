@@ -20,12 +20,15 @@ export const TEAM = [
 export const member = (id) => TEAM.find((m) => m.id === id);
 export const memberLabel = (m) => L(`成员 ${m.no}`, `Member ${m.no}`);
 
+// k / t: presenter-view labels; n / s / q: the on-screen chapter nav
+// (number, short name, the chapter's question shown while it is current)
 export const CHAPTERS = {
-  pro: { k: 'PROLOGUE', t: L('序章 · 门后的台阶', 'Steps Behind the Gate') },
-  c1: { k: 'CHAPTER 01', t: L('第一章 · 门后还有差距吗', 'Is there still a gap?') },
-  c2: { k: 'CHAPTER 02', t: L('第二章 · 钱：一次备齐', 'Money, all at once') },
-  c3: { k: 'CHAPTER 03', t: L('第三章 · 接触得到，用得上吗', 'Within reach, but usable?') },
-  c4: { k: 'CHAPTER 04', t: L('第四章 · 是成绩，还是家庭', 'Merit or family?') },
-  c5: { k: 'CHAPTER 05', t: L('第五章 · 钱什么时候到', 'When does the money arrive?') },
-  fin: { k: 'FINALE', t: L('终章 · 台阶搬到了哪里', 'Where did the steps go?') },
+  pro: { k: 'PROLOGUE', t: L('序章 · 门后的台阶', 'Steps Behind the Gate'), s: L('序章', 'Intro'), q: L('门后的台阶', 'Steps Behind the Gate') },
+  c1: { k: 'CHAPTER 01', t: L('第一章 · 门后还有差距吗', 'Is there still a gap?'), n: 1, s: L('差距', 'The gap'), q: L('门后还有差距吗', 'Is there still a gap?') },
+  c2: { k: 'CHAPTER 02', t: L('第二章 · 钱：一次备齐', 'Money, all at once'), n: 2, s: L('钱', 'Money'), q: L('钱：一次备齐', 'Money, all at once') },
+  c3: { k: 'CHAPTER 03', t: L('第三章 · 接触得到，用得上吗', 'Within reach, but usable?'), n: 3, s: L('人脉', 'Networks'), q: L('接触得到，用得上吗', 'Within reach, but usable?') },
+  c4: { k: 'CHAPTER 04', t: L('第四章 · 是成绩，还是家庭', 'Merit or family?'), n: 4, s: L('成绩', 'Merit'), q: L('是成绩，还是家庭', 'Merit or family?') },
+  c5: { k: 'CHAPTER 05', t: L('第五章 · 钱什么时候到', 'When does the money arrive?'), n: 5, s: L('资助', 'Aid'), q: L('钱什么时候到', 'When does the money arrive?') },
+  fin: { k: 'FINALE', t: L('终章 · 台阶搬到了哪里', 'Where did the steps go?'), s: L('终章', 'Finale'), q: L('台阶搬到了哪里', 'Where did the steps go?') },
 };
+export const CHAPTER_ORDER = ['pro', 'c1', 'c2', 'c3', 'c4', 'c5', 'fin'];

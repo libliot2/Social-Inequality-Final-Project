@@ -3,7 +3,8 @@
 //   node tools/export-pdf.mjs [output.pdf] [--final] [--en]
 // --final keeps the last beat of every scene plus beats marked `pdf: true`
 // (the upload version: each page carries its own headline and source line).
-// --en exports the English film (mh.json entry is switched and restored).
+// --en exports the English film. mh.json's entry is switched to the print
+// entry (full source lines) and restored afterwards.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,8 +15,10 @@ const FINAL = args.includes('--final');
 const EN = args.includes('--en');
 const mhPath = new URL('../mh.json', import.meta.url);
 const mhOrig = readFileSync(mhPath, 'utf8');
-if (EN) { const j = JSON.parse(mhOrig); j.entry = 'src/scene-en.js'; writeFileSync(mhPath, JSON.stringify(j, null, 2) + '\n'); }
-process.on('exit', () => { if (EN) writeFileSync(mhPath, mhOrig); });
+// the PDF uses the print entries: same film, but every page keeps the full
+// source line (sample, model, caveats) instead of the short on-stage citation
+{ const j = JSON.parse(mhOrig); j.entry = EN ? 'src/scene-en-print.js' : 'src/scene-print.js'; writeFileSync(mhPath, JSON.stringify(j, null, 2) + '\n'); }
+process.on('exit', () => { writeFileSync(mhPath, mhOrig); });
 const out = resolve(args.find((a) => !a.startsWith('--')) || (FINAL ? 'exports/essay-scenes.pdf' : 'exports/essay-beats.pdf'));
 const tl = buildTimeline();
 const beats = FINAL

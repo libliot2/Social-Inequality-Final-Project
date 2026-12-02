@@ -34,7 +34,7 @@ export const offer = {
     const kick = put(F, 'div.kick', { x: 110, y: 196, html: L('北京大学 2017 届本科毕业生调查 · 有效问卷 <b>1,417</b> · 应答率 46.1%', 'PKU CLASS OF 2017 GRADUATE SURVEY · <b>1,417</b> VALID RESPONSES · RESPONSE RATE 46.1%') });
     const lL = put(F, 'div.lbl.l', { x: WL - 14, y: 250, html: L('全体受访者', 'All respondents') });
     const lR = put(F, 'div.lbl.l', { x: WR - 14, y: 250, html: L('获至少一个海外 offer 者', 'With ≥1 overseas offer') });
-    const legend = put(F, 'div', { x: WL - 14, y: 652, html: L('<span class="chip amber" style="font-size:16px">■ 干部 · 管理 · 专业家庭</span> <span class="chip teal" style="font-size:16px;margin-left:8px">■ 城市工薪 · 农业家庭</span> <span class="chip" style="font-size:16px;margin-left:8px;color:#8C877E">■ 其他</span>', '<span class="chip amber" style="font-size:16px">■ cadre · managerial · professional</span> <span class="chip teal" style="font-size:16px;margin-left:8px">■ urban working class · farming</span> <span class="chip" style="font-size:16px;margin-left:8px;color:#8C877E">■ other</span>') });
+    const legend = put(F, 'div', { x: WL - 14, y: 652, html: L('<span class="chip amber" style="font-size:18px">■ 干部 · 管理 · 专业家庭</span> <span class="chip teal" style="font-size:18px;margin-left:8px">■ 城市工薪 · 农业家庭</span> <span class="chip" style="font-size:18px;margin-left:8px;color:#8C877E">■ 其他</span>', '<span class="chip amber" style="font-size:18px">■ cadre · managerial · professional</span> <span class="chip teal" style="font-size:18px;margin-left:8px">■ urban working class · farming</span> <span class="chip" style="font-size:18px;margin-left:8px;color:#8C877E">■ other</span>') });
 
     const wafL = dots.group('wafL', 100), wafR = dots.group('wafR', 100);
     const FL = form(100, (k) => { const [x, y] = cellXY(WL, k); return { x, y, r: 14, sq: 1, c: colAt(k, aL, oL) }; });
@@ -118,15 +118,15 @@ export const funnel = {
     ]);
     const kick = put(F, 'div.kick', { x: 110, y: 196, html: L('BCSPS 北京 15 校 2006 级 · 2011 年追踪 <b>1,926</b> 人 · 一个点 = 一个学生', 'BCSPS · 15 BEIJING UNIVERSITIES · 2006 COHORT · <b>1,926</b> TRACKED IN 2011 · ONE DOT = ONE STUDENT') });
     // f1: what BCSPS is
-    const row = (badge, txt) => `<div style="display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;padding:16px 0;border-top:1.5px solid #E2D9C6"><div class="num" style="font-size:40px;color:#17202B">${badge}</div><div style="font:400 24px/1.45 var(--sans);color:#394350">${txt}</div></div>`;
+    const row = (badge, txt) => `<div style="display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;padding:16px 0;border-top:1.5px solid #E2D9C6"><div class="num" style="font-size:40px;color:#17202B">${badge}</div><div style="font:400 24px/1.45 var(--sans);color:#333D4A">${txt}</div></div>`;
     const bc = put(F, 'div.card', { x: 760, y: 262, w: 1050, html: `<div style="padding:28px 34px 14px"><div class="kick"><b>${L('数据从哪里来', 'WHERE THE DATA COME FROM')}</b> · BCSPS</div>
-      <div style="font:700 34px/1.3 var(--serif);margin:12px 0 14px">${L('北京大学生追踪调查<span class="mono" style="font-size:16px;color:#6A7380;margin-left:14px;letter-spacing:.04em">Beijing College Students Panel Survey</span>', 'Beijing College Students Panel Survey<span class="mono" style="font-size:16px;color:#6A7380;margin-left:14px;letter-spacing:.04em">BCSPS</span>')}</div>
+      <div style="font:700 34px/1.3 var(--serif);margin:12px 0 14px">${L('北京大学生追踪调查<span class="mono" style="font-size:18px;color:#56606C;margin-left:14px;letter-spacing:.04em">Beijing College Students Panel Survey</span>', 'Beijing College Students Panel Survey<span class="mono" style="font-size:18px;color:#56606C;margin-left:14px;letter-spacing:.04em">BCSPS</span>')}</div>
       ${row(L('15 校', '15'), L('北京高校分 6 层抽样：北大、清华、人大各成一层，其余三层为部委 211、部委非 211、市属院校', 'universities in 6 strata: PKU, Tsinghua and Renmin each a stratum; then ministry 211, ministry non-211 and municipal colleges'))}
       ${row('2,279', L('2006 级入学，2009 年基线 2,279 人 → 2011 年第三波仍追踪到 <b>1,926</b> 人', 'students entering in 2006: 2,279 at the 2009 baseline → <b>1,926</b> still tracked at wave 3 (2011)'))}
       ${row(L('追踪', 'Panel'), L('同一批人多年反复调查 → 能把每个人的申请、录取、入学串起来', 'the same people surveyed year after year → each student’s applying, admission and enrollment can be linked'))}</div>` });
     // fm: how "related to family" is judged
     const step = (no, head, body) => `<div style="display:grid;grid-template-columns:54px 1fr;gap:18px;padding:16px 0;border-top:1.5px solid #E2D9C6"><b style="display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#17202B;color:#F3EEE4;font:700 20px/1 var(--num)">${no}</b><div><div style="font:700 28px/1.3 var(--serif)">${head}</div><div style="margin-top:10px">${body}</div></div></div>`;
-    const chips = (arr, cls = '') => `<div style="display:flex;flex-wrap:wrap;gap:8px">${arr.map((x) => `<span class="chip ${cls}" style="font-size:17px;padding:5px 12px">${x}</span>`).join('')}</div>`;
+    const chips = (arr, cls = '') => `<div style="display:flex;flex-wrap:wrap;gap:8px">${arr.map((x) => `<span class="chip ${cls}" style="font-size:19px;padding:5px 12px">${x}</span>`).join('')}</div>`;
     const mp = put(F, 'div.card', { x: 760, y: 246, w: 1050, html: `<div style="padding:24px 34px 18px"><div class="kick"><b>${L('方法', 'METHOD')}</b> · HU, KAO &amp; WU 2020 · §3.2–3.3</div>
       ${step(1, L(`家庭 SES：<span class="amber">${E.E77.sesItems} 项合成</span>一个指数`, `Family SES: one index built from <span class="amber">${E.E77.sesItems} items</span>`), chips([L('父母最高受教育年限', 'parents’ years of schooling'), L('父母是否党员', 'parent in the Party'), L('父母是否全职就业', 'parent in full-time work'), L('入学前城镇户口', 'urban hukou'), L('家庭年收入', 'family income')], 'amber'))}
       ${step(2, L(`比较条件相近的人：控制 <span class="amber">${E.E77.controls} 项</span>`, `Compare similar students: <span class="amber">${E.E77.controls} controls</span>`), chips([L('高考分', 'gaokao score'), L('GPA 排名', 'GPA rank'), L('北大清华人大', 'PKU/Tsinghua/Renmin'), L('专业', 'major'), L('获奖', 'awards'), L('社团', 'clubs'), L('实习', 'internship'), L('高中层级', 'high-school tier'), L('高中地区', 'high-school region'), L('性别', 'gender'), L('年龄', 'age'), L('民族', 'ethnicity'), L('兄弟姐妹', 'siblings')]))}
@@ -144,13 +144,13 @@ export const funnel = {
     G[1].n.innerHTML = `<div class="num" style="font-size:52px">251</div><div class="small" style="margin-top:6px">${L('/ 277 = <b>90.6%</b> 获录取', '/ 277 = <b>90.6%</b> admitted')}</div>`;
     G[2].n.innerHTML = `<div class="num" style="font-size:52px">216</div><div class="small" style="margin-top:6px">${L('/ 251 = <b>86.1%</b> 入学', '/ 251 = <b>86.1%</b> enrolled')}</div>`;
     // evidence widgets: the family-SES effect at each gate (exact Table A4 / A5, plain-language headline + forest plot)
-    const ev = (x, head, ok, big, sub, body, cap) => put(F, 'div.card', { x: x + 36, y: 694, w: 316, style: `min-height:192px;display:flex;flex-direction:column;justify-content:space-between;${ok ? 'border-left:5px solid #C27A12' : 'border-left:5px solid #A9AEB4'}`, html: `<div style="padding:12px 16px 10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font:700 17px/1.2 var(--sans);white-space:nowrap">${head}</b><span class="chip ${ok ? 'amber' : 'unk'}" style="font-size:13px;padding:2px 8px">${ok ? L('显著 &gt; 0', 'sig. &gt; 0') : L('不显著', 'n.s.')}</span></div>
-      <div style="margin-top:8px"><span class="num" style="font-size:28px;color:${ok ? '#9A5F0C' : '#6A7380'}">${big}</span></div>
-      <div style="font:500 14.5px/1.35 var(--sans);color:#394350;margin-top:3px">${sub}</div>
+    const ev = (x, head, ok, big, sub, body, cap) => put(F, 'div.card', { x: x + 36, y: 694, w: 316, style: `min-height:192px;display:flex;flex-direction:column;justify-content:space-between;${ok ? 'border-left:5px solid #C27A12' : 'border-left:5px solid #9BA0A7'}`, html: `<div style="padding:12px 16px 10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font:700 19px/1.2 var(--sans);white-space:nowrap">${head}</b><span class="chip ${ok ? 'amber' : 'unk'}" style="font-size:15px;padding:2px 8px">${ok ? L('显著 &gt; 0', 'sig. &gt; 0') : L('不显著', 'n.s.')}</span></div>
+      <div style="margin-top:8px"><span class="num" style="font-size:28px;color:${ok ? '#9A5F0C' : '#56606C'}">${big}</span></div>
+      <div style="font:500 14.5px/1.35 var(--sans);color:#333D4A;margin-top:3px">${sub}</div>
       <div style="margin:8px 0 8px">${body}</div>
-      <div class="mono" style="font-size:11.5px;color:#6A7380;letter-spacing:.01em;white-space:nowrap">${cap}</div></div>` });
-    const nsAxis = `<svg width="276" height="30" style="display:block;overflow:visible"><line x1="12" y1="15" x2="264" y2="15" stroke="#D9D0C1" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="12" y1="3" x2="12" y2="27" stroke="#17202B" stroke-width="2"/><text x="12" y="40" text-anchor="middle" font-size="11" fill="#6A7380" font-family="Essay Mono">0</text><text x="138" y="19" text-anchor="middle" font-size="15" fill="#8C9096" font-family="Essay Mono">${L('n.s. · 未报系数', 'n.s. · no estimate')}</text></svg>`;
+      <div class="mono" style="font-size:11.5px;color:#56606C;letter-spacing:.01em;white-space:nowrap">${cap}</div></div>` });
+    const nsAxis = `<svg width="276" height="30" style="display:block;overflow:visible"><line x1="12" y1="15" x2="264" y2="15" stroke="#D2C8B6" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="12" y1="3" x2="12" y2="27" stroke="#17202B" stroke-width="2"/><text x="12" y="40" text-anchor="middle" font-size="11" fill="#56606C" font-family="Essay Mono">0</text><text x="138" y="19" text-anchor="middle" font-size="15" fill="#7F858D" font-family="Essay Mono">${L('n.s. · 未报系数', 'n.s. · no estimate')}</text></svg>`;
     const EV = [
       ev(GX[0], L('家庭 SES → 申请', 'SES → Apply'), true, L('3.39× 几率', '3.39× odds'), L('SES 每高 1 单位，申请率 +4.1 百分点', '+1 SES unit → +4.1 pp higher rate'), forest(E.E77.apply, { w: 276, hgt: 30 }), L('Table A4 · β = 1.220*** · CI [1.02, 1.42]', 'Table A4 · β = 1.220*** · CI [1.02, 1.42]')),
       ev(GX[1], L('家庭 SES → 录取', 'SES → Admitted'), true, L('2.28× 几率', '2.28× odds'), L('同为申请者，SES 每高 1 单位 +13.8 百分点', 'among applicants: +1 SES → +13.8 pp'), forest(E.E78.admit, { w: 276, hgt: 30 }), L('Table A5 · β = 0.826*** · CI [0.58, 1.07]', 'Table A5 · β = 0.826*** · CI [0.58, 1.07]')),
@@ -158,7 +158,7 @@ export const funnel = {
     ];
     const hNs = put(F, 'div.hand', { x: EN ? 1810 : 1420, y: 872, anchor: EN ? 'tr' : 'tl', html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
     const hPre = put(F, 'div.hand', { x: 150, y: EN ? 792 : 806, html: L('负担不起的人，可能在申请前就退出', 'those who can’t afford it<br>may leave before applying'), style: EN ? 'font-size:24px;line-height:1.3' : undefined });
-    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:15px' });
+    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:17px' });
 
     const coh = dots.group('cohort', N);
     const pos0 = form(N, (i) => {
@@ -170,7 +170,7 @@ export const funnel = {
       return { x: x + ((i * 7) % 19) - 9, y: y + ((i * 13) % 19) - 9, r: 2.6, c, a: 0.9 };
     });
     const LIGHT = '#CFC8BB';
-    const fBlock = form(N, (i) => { const [x, y] = block(i); return { x, y, r: 3.4, c: '#394350' }; });
+    const fBlock = form(N, (i) => { const [x, y] = block(i); return { x, y, r: 3.4, c: '#333D4A' }; });
     const kA = [], kB = [], kC = [];
     const fA = form(N, (i) => {
       if (stage[i] >= 1) { const k = kA.push(i) - 1; const [x, y] = cluster(GX[0] + 40, k); return { x, y, r: 4, c: C.ink }; }

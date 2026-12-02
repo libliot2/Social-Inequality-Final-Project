@@ -2,7 +2,7 @@
 import { I, zoomAt, ease, smooth, clamp } from '../core.js';
 import { h } from '../core.js';
 import { L } from '../lang.js';
-import { put, io, hls, rise, fade } from '../fx.js';
+import { put, io, hls, rise, fade, reveal } from '../fx.js';
 import { gateXY, DIVE_END, diveP, pullP } from '../map.js';
 
 export * from '../core.js';
@@ -37,7 +37,9 @@ export function slot(parent, entries, { x = 110, y = 112, w = 1700, cls = 'div.s
       const a = o.a ?? 0.18, b = o.b ?? 0.68;
       const pin = T.P(id, a, b);
       const out = nx ? T.P(nx[0], 0, 0.28) : 0;
-      io(els[i], pin, Math.max(out, exit), { dy: 20, blur: 6 });
+      const q = Math.max(out, exit);
+      if (q > 0 && pin >= 1) { els[i].style.webkitMaskImage = els[i].style.maskImage = ''; io(els[i], 1, q); }
+      else { reveal(els[i], pin); if (q > 0) els[i].style.opacity = String(pin * (1 - q)); }
       hls(els[i], T.P(id, Math.min(0.98, b - 0.1), 1));
     });
   };
@@ -75,10 +77,10 @@ export function lens(parent, id, { ch, title, see, concept, read, readBy = L('�
   const head = put(Ly, 'div', { x: 160, y: 140, w: 1600, html: `<div class="kick"><b>${L('社会学读法', 'Sociological reading')}</b>${L(' · SOCIOLOGICAL READING', '')} · ${ch}</div><div class="st m" style="margin-top:20px">${title}</div>` });
   const rows = [['see', see], ['concept', concept], ['read', read], ['open', open]].map(([k, txt], i) => put(Ly, 'div', {
     x: 160, y: 318 + i * 150, w: 1600,
-    html: `<div style="display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;border-top:${k === 'open' ? '2px dashed #C9C0B0' : '1.5px solid #D9D0C1'};padding-top:22px">
-      <div><div style="font:700 32px/1 var(--serif);color:${k === 'open' ? '#6A7380' : '#17202B'}">${LENS_ROWS[k][0]}</div>
-      <div style="font:500 13px/1.3 var(--mono);letter-spacing:.12em;color:#9A5F0C;margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
-      <div style="font:400 25px/1.5 var(--sans);color:${k === 'open' ? '#6A7380' : '#394350'}">${txt}</div></div>`,
+    html: `<div style="display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;border-top:${k === 'open' ? '2px dashed #C9C0B0' : '1.5px solid #D2C8B6'};padding-top:22px">
+      <div><div style="font:700 32px/1 var(--serif);color:${k === 'open' ? '#56606C' : '#17202B'}">${LENS_ROWS[k][0]}</div>
+      <div style="font:500 15px/1.3 var(--mono);letter-spacing:.12em;color:#9A5F0C;margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
+      <div style="font:400 25px/1.5 var(--sans);color:${k === 'open' ? '#56606C' : '#333D4A'}">${txt}</div></div>`,
   }));
   return (T, out = 0) => {
     const v = T.P(id, 0, 0.35) * (1 - out);
@@ -96,9 +98,9 @@ export function lens(parent, id, { ch, title, see, concept, read, readBy = L('�
 export function forest([est, lo, hi], { w = 250, max = 1.5, min = 0, hgt = 34, color = '#C27A12' } = {}) {
   const x = (v) => 14 + ((v - min) / (max - min)) * (w - 28);
   return `<svg width="${w}" height="${hgt}" style="display:block;overflow:visible">
-    <line x1="${x(min)}" y1="${hgt / 2}" x2="${x(max)}" y2="${hgt / 2}" stroke="#D9D0C1" stroke-width="1.5"/>
+    <line x1="${x(min)}" y1="${hgt / 2}" x2="${x(max)}" y2="${hgt / 2}" stroke="#D2C8B6" stroke-width="1.5"/>
     <line x1="${x(0)}" y1="3" x2="${x(0)}" y2="${hgt - 3}" stroke="#17202B" stroke-width="2"/>
-    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="12" fill="#6A7380" font-family="Essay Mono">0</text>
+    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="12" fill="#56606C" font-family="Essay Mono">0</text>
     <line x1="${x(lo)}" y1="${hgt / 2}" x2="${x(hi)}" y2="${hgt / 2}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
     <circle cx="${x(est)}" cy="${hgt / 2}" r="7.5" fill="${color}" stroke="#FBF8F2" stroke-width="2"/></svg>`;
 }

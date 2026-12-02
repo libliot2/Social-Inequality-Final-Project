@@ -39,10 +39,10 @@ export const coexist = {
       x: 110 + i * 576, y: 260, w: 548, h: 400,
       html: `<div style="padding:26px 30px;position:relative;height:100%"><div class="kick">${unit}</div><div style="height:120px;margin-top:16px">${illo}</div>
         <div class="num" style="font-size:88px;margin-top:6px">× ${val}</div><div class="lbl" style="margin-top:12px">${label}</div>
-        <div class="lock" style="position:absolute;right:24px;top:20px;opacity:0;font:700 17px/1 var(--sans);color:#F3EEE4;background:#17202B;border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:7px"><svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="9" rx="2" fill="#F3EEE4"/><path d="M3.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#F3EEE4" stroke-width="2"/></svg>${L('控制住', 'held equal')}</div></div>`,
+        <div class="lock" style="position:absolute;right:24px;top:20px;opacity:0;font:700 19px/1 var(--sans);color:#F3EEE4;background:#17202B;border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:7px"><svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="9" rx="2" fill="#F3EEE4"/><path d="M3.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#F3EEE4" stroke-width="2"/></svg>${L('控制住', 'held equal')}</div></div>`,
     });
-    const ruler = `<svg width="480" height="110"><line x1="20" y1="70" x2="460" y2="70" stroke="#17202B" stroke-width="2"/>${[2, 2.5, 3, 3.5, 4].map((v, k) => `<line x1="${20 + k * 110}" y1="62" x2="${20 + k * 110}" y2="78" stroke="#17202B" stroke-width="2"/><text x="${20 + k * 110}" y="102" text-anchor="middle" font-size="18" fill="#6A7380" font-family="Essay Num">${v.toFixed(1)}</text>`).join('')}<path d="M130,48 L130,40 L350,40 L350,48" fill="none" stroke="#C27A12" stroke-width="3"/><text x="240" y="30" text-anchor="middle" font-size="20" fill="#9A5F0C" font-weight="700">${L('+1 分', '+1 point')}</text></svg>`;
-    const toggle = `<div style="display:flex;align-items:center;gap:18px;margin-top:26px;font:500 22px/1 var(--sans);color:#394350"><span>${L('没有', 'No')}</span><span style="position:relative;width:96px;height:48px;border-radius:24px;background:#C27A12"><i style="position:absolute;right:5px;top:5px;width:38px;height:38px;border-radius:50%;background:#FBF8F2"></i></span><span style="font-weight:700;color:#17202B">${L('有', 'Yes')}</span></div>`;
+    const ruler = `<svg width="480" height="110"><line x1="20" y1="70" x2="460" y2="70" stroke="#17202B" stroke-width="2"/>${[2, 2.5, 3, 3.5, 4].map((v, k) => `<line x1="${20 + k * 110}" y1="62" x2="${20 + k * 110}" y2="78" stroke="#17202B" stroke-width="2"/><text x="${20 + k * 110}" y="102" text-anchor="middle" font-size="18" fill="#56606C" font-family="Essay Num">${v.toFixed(1)}</text>`).join('')}<path d="M130,48 L130,40 L350,40 L350,48" fill="none" stroke="#C27A12" stroke-width="3"/><text x="240" y="30" text-anchor="middle" font-size="20" fill="#9A5F0C" font-weight="700">${L('+1 分', '+1 point')}</text></svg>`;
+    const toggle = `<div style="display:flex;align-items:center;gap:18px;margin-top:26px;font:500 22px/1 var(--sans);color:#333D4A"><span>${L('没有', 'No')}</span><span style="position:relative;width:96px;height:48px;border-radius:24px;background:#C27A12"><i style="position:absolute;right:5px;top:5px;width:38px;height:38px;border-radius:50%;background:#FBF8F2"></i></span><span style="font-weight:700;color:#17202B">${L('有', 'Yes')}</span></div>`;
     const ladder = `<svg width="480" height="110">${[0, 1, 2, 3, 4].map((k) => `<rect x="${20 + k * 92}" y="${86 - k * 16}" width="84" height="${16 + k * 16}" rx="3" fill="${k === 2 ? '#C27A12' : k === 1 ? '#E3B977' : '#E9E2D4'}"/>`).join('')}<text x="${20 + 1.5 * 92 + 42}" y="22" text-anchor="middle" font-size="20" fill="#9A5F0C" font-weight="700">${L('+1 档', '+1 tier')}</text></svg>`;
     const cards = [
       card(0, 'GPA', ruler, E.E20.gpaOR.toFixed(3), L('本科 GPA 每高 1 分', 'per extra GPA point')),
@@ -50,7 +50,7 @@ export const coexist = {
       card(2, L('家庭经济（自评五档）', 'FAMILY INCOME (SELF-RATED, 5 TIERS)'), ladder, E.E20.econOR.toFixed(3), L('自评家庭经济每高一档', 'per family income tier')),
     ];
     const units = put(F, 'div.hand', { x: 960, y: 690, anchor: 'tc', html: L('单位各不相同 → 不能比谁大谁小', 'different units → cannot be ranked') });
-    const pv = put(F, 'div.chip.unk', { x: 1810, y: 700, anchor: 'tr', html: L('横截面关联 · 自评经济档位', 'Cross-sectional logit · self-rated income'), style: 'font-size:15px' });
+    const pv = put(F, 'div.chip.unk', { x: 1810, y: 700, anchor: 'tr', html: L('横截面关联 · 自评经济档位', 'Cross-sectional logit · self-rated income'), style: 'font-size:17px' });
     const cmp = put(F, 'div', { x: 110, y: 700, w: 1700, html: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
       ${[[L('同学甲', 'Student A'), 2], [L('同学乙', 'Student B'), 3]].map(([n, tier]) => `<div class="card" style="padding:18px 24px;display:flex;align-items:center;gap:18px;font:500 22px/1.3 var(--sans)"><b style="font:700 26px/1 var(--serif)">${n}</b><span class="chip">${L('GPA 相同', 'same GPA')}</span><span class="chip">${L('海外经历相同', 'same time abroad')}</span><span class="chip amber">${L(`家庭经济第 ${tier} 档`, `family tier ${tier}`)}</span></div>`).join('')}
       </div><div style="display:flex;justify-content:space-between;margin-top:16px"><span class="small">${L('假设的两位同学（示意）', 'two hypothetical students (illustration)')}</span><span class="hand s">${L('几率（odds）× 1.755，不是“概率高 75.5%”', 'odds × 1.755 — not “75.5% more likely”')}</span></div>` });
@@ -68,18 +68,18 @@ export const coexist = {
     // g5: exam route vs holistic route, redrawn from Hu, Kao & Wu Fig. 4
     const FW = 620, fmin = -0.2, fmax = 1.5;
     const frow = (lbl, sub, v, col, tag, tagCls) => `<div style="display:grid;grid-template-columns:300px ${FW}px 170px;align-items:center;gap:24px;padding:16px 0;border-top:1.5px solid #E2D9C6">
-      <div><div style="font:700 27px/1.2 var(--serif)">${lbl}</div><div class="small" style="font-size:17px;margin-top:4px">${sub}</div></div>
-      <div>${forest(v, { w: FW, min: fmin, max: fmax, color: col, hgt: 30 })}</div><span class="chip ${tagCls}" style="font-size:16px;justify-self:start">${tag}</span></div>`;
+      <div><div style="font:700 27px/1.2 var(--serif)">${lbl}</div><div class="small" style="font-size:19px;margin-top:4px">${sub}</div></div>
+      <div>${forest(v, { w: FW, min: fmin, max: fmax, color: col, hgt: 30 })}</div><span class="chip ${tagCls}" style="font-size:18px;justify-self:start">${tag}</span></div>`;
     const fig = put(F, 'div.card', { x: 110, y: 216, w: 1180, html: `<div style="padding:22px 32px 26px"><div class="kick">${L('<b>同一批 BCSPS 学生</b> · 家庭 SES 的系数 · 平衡读研倾向后', '<b>ONE BCSPS COHORT</b> · FAMILY-SES COEFFICIENT · AFTER BALANCING THE PULL TO GRADUATE STUDY')}</div>
-      <div style="margin-top:14px"><div class="mono" style="font-size:14px;letter-spacing:.14em;color:#6A7380;margin:6px 0 2px">${L('国内 · 考研（标准化考试为主）', 'IN CHINA · ENTRANCE EXAM (STANDARDIZED TEST)')}</div>
-      ${frow(L('报名考研', 'Registers for exam'), L('有读研意向者中', 'among those seeking grad study'), E.E77.gsee, '#8C9096', L('≈ 0 · 不显著', '≈ 0 · not significant'), 'unk')}
-      ${frow(L('考研后录取', 'Admitted after exam'), L('参加考研者中', 'among exam takers'), E.E77.gseeAdmit, '#6A7380', L('微弱正向', 'weakly positive'), '')}
-      <div class="mono" style="font-size:14px;letter-spacing:.14em;color:#9A5F0C;margin:18px 0 2px">${L('海外 · 申请（整体评估）', 'ABROAD · APPLICATION (HOLISTIC REVIEW)')}</div>
+      <div style="margin-top:14px"><div class="mono" style="font-size:16px;letter-spacing:.14em;color:#56606C;margin:6px 0 2px">${L('国内 · 考研（标准化考试为主）', 'IN CHINA · ENTRANCE EXAM (STANDARDIZED TEST)')}</div>
+      ${frow(L('报名考研', 'Registers for exam'), L('有读研意向者中', 'among those seeking grad study'), E.E77.gsee, '#7F858D', L('≈ 0 · 不显著', '≈ 0 · not significant'), 'unk')}
+      ${frow(L('考研后录取', 'Admitted after exam'), L('参加考研者中', 'among exam takers'), E.E77.gseeAdmit, '#56606C', L('微弱正向', 'weakly positive'), '')}
+      <div class="mono" style="font-size:16px;letter-spacing:.14em;color:#9A5F0C;margin:18px 0 2px">${L('海外 · 申请（整体评估）', 'ABROAD · APPLICATION (HOLISTIC REVIEW)')}</div>
       ${frow(L('申请海外项目', 'Applies abroad'), L('有读研意向者中', 'among those seeking grad study'), E.E77.apply, '#C27A12', L('显著 &gt; 0', 'significant &gt; 0'), 'amber')}
       ${frow(L('海外获录取', 'Admitted abroad'), L('申请者中', 'among applicants'), E.E77.admit, '#C27A12', L('显著 &gt; 0', 'significant &gt; 0'), 'amber')}</div>
-      <div class="mono" style="font-size:13px;color:#6A7380;margin-top:14px">${L('按原文 Fig. 4 读图重绘：点 = 估计值，横线 = 95% 置信区间，竖线 = 0 · 不标具体数值', 'redrawn from Fig. 4: dot = estimate, bar = 95% CI, line = 0 · no exact values shown')}</div></div>` });
-    const authorC = put(F, 'div.card', { x: 1320, y: 216, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>${L('作者解释', 'THE AUTHORS’ READING')}</b></div><div style="font:500 ${EN ? 21 : 23}px/1.5 var(--sans);margin-top:10px;color:#394350">${L('以考试为主的评审，可能<b>削弱</b>家庭背景的作用', 'Test-based admission may <b>weaken</b> the role of family background')}</div></div>` });
-    const ourC = put(F, 'div.card', { x: 1320, y: 410, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>${L('我们的理论联系', 'OUR THEORETICAL LINK')}</b> · Bourdieu</div><div style="font:500 ${EN ? 21 : 23}px/1.5 var(--sans);margin-top:10px;color:#394350">${L('整体评估还看经历、推荐信与文书，更容易把家庭的<b class="amber">文化与经济资本</b>兑换成“优秀”', 'Holistic review also weighs experience, references and essays — easier ways to convert a family’s <b class="amber">cultural and economic capital</b> into “excellence”')}</div></div>` });
+      <div class="mono" style="font-size:15px;color:#56606C;margin-top:14px">${L('按原文 Fig. 4 读图重绘：点 = 估计值，横线 = 95% 置信区间，竖线 = 0 · 不标具体数值', 'redrawn from Fig. 4: dot = estimate, bar = 95% CI, line = 0 · no exact values shown')}</div></div>` });
+    const authorC = put(F, 'div.card', { x: 1320, y: 216, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>${L('作者解释', 'THE AUTHORS’ READING')}</b></div><div style="font:500 ${EN ? 21 : 23}px/1.5 var(--sans);margin-top:10px;color:#333D4A">${L('以考试为主的评审，可能<b>削弱</b>家庭背景的作用', 'Test-based admission may <b>weaken</b> the role of family background')}</div></div>` });
+    const ourC = put(F, 'div.card', { x: 1320, y: 410, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>${L('我们的理论联系', 'OUR THEORETICAL LINK')}</b> · Bourdieu</div><div style="font:500 ${EN ? 21 : 23}px/1.5 var(--sans);margin-top:10px;color:#333D4A">${L('整体评估还看经历、推荐信与文书，更容易把家庭的<b class="amber">文化与经济资本</b>兑换成“优秀”', 'Holistic review also weighs experience, references and essays — easier ways to convert a family’s <b class="amber">cultural and economic capital</b> into “excellence”')}</div></div>` });
     const capC = put(F, 'div', { x: 1320, y: 640, w: 490, html: `<div class="chip red" style="white-space:normal;line-height:1.45;font-size:18px;border-radius:12px;padding:12px 16px">${L('走哪条路是学生自己选的 → 这是路径比较，不是评审方式的因果效应', 'Students choose their route → a comparison of paths, not the causal effect of the admission method')}</div>` });
 
     return (T) => {
@@ -101,7 +101,8 @@ export const coexist = {
       cards.forEach((c, i) => {
         io(c, T.P('g2', 0.2 + i * 0.15, 0.55 + i * 0.15), out4, { dy: 40 });
         if (T.started('g2') && !out4) {
-          if (i < 2) { c.style.opacity = String(lerp(1, 0.5, lock)); c.querySelector('.lock').style.opacity = String(lock); }
+          // focus pull: the two held-equal factors recede, family income stays sharp
+          if (i < 2) { c.style.opacity = String(lerp(1, 0.42, lock)); c.style.filter = lock > 0.001 ? `blur(${(1.2 * lock).toFixed(2)}px) saturate(${(1 - 0.6 * lock).toFixed(3)})` : ''; c.querySelector('.lock').style.opacity = String(lock); }
           else c.style.boxShadow = lock ? `0 0 0 ${4 * lock}px #F7E27A, 0 22px 44px -30px rgba(50,35,10,.45)` : '';
         }
         const n = c.querySelector('.num');
@@ -162,11 +163,11 @@ export const merit = {
     const cards = CARDS.map((c, i) => put(F, 'div.card', { x: 110 + i * 576, y: 210, w: 548, h: 170, html: `<div style="padding:20px 26px"><div class="kick"><b>${c[1]}</b> · ${c[0]}</div><div style="font:700 30px/1.35 var(--serif);margin-top:12px">${c[2]}</div></div>` }));
     const pipes = [[384, 380, 860, 520], [960, 380, 960, 520], [1536, 380, 1060, 520]].map(([x1, y1, x2, y2]) => {
       const d = `M${x1},${y1} C${x1},${y1 + 90} ${x2},${y2 - 90} ${x2},${y2}`;
-      const pipe = path(sv, d, { stroke: '#D9D0C1', 'stroke-width': 18, 'stroke-linecap': 'round' });
+      const pipe = path(sv, d, { stroke: '#D2C8B6', 'stroke-width': 18, 'stroke-linecap': 'round' });
       const flow = path(sv, d, { stroke: C.amber, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '0.04 0.05' });
       return { pipe, flow };
     });
-    const mech = put(F, 'div.chip.unk', { x: 960, y: 900, anchor: 'tc', html: L('跨国、跨阶段：只比机制，不搬效应量', 'other countries and stages: compare mechanisms, not effect sizes'), style: 'font-size:16px' });
+    const mech = put(F, 'div.chip.unk', { x: 960, y: 900, anchor: 'tc', html: L('跨国、跨阶段：只比机制，不搬效应量', 'other countries and stages: compare mechanisms, not effect sizes'), style: 'font-size:18px' });
     const pS = put(F, 'div.card', { x: 110, y: 540, w: 560, html: L('<div style="padding:22px 26px"><div class="kick"><b>C028</b> · S 同学</div><div style="font:500 22px/1.55 var(--sans);margin-top:10px">专业约前 10% · 语言考试 · 海外交流<br>→ 考虑家庭费用，转向<b>本校推免</b></div></div>', '<div style="padding:22px 26px"><div class="kick"><b>C028</b> · STUDENT S</div><div style="font:500 21px/1.55 var(--sans);margin-top:10px">top ~10% of major · language test · exchange abroad<br>→ weighed family cost, took a <b>home-school place</b></div></div>') });
     const pC = put(F, 'div.card', { x: 1250, y: 540, w: 560, html: L('<div style="padding:22px 26px"><div class="kick"><b>C027</b> · Casper</div><div style="font:500 22px/1.55 var(--sans);margin-top:10px">职业院校背景 → 向亲友借款、动用家庭储蓄、留学期间兼职<br>→ 读完<b>英国硕士</b></div></div>', '<div style="padding:22px 26px"><div class="kick"><b>C027</b> · CASPER</div><div style="font:500 21px/1.55 var(--sans);margin-top:10px">vocational college → loans from relatives, family savings, part-time work abroad<br>→ finished a <b>UK master’s</b></div></div>') });
     const pn = put(F, 'div.hand.s.ink', { x: 1250, y: 760, html: L('有人在付出更高的代价', 'some pay a higher price') });

@@ -8,7 +8,9 @@ export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return 
 
 export const ease = {
   linear: (p) => p,
-  out: (p) => 1 - (1 - p) ** 3,
+  // motion tokens: entrances land softly (quartic out); camera moves use inOut
+  out: (p) => 1 - (1 - p) ** 4,
+  out3: (p) => 1 - (1 - p) ** 3,
   out5: (p) => 1 - (1 - p) ** 5,
   in: (p) => p ** 3,
   inOut: (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2),
@@ -86,11 +88,11 @@ function append(el, children) {
 
 /* ------------------------------------------------------------------ colour */
 export const C = {
-  ink: '#17202B', ink2: '#394350', ink3: '#6A7380', ink4: '#9AA0A8', rule: '#D9D0C1',
+  ink: '#17202B', ink2: '#333D4A', ink3: '#56606C', ink4: '#838A94', rule: '#D2C8B6',
   paper: '#F3EEE4', paper2: '#E9E2D4', card: '#FBF8F2', night: '#11161D',
   amber: '#C27A12', amberD: '#9A5F0C', amberS: '#F2DDB6',
   teal: '#2A7585', tealD: '#1D5966', tealS: '#D3E6E8',
-  grey: '#A9AEB4', light: '#D9D3C8', red: '#B4412E', redS: '#F3D9D2', hi: '#F7E27A',
+  grey: '#9BA0A7', light: '#D9D3C8', red: '#B4412E', redS: '#F3D9D2', hi: '#F7E27A',
 };
 
 export function rgb(hex) {

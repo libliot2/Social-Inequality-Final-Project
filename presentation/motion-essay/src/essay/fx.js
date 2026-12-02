@@ -51,12 +51,33 @@ export function vis(e, p) {
 }
 
 // fade + rise + de-blur
-export function rise(e, p, { dy = 22, dx = 0, blur = 7, s0 = 1 } = {}) {
+export function rise(e, p, { dy = 18, dx = 0, blur = 5, s0 = 0.985 } = {}) {
   if (!vis(e, p)) return;
   const k = 1 - p;
   e.style.opacity = String(clamp(p * 1.15));
   tf(e, (dx || dy ? `translate(${dx * k}px,${dy * k}px)` : '') + (s0 !== 1 ? ` scale(${lerp(s0, 1, p)})` : ''));
   e.style.filter = blur && FX.blur && k > 0.01 ? `blur(${blur * k * FX.blur}px)` : '';
+}
+// headline reveal: a soft-edged mask sweeps left to right while the line
+// settles upward (reads as the line being "written in", not faded in)
+export function reveal(e, p, { dy = 14, feather = 28 } = {}) {
+  if (!vis(e, p)) return;
+  const a = p * (100 + feather) - feather;
+  e.style.opacity = String(clamp(p * 2.2));
+  tf(e, dy && p < 1 ? `translate(0,${(dy * (1 - p)).toFixed(2)}px)` : '');
+  const m = p >= 1 ? '' : `linear-gradient(90deg,#000 ${a.toFixed(2)}%,transparent ${(a + feather).toFixed(2)}%)`;
+  e.style.webkitMaskImage = m; e.style.maskImage = m;
+  e.style.filter = '';
+}
+// focus pull: push an element (usually a full-frame sub-layer) into the
+// background so the beat's subject reads first. p = 0 sharp, 1 receded.
+export function recede(e, p, { o = 0.32, blur = 1.6, s = 0.985 } = {}) {
+  if (p <= 0.001) { if (e._rc) { e.style.opacity = ''; e.style.filter = ''; e.style.transform = e._base || ''; e._rc = false; } return; }
+  e._rc = true;
+  e.style.opacity = String(lerp(1, o, p));
+  e.style.filter = `${FX.blur ? `blur(${(blur * p).toFixed(2)}px) ` : ''}saturate(${(1 - 0.55 * p).toFixed(3)})`;
+  if (!e.style.transformOrigin) e.style.transformOrigin = '960px 540px';
+  tf(e, `scale(${lerp(1, s, p).toFixed(4)})`);
 }
 export function fade(e, p) {
   if (!vis(e, p)) return;

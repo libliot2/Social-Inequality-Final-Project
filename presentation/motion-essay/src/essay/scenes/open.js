@@ -70,7 +70,7 @@ export default {
     const who = put(aF, 'div', { x: 500, y: 360, html: L('<div class="st xl">S 同学</div><div class="lbl l" style="margin-top:6px">华中科技大学 · 光电本科</div>', '<div class="st xl">Student S</div><div class="lbl l" style="margin-top:6px">HUST · optoelectronics undergraduate</div>') });
     const CREDS = L(['专业加权排名约<b class="hl" style="--hl:0%;background-image:linear-gradient(#F7E27A,#F7E27A)"> 前 10% </b>', '参加过语言考试', '海外交流一学期'],
       ['Ranked about <b class="hl" style="--hl:0%;background-image:linear-gradient(#F7E27A,#F7E27A)"> top 10% </b> of his major', 'Language test taken', 'One semester on exchange abroad']);
-    const creds = CREDS.map((c, i) => put(aF, 'div.chip', { x: 1060, y: 360 + i * 78, html: `<span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#17202B;color:#F3EEE4;font:700 16px/1 var(--num)">✓</span>${c}`, style: 'font-size:26px;padding:12px 22px 12px 12px;transform-origin:0 50%' }));
+    const creds = CREDS.map((c, i) => put(aF, 'div.chip', { x: 1060, y: 360 + i * 78, html: `<span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#17202B;color:#F3EEE4;font:700 18px/1 var(--num)">✓</span>${c}`, style: 'font-size:26px;padding:12px 22px 12px 12px;transform-origin:0 50%' }));
     const credPos = creds.map((_, i) => [1060, 360 + i * 78]);
 
     // S: lives in the "over" layer so it can glow on the dark opening
@@ -78,17 +78,17 @@ export default {
     S.style.cssText += ';width:22px;height:22px';
     S.innerHTML = '<i style="position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(240,185,90,.55),rgba(240,185,90,0) 70%)"></i><b style="position:absolute;inset:0;border-radius:50%;background:#F0B95A"></b><em style="position:absolute;inset:-10px;border-radius:50%;border:2.5px solid #17202B;opacity:0"></em><span style="position:absolute;left:50%;top:-44px;transform:translateX(-50%);font:500 20px/1 var(--mono);color:#17202B;opacity:0">S</span>';
     const [Sglow, Sdot, Sring, Stag] = S.children;
-    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 15px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
+    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 17px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
 
     // oL: Li Hua's exam prompt, lit on the dark stage (fictional framing device)
     const LH = h('div.layer');
     over.append(LH);
-    const lhK = put(LH, 'div', { x: 1210, y: 226, anchor: 'tc', html: `<div style="font:500 16px/1 var(--mono);letter-spacing:.22em;color:#F0B95A;text-align:center">${L('全中国最有名的同学', 'THE MOST FAMOUS STUDENT IN CHINA')}</div>` });
+    const lhK = put(LH, 'div', { x: 1210, y: 226, anchor: 'tc', html: `<div style="font:500 18px/1 var(--mono);letter-spacing:.22em;color:#F0B95A;text-align:center">${L('全中国最有名的同学', 'THE MOST FAMOUS STUDENT IN CHINA')}</div>` });
     const paper = put(LH, 'div', { x: 800, y: 270, w: 820, h: 470, rot: -1.4, style: 'background:#FBF7EC;border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04);background-image:repeating-linear-gradient(transparent 0 47px,rgba(120,150,190,.22) 47px 48px);background-position:0 150px' });
     paper.innerHTML = `<div style="padding:30px 46px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 15px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 17px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
       <div class="pq" style="font:500 ${EN ? 27 : 30}px/1.6 var(--serif);color:#17202B;margin-top:26px">${L('假如你是<u style="text-decoration-color:#B4412E;text-underline-offset:6px">李华</u>，刚刚考进一所精英大学。你的外国笔友 Peter 来信，问你毕业后要不要去他的国家读研。请给他回信。', 'Suppose you are <u style="text-decoration-color:#B4412E;text-underline-offset:6px">Li Hua</u>. You have just entered an elite university. Your pen pal Peter writes to ask whether you will come to his country for graduate school. Write him a reply.')}</div>
-      <div style="font:400 18px/1 var(--sans);color:#6A7380;margin-top:18px">${L('注意：词数 80 左右。', 'Note: about 80 words.')}</div></div>`;
+      <div style="font:400 18px/1 var(--sans);color:#56606C;margin-top:18px">${L('注意：词数 80 左右。', 'Note: about 80 words.')}</div></div>`;
     const pq = paper.querySelector('.pq');
     const lhHand = put(LH, 'div.hand', { x: 836, y: 776, rot: -2, html: L('李华：给 Peter 写了十几年信，这次想自己去一趟。', 'Li Hua: “Years of letters to Peter. This time I’d like to go myself.”'), style: 'color:#F0B95A' });
     const lhStamp = put(LH, 'div.stamp', { x: 1430, y: 640, html: L('虚构人物<small>FICTIONAL · 不作证据</small>', 'FICTIONAL<small>NOT EVIDENCE</small>') });
@@ -113,7 +113,7 @@ export default {
         </div></div>`;
     const st1 = put(file, 'div.stamp.grey', { x: 230, y: 268, html: 'UNKNOWN' });
     const st2 = put(file, 'div.stamp.grey', { x: 230, y: 336, html: 'UNKNOWN' });
-    const q3 = put(aFix, 'div.st.l', { x: 1080, y: 300, w: 720, html: L('成绩够了，<mark>家庭背景</mark>还会起作用吗？', 'Grades were enough. Does <mark>family background</mark> still matter?') });
+    const q3 = put(aFix, 'div.st.l', { x: 1060, y: 236, w: 760, html: L('成绩够了，<mark>家庭背景</mark>还会起作用吗？', 'Grades were enough. Does <mark>family background</mark> still matter?') });
     const q3n = put(aFix, 'div.hand.s.ink', { x: 150, y: 690, html: L('个案只说明机制，不代表比例', 'one case shows a mechanism, not a proportion') });
 
     // ---------------- B: wide shot (crowd, gate, title, stairs)
@@ -132,12 +132,12 @@ export default {
     const stairs = path(gSvg, stairsPath(890, 860), { stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' });
     const lineStart = line(gSvg, 870, 860, 1790, 860, { stroke: C.ink, 'stroke-width': 3 });
     const title = put(bF, 'div', { x: 960, y: 92, anchor: 'tc', html: L(`<div style="font:900 156px/1 var(--serif);letter-spacing:.06em;text-align:center">门后的台阶</div>`, `<div style="font:900 118px/1 var(--serif);letter-spacing:-.01em;text-align:center">Steps Behind the Gate</div>`) });
-    const sub = put(bF, 'div', { x: 960, y: 250, anchor: 'tc', w: 1600, html: L('<div style="font:500 34px/1.3 var(--sans);text-align:center;color:#394350">进了精英大学，出国深造的起跑线就拉平了吗？</div>', '<div style="font:500 32px/1.3 var(--sans);text-align:center;color:#394350">Once you are in an elite university, is the starting line for study abroad level?</div>') });
-    const en = put(bF, 'div.kick', { x: 960, y: 322, anchor: 'tc', html: L('Does getting into an elite university level the playing field? — Family background &amp; overseas postgraduate access', '门后的台阶 · Family background and access to overseas postgraduate study'), style: 'letter-spacing:.08em;text-transform:none;font-size:17px' });
-    const grp = put(bF, 'div.chip.ink', { x: 960, y: 368, anchor: 'tc', html: `${GROUP.no} · ${GROUP.course}`, style: 'font-size:17px' });
+    const sub = put(bF, 'div', { x: 960, y: 250, anchor: 'tc', w: 1600, html: L('<div style="font:500 34px/1.3 var(--sans);text-align:center;color:#333D4A">进了精英大学，出国深造的起跑线就拉平了吗？</div>', '<div style="font:500 32px/1.3 var(--sans);text-align:center;color:#333D4A">Once you are in an elite university, is the starting line for study abroad level?</div>') });
+    const en = put(bF, 'div.kick', { x: 960, y: 322, anchor: 'tc', html: L('Does getting into an elite university level the playing field? — Family background &amp; overseas postgraduate access', '门后的台阶 · Family background and access to overseas postgraduate study'), style: 'letter-spacing:.08em;text-transform:none;font-size:19px' });
+    const grp = put(bF, 'div.chip.ink', { x: 960, y: 368, anchor: 'tc', html: `${GROUP.no} · ${GROUP.course}`, style: 'font-size:19px' });
     const stmt = put(bF, 'div.st.xl', { x: 960, y: 150, anchor: 'tc', html: L('同一扇校门 <mark>≠</mark> 同一级台阶', 'Same gate <mark>≠</mark> same step'), style: 'white-space:nowrap' });
     const lineLbl = put(bF, 'div.lbl', { x: 880, y: 880, html: L('门后：同一条起跑线？', 'Behind the gate: one starting line?') });
-    const ill = put(bF, 'div.chip.unk', { x: 1790, y: 930, anchor: 'tr', html: L('示意 · 不是数据 · 下面逐章检验', 'Illustration · not data · tested chapter by chapter'), style: 'font-size:16px' });
+    const ill = put(bF, 'div.chip.unk', { x: 1790, y: 930, anchor: 'tr', html: L('示意 · 不是数据 · 下面逐章检验', 'Illustration · not data · tested chapter by chapter'), style: 'font-size:18px' });
 
     // ---------------- crowd dots
     const viewB = { m: I };
@@ -235,8 +235,9 @@ export default {
       // ---------- o3 overlays + dim
       const dim = T.P('o3', 0, 0.5);
       const zout = T.P('o4', 0, 0.22);
-      [aB, aF].forEach((e) => { e.style.opacity = String(lerp(1, 0.2, dim)); });
-      [hand1, hand1b, hand2].forEach((e) => { if (dim) e.style.opacity = String(lerp(1, 0.2, dim)); });
+      // focus pull: the road scene falls back (fainter and soft) behind the case file
+      [aB, aF].forEach((e) => { e.style.opacity = String(lerp(1, 0.14, dim)); e.style.filter = dim ? `blur(${(2 * dim).toFixed(2)}px)` : ''; });
+      [hand1, hand1b, hand2].forEach((e) => { if (dim) e.style.opacity = String(lerp(1, 0.14, dim)); });
       io(file, T.P('o3', 0.05, 0.6), zout, { dx: -40, dy: 0 });
       stamp(st1, T.P('o3', 0.45, 0.75)); stamp(st2, T.P('o3', 0.55, 0.85), -4);
       io(q3, T.P('o3', 0.3, 0.85), zout, { dy: 24 });
@@ -251,7 +252,7 @@ export default {
       aB.style.transform = aF.style.transform = aO.style.transform = `${Am} ${panT}`;
       const aAlpha = 1 - T.P('o4', 0.32, 0.7);
       aO.style.opacity = String(aAlpha);
-      if (T.started('o4')) { aB.style.opacity = String(0.2 * aAlpha); aF.style.opacity = String(0.2 * aAlpha); }
+      if (T.started('o4')) { aB.style.opacity = String(0.14 * aAlpha); aF.style.opacity = String(0.14 * aAlpha); aB.style.filter = aF.style.filter = `blur(${(2 * (1 - zq)).toFixed(2)}px)`; }
       viewB.m = compose(A, M_B);
       const bShow = T.P('o4', 0.1, 0.5);
       bB.style.transform = bF.style.transform = css(viewB.m);

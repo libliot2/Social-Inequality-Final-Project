@@ -1,7 +1,7 @@
 // 序章 · 为什么值得问（规模 → 研究问题 → 地位获得模型放大成五道关口 → 三个课堂概念）与分工
 import {
   h, s, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, rect, text, arrow, count,
-  C, ease, clamp, lerp, smooth, I, zoomAt, compose, form, slot, note, win, gateXY, GATES, E, cells, diveOuter, DIVE_END, diveP, L, EN,
+  C, ease, clamp, lerp, smooth, I, zoomAt, compose, css, rig, form, slot, note, win, gateXY, GATES, E, cells, diveOuter, DIVE_END, diveP, L, EN,
 } from './kit.js';
 import { CROWD } from './open.js';
 import { TEAM, memberLabel } from '../team.js';
@@ -129,7 +129,10 @@ export const why = {
       const dp = T.L('wz', 0.05, 0.95);
       const zq = ease.inOut(dp);
       const kz = 4.2 ** zq;
-      BD.style.transform = dp > 0 ? `matrix(${kz},0,0,${kz},${960 * (1 - kz)},${445 * (1 - kz)})` : '';
+      // the model layer has its own slow camera: a gentle push toward origin → education while the
+      // Wisconsin layer arrives (wq), composed with the dive into "education" (wz)
+      const bdCam = rig(T, [['w3', 0.2, 1, [960, 300], 1.02], ['wq', 0.1, 0.9, [700, 300], 1.05]]);
+      BD.style.transform = css(compose(zoomAt([960, 445], kz), bdCam));
       BD.style.opacity = String(1 - smooth(0.12, 0.5, dp));
       BD.style.visibility = T.started('w3') && dp < 0.6 ? 'visible' : 'hidden';
       [V, X, U, W, Y].forEach((n, i) => { const p = T.P('w3', 0.04 + i * 0.04, 0.24 + i * 0.04); draw(n.r, p); n.r.style.visibility = p > 0 ? 'visible' : 'hidden'; n.r.style.fillOpacity = String(T.P('w3', 0.18, 0.32)); rise(n.t, T.P('w3', 0.12 + i * 0.04, 0.3 + i * 0.04), { dy: 8, blur: 0 }); });

@@ -13,11 +13,11 @@ const NODES = [
 export const timing = {
   id: 'timing', chapter: 'c5', speaker: 'M5', budget: 65, src: SRC_T,
   beats: [
-    { id: 'i0', dur: 2.8, strap: 'M5', src: L('证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌', 'Evidence map · pinned from Ch. 4: <b>E20 · E61</b> merit and family coexist · <b>E115 E117 E118</b> merit shaped upstream'), note: L('（交棒）大家好，我是 Xiaoyu Fang，负责制度支持和终章总结。钱、关系、成绩都在起作用——那高校资助能不能补上这个缺口？', '(Hand-off) Hi everyone, I’m Xiaoyu Fang. I studied institutional support and I’ll wrap up our conclusions. Money, networks, and grades all matter — so can university aid fix it?') },
+    { id: 'i0', dur: 2.8, strap: 'M5', src: L('证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌', 'Evidence map · pinned from Ch. 4: <b>E20 · E61</b> merit and family coexist · <b>E115 E117 E118</b> merit shaped upstream'), note: L('（交棒）大家好，我是 Xiaoyu Fang，负责制度支持和终章总结——李华最后一张小纸条问：资助怎么回国后才发？高校支持能不能补上这个缺口？', '(Hand-off) Hi everyone, I’m Xiaoyu Fang, covering university aid and our conclusions — Li Hua’s last note: aid arrives after you fly back. Can institutional support close this gap?') },
     { id: 'i1', dur: 2.6, note: L('（互动提问）先问大家一个问题：如果学校给你发了一笔交流资助，你觉得钱应该什么时候到账——买机票出发前，还是交流结束回国后？', 'Quick question for everyone: if your university awards you an exchange grant, when do you expect the money — before you buy your flight, or after you fly back?') },
-    { id: 'i2', dur: 3.0, note: L('看真实规则：北大在交流结束后发放，复旦在回国后评估发放且要求 GPA 3.8、托福 110。红色这段就是学生要先垫付的现金缺口。我们只有规则没有放弃人数，所以这是机制风险。', 'Look at actual rules: PKU pays after the exchange ends; Fudan pays after return, and requires a 3.8 GPA plus TOEFL 110. That red bar is cash students must front. We have rules, not dropout counts — a mechanism risk.') },
+    { id: 'i2', dur: 3.0, note: L('看真实规则：北大在交流结束后发放，复旦在回国后评估发放且要求 GPA 3.8、托福 110。红色这段就是学生要先垫付的现金缺口——明确的流动性风险。', 'Look at actual rules: PKU pays after the exchange ends; Fudan pays after return, and requires a 3.8 GPA plus TOEFL 110. That red bar is cash students must front — a clear liquidity risk.') },
     { id: 'i3', dur: 2.0, pdf: true, src: L('<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为高等教育阶段（HE）参与调查的学生口径', '<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% of surveyed higher-education student participants'), note: L('这并非中国独有：英国 Turing 计划首年评估里，96% 受访的高等教育学生依然动用了额外的计划外资金。', 'And it’s not just China: in the UK Turing Scheme’s first year, 96 percent of surveyed university students still had to rely on extra, unplanned funds.') },
-    { id: 'i4', dur: 3.0, src: L('<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量', '<b>E106</b> Dynarski et al. 2021 (HAIL: high-achieving low-income Michigan high-school students, school-level random assignment) · mechanism only; effect sizes not transferred to China'), note: L('把顺序反过来呢？密歇根 HAIL 实验在申请前就承诺免学费，申请率从 26% 跳到 68%，入学率从 12% 到 27%。这是美国本科实验，只借机制：确定性与时间点本身就是公平问题。', 'Now flip the timeline. Michigan’s HAIL experiment promised free tuition before students even applied — applications jumped from 26 to 68 percent, enrollment from 12 to 27. US undergrad study, so we borrow only the mechanism: timing and certainty matter.') },
+    { id: 'i4', dur: 3.0, src: L('<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量', '<b>E106</b> Dynarski et al. 2021 (HAIL: high-achieving low-income Michigan high-school students, school-level random assignment) · mechanism only; effect sizes not transferred to China'), note: L('把顺序反过来呢？密歇根 HAIL 实验在申请前就承诺免学费，申请率从 26% 跳到 68%，入学率从 12% 到 27%。跨国情境不同，但机制清楚：确定性与时间点本身就是公平问题。', 'Now flip the timeline. Michigan’s HAIL experiment promised free tuition before students even applied — applications jumped from 26 to 68 percent, enrollment from 12 to 27. Different country, clear mechanism: timing and certainty matter.') },
   ],
   redline: L('别说“复旦北大报销制导致大批贫困生放弃”——我们只有规则文本，没有放弃人数。别说“HAIL 证明中国提前承诺能让寒门出国翻倍”。', 'Do not say PKU’s and Fudan’s reimbursement rules made many poor students give up — we have rules, not dropout counts. Do not say HAIL proves an early guarantee would double study abroad for poor Chinese students.'),
   mount(ctx) {
@@ -88,7 +88,7 @@ export const timing = {
       // student: walks to the gap and stops; after the flip, crosses
       const w1 = T.P('i2', 0.55, 0.9, ease.inOut);
       const w2 = T.P('i4', 0.6, 1, ease.inOut);
-      let sx = lerp(260, 560, w1);
+      let sx = lerp(260, 542, w1);
       sx = lerp(sx, 900, w2);
       const shake = T.started('i2') && !T.started('i4') ? Math.sin(T.amb * 9) * 2 * T.P('i2', 0.9, 1) : 0;
       stu.setAttribute('transform', `translate(${sx + shake},${AX})`);
@@ -156,7 +156,7 @@ export const works = {
       title: L('资助的<mark>时间点</mark>本身，就是一个公平问题', 'The <mark>timing</mark> of aid is itself an equity issue'),
       see: L('北大、复旦的交流资助在交流结束或回国后发放（E109 E92）；英国 Turing 首年 96% 受访高等教育学生动用计划外资金（E102）<br>HAIL：申请前就承诺学费，目标学校申请率 26% → 68%（美国本科，E106）', 'PKU and Fudan pay exchange grants after the exchange or after return (E109 E92); in Turing’s first year 96% of surveyed university students used unplanned funds (E102)<br>HAIL: tuition promised before applying; applications to the target school 26% → 68% (US undergraduates, E106)'),
       concept: L('<b>制度与机会结构</b>：同一个项目，规则的先后决定谁能参与；<b>流动性约束</b>（Lecture 5 存量 / 流量）', '<b>Institutions and opportunity structure</b>: in the same programme, the order of the rules decides who can join; <b>liquidity constraints</b> (Lecture 5, stock / flow)'),
-      read: L('先垫付、后报销，可能先筛掉最缺现金的人：这是依据规则的机制推断，不是实测', 'Pay first, reimburse later may screen out the most cash-poor first — a mechanism inferred from the rules, not a measurement'),
+      read: L('先垫付、后报销可能先筛掉缺现金者（规则推断）→ 低成本改进：出发前预支、提前告知额度', 'Pay first, reimburse later risks screening out cash-poor students first (rule-based inference) → low-cost fix: advance grants before departure and notify early'),
       readBy: L('我们的理论联系（机制推断）', 'OUR LINK (MECHANISM INFERENCE)'),
       open: L('国内高校资助对家庭背景差距的实际缩小效果：没有评估数据', 'How much Chinese university aid actually narrows family-background gaps: no evaluation data'),
     });

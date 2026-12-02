@@ -8,7 +8,7 @@ export const QA = [
   { q: L('Q2 E79 拿到 offer 后入学不显著，岂不是和经济约束矛盾？', 'Q2 E79 finds no family gap at enrollment. Doesn’t that contradict the money story?'), who: 'M2', go: 'funnel',
     a: L('恰恰说明约束是前置的：① 251 人小样本，不显著 ≠ 零效应；② 预期性自选择：负担不起的人在申请前（E77、E61）就退出或改走保研（C028），进入 E79 分母的人已被预算筛过；③ 录取后家庭态度改变仍可能中断入学（C029）。',
       'It suggests the constraint acts earlier. (1) With 251 admits, “not significant” is not “zero”. (2) Anticipatory self-selection: students who cannot afford it drop out before applying (E77, E61) or switch to a domestic recommendation (C028), so the E79 sample is already budget-filtered. (3) Families can still withdraw support after an offer (C029).') },
-  { q: L('Q3 低收入学生选国内保研，不是更理性的偏好吗？', 'Q3 Isn’t choosing a domestic place simply a rational preference for lower-income students?'), who: 'M3 / M4', go: 'fork',
+  { q: L('Q3 低收入学生选国内保研，不是更理性的偏好吗？', 'Q3 Isn’t choosing a domestic place simply a rational preference for lower-income students?'), who: 'M3', go: 'fork',
     a: L('承认学科适配与就业稳定是真实的竞争解释（C031/C032）。但 E78 在已经递交海外申请的人里仍见录取梯度；C028 在完成语言和交换后因费用改道；按 Wisconsin 模型与 Bourdieu，偏好本身受信息和抗风险能力塑造（适应性偏好）。',
       'Subject fit and job security are real competing explanations (C031, C032). But E78 still finds an admission gradient among students who did apply abroad; C028 changed course over cost after finishing language tests and an exchange; and in the Wisconsin model and Bourdieu, preferences themselves are shaped by information and the capacity to bear risk (adaptive preferences).') },
   { q: L('Q4 GPA 的 OR=4.014 比家庭 1.755 大得多，不就是成绩更重要？', 'Q4 GPA’s OR of 4.014 dwarfs family’s 1.755. So isn’t merit what matters?'), who: 'M4', go: 'coexist',
@@ -23,4 +23,7 @@ export const QA = [
   { q: L('Q7 高校预算有限，具体怎么改才不制造新不公？', 'Q7 Budgets are limited. What would you change without creating new unfairness?'), who: 'M5', go: 'timing',
     a: L('低新增成本的“减摩”：① 支付前置化——把交流后发放（北大 E109、复旦 E92）改为出发前预支或直付，覆盖签证与保险；② 确定性前置——申请季前对在库困难生明确资助额度（参考 E106/E112）；③ 把轻量通知升级为持续申请辅导（E111 vs E123），并警惕绑校择优补贴的质量替代（E119）。',
       'Low-cost “friction reduction”: (1) pay up front — turn post-exchange reimbursement (PKU E109, Fudan E92) into an advance or direct payment that covers visa and insurance; (2) give certainty early — tell registered low-income students their aid amount before the application season (see E106, E112); (3) replace light reminders with sustained application coaching (E111 vs E123), and beware merit aid tied to one school (E119).') },
+  { q: L('Q8 你们的不少案例来自非 985、合办校或本科生，这和“精英校硕博”的研究问题不跑偏吗？', 'Q8 Several of your cases are non-elite, joint-university, or undergraduate students — doesn’t that stretch your population?'), who: 'M3 / M2', go: 'cases',
+    a: L('核心总体证据全部严格锚定中国精英高校：北大 2017 届（E51/E20）、BCSPS 北京 15 校（E76–E79/E61）、华科 S 同学（C028）和 5 名 985/211 留英受访者（C022–C026）。其余案例（如 Lan 的 C002/C003/C005、中外合办校 C030–C032、Casper 与 Xin Yang）只用来拆解流动性、关系动员与持续支持机制，从未用来推断精英校比例。',
+      'Our core population claims rest strictly on elite Chinese universities: PKU’s class of 2017 (E51, E20), BCSPS across 15 Beijing universities (E76–E79, E61), HUST’s Student S (C028), and five 985/211 UK interviewees (C022–C026). Outside cases (Lan’s C002/C003/C005, joint-university C030–C032, Casper, and Xin Yang) illustrate mechanisms — liquidity, network mobilization, and sustained aid — and are never used to estimate elite-university shares.') },
 ];

@@ -257,7 +257,7 @@ function buildPresenter() {
 
   // Q&A
   const qa = $('pv-qa');
-  qa.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>${L('Q&amp;A 预案（7 题）', 'Q&amp;A prep (7 questions)')}</b><span style="font-size:12px;color:#8d949e">${L('Esc 关闭 · 先认边界，再给证据锚点（每题 35–45 秒）', 'Esc to close · admit the limit first, then give the evidence anchor (35–45 s each)')}</span></div>` +
+  qa.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>${L(`Q&amp;A 预案（${QA.length} 题）`, `Q&amp;A prep (${QA.length} questions)`)}</b><span style="font-size:12px;color:#8d949e">${L('Esc 关闭 · 先认边界，再给证据锚点（每题 35–45 秒）', 'Esc to close · admit the limit first, then give the evidence anchor (35–45 s each)')}</span></div>` +
     QA.map((x) => `<details><summary>${x.q}</summary><div class="who">${L('主答', 'Lead')}: ${x.who}</div><div class="ans">${x.a}</div><button data-go="${x.go}" style="margin-top:8px">${L('跳到相关场景 ↗', 'Go to scene ↗')}</button></details>`).join('');
   qa.addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) goStop(lastStopOfScene(SCENES.findIndex((s) => s.id === b.dataset.go))); });
   const toggleQA = (on) => { const v = typeof on === 'boolean' ? on : !qa.classList.contains('on'); qa.classList.toggle('on', v); $('pv-qa-btn').classList.toggle('on', v); };

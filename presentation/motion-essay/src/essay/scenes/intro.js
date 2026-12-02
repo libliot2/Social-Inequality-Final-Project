@@ -4,7 +4,7 @@ import {
   C, ease, clamp, lerp, smooth, I, zoomAt, compose, form, slot, note, win, gateXY, GATES, E, cells, diveOuter, DIVE_END, diveP, L, EN,
 } from './kit.js';
 import { CROWD } from './open.js';
-import { TEAM, GROUP_TASKS, memberLabel } from '../team.js';
+import { TEAM, memberLabel } from '../team.js';
 
 const GRID = (x0, y0, n, hiN, i) => {
   const c = i % 10, r = Math.floor(i / 10);
@@ -188,7 +188,6 @@ export const team = {
           <div class="small" style="margin-top:8px;line-height:1.55"><span class="mono" style="font-size:13px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
       });
     });
-    const tasks = put(F, 'div', { x: 110, y: 852, w: 1700, html: `<div style="display:flex;align-items:center;gap:14px;flex-wrap:nowrap"><span class="kick" style="margin-right:6px"><b>${L('共同任务', 'TOGETHER')}</b></span>${GROUP_TASKS.map((t) => `<span class="chip">${t}</span>`).join('')}</div>` });
     const legend = put(F, 'div.small', { x: 1810, y: 866, anchor: 'tr', html: L('<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>负责研究的关口（意愿 → 入学）', '<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>gates each member studied (aspire → enroll)'), style: 'font-size:16px' });
     return (T) => {
       // exit: dive into the offer gate with the map
@@ -200,7 +199,6 @@ export const team = {
       }
       st(T);
       cards.forEach((c, i) => io(c, T.P('t1', 0.15 + i * 0.1, 0.55 + i * 0.1), 0, { dy: 60, blur: 4 }));
-      io(tasks, T.P('t1', 0.7, 1), 0, { dy: 20, blur: 0 });
       io(legend, T.P('t1', 0.6, 0.9), 0, { blur: 0 });
     };
   },

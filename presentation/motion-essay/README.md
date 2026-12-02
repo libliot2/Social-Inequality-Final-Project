@@ -7,7 +7,7 @@
 整场展示是一部为现场口播服务的连续动态短片（Interactive Motion Essay），不是翻页幻灯片：
 
 - 17 个场景、75 拍，排在一条时间轴上。讲者每按一次翻页笔，播放一拍（1.6–3.6 秒），然后停住讲解。
-- **中英文两版**共用同一套画面与动画：每句上屏文字和讲稿都写成 `L('中文', 'English')`；放映时网址加 `?lang=en` 即为英文版。
+- **中英文两版**共用同一套画面与动画：每句上屏文字和讲稿都写成 `L('中文', 'English')`；放映时网址加 `?lang=en` 即为英文版，放映中按 **L** 随时切换。
 - 同一份 MotionHarness 场景代码产出现场放映、整片视频和 PDF。
 - 设计依据与逐镜头表见 [DESIGN.md](DESIGN.md)。第〇节记录两轮修订：
   - 第二轮：地位获得模型、BCSPS 方法与系数图、每章“社会学读法”卡；
@@ -37,6 +37,7 @@ python3 presentation/motion-essay/tools/serve.py
 | → / 空格 / PageDown / 翻页笔 / 点击画面 | 播放下一拍 |
 | ← / PageUp | 回到上一拍（直接跳到停帧，不倒放） |
 | **P** | 演讲者视图（新窗口，自动沿用当前语言） |
+| **L** | 切换中文 / English：两个窗口一起重新载入，停在同一拍，演讲者计时不丢 |
 | 数字 + 回车 | 跳到第 n 个场景（画面右下角的编号） |
 | Home / End | 开头 / 结论帧（Q&A 时停在这里） |
 | F / B / ? | 全屏 / 黑屏 / 帮助 |
@@ -103,7 +104,7 @@ src/essay/dots.js         “一个点 = 一个学生”的粒子系统：按拍
 src/essay/fx.js           上浮去模糊、手写擦除、打字机、计数、荧光笔、印章、箭头
 src/essay/hud.js          章节角标、讲者、来源、场景编号、进度条、交棒名条
 src/essay/data.js         所有上屏数字（逐项标 Evidence ID）与参考文献
-src/essay/team.js         组号、五人信息、共同任务、章节名
+src/essay/team.js         组号、五人信息、章节名
 src/essay/qa.js           Q&A 七题
 src/essay/scenes/         open · intro · ch1–ch5 · finale（kit.js：社会学读法卡、系数小图）
 player/                   现场放映与演讲者视图
@@ -131,7 +132,7 @@ assets/fonts/             子集化后的 WOFF2 字体与 OFL 许可
 
 ## 单文件放映版
 
-不能起本地服务器的电脑上，可以用单文件版直接双击打开（英文版在地址后加 `?lang=en`）：
+不能起本地服务器的电脑上，可以用单文件版直接双击打开（英文版在地址后加 `?lang=en`，或打开后按 L）：
 
 ```bash
 node presentation/motion-essay/tools/bundle-single.mjs presentation/门后的台阶-单文件放映版.html

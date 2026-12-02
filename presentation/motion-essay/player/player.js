@@ -27,6 +27,7 @@ if (EN) {
     <tr><td>→ / Space / PageDown / clicker</td><td>play the next beat</td></tr>
     <tr><td>← / PageUp</td><td>back one beat (jumps to its still frame)</td></tr>
     <tr><td><b>P</b></td><td>open the presenter view (new window)</td></tr>
+    <tr><td><b>L</b></td><td>switch English / 中文 (both windows, same beat)</td></tr>
     <tr><td>F</td><td>full screen</td></tr><tr><td>B or .</td><td>black screen</td></tr>
     <tr><td>number + Enter</td><td>jump to scene n (number at bottom right)</td></tr>
     <tr><td>Home / End</td><td>start / conclusion frame (stay here for Q&amp;A)</td></tr><tr><td>?</td><td>this help</td></tr></table>
@@ -116,6 +117,7 @@ addEventListener('message', (e) => {
   else if (d.type === 'essay:goto') goStop(d.k, { silent: true });
   else if (d.type === 'essay:hello' && MODE === 'main') { presenterWin = e.source; post(presenterWin, { type: 'essay:ack' }); post(presenterWin, { type: 'essay:state', k: cur }); }
   else if (d.type === 'essay:black' && MODE === 'main') setBlack(d.on);
+  else if (d.type === 'essay:lang' && MODE !== 'embed') setLang(!!d.en, { tell: false });
 });
 
 /* ------------------------------------------------------------------ chrome */
@@ -127,6 +129,21 @@ function openPresenter() {
   const base = location.href.split('#')[0].split('?')[0];
   presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', 'width=1500,height=940');
   if (!presenterWin) toast(L('弹窗被拦截：请允许弹出窗口后再按 P', 'Pop-up blocked: allow pop-ups, then press P again'), 3500);
+}
+// L: switch Chinese ↔ English. The language is fixed when the modules load, so
+// the window reloads at the same beat; the other window (audience / presenter)
+// is told to do the same. The presenter's timer survives (sessionStorage).
+function langHref(toEn) {
+  const p = new URLSearchParams(location.search);
+  if (toEn) p.set('lang', 'en'); else p.delete('lang');
+  const q = p.toString().replace(/=(?=&|$)/g, ''); // keep bare flags: ?presenter&lite
+  return `${location.href.split('#')[0].split('?')[0]}${q ? '?' + q : ''}#/${BEATS[cur].id}`;
+}
+function setLang(toEn, { tell = true } = {}) {
+  if (toEn === EN) return;
+  if (tell) post(MODE === 'main' ? presenterWin : window.opener, { type: 'essay:lang', en: toEn });
+  try { sessionStorage.setItem('mh.essay.langswitch', '1'); } catch (e) { /* ignore */ }
+  location.replace(langHref(toEn));
 }
 // scene number n as shown bottom-right (timed scenes), else n-th scene
 function sceneByNumber(n) {
@@ -153,6 +170,7 @@ addEventListener('keydown', (e) => {
     case 'f': case 'F': if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); break;
     case 'b': case 'B': case '.': if (MODE === 'presenter') { black = !black; post(window.opener, { type: 'essay:black', on: black }); } else setBlack(!black); break;
     case 'p': case 'P': if (MODE === 'main') openPresenter(); else handled = false; break;
+    case 'l': case 'L': setLang(!EN); break;
     case '?': case 'h': case 'H': $('help').classList.toggle('on'); break;
     case 'Escape': $('help').classList.remove('on'); handled = false; break;
     default: handled = false;
@@ -347,7 +365,12 @@ else {
 if (MODE === 'main') {
   let seen = false;
   try { seen = sessionStorage.getItem('mh.essay.hint') === '1'; sessionStorage.setItem('mh.essay.hint', '1'); } catch (e) { /* ignore */ }
-  if (!seen) setTimeout(() => toast(L('→ / 空格：下一拍 · P：演讲者视图 · F：全屏 · ?：帮助', '→ / Space: next beat · P: presenter view · F: full screen · ?: help'), 3200), 900);
+  if (!seen) setTimeout(() => toast(L('→ / 空格：下一拍 · P：演讲者视图 · L：English · F：全屏 · ?：帮助', '→ / Space: next beat · P: presenter view · L: 中文 · F: full screen · ?: help'), 3200), 900);
+}
+if (MODE !== 'embed') {
+  let switched = false;
+  try { switched = sessionStorage.getItem('mh.essay.langswitch') === '1'; sessionStorage.removeItem('mh.essay.langswitch'); } catch (e) { /* ignore */ }
+  if (switched) setTimeout(() => toast(L('已切换为中文 · 再按 L 切回 English', 'Switched to English · press L again for 中文'), 2200), 300);
 }
 if (MODE === 'embed') addEventListener('hashchange', () => goStop(fromHash(), { silent: true }));
 window.player = { goStop, next, prev, renderAt: (x) => render(x), state: () => ({ cur, t, beat: BEATS[cur].id }) };

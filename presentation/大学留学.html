@@ -95,6 +95,7 @@ body.pv #viewport { display: none; }
         <tr><td>→ / 空格 / PageDown / 翻页笔</td><td>播放下一拍</td></tr>
         <tr><td>← / PageUp</td><td>回到上一拍（直接跳到停帧，不倒放）</td></tr>
         <tr><td><b>P</b></td><td>打开演讲者视图（新窗口）</td></tr>
+        <tr><td><b>L</b></td><td>切换中文 / English（两个窗口同步，停在同一拍）</td></tr>
         <tr><td>F</td><td>全屏</td></tr>
         <tr><td>B 或 .</td><td>黑屏</td></tr>
         <tr><td>数字 + 回车</td><td>跳到第 n 个场景（右下角编号）</td></tr>
@@ -137,6 +138,7 @@ if (EN) {
     <tr><td>→ / Space / PageDown / clicker</td><td>play the next beat</td></tr>
     <tr><td>← / PageUp</td><td>back one beat (jumps to its still frame)</td></tr>
     <tr><td><b>P</b></td><td>open the presenter view (new window)</td></tr>
+    <tr><td><b>L</b></td><td>switch English / 中文 (both windows, same beat)</td></tr>
     <tr><td>F</td><td>full screen</td></tr><tr><td>B or .</td><td>black screen</td></tr>
     <tr><td>number + Enter</td><td>jump to scene n (number at bottom right)</td></tr>
     <tr><td>Home / End</td><td>start / conclusion frame (stay here for Q&amp;A)</td></tr><tr><td>?</td><td>this help</td></tr></table>
@@ -226,6 +228,7 @@ addEventListener('message', (e) => {
   else if (d.type === 'essay:goto') goStop(d.k, { silent: true });
   else if (d.type === 'essay:hello' && MODE === 'main') { presenterWin = e.source; post(presenterWin, { type: 'essay:ack' }); post(presenterWin, { type: 'essay:state', k: cur }); }
   else if (d.type === 'essay:black' && MODE === 'main') setBlack(d.on);
+  else if (d.type === 'essay:lang' && MODE !== 'embed') setLang(!!d.en, { tell: false });
 });
 
 /* ------------------------------------------------------------------ chrome */
@@ -237,6 +240,21 @@ function openPresenter() {
   const base = location.href.split('#')[0].split('?')[0];
   presenterWin = open(`${base}?presenter${LITE ? '&lite' : ''}${LANGQ}#/${BEATS[cur].id}`, 'essay-presenter', 'width=1500,height=940');
   if (!presenterWin) toast(L('弹窗被拦截：请允许弹出窗口后再按 P', 'Pop-up blocked: allow pop-ups, then press P again'), 3500);
+}
+// L: switch Chinese ↔ English. The language is fixed when the modules load, so
+// the window reloads at the same beat; the other window (audience / presenter)
+// is told to do the same. The presenter's timer survives (sessionStorage).
+function langHref(toEn) {
+  const p = new URLSearchParams(location.search);
+  if (toEn) p.set('lang', 'en'); else p.delete('lang');
+  const q = p.toString().replace(/=(?=&|$)/g, ''); // keep bare flags: ?presenter&lite
+  return `${location.href.split('#')[0].split('?')[0]}${q ? '?' + q : ''}#/${BEATS[cur].id}`;
+}
+function setLang(toEn, { tell = true } = {}) {
+  if (toEn === EN) return;
+  if (tell) post(MODE === 'main' ? presenterWin : window.opener, { type: 'essay:lang', en: toEn });
+  try { sessionStorage.setItem('mh.essay.langswitch', '1'); } catch (e) { /* ignore */ }
+  location.replace(langHref(toEn));
 }
 // scene number n as shown bottom-right (timed scenes), else n-th scene
 function sceneByNumber(n) {
@@ -263,6 +281,7 @@ addEventListener('keydown', (e) => {
     case 'f': case 'F': if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); break;
     case 'b': case 'B': case '.': if (MODE === 'presenter') { black = !black; post(window.opener, { type: 'essay:black', on: black }); } else setBlack(!black); break;
     case 'p': case 'P': if (MODE === 'main') openPresenter(); else handled = false; break;
+    case 'l': case 'L': setLang(!EN); break;
     case '?': case 'h': case 'H': $('help').classList.toggle('on'); break;
     case 'Escape': $('help').classList.remove('on'); handled = false; break;
     default: handled = false;
@@ -457,7 +476,12 @@ else {
 if (MODE === 'main') {
   let seen = false;
   try { seen = sessionStorage.getItem('mh.essay.hint') === '1'; sessionStorage.setItem('mh.essay.hint', '1'); } catch (e) { /* ignore */ }
-  if (!seen) setTimeout(() => toast(L('→ / 空格：下一拍 · P：演讲者视图 · F：全屏 · ?：帮助', '→ / Space: next beat · P: presenter view · F: full screen · ?: help'), 3200), 900);
+  if (!seen) setTimeout(() => toast(L('→ / 空格：下一拍 · P：演讲者视图 · L：English · F：全屏 · ?：帮助', '→ / Space: next beat · P: presenter view · L: 中文 · F: full screen · ?: help'), 3200), 900);
+}
+if (MODE !== 'embed') {
+  let switched = false;
+  try { switched = sessionStorage.getItem('mh.essay.langswitch') === '1'; sessionStorage.removeItem('mh.essay.langswitch'); } catch (e) { /* ignore */ }
+  if (switched) setTimeout(() => toast(L('已切换为中文 · 再按 L 切回 English', 'Switched to English · press L again for 中文'), 2200), 300);
 }
 if (MODE === 'embed') addEventListener('hashchange', () => goStop(fromHash(), { silent: true }));
 window.player = { goStop, next, prev, renderAt: (x) => render(x), state: () => ({ cur, t, beat: BEATS[cur].id }) };
@@ -1004,7 +1028,7 @@ exports.SCENES = SCENES;
 // 序章 · 为什么值得问（规模 → 研究问题 → 地位获得模型放大成五道关口 → 三个课堂概念）与分工
 const { h, s, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, rect, text, arrow, count, C, ease, clamp, lerp, smooth, I, zoomAt, compose, form, slot, note, win, gateXY, GATES, E, cells, diveOuter, DIVE_END, diveP, L, EN } = require("src/essay/scenes/kit.js");
 const { CROWD } = require("src/essay/scenes/open.js");
-const { TEAM, GROUP_TASKS, memberLabel } = require("src/essay/team.js");
+const { TEAM, memberLabel } = require("src/essay/team.js");
 
 const GRID = (x0, y0, n, hiN, i) => {
   const c = i % 10, r = Math.floor(i / 10);
@@ -1188,7 +1212,6 @@ const team = {
           <div class="small" style="margin-top:8px;line-height:1.55"><span class="mono" style="font-size:13px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
       });
     });
-    const tasks = put(F, 'div', { x: 110, y: 852, w: 1700, html: `<div style="display:flex;align-items:center;gap:14px;flex-wrap:nowrap"><span class="kick" style="margin-right:6px"><b>${L('共同任务', 'TOGETHER')}</b></span>${GROUP_TASKS.map((t) => `<span class="chip">${t}</span>`).join('')}</div>` });
     const legend = put(F, 'div.small', { x: 1810, y: 866, anchor: 'tr', html: L('<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>负责研究的关口（意愿 → 入学）', '<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C27A12;margin-right:6px"></span>gates each member studied (aspire → enroll)'), style: 'font-size:16px' });
     return (T) => {
       // exit: dive into the offer gate with the map
@@ -1200,7 +1223,6 @@ const team = {
       }
       st(T);
       cards.forEach((c, i) => io(c, T.P('t1', 0.15 + i * 0.1, 0.55 + i * 0.1), 0, { dy: 60, blur: 4 }));
-      io(tasks, T.P('t1', 0.7, 1), 0, { dy: 20, blur: 0 });
       io(legend, T.P('t1', 0.6, 0.9), 0, { blur: 0 });
     };
   },
@@ -1219,11 +1241,11 @@ const { put, io, hls, rise, fade } = require("src/essay/fx.js");
 const { gateXY, DIVE_END, diveP, pullP } = require("src/essay/map.js");
 
 Object.assign(exports, require("src/essay/core.js"));
-const __re_zlvaff = require("src/essay/lang.js"); exports.L = __re_zlvaff.L; exports.EN = __re_zlvaff.EN; exports.LANG = __re_zlvaff.LANG;
+const __re_k5fqwn = require("src/essay/lang.js"); exports.L = __re_k5fqwn.L; exports.EN = __re_k5fqwn.EN; exports.LANG = __re_k5fqwn.LANG;
 Object.assign(exports, require("src/essay/fx.js"));
-const __re_s6ercg = require("src/essay/dots.js"); exports.form = __re_s6ercg.form;
-const __re_kmfu7p = require("src/essay/map.js"); exports.gateXY = __re_kmfu7p.gateXY; exports.GATES = __re_kmfu7p.GATES; exports.ROAD_Y = __re_kmfu7p.ROAD_Y; exports.LAYOUT = __re_kmfu7p.LAYOUT; exports.DIVE_END = __re_kmfu7p.DIVE_END; exports.PULL_START = __re_kmfu7p.PULL_START; exports.diveP = __re_kmfu7p.diveP; exports.pullP = __re_kmfu7p.pullP;
-const __re_tfojkl = require("src/essay/data.js"); exports.E = __re_tfojkl.E; exports.SIM = __re_tfojkl.SIM; exports.cells = __re_tfojkl.cells;
+const __re_4a78t4 = require("src/essay/dots.js"); exports.form = __re_4a78t4.form;
+const __re_fp1omb = require("src/essay/map.js"); exports.gateXY = __re_fp1omb.gateXY; exports.GATES = __re_fp1omb.GATES; exports.ROAD_Y = __re_fp1omb.ROAD_Y; exports.LAYOUT = __re_fp1omb.LAYOUT; exports.DIVE_END = __re_fp1omb.DIVE_END; exports.PULL_START = __re_fp1omb.PULL_START; exports.diveP = __re_fp1omb.diveP; exports.pullP = __re_fp1omb.pullP;
+const __re_axc4jz = require("src/essay/data.js"); exports.E = __re_axc4jz.E; exports.SIM = __re_axc4jz.SIM; exports.cells = __re_axc4jz.cells;
 
 // Camera: this scene's content dives in from a map gate during beat `id`.
 // Must use the same k as the map key for that beat.
@@ -2438,11 +2460,6 @@ const TEAM = [
   { id: 'M5', no: 5, name: 'Xiaoyu Fang', module: L('制度支持与结论', 'Institutions & conclusions'), part: L('第五章 · 终章', 'Chapter 5 · finale'), cases: 'C001', checked: 'E92 · E102 · E104–E123' },
 ];
 
-const GROUP_TASKS = L(
-  ['123 条证据逐条核查', '图表与动画统一', 'Q&A 七题分工', '两次计时彩排'],
-  ['Checked all 123 evidence entries', 'One visual system', 'Q&A: 7 questions shared out', 'Two timed rehearsals'],
-);
-
 const member = (id) => TEAM.find((m) => m.id === id);
 const memberLabel = (m) => L(`成员 ${m.no}`, `Member ${m.no}`);
 
@@ -2458,7 +2475,6 @@ const CHAPTERS = {
 
 exports.GROUP = GROUP;
 exports.TEAM = TEAM;
-exports.GROUP_TASKS = GROUP_TASKS;
 exports.member = member;
 exports.memberLabel = memberLabel;
 exports.CHAPTERS = CHAPTERS;

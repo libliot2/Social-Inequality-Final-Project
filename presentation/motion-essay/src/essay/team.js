@@ -17,11 +17,6 @@ export const TEAM = [
   { id: 'M5', no: 5, name: 'Xiaoyu Fang', module: L('制度支持与结论', 'Institutions & conclusions'), part: L('第五章 · 终章', 'Chapter 5 · finale'), cases: 'C001', checked: 'E92 · E102 · E104–E123' },
 ];
 
-export const GROUP_TASKS = L(
-  ['123 条证据逐条核查', '图表与动画统一', 'Q&A 七题分工', '两次计时彩排'],
-  ['Checked all 123 evidence entries', 'One visual system', 'Q&A: 7 questions shared out', 'Two timed rehearsals'],
-);
-
 export const member = (id) => TEAM.find((m) => m.id === id);
 export const memberLabel = (m) => L(`成员 ${m.no}`, `Member ${m.no}`);
 

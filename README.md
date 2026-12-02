@@ -60,7 +60,7 @@ Focused Research & Targeted Research → Evidence Verification & Integration →
 | 位置 | 用途 |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) · [research-status.md](research-status.md) · [research-plan.md](research-plan.md) | 维护规则、项目状态和分工 |
-| [team-briefing.html](team-briefing.html) | 同步会用单文件汇报页，内容取自小组综合决策包，数据截至 2026-11-30 |
+| [team-briefing.html](team-briefing.html) | 团队备战与 Q&A 实战知识库（单文件离线版）：含五人专属包（讲稿/证据/案例/红线）、14 题 Q&A 防线、三层结论与全部 E01–E123 / C001–C032 / S001–S140 瞬搜，同步至 2026-12-02 正式英文版 |
 | [evidence/](evidence/) | 统一证据、来源登记、案例、研究贡献和原件 |
 | [modules/](modules/) | 专项综合、既有证据主题与历史研究模块 |
 | [analysis/](analysis/) | [研究问题](analysis/research-questions.md)、[证据缺口](analysis/evidence-gaps.md)、[跨研究矩阵](analysis/cross-study-matrix.md)、[理论图谱](analysis/theory-evidence-map.md)、[方法审查](analysis/methodological-review.md)、[前期洞见](analysis/preliminary-insights.md)和[资料审计](analysis/repository-audit.md) |

@@ -108,6 +108,7 @@ export const CSS = FONT_FACES + `
 /* dark interlude (sociological reading) */
 .essay .lensD .st mark,.essay .lensD .st em{background-image:linear-gradient(rgba(240,185,90,.32),rgba(240,185,90,.32));color:#F6C672}
 .essay .ghostN::before{content:attr(data-n);display:block;font:800 560px/0.8 var(--num);letter-spacing:-.06em;color:rgba(243,238,228,.045)}
+.essay .cnum::before{content:attr(data-n);display:block;font:800 380px/0.8 var(--num);letter-spacing:-.06em;color:rgba(194,122,18,.085)}
 .essay .lensD b{color:#F6C672;font-weight:600}
 .essay .lensD .kick b{color:#F0B95A}
 /* HUD */

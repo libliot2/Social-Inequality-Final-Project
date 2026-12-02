@@ -88,10 +88,9 @@ export function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
       S.view.m = I;
       S.view.alpha = 1;
       S.update(T);
-      if (S.view.m === I) {
-        if (S.pushOut && T.started(S.win.nextFirst)) S.view.m = zoomAt([960, 540], 1 + 0.07 * frameP(T, S.win.nextFirst, 0, 0.5, ease.in));
-        else if (S.pushIn && !T.done(S.first)) S.view.m = zoomAt([960, 540], 0.955 + 0.045 * frameP(T, S.first, 0, 0.6, ease.out));
-      }
+      // composed with the scene's own camera, so it stays continuous whatever that camera does
+      if (S.pushOut && T.started(S.win.nextFirst)) S.view.m = compose(zoomAt([960, 540], 1 + 0.07 * frameP(T, S.win.nextFirst, 0, 0.5, ease.in)), S.view.m);
+      else if (S.pushIn && !T.done(S.first)) S.view.m = compose(zoomAt([960, 540], 0.955 + 0.045 * frameP(T, S.first, 0, 0.6, ease.out)), S.view.m);
       // idle drift on every scene (a scene can opt out with drift: false); dots read view.m after this
       if (S.sc.drift !== false) S.view.m = compose(driftM(T.amb), S.view.m);
       const tr = css(S.view.m), op = String(Math.max(0, Math.min(1, S.view.alpha)));

@@ -1,7 +1,7 @@
 // 第五章 · 钱什么时候到（成员 5）——资助时间线与现金缺口 → 什么有效
 import {
   h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow,
-  C, ease, clamp, lerp, smooth, slot, note, E, lens, L, EN,
+  C, rig, ease, clamp, lerp, smooth, slot, note, E, lens, L, EN,
 } from './kit.js';
 
 const SRC_T = L('<b>E109</b> 北京大学 2026–27 海外学习项目资助通知 · <b>E92</b> 复旦鸿文赴美交流资助 2026 · 规则文本只证明“何时发放”，不证明本土缩差效果', '<b>E109</b> Peking University 2026–27 overseas study funding notice · <b>E92</b> Fudan Hongwen US exchange grant 2026 · the rules show when aid is paid, not whether it narrows gaps');
@@ -44,7 +44,7 @@ export const timing = {
     const fdu = put(F, 'div.card', { x: 760, y: 196, w: 585, h: 236, html: `<div style="padding:22px 26px"><div class="kick"><b>E92</b> · ${L('复旦 · 鸿文赴美交流资助 2026', 'FUDAN · HONGWEN US EXCHANGE GRANT 2026')}</div><div style="font:700 ${EN ? 27 : 30}px/1.4 var(--serif);margin-top:12px">${L('<span class="red">回国后</span>统一评估发放', 'Assessed and paid <span class="red">after return</span>')}</div><div class="lbl s" style="margin-top:8px">${L('门槛', 'Eligibility')}: GPA ≥ 3.8 · TOEFL ≥ 110 / IELTS ≥ 7.0</div></div>` });
     const risk = put(F, 'div.hand', { x: 150, y: 760, html: L('最缺现金的人，可能先退出', 'the most cash-poor may drop out first') });
     const risk2 = put(F, 'div.small', { x: 154, y: 812, html: L('机制风险，非实测：我们没有放弃人数', 'a mechanism risk, not measured: we have no dropout counts') });
-    const turing = put(F, 'div.card', { x: 1370, y: 196, w: 440, h: 236, html: `<div style="padding:20px 24px"><div class="kick"><b>E102</b> · ${L('英国 Turing 评估', 'UK TURING EVALUATION')}</div><div class="num" style="font-size:66px;margin-top:8px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px;line-height:1.38">${L('受访高等教育学生<br>动用了计划外资金', 'of surveyed university students used unplanned funds')}</div></div>` });
+    const turing = put(F, 'div.card', { x: 1370, y: 196, w: 440, h: 270, html: `<div style="padding:20px 24px"><div class="kick"><b>E102</b> · ${L('英国 Turing 评估', 'UK TURING EVALUATION')}</div><div class="num" style="font-size:104px;margin-top:6px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px;line-height:1.38">${L('受访高等教育学生<br>动用了计划外资金', 'of surveyed university students used unplanned funds')}</div></div>` });
     const early = put(B, 'div', { x: 300, y: AX + 80, w: 300, h: 70, style: 'background:#2A7585;border-radius:6px;transform-origin:100% 50%' });
     const earlyL = put(F, 'div', { x: 450, y: AX + 115, anchor: 'cc', html: `<span style="font:700 24px/1 var(--sans);color:#fff">${L('出发前就到账', 'Paid before departure')}</span>` });
     const hail = put(F, 'div.card', { x: 1150, y: 730, w: 660, h: 190, html: `<div style="padding:20px 26px"><div class="kick"><b>E106</b> · HAIL · ${L('美国本科随机实验', 'US UNDERGRADUATE RCT')}</div><div style="font:700 26px/1.4 var(--serif);margin-top:10px">${L('申请前就承诺学费保障', 'Free tuition promised before applying')}</div><div style="display:flex;gap:30px;margin-top:10px;font:500 20px/1.2 var(--sans)"><span>${L('申请率', 'Applied')} <b class="num" style="font-size:34px">26% → 68%</b></span><span>${L('入学率', 'Enrolled')} <b class="num" style="font-size:34px">12% → 27%</b></span></div></div>` });
@@ -55,6 +55,8 @@ export const timing = {
 
     return (T) => {
       view.alpha = T.started('i1') ? 1 : 0;
+      // i3 leans in on the Turing figure, i4 steps back out for the flipped timeline
+      view.m = rig(T, [['i3', 0, 0.8, [1590, 330], 1.06], ['i4', 0, 0.5, [960, 540], 1]]);
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       const ap = T.P('i1', 0.02, 0.4, ease.inOut);

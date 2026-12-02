@@ -52,7 +52,7 @@ export function createHud(layer, scenes, tl) {
     };
   });
   // the title that flies from the map into the nav pill
-  const flyer = put(layer, 'div.st.m', { x: 960, y: 162, anchor: 'tc', style: 'text-align:center;white-space:nowrap;transform-origin:0 0' });
+  const flyer = put(layer, 'div.st.xl', { x: 960, y: 150, anchor: 'tc', style: 'text-align:center;white-space:nowrap;transform-origin:0 0' });
   let flyFor = null;
 
   // ---- speaker chip
@@ -137,7 +137,7 @@ export function createHud(layer, scenes, tl) {
       const fs = parseFloat(getComputedStyle(flyer).fontSize) || 47;
       const S = lerp(1, (parseFloat(getComputedStyle(it.q).fontSize) || 20) / fs, fp);
       const X = lerp(0, tgt.x - 960 + fw / 2, fp);
-      const Y = lerp(0, tgt.y + tgt.h / 2 - (fh * S) / 2 - 162, fp);
+      const Y = lerp(0, tgt.y + tgt.h / 2 - (fh * S) / 2 - 150, fp);
       flyer.style.transform = `translate(-50%,0) translate(${X.toFixed(2)}px,${Y.toFixed(2)}px) scale(${S.toFixed(4)})`;
       flyer.style.opacity = String(1 - smooth(0.8, 1, u));
       flyer.style.color = mix(C.ink, paper, smooth(0.45, 0.85, u));

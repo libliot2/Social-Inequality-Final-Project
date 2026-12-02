@@ -1,14 +1,14 @@
 // 第一章 · 门后还有差距吗：北大 offer 构成（E51）→ BCSPS 漏斗（E76–E79）
 import {
   h, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, arrow, count, text,
-  C, ease, clamp, lerp, smooth, rng, form, slot, camDiveIn, camPullOut, E, cells, lens, forest, L, EN, PRINT,
+  C, I, rig, ease, clamp, lerp, smooth, rng, form, slot, camDiveIn, camPullOut, E, cells, lens, forest, L, EN, PRINT,
 } from './kit.js';
 
 const SRC51 = L('<b>E51</b> Shen et al. 2022, Table 2 · 北大 2017 届本科毕业生调查，有效问卷 1,417（应答率 46.1%）· 构成比：两列各自为分母 · 每格 ≈ 1%（最大余数法取整）', '<b>E51</b> Shen et al. 2022, Table 2 · PKU class-of-2017 graduate survey, 1,417 valid responses (response rate 46.1%) · composition shares: each column has its own denominator · one cell ≈ 1% (largest-remainder rounding)');
 const SRC76 = L('<b>E76–E79</b> Hu, Kao &amp; Wu 2020, Fig.4–5 · BCSPS 北京 15 校 2006 级，2011 年第三波追踪 1,926 人 · SES 关联为加权估计 · 与第四章 E61 同属 BCSPS 体系，不算独立复制', '<b>E76–E79</b> Hu, Kao &amp; Wu 2020, Fig. 4–5 · BCSPS, 15 Beijing universities, 2006 entry cohort, 1,926 tracked at wave 3 (2011) · SES associations are weighted estimates · same BCSPS panel as E61 in Ch. 4: not an independent replication');
 
 // waffle geometry
-const WL = 190, WR = 1330, WY = 300, SP = 34;
+const WL = 150, WR = 1410, WY = 300, SP = 34;
 const cellXY = (x0, k) => [x0 + (k % 10) * SP, WY + Math.floor(k / 10) * SP];
 const yOf = (v) => 640 - v * 3.4; // slope-chart scale: 0% at 640, 100% at 300
 const [aL, tL, oL] = cells([E.E51.advantaged[0], E.E51.workerFarmer[0], 100 - E.E51.advantaged[0] - E.E51.workerFarmer[0]]);
@@ -32,8 +32,8 @@ export const offer = {
       ['a2', L('同一届北大毕业生，海外 offer 向<em>优势家庭</em>集中', 'In one PKU class, overseas offers concentrate in <em>advantaged families</em>')],
     ]);
     const kick = put(F, 'div.kick', { x: 110, y: 196, html: L('北京大学 2017 届本科毕业生调查 · 有效问卷 <b>1,417</b> · 应答率 46.1%', 'PKU CLASS OF 2017 GRADUATE SURVEY · <b>1,417</b> VALID RESPONSES · RESPONSE RATE 46.1%') });
-    const lL = put(F, 'div.lbl.l', { x: WL - 14, y: 250, html: L('全体受访者', 'All respondents') });
-    const lR = put(F, 'div.lbl.l', { x: WR - 14, y: 250, html: L('获至少一个海外 offer 者', 'With ≥1 overseas offer') });
+    const lL = put(F, 'div.lbl.l', { x: WL - 14, y: 236, html: L('全体受访者', 'All respondents') });
+    const lR = put(F, 'div.lbl.l', { x: WR - 14, y: 236, html: L('获至少一个海外 offer 者', 'With ≥1 overseas offer') });
     const legend = put(F, 'div', { x: WL - 14, y: 652, html: L('<span class="chip amber" style="font-size:18px">■ 干部 · 管理 · 专业家庭</span> <span class="chip teal" style="font-size:18px;margin-left:8px">■ 城市工薪 · 农业家庭</span> <span class="chip" style="font-size:18px;margin-left:8px;color:#8C877E">■ 其他</span>', '<span class="chip amber" style="font-size:18px">■ cadre · managerial · professional</span> <span class="chip teal" style="font-size:18px;margin-left:8px">■ urban working class · farming</span> <span class="chip" style="font-size:18px;margin-left:8px;color:#8C877E">■ other</span>') });
 
     const wafL = dots.group('wafL', 100), wafR = dots.group('wafR', 100);
@@ -46,23 +46,25 @@ export const offer = {
 
     // slope chart between the waffles
     const sv = svgLayer(F);
-    const X1 = 690, X2 = 1140;
+    const X1 = 700, X2 = 1060;
     const axis = line(sv, X1 - 20, 640, X2 + 20, 640, { stroke: C.rule, 'stroke-width': 2 });
     const la = path(sv, `M${X1},${yOf(69.7)} L${X2},${yOf(86.5)}`, { stroke: C.amber, 'stroke-width': 5, 'stroke-linecap': 'round' });
     const lt = path(sv, `M${X1},${yOf(18.6)} L${X2},${yOf(7.3)}`, { stroke: C.teal, 'stroke-width': 5, 'stroke-linecap': 'round' });
-    const num = (x, y, v, col, anchor) => put(F, 'div.num', { x, y, anchor, html: v.toFixed(1) + '%', style: `font-size:44px;color:${col}` });
-    const nA1 = num(X1 - 18, yOf(69.7), 69.7, C.amberD, 'cr'), nT1 = num(X1 - 18, yOf(18.6), 18.6, C.tealD, 'cr');
-    const nA2 = num(X2 + 18, yOf(86.5), 86.5, C.amberD, 'cl'), nT2 = num(X2 + 18, yOf(7.3), 7.3, C.tealD, 'cl');
+    // the overseas-offer column is the hero: its shares land big and count in
+    const num = (x, y, v, col, anchor, fs) => put(F, 'div.num', { x, y, anchor, html: v.toFixed(1) + '%', style: `font-size:${fs}px;color:${col}` });
+    const nA1 = num(X1 - 18, yOf(69.7), 69.7, C.amberD, 'cr', 58), nT1 = num(X1 - 18, yOf(18.6), 18.6, C.tealD, 'cr', 58);
+    const nA2 = num(X2 + 22, yOf(86.5), 86.5, C.amberD, 'cl', 90), nT2 = num(X2 + 22, yOf(7.3), 7.3, C.tealD, 'cl', 90);
 
     // honest-narrator notes
     const h1 = put(F, 'div.hand', { x: 1150, y: 730, html: L('构成比 ≠ 拿到 offer 的概率', 'share ≠ chance of an offer') });
     const h2 = put(F, 'div.hand.s', { x: 1150, y: 784, html: L('两列各自为分母：受访者 1,417 人 vs. 获 offer 者', 'different denominators: 1,417 respondents vs. offer holders') });
     const h3 = put(F, 'div.hand.s.ink', { x: 176, y: 742, html: L('应答率 46.1% → 当作强线索，不当作精确值', '46.1% response rate → a strong clue, not an exact value') });
-    const ar = arrow(svgLayer(F), 1300, 724, 1420, 652, { bend: -0.2 });
+    const ar = arrow(svgLayer(F), 1330, 722, 1430, 650, { bend: -0.2 });
 
     return (T) => {
       const cam = camDiveIn(T, 'a1', 'offer', 6, 'top');
-      view.m = cam.m; view.alpha = cam.a;
+      // after the dive the camera leans toward the offer column while its numbers land
+      view.m = cam.m === I ? rig(T, [['a2', 0.2, 1, [1120, 470], 1.045], ['a3', 0, 0.8, [1180, 560], 1.03]]) : cam.m; view.alpha = cam.a;
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kick, T.P('a1', 0.55, 0.9), exit, { blur: 0 });
@@ -148,7 +150,7 @@ export const funnel = {
     // source line on stage and print here only in the PDF
     const ev = (x, head, ok, big, sub, body, cap) => put(F, 'div', { x: x + 30, y: 690, w: 326, html: `<div style="border-left:4px solid ${ok ? '#C27A12' : '#9BA0A7'};padding:2px 0 2px 16px">
       <div style="display:flex;align-items:center;gap:10px"><b style="font:700 ${EN ? 21 : 23}px/1.2 var(--sans);white-space:nowrap">${head}</b><span class="chip ${ok ? 'amber' : 'unk'}" style="font-size:18px;padding:3px 10px">${ok ? L('显著 &gt; 0', 'sig. &gt; 0') : L('不显著', 'n.s.')}</span></div>
-      <div class="num" style="font-size:36px;margin-top:8px;color:${ok ? '#9A5F0C' : '#56606C'}">${big}</div>
+      <div class="num" style="font-size:${ok ? 56 : 40}px;margin-top:10px;color:${ok ? '#9A5F0C' : '#56606C'}">${big}</div>
       <div style="font:500 ${EN ? 18 : 19}px/1.35 var(--sans);color:#333D4A;margin-top:4px">${sub}</div>
       <div style="margin-top:10px">${body}</div>
       ${PRINT ? `<div class="mono" style="font-size:15px;color:#56606C;margin-top:8px;white-space:nowrap">${cap}</div>` : ''}</div>` });
@@ -220,6 +222,8 @@ export const funnel = {
 
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'apply', 5); view.m = c.m; view.alpha = c.a; }
+      // the camera walks the three gates with the narration, then steps back for the summary
+      else view.m = rig(T, [['f2', 0.05, 0.6, [GX[0] + 150, 640], 1.035], ['f3', 0.05, 0.6, [GX[1] + 150, 640], 1.035], ['f4', 0.05, 0.6, [GX[2] + 150, 640], 1.035], ['f5', 0, 0.5, [960, 540], 1]]);
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kick, T.P('f1', 0.4, 0.8), exit, { blur: 0 });

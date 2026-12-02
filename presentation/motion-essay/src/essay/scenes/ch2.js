@@ -1,7 +1,7 @@
 // 第二章 · 钱：一次备齐（成员 2）——门槛 → 分档与出资 → 沿路的真实案例
 import {
   h, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, rect, arrow, count,
-  C, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM, lens, dim, L, EN,
+  C, I, rig, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM, lens, dim, L, EN,
 } from './kit.js';
 
 const SRC_M = L('<b>E71</b> 财政部等 2013（全日制学硕学费原则上限，2014 秋起）· <b>E70</b> UK Appendix Student（2026-11-30 起，伦敦 £1,570 / 月，最多 9 个月；CAS 所列未缴学费另计）· <b>E72</b> UK MAC 2024 · 首年合计为示意计算，不同币种未换汇',
@@ -41,7 +41,7 @@ export const money1 = {
     const months = Array.from({ length: 9 }, (_, j) => put(B, 'div', { x: 880, y: 800 - (j + 1) * 40, w: 300, h: 36, html: `<span style="font:500 18px/36px var(--mono);color:#F3EEE4;padding-left:14px;letter-spacing:.06em">£1,570 · ${L(`第 ${j + 1} 月`, `month ${j + 1}`)}</span>`, style: 'background:#333D4A;border-radius:4px' }));
     const mCount = put(F, 'div', { x: 1230, y: 560, html: `<div class="num" style="font-size:60px">£14,130</div><div class="lbl s" style="margin-top:10px">${L('伦敦生活费证明：£1,570 / 月 × 最多 9 个月', 'London living costs to prove: £1,570 / month × up to 9 months')}</div>` });
     const tuition = put(B, 'div', { x: 880, y: 316, w: 300, h: 116, html: `<div style="font:500 18px/1.3 var(--mono);color:#9A5F0C;padding:14px 16px;letter-spacing:.04em">${L('+ 首年学费', '+ first-year tuition')}<br><span style="font:700 26px/1.4 var(--num);color:#17202B">£8,480 – £24,040</span></div>`, style: 'border:2.5px solid #C27A12;border-radius:6px;background:repeating-linear-gradient(-45deg,#F2DDB6 0 10px,#F7E9CC 10px 20px)' });
-    const total = put(F, 'div', { x: 1230, y: 300, html: `<div class="kick">${L('首年须提前备齐 · 合计约', 'NEEDED UP FRONT FOR YEAR ONE · ABOUT')}</div><div class="num" style="font-size:62px;margin-top:12px">£${SIM.firstYearLow.toLocaleString('en-US')} – £${SIM.firstYearHigh.toLocaleString('en-US')}</div>` });
+    const total = put(F, 'div', { x: 1230, y: 300, html: `<div class="kick">${L('首年须提前备齐 · 合计约', 'NEEDED UP FRONT FOR YEAR ONE · ABOUT')}</div><div class="num" style="font-size:72px;margin-top:12px">£${SIM.firstYearLow.toLocaleString('en-US')} – £${SIM.firstYearHigh.toLocaleString('en-US')}</div>` });
     const sim = put(F, 'div.stamp', { x: 1240, y: 452, html: L('示意计算<small>SIMULATED</small>', 'SIMULATED<small>FROM THE RULES</small>') });
     // m4: account frame + mini timeline
     const acct = put(B, 'div', { x: 858, y: 282, w: 344, h: 534, style: 'border:3px dashed #B4412E;border-radius:14px' });
@@ -53,7 +53,9 @@ export const money1 = {
 
     return (T) => {
       const cam = camDiveIn(T, 'm1', 'prep', 6);
-      view.m = cam.m; view.alpha = T.started('m1') ? cam.a : 0;
+      // after the dive: lean into the UK stack as it builds, then onto the account frame
+      view.m = cam.m === I ? rig(T, [['m2', 0.05, 0.9, [1180, 560], 1.035], ['m4', 0, 0.7, [1100, 560], 1.03]]) : cam.m;
+      view.alpha = T.started('m1') ? cam.a : 0;
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kL, T.P('m1', 0.5, 0.85), exit, { blur: 0 });

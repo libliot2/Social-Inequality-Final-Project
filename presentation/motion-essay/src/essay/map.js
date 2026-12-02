@@ -212,9 +212,11 @@ export function createMap(layer, tl) {
   });
 
   // chapter title shown at each hand-off
-  const ctitle = put(root, 'div.st.m', { x: 960, y: 162, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
-  const ckick = put(root, 'div.kick', { x: 960, y: 122, anchor: 'tc' });
-  const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#333D4A` });
+  // chapter card: a large faint numeral behind a big question
+  const cnum = put(root, 'div.ghostN.cnum', { x: 960, y: 206, anchor: 'cc' });
+  const ctitle = put(root, 'div.st.xl', { x: 960, y: 150, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
+  const ckick = put(root, 'div.kick', { x: 960, y: 112, anchor: 'tc' });
+  const cask = put(root, 'div', { x: 960, y: 262, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#333D4A` });
   // Li Hua (fictional) leaves a note at every hand-off: the chapter question in a student's words
   const lhNote = put(root, 'div', { x: EN ? 1468 : 1450, y: EN ? 804 : 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
   lhNote.innerHTML = `<div class="tape" style="left:128px;top:-13px;transform:rotate(-4deg);width:110px;height:26px"></div>
@@ -304,8 +306,10 @@ export function createMap(layer, tl) {
       ckick.innerHTML = L(`CHAPTER 0${hub.no} · 第${'一二三四五'[hub.no - 1]}章`, `CHAPTER 0${hub.no}`);
       cask.innerHTML = `<span style="font:500 17px/1 var(--mono);letter-spacing:.14em;color:#9A5F0C;margin-right:14px">${L('地位获得模型 · 本章追问', 'STATUS ATTAINMENT · THIS CHAPTER ASKS')}</span>${hub.ask}<span class="chip amber" style="font-size:18px;margin-left:16px;padding:5px 12px">${hub.concept}</span>`;
       lhText.innerHTML = hub.lh || '';
+      cnum.dataset.n = '0' + hub.no;
       lastTitle = hub.no;
     }
+    rise(cnum, hub ? T.P(hub.hub, 0.3, 0.9) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 40, blur: 12, s0: 1.08 });
     rise(ctitle, tv, { dy: 16 });
     rise(ckick, tv, { dy: 10, blur: 0 });
     rise(cask, hub ? T.P(hub.hub, 0.6, 0.95) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 8, blur: 0 });

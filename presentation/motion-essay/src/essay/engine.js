@@ -3,7 +3,7 @@
 //
 // z-order: paper · scene backs · evidence map · dots canvas · scene fronts ·
 //          HUD · night (iris / dark) · scene "over" layers · grain
-import { h, I, css } from './core.js';
+import { h, I, css, compose, driftM } from './core.js';
 import { CSS, FONT_LIST } from './styles.js';
 import { TL, frame } from './timeline.js';
 import { SCENES } from './scenes/index.js';
@@ -81,6 +81,8 @@ export function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
       S.view.m = I;
       S.view.alpha = 1;
       S.update(T);
+      // idle drift on every scene (a scene can opt out with drift: false); dots read view.m after this
+      if (S.sc.drift !== false) S.view.m = compose(driftM(T.amb), S.view.m);
       const tr = css(S.view.m), op = String(Math.max(0, Math.min(1, S.view.alpha)));
       S.els.forEach((c) => { c.style.transform = tr; c.style.opacity = op; });
     }

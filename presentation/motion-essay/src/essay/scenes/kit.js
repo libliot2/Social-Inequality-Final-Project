@@ -1,5 +1,5 @@
 // Shared building blocks for scenes.
-import { I, zoomAt, ease, smooth, clamp, lerp, lerpView, compose } from '../core.js';
+import { I, zoomAt, ease, smooth, clamp, lerp, lerpView, compose, driftM } from '../core.js';
 import { h } from '../core.js';
 import { L } from '../lang.js';
 import { put, io, hls, rise, fade, reveal, vis, FX } from '../fx.js';
@@ -43,14 +43,9 @@ export function rig(T, keys) {
   }
   return m;
 }
-// Idle drift: a slow, tiny float (≤ 0.8 % scale, ≤ 3 px) on the ambient clock,
-// so the frame breathes while the speaker talks over a hold. w fades it in/out.
-export function drift(T, w = 1) {
-  if (w <= 0.001) return I;
-  const a = T.amb, TAU = Math.PI * 2;
-  const m = zoomAt([960, 540], 1 + w * 0.004 * (1 + Math.sin((a * TAU) / 41)));
-  return { a: m.a, e: m.e + w * 3 * Math.sin((a * TAU) / 29), f: m.f + w * 2 * Math.sin((a * TAU) / 23 + 1) };
-}
+// Idle drift is applied to every scene by the engine (core.driftM); scenes that
+// keep their own sub-camera compose rig() only.
+export const drift = (T, w = 1) => driftM(T.amb, w);
 export const withDrift = (T, m, w = 1) => compose(m, drift(T, w));
 // Depth hand-off for a full-frame group: it arrives from slightly in front
 // (larger, soft) and leaves backwards (smaller, soft). Run the outgoing and the
@@ -64,6 +59,18 @@ export function depth(e, p, q = 0, { k = 0.045, blur = 7, origin = '960px 540px'
   e.style.transform = (e._base || '') + ` scale(${sc.toFixed(4)})`;
   const b = blur * Math.max(1 - p, q) * FX.blur;
   e.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : '';
+}
+
+// Focus pull for elements already animated this frame (call after io/rise):
+// they fall back (fainter, soft, desaturated) so the beat's subject reads first.
+export function dim(els, p, { o = 0.42, blur = 1.3 } = {}) {
+  if (p <= 0.001) return;
+  (Array.isArray(els) ? els : [els]).forEach((e) => {
+    if (e.style.visibility === 'hidden') return;
+    const cur = e.style.opacity === '' ? 1 : +e.style.opacity;
+    e.style.opacity = String(cur * lerp(1, o, p));
+    e.style.filter = `${FX.blur ? `blur(${(blur * p).toFixed(2)}px) ` : ''}saturate(${(1 - 0.6 * p).toFixed(3)})`;
+  });
 }
 
 // A statement slot: one headline at a time, cross-fading on each listed beat.
@@ -118,7 +125,7 @@ export function lens(parent, id, { ch, title, see, concept, read, readBy = L('�
     x: 160, y: 318 + i * 150, w: 1600,
     html: `<div style="display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;border-top:${k === 'open' ? '2px dashed #C9C0B0' : '1.5px solid #D2C8B6'};padding-top:22px">
       <div><div style="font:700 32px/1 var(--serif);color:${k === 'open' ? '#56606C' : '#17202B'}">${LENS_ROWS[k][0]}</div>
-      <div style="font:500 15px/1.3 var(--mono);letter-spacing:.12em;color:#9A5F0C;margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
+      <div style="font:500 17px/1.3 var(--mono);letter-spacing:.12em;color:#9A5F0C;margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
       <div style="font:400 25px/1.5 var(--sans);color:${k === 'open' ? '#56606C' : '#333D4A'}">${txt}</div></div>`,
   }));
   return (T, out = 0) => {
@@ -139,7 +146,7 @@ export function forest([est, lo, hi], { w = 250, max = 1.5, min = 0, hgt = 34, c
   return `<svg width="${w}" height="${hgt}" style="display:block;overflow:visible">
     <line x1="${x(min)}" y1="${hgt / 2}" x2="${x(max)}" y2="${hgt / 2}" stroke="#D2C8B6" stroke-width="1.5"/>
     <line x1="${x(0)}" y1="3" x2="${x(0)}" y2="${hgt - 3}" stroke="#17202B" stroke-width="2"/>
-    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="12" fill="#56606C" font-family="Essay Mono">0</text>
+    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="15" fill="#56606C" font-family="Essay Mono">0</text>
     <line x1="${x(lo)}" y1="${hgt / 2}" x2="${x(hi)}" y2="${hgt / 2}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
     <circle cx="${x(est)}" cy="${hgt / 2}" r="7.5" fill="${color}" stroke="#FBF8F2" stroke-width="2"/></svg>`;
 }

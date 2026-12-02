@@ -1,7 +1,7 @@
 // 第三章 · 接触得到，用得上吗（成员 3）——Aron 的关系网 → 校园网络与惯习 → 合办校的分流
 import {
   h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, circ, arrow,
-  C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E, lens, L, EN,
+  C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E, lens, L, EN, css, rig,
 } from './kit.js';
 
 const SRC_ARON = L('<b>C005</b> Aron（Lan 2019 化名，S046）· 小城市出身；融资、录用与长期结果 unknown · 概念：Nan Lin（社会资本）', '<b>C005</b> Aron (pseudonym in Lan 2019, S046) · from a small city; funding, admission and long-run outcomes unknown · concept: Nan Lin (social capital)');
@@ -57,7 +57,7 @@ export const net = {
     const weak = put(ARON, 'div.hand.s', { x: 520, y: 690, html: L('信息弱', 'weak info'), rot: -28 });
     const lP = put(ARON, 'div.lbl', { x: PEER[0], y: PEER[1] - 32, anchor: 'bc', html: L('语言学校的同伴', 'Peers at language school') });
     const info = put(ARON, 'div.hand.s', { x: 990, y: 520, html: L('具体的申报信息', 'concrete application advice'), rot: -24 });
-    const lin = put(F, 'div.card', { x: EN ? 1230 : 1260, y: 600, w: EN ? 570 : 540, h: 190, html: `<div style="padding:24px 28px"><div class="kick" style="${EN ? 'font-size:15.5px;letter-spacing:.09em' : ''}"><b>${L('课程概念 · 社会资本', 'COURSE CONCEPT · SOCIAL CAPITAL')}</b> · Nan Lin</div><div style="font:700 ${EN ? 27 : 36}px/1.3 var(--serif);margin-top:14px">${L('社会资本 = 网络中<br><span style="color:#9A5F0C">可被动员</span>的资源', 'Social capital = resources in a network<br>that can be <span style="color:#9A5F0C">mobilized</span>')}</div></div>` });
+    const lin = put(F, 'div.card', { x: EN ? 1230 : 1260, y: 600, w: EN ? 570 : 540, h: 190, html: `<div style="padding:24px 28px"><div class="kick" style="${EN ? 'font-size:17px;letter-spacing:.09em' : ''}"><b>${L('课程概念 · 社会资本', 'COURSE CONCEPT · SOCIAL CAPITAL')}</b> · Nan Lin</div><div style="font:700 ${EN ? 27 : 36}px/1.3 var(--serif);margin-top:14px">${L('社会资本 = 网络中<br><span style="color:#9A5F0C">可被动员</span>的资源', 'Social capital = resources in a network<br>that can be <span style="color:#9A5F0C">mobilized</span>')}</div></div>` });
 
     // campus network
     const csv = svgLayer(B);
@@ -93,9 +93,12 @@ export const net = {
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       // Aron network
+      // camera on Aron's network: a slow push onto the peer edge in s2, then the
+      // whole network steps back into the corner (soft, faded) as the campus opens
       const shrink = T.P('s3', 0, 0.5, ease.inOut);
-      ARON.style.transform = shrink ? `matrix(${lerp(1, 0.62, shrink)},0,0,${lerp(1, 0.62, shrink)},${lerp(0, -40, shrink)},${lerp(0, 40, shrink)})` : '';
+      ARON.style.transform = css(rig(T, [['s2', 0.1, 0.95, [955, 490], 1.04], ['s3', 0, 0.5, [-105, 105], 0.62]]));
       ARON.style.opacity = String(lerp(1, 0.35, shrink) * (1 - T.P('s4', 0, 0.4)) * (1 - exit));
+      ARON.style.filter = shrink > 0.001 ? `blur(${(1.6 * shrink).toFixed(2)}px) saturate(${(1 - 0.5 * shrink).toFixed(3)})` : '';
       const p1 = (a, b) => T.P('s1', a, b, ease.inOut);
       fade(nA, p1(0.35, 0.6)); fade(nF, p1(0.45, 0.65)); fade(nG, p1(0.6, 0.8));
       [eFam, eAg, eAgA].forEach((e, i) => { const p = p1(0.45 + i * 0.12, 0.7 + i * 0.1); draw(e, p); e.style.visibility = p > 0 ? 'visible' : 'hidden'; });

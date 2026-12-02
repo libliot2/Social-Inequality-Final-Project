@@ -111,6 +111,14 @@ export const zoomAt = (F, k) => ({ a: k, e: F[0] * (1 - k), f: F[1] * (1 - k) })
 export const compose = (m1, m2) => ({ a: m1.a * m2.a, e: m1.a * m2.e + m1.e, f: m1.a * m2.f + m1.f });
 export const apply = (m, x, y) => [m.a * x + m.e, m.a * y + m.f];
 export const css = (m) => `matrix(${m.a},0,0,${m.a},${m.e},${m.f})`;
+// idle drift: a slow, tiny camera float (≤ 0.8 % scale, ≤ 3 px) on the ambient
+// clock, so a held frame breathes while the speaker talks. w fades it in/out.
+export function driftM(amb, w = 1) {
+  if (w <= 0.001) return I;
+  const TAU = Math.PI * 2;
+  const m = zoomAt([960, 540], 1 + w * 0.004 * (1 + Math.sin((amb * TAU) / 41)));
+  return { a: m.a, e: m.e + w * 3 * Math.sin((amb * TAU) / 29), f: m.f + w * 2 * Math.sin((amb * TAU) / 23 + 1) };
+}
 // interpolate two views; scale moves geometrically, the screen point under the
 // scale pivot moves linearly, so the move reads as a camera glide
 export function lerpView(m1, m2, p) {

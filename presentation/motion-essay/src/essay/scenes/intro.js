@@ -90,7 +90,7 @@ export const why = {
     // wq: the Wisconsin layer + our question
     const wis = put(BD, 'div', { x: 566, y: 445, anchor: 'cc', w: 200, html: `<div style="border:2px dashed #9A5F0C;border-radius:14px;background:rgba(251,248,242,.96);padding:14px 12px;display:flex;flex-direction:column;gap:10px;align-items:center">
       ${[L('学业成绩', 'Grades'), L('重要他人', 'Significant others'), L('教育抱负', 'Aspirations')].map((x) => `<span class="chip amber" style="font-size:19px">${x}</span>`).join('')}</div>` });
-    const wisK = put(BD, 'div', { x: 566, y: EN ? 338 : 300, w: EN ? 270 : undefined, anchor: 'bc', html: L('<div class="kick" style="text-align:center"><b>WISCONSIN 模型</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:19px">出身还经由社会心理因素起作用</div>', '<div class="kick" style="text-align:center"><b>WISCONSIN MODEL</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:16.5px;line-height:1.35">origin also works through<br>social-psychological factors</div>') });
+    const wisK = put(BD, 'div', { x: 566, y: EN ? 338 : 300, w: EN ? 270 : undefined, anchor: 'bc', html: L('<div class="kick" style="text-align:center"><b>WISCONSIN 模型</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:19px">出身还经由社会心理因素起作用</div>', '<div class="kick" style="text-align:center"><b>WISCONSIN MODEL</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:18px;line-height:1.35">origin also works through<br>social-psychological factors</div>') });
     const uRing = rect(bsv, 960 - 228, 445 - 78, 456, 156, { rx: 18, fill: 'none', stroke: '#F7E27A', 'stroke-width': 10, opacity: 0 });
     const uNote = put(BD, 'div.hand', { x: 960, y: 546, anchor: 'tc', html: L('都进了精英高校：这一格的起点一样了？', 'everyone got into an elite university: an equal start?'), style: 'font-size:28px' });
     const ask = put(F, 'div', { x: 110, y: 772, w: 1700, html: `<div style="display:flex;gap:18px;align-items:center;font:500 24px/1.4 var(--sans);color:#333D4A"><span class="chip ink" style="font-size:18px">${L('我们的研究', 'Our study')}</span><span>${L('只看“本人教育”这一格内部：毕业后的<b>海外深造</b>，是否仍随家庭出身而不同', 'looks inside the “education” box only: does <b>study abroad</b> after graduation still vary with family origin?')}</span></div>` });
@@ -99,7 +99,7 @@ export const why = {
     const msv = svgLayer(F);
     const bracket = path(msv, 'M330,348 L330,330 L1590,330 L1590,348', { stroke: '#9A5F0C', 'stroke-width': 3 });
     const engines = [0, 1, 2].map((k) => path(msv, `M300,${700 + k * 22} L1620,${700 + k * 22}`, { stroke: ['#9A5F0C', '#333D4A', '#56606C'][k], 'stroke-width': 3, 'stroke-dasharray': k ? '0.006 0.004' : '1 0' }));
-    const engL = [L('经济', 'economic'), L('社会', 'social'), L('文化', 'cultural')].map((t, k) => put(F, 'div.small', { x: 288, y: 700 + k * 22, anchor: 'cr', html: t, style: 'font-size:17px;line-height:1' }));
+    const engL = [L('经济', 'economic'), L('社会', 'social'), L('文化', 'cultural')].map((t, k) => put(F, 'div.small', { x: 288, y: 700 + k * 22, anchor: 'cr', html: t, style: 'font-size:18px;line-height:1' }));
     const ruler = [0, 1, 2].map((k) => rect(msv, 1828, 420 + k * 30, 46 - k * 12, 20, { fill: '#C27A12', opacity: 0.35 + k * 0.25, rx: 3 }));
     const CARDS = [
       [L('骨架', 'Skeleton'), L('地位获得模型', 'Status attainment model'), L('出身的箭头，会从哪一道门重新进来', 'through which gate does origin come back in?')],
@@ -184,8 +184,8 @@ export const team = {
           <div style="font:700 ${EN ? 24 : 30}px/1.2 var(--serif);margin-top:16px">${m.module}</div>
           <div style="margin-top:10px">${dotsHtml}</div>
           <div class="lbl s" style="margin-top:10px;line-height:1.36">${L('负责：', 'Presents: ')}${m.part}</div>
-          <div class="small" style="margin-top:10px;line-height:1.45"><span class="mono" style="font-size:14px;color:#9A5F0C;letter-spacing:.08em">${L('收集案例', 'CASES COLLECTED')}</span><br>${m.cases}</div>
-          <div class="small" style="margin-top:8px;line-height:1.45"><span class="mono" style="font-size:14px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
+          <div class="small" style="margin-top:10px;line-height:1.45"><span class="mono" style="font-size:16px;color:#9A5F0C;letter-spacing:.08em">${L('收集案例', 'CASES COLLECTED')}</span><br>${m.cases}</div>
+          <div class="small" style="margin-top:8px;line-height:1.45"><span class="mono" style="font-size:16px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
       });
     });
     const shared = put(F, 'div.small', { x: 110, y: 866, html: L('<b>共同工作</b>：研究框架 · 跨案例整合 · 视觉与图表制作 · Q&amp;A 准备', '<b>Group tasks</b>: Research framing · Cross-case synthesis · Visual design · Q&amp;A prep'), style: 'font-size:18px' });

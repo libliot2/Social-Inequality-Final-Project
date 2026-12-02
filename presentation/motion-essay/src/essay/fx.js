@@ -86,7 +86,14 @@ export function fade(e, p) {
 // in/out window: rise in with p, fade out with q (q = exit progress)
 export function io(e, p, q = 0, opt) {
   const v = p * (1 - q);
-  if (q > 0 && p >= 1) { if (!vis(e, v)) return; e.style.opacity = String(v); tf(e, `translate(0,${-10 * q}px)`); e.style.filter = ''; return; }
+  // exit: the element steps back (slightly smaller and soft) rather than sliding away
+  if (q > 0 && p >= 1) {
+    if (!vis(e, v)) return;
+    e.style.opacity = String(v);
+    tf(e, `translate(0,${(-6 * q).toFixed(2)}px) scale(${(1 - 0.025 * q).toFixed(4)})`);
+    e.style.filter = FX.blur && q > 0.01 ? `blur(${(3.5 * q * FX.blur).toFixed(2)}px)` : '';
+    return;
+  }
   rise(e, p, opt);
   if (q > 0) e.style.opacity = String(v);
 }

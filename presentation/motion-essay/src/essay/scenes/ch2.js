@@ -1,7 +1,7 @@
 // 第二章 · 钱：一次备齐（成员 2）——门槛 → 分档与出资 → 沿路的真实案例
 import {
   h, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, rect, arrow, count,
-  C, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM, lens, L, EN,
+  C, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM, lens, dim, L, EN,
 } from './kit.js';
 
 const SRC_M = L('<b>E71</b> 财政部等 2013（全日制学硕学费原则上限，2014 秋起）· <b>E70</b> UK Appendix Student（2026-11-30 起，伦敦 £1,570 / 月，最多 9 个月；CAS 所列未缴学费另计）· <b>E72</b> UK MAC 2024 · 首年合计为示意计算，不同币种未换汇',
@@ -38,7 +38,7 @@ export const money1 = {
     // right: UK stack
     const kR = put(F, 'div.kick', { x: 880, y: 214, html: L('英国 · 授课型硕士 · 学生签证', 'UK · TAUGHT MASTER’S · STUDENT VISA') });
     const base2 = line(sv, 870, 800, 1800, 800, { stroke: C.ink, 'stroke-width': 2 });
-    const months = Array.from({ length: 9 }, (_, j) => put(B, 'div', { x: 880, y: 800 - (j + 1) * 40, w: 300, h: 36, html: `<span style="font:500 17px/36px var(--mono);color:#F3EEE4;padding-left:14px;letter-spacing:.06em">£1,570 · ${L(`第 ${j + 1} 月`, `month ${j + 1}`)}</span>`, style: 'background:#333D4A;border-radius:4px' }));
+    const months = Array.from({ length: 9 }, (_, j) => put(B, 'div', { x: 880, y: 800 - (j + 1) * 40, w: 300, h: 36, html: `<span style="font:500 18px/36px var(--mono);color:#F3EEE4;padding-left:14px;letter-spacing:.06em">£1,570 · ${L(`第 ${j + 1} 月`, `month ${j + 1}`)}</span>`, style: 'background:#333D4A;border-radius:4px' }));
     const mCount = put(F, 'div', { x: 1230, y: 560, html: `<div class="num" style="font-size:60px">£14,130</div><div class="lbl s" style="margin-top:10px">${L('伦敦生活费证明：£1,570 / 月 × 最多 9 个月', 'London living costs to prove: £1,570 / month × up to 9 months')}</div>` });
     const tuition = put(B, 'div', { x: 880, y: 316, w: 300, h: 116, html: `<div style="font:500 18px/1.3 var(--mono);color:#9A5F0C;padding:14px 16px;letter-spacing:.04em">${L('+ 首年学费', '+ first-year tuition')}<br><span style="font:700 26px/1.4 var(--num);color:#17202B">£8,480 – £24,040</span></div>`, style: 'border:2.5px solid #C27A12;border-radius:6px;background:repeating-linear-gradient(-45deg,#F2DDB6 0 10px,#F7E9CC 10px 20px)' });
     const total = put(F, 'div', { x: 1230, y: 300, html: `<div class="kick">${L('首年须提前备齐 · 合计约', 'NEEDED UP FRONT FOR YEAR ONE · ABOUT')}</div><div class="num" style="font-size:62px;margin-top:12px">£${SIM.firstYearLow.toLocaleString('en-US')} – £${SIM.firstYearHigh.toLocaleString('en-US')}</div>` });
@@ -80,6 +80,8 @@ export const money1 = {
       fade(acct, a4 > 0 ? 1 - exit : 0);
       io(acctL, T.P('m4', 0.4, 0.8), exit, { blur: 0 });
       io(tl, T.P('m4', 0.45, 1), exit, { blur: 0 });
+      // m4 focus pull: the China reference steps back so the red account frame reads first
+      dim([kL, nL, sL, brickL, hc], T.P('m4', 0.05, 0.5));
     };
   },
 };
@@ -187,18 +189,18 @@ export const cases = {
     const receipt = (x, id, lines, amount, foot) => put(F, 'div', {
       x, y: EN ? 184 : 196, w: EN ? 214 : 196, h: rH,
       style: 'background:#FFFDF8;box-shadow:0 18px 30px -20px rgba(40,30,10,.5);clip-path:polygon(0 0,100% 0,100% 94%,92% 100%,84% 94%,76% 100%,68% 94%,60% 100%,52% 94%,44% 100%,36% 94%,28% 100%,20% 94%,12% 100%,4% 94%,0 100%)',
-      html: `<div style="padding:16px 16px 0;font:400 16px/1.5 var(--mono);color:#333D4A"><div style="letter-spacing:.12em;color:#56606C">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 ${EN ? 25 : 30}px/1 var(--num);color:#17202B;white-space:nowrap">${amount}</div><div style="margin-top:8px;font-size:15px;color:#56606C">${foot}</div></div>`,
+      html: `<div style="padding:16px 16px 0;font:400 16px/1.5 var(--mono);color:#333D4A"><div style="letter-spacing:.12em;color:#56606C">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 ${EN ? 25 : 30}px/1 var(--num);color:#17202B;white-space:nowrap">${amount}</div><div style="margin-top:8px;font-size:17px;color:#56606C">${foot}</div></div>`,
     });
     const r1 = receipt(EN ? 452 : 466, 'C002', L('6 周语言强化<br>学费 + 食宿', '6-week language course<br>fees + board'), L('≈ ¥5 万', '≈ ¥50,000'), L('2015 预算 · 美国本科申请', '2015 budget · US undergrad'));
     const r2 = receipt(EN ? 682 : 690, 'C003', L('美国航空项目<br>学费 · 住宿 · 执照转换', 'US aviation programme<br>fees · housing · licence'), L('≈ ¥68 万', '≈ ¥680,000'), L('经中介 + 顾问核查', 'via agent + adviser'));
     const rn = note(F, 130, 236, L('本科申请 / 航空项目的家庭投入<br>用作机制对照，不是精英校读研样本', 'Family spending on undergrad / aviation<br>applications: a mechanism contrast,<br>not elite-university postgraduates'), 300);
     const sNote = put(F, 'div.hand.s.ink', { x: EN ? 740 : 846, y: EN ? 868 : 852, html: L('C028 · 考虑家庭费用后转向推免', 'C028 · turned to a home place over family cost') });
-    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:15px;color:#56606C;margin-top:34px">C029 · Yuan</div></div>` });
+    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:17px;color:#56606C;margin-top:34px">C029 · Yuan</div></div>` });
     const hold = put(F, 'div.stamp', { x: 1152, y: 256, html: L('搁置<small>ON HOLD</small>', 'ON HOLD<small>FEES</small>') });
-    const yuan = put(F, 'div.small', { x: 1150, y: 678, w: EN ? 360 : 340, html: L('<b style="color:#17202B">Yuan</b>：“拿到录取后，父母了解到学费有多高……我只好把留学先放一边。”<br><span class="mono" style="font-size:12.5px">引自 Thomas 2026, p. 1938（译文）</span>', '<b style="color:#17202B">Yuan</b>: “After [the university] admitted me, they learned how high the tuition fees were… I had to put studying abroad aside.”<br><span class="mono" style="font-size:12.5px">quoted in Thomas 2026, p. 1938</span>') });
-    const yuanU = put(F, 'div.chip.unk', { x: 1150, y: 822, html: L('本科院校 · 学费 · 后续 unknown', 'university · fees · later path: unknown'), style: 'font-size:17px' });
+    const yuan = put(F, 'div.small', { x: 1150, y: 678, w: EN ? 360 : 340, html: L('<b style="color:#17202B">Yuan</b>：“拿到录取后，父母了解到学费有多高……我只好把留学先放一边。”<br><span class="mono" style="font-size:15px">引自 Thomas 2026, p. 1938（译文）</span>', '<b style="color:#17202B">Yuan</b>: “After [the university] admitted me, they learned how high the tuition fees were… I had to put studying abroad aside.”<br><span class="mono" style="font-size:15px">quoted in Thomas 2026, p. 1938</span>') });
+    const yuanU = put(F, 'div.chip.unk', { x: 1150, y: 822, html: L('本科院校 · 学费 · 后续 unknown', 'university · fees · later path: unknown'), style: 'font-size:18px' });
     const fund = put(F, 'div.card', { x: 1546, y: 156, w: 320, h: 262, html: `<div style="padding:18px 20px"><div class="kick">${L('985/211 本科 → 英国硕士', '985/211 → UK MASTER’S')}</div><div class="small" style="margin:4px 0 12px">${L('主要资金来源（Appendix A）', 'main funding source (Appendix A)')}</div>
-      ${[['#B4412E', L('债务', 'Debt'), 'C022 · C023 · C026', 3], ['#C27A12', L('父母积蓄', 'Parents’ savings'), 'C025', 1], ['#17202B', L('个人储蓄', 'Own savings'), 'C024', 1]].map(([c, t, id, n]) => `<div style="display:flex;align-items:center;gap:10px;margin:10px 0"><span style="display:flex;gap:5px">${`<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`.repeat(n)}</span><b style="font:700 ${EN ? 19 : 22}px/1 var(--sans)">${t}</b><span class="mono" style="font-size:15px;color:#56606C">${id}</span></div>`).join('')}</div>` });
+      ${[['#B4412E', L('债务', 'Debt'), 'C022 · C023 · C026', 3], ['#C27A12', L('父母积蓄', 'Parents’ savings'), 'C025', 1], ['#17202B', L('个人储蓄', 'Own savings'), 'C024', 1]].map(([c, t, id, n]) => `<div style="display:flex;align-items:center;gap:10px;margin:10px 0"><span style="display:flex;gap:5px">${`<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`.repeat(n)}</span><b style="font:700 ${EN ? 19 : 22}px/1 var(--sans)">${t}</b><span class="mono" style="font-size:17px;color:#56606C">${id}</span></div>`).join('')}</div>` });
     const cost = put(F, 'div.hand.s', { x: 1560, y: 684, html: L('借债 · 积蓄 · 自己的储蓄', 'debt · savings · own earnings') });
     const lz = lens(F, 'k6', {
       ch: L('第二章', 'CHAPTER 2'),

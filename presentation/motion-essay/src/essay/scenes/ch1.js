@@ -1,7 +1,7 @@
 // 第一章 · 门后还有差距吗：北大 offer 构成（E51）→ BCSPS 漏斗（E76–E79）
 import {
   h, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, arrow, count, text,
-  C, ease, clamp, lerp, smooth, rng, form, slot, camDiveIn, camPullOut, E, cells, lens, forest, L, EN,
+  C, ease, clamp, lerp, smooth, rng, form, slot, camDiveIn, camPullOut, E, cells, lens, forest, L, EN, PRINT,
 } from './kit.js';
 
 const SRC51 = L('<b>E51</b> Shen et al. 2022, Table 2 · 北大 2017 届本科毕业生调查，有效问卷 1,417（应答率 46.1%）· 构成比：两列各自为分母 · 每格 ≈ 1%（最大余数法取整）', '<b>E51</b> Shen et al. 2022, Table 2 · PKU class-of-2017 graduate survey, 1,417 valid responses (response rate 46.1%) · composition shares: each column has its own denominator · one cell ≈ 1% (largest-remainder rounding)');
@@ -144,21 +144,23 @@ export const funnel = {
     G[1].n.innerHTML = `<div class="num" style="font-size:52px">251</div><div class="small" style="margin-top:6px">${L('/ 277 = <b>90.6%</b> 获录取', '/ 277 = <b>90.6%</b> admitted')}</div>`;
     G[2].n.innerHTML = `<div class="num" style="font-size:52px">216</div><div class="small" style="margin-top:6px">${L('/ 251 = <b>86.1%</b> 入学', '/ 251 = <b>86.1%</b> enrolled')}</div>`;
     // evidence widgets: the family-SES effect at each gate (exact Table A4 / A5, plain-language headline + forest plot)
-    const ev = (x, head, ok, big, sub, body, cap) => put(F, 'div.card', { x: x + 36, y: 694, w: 316, style: `min-height:192px;display:flex;flex-direction:column;justify-content:space-between;${ok ? 'border-left:5px solid #C27A12' : 'border-left:5px solid #9BA0A7'}`, html: `<div style="padding:12px 16px 10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font:700 19px/1.2 var(--sans);white-space:nowrap">${head}</b><span class="chip ${ok ? 'amber' : 'unk'}" style="font-size:15px;padding:2px 8px">${ok ? L('显著 &gt; 0', 'sig. &gt; 0') : L('不显著', 'n.s.')}</span></div>
-      <div style="margin-top:8px"><span class="num" style="font-size:28px;color:${ok ? '#9A5F0C' : '#56606C'}">${big}</span></div>
-      <div style="font:500 14.5px/1.35 var(--sans);color:#333D4A;margin-top:3px">${sub}</div>
-      <div style="margin:8px 0 8px">${body}</div>
-      <div class="mono" style="font-size:11.5px;color:#56606C;letter-spacing:.01em;white-space:nowrap">${cap}</div></div>` });
-    const nsAxis = `<svg width="276" height="30" style="display:block;overflow:visible"><line x1="12" y1="15" x2="264" y2="15" stroke="#D2C8B6" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="12" y1="3" x2="12" y2="27" stroke="#17202B" stroke-width="2"/><text x="12" y="40" text-anchor="middle" font-size="11" fill="#56606C" font-family="Essay Mono">0</text><text x="138" y="19" text-anchor="middle" font-size="15" fill="#7F858D" font-family="Essay Mono">${L('n.s. · 未报系数', 'n.s. · no estimate')}</text></svg>`;
+    // open type on the paper (a coloured rule, no box); table / CI details live in the
+    // source line on stage and print here only in the PDF
+    const ev = (x, head, ok, big, sub, body, cap) => put(F, 'div', { x: x + 30, y: 690, w: 326, html: `<div style="border-left:4px solid ${ok ? '#C27A12' : '#9BA0A7'};padding:2px 0 2px 16px">
+      <div style="display:flex;align-items:center;gap:10px"><b style="font:700 ${EN ? 21 : 23}px/1.2 var(--sans);white-space:nowrap">${head}</b><span class="chip ${ok ? 'amber' : 'unk'}" style="font-size:18px;padding:3px 10px">${ok ? L('显著 &gt; 0', 'sig. &gt; 0') : L('不显著', 'n.s.')}</span></div>
+      <div class="num" style="font-size:36px;margin-top:8px;color:${ok ? '#9A5F0C' : '#56606C'}">${big}</div>
+      <div style="font:500 ${EN ? 18 : 19}px/1.35 var(--sans);color:#333D4A;margin-top:4px">${sub}</div>
+      <div style="margin-top:10px">${body}</div>
+      ${PRINT ? `<div class="mono" style="font-size:15px;color:#56606C;margin-top:8px;white-space:nowrap">${cap}</div>` : ''}</div>` });
+    const nsAxis = `<svg width="276" height="30" style="display:block;overflow:visible"><line x1="12" y1="15" x2="264" y2="15" stroke="#D2C8B6" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="12" y1="3" x2="12" y2="27" stroke="#17202B" stroke-width="2"/><text x="12" y="44" text-anchor="middle" font-size="17" fill="#56606C" font-family="Essay Mono">0</text><text x="138" y="20" text-anchor="middle" font-size="18" fill="#7F858D" font-family="Essay Mono">${L('n.s. · 未报系数', 'n.s. · no estimate')}</text></svg>`;
     const EV = [
       ev(GX[0], L('家庭 SES → 申请', 'SES → Apply'), true, L('3.39× 几率', '3.39× odds'), L('SES 每高 1 单位，申请率 +4.1 百分点', '+1 SES unit → +4.1 pp higher rate'), forest(E.E77.apply, { w: 276, hgt: 30 }), L('Table A4 · β = 1.220*** · CI [1.02, 1.42]', 'Table A4 · β = 1.220*** · CI [1.02, 1.42]')),
       ev(GX[1], L('家庭 SES → 录取', 'SES → Admitted'), true, L('2.28× 几率', '2.28× odds'), L('同为申请者，SES 每高 1 单位 +13.8 百分点', 'among applicants: +1 SES → +13.8 pp'), forest(E.E78.admit, { w: 276, hgt: 30 }), L('Table A5 · β = 0.826*** · CI [0.58, 1.07]', 'Table A5 · β = 0.826*** · CI [0.58, 1.07]')),
       ev(GX[2], L('家庭 SES → 入学', 'SES → Enrolled'), false, L('未检出差异', 'No clear gap'), L('获录取者中未见显著 SES 差异', 'no significant SES gap among admits'), nsAxis, L('§4.3 · 含/不含控制变量均不显著', '§4.3 · n.s. in both models')),
     ];
-    const hNs = put(F, 'div.hand', { x: EN ? 1810 : 1420, y: 872, anchor: EN ? 'tr' : 'tl', html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
+    const hNs = put(F, 'div.hand', { x: EN ? 1810 : 1420, y: 900, anchor: EN ? 'tr' : 'tl', html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
     const hPre = put(F, 'div.hand', { x: 150, y: EN ? 792 : 806, html: L('负担不起的人，可能在申请前就退出', 'those who can’t afford it<br>may leave before applying'), style: EN ? 'font-size:24px;line-height:1.3' : undefined });
-    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:17px' });
+    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:18px' });
 
     const coh = dots.group('cohort', N);
     const pos0 = form(N, (i) => {

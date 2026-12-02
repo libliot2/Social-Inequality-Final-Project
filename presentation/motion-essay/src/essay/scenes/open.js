@@ -78,7 +78,7 @@ export default {
     S.style.cssText += ';width:22px;height:22px';
     S.innerHTML = '<i style="position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(240,185,90,.55),rgba(240,185,90,0) 70%)"></i><b style="position:absolute;inset:0;border-radius:50%;background:#F0B95A"></b><em style="position:absolute;inset:-10px;border-radius:50%;border:2.5px solid #17202B;opacity:0"></em><span style="position:absolute;left:50%;top:-44px;transform:translateX(-50%);font:500 20px/1 var(--mono);color:#17202B;opacity:0">S</span>';
     const [Sglow, Sdot, Sring, Stag] = S.children;
-    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 17px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
+    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 18px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
 
     // oL: Li Hua's exam prompt, lit on the dark stage (fictional framing device)
     const LH = h('div.layer');
@@ -86,7 +86,7 @@ export default {
     const lhK = put(LH, 'div', { x: 1210, y: 226, anchor: 'tc', html: `<div style="font:500 18px/1 var(--mono);letter-spacing:.22em;color:#F0B95A;text-align:center">${L('全中国最有名的同学', 'THE MOST FAMOUS STUDENT IN CHINA')}</div>` });
     const paper = put(LH, 'div', { x: 800, y: 270, w: 820, h: 470, rot: -1.4, style: 'background:#FBF7EC;border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04);background-image:repeating-linear-gradient(transparent 0 47px,rgba(120,150,190,.22) 47px 48px);background-position:0 150px' });
     paper.innerHTML = `<div style="padding:30px 46px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 17px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 18px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
       <div class="pq" style="font:500 ${EN ? 27 : 30}px/1.6 var(--serif);color:#17202B;margin-top:26px">${L('假如你是<u style="text-decoration-color:#B4412E;text-underline-offset:6px">李华</u>，刚刚考进一所精英大学。你的外国笔友 Peter 来信，问你毕业后要不要去他的国家读研。请给他回信。', 'Suppose you are <u style="text-decoration-color:#B4412E;text-underline-offset:6px">Li Hua</u>. You have just entered an elite university. Your pen pal Peter writes to ask whether you will come to his country for graduate school. Write him a reply.')}</div>
       <div style="font:400 18px/1 var(--sans);color:#56606C;margin-top:18px">${L('注意：词数 80 左右。', 'Note: about 80 words.')}</div></div>`;
     const pq = paper.querySelector('.pq');

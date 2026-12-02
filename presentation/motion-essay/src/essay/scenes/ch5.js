@@ -137,7 +137,7 @@ export const works = {
     const hN = put(BOARD, 'div', { x: 1020, y: 214, html: `<span class="kick">${L('总体无效 / 反效果', 'NO OVERALL EFFECT / BACKFIRED')}</span><span style="font:700 30px/1 var(--serif);margin-left:14px;color:#56606C">${L('规模大，但“轻”', 'big but light')}</span>` });
     const row = (x, k, t, id, right, kind) => put(BOARD, 'div.card', { x, y: 270 + k * 142, w: 760, h: 122, html: `<div style="display:flex;align-items:center;height:100%;padding:0 26px;gap:18px">
       <span style="display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;background:${kind === 'yes' ? '#17202B' : '#E9E2D4'};color:${kind === 'yes' ? '#F3EEE4' : '#56606C'};font:700 20px/1 var(--num)">${kind === 'yes' ? '✓' : '–'}</span>
-      <div style="flex:1"><div style="font:700 ${EN ? 25 : 28}px/1.25 var(--serif);color:${kind === 'yes' ? '#17202B' : '#333D4A'}">${t}</div><div class="mono" style="font-size:16px;color:#56606C;margin-top:6px">${id}</div></div>
+      <div style="flex:1"><div style="font:700 ${EN ? 25 : 28}px/1.25 var(--serif);color:${kind === 'yes' ? '#17202B' : '#333D4A'}">${t}</div><div class="mono" style="font-size:18px;color:#56606C;margin-top:6px">${id}</div></div>
       ${right ? `<span class="stamp ${right.includes('↓') ? '' : 'grey'}" style="font-size:22px">${right}</span>` : ''}</div>` });
     const yes = YES.map(([t, id], k) => row(140, k, t, id, null, 'yes'));
     const no = NO.map(([t, id, r], k) => row(1020, k, t, id, r, 'no'));
@@ -170,7 +170,9 @@ export const works = {
       no.forEach((c, k) => { flipIn(c, T.P('j2', 0.15 + k * 0.15, 0.45 + k * 0.15, ease.out), 30); const sm = c.querySelector('.stamp'); if (sm) { const q = T.P('j2', 0.5 + k * 0.12, 0.7 + k * 0.1); sm.style.opacity = String(q); sm.style.transform = `rotate(-8deg) scale(${lerp(1.8, 1, ease.spring(q))})`; } });
       io(mech, T.P('j2', 0.8, 1), exit, { blur: 0 });
       const dim = T.P('j3', 0, 0.4);
+      // the board steps back (faint, soft) behind the case file
       BOARD.style.opacity = String(lerp(1, 0.18, dim));
+      BOARD.style.filter = dim > 0.001 ? `blur(${(2 * dim).toFixed(2)}px) saturate(${(1 - 0.5 * dim).toFixed(3)})` : '';
       io(file, T.P('j3', 0.1, 0.6), exit, { dx: 0, dy: 60 });
       lz(T, exit);
     };

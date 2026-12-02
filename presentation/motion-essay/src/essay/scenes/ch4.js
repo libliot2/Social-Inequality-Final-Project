@@ -139,13 +139,13 @@ export const coexist = {
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       // scene camera: settle on the family-income column in g3, back to wide for the fork,
-      // a slow push along the axis in g5, plus idle drift once the dive has landed
+      // a slow push along the axis in g5, (idle drift comes from the engine)
       const m = rig(T, [
         ['g3', 0.1, 0.9, [1220, 470], 1.025],
         ['g4', 0, 0.45, [960, 540], 1],
         ['g5', 0.3, 1, [1100, 480], 1.02],
       ]);
-      Cm.style.transform = css(withDrift(T, m, T.P('g1', 0.6, 1) * (1 - exit)));
+      Cm.style.transform = css(m);
 
       // ---- shot 1
       const g2in = T.P('g2', 0, 0.45);
@@ -335,9 +335,9 @@ export const merit = {
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'offer', 5); view.m = c.m; view.alpha = c.a; }
       const exit = T.P(ctx.next, 0, 0.3);
-      // the tank is the subject: a slight push in while it fills, then idle drift; the
-      // reading card (h4) stays outside this camera
-      F.style.transform = css(withDrift(T, rig(T, [['h2', 0.3, 1, [960, 600], 1.025], ['h3', 0, 0.5, [960, 540], 1]]), T.P('h1', 0.5, 1) * (1 - exit)));
+      // the tank is the subject: a slight push in while it fills, the reading card (h4)
+      // stays outside this camera
+      F.style.transform = css(rig(T, [['h2', 0.3, 1, [960, 600], 1.025], ['h3', 0, 0.5, [960, 540], 1]]));
       st(T, exit);
       const tp = T.P('h1', 0.1, 0.6);
       fade(tankBody, tp * (1 - exit)); tankBody.style.transform = `translateY(${(1 - tp) * 60}px)`;

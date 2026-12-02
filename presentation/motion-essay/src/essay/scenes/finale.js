@@ -50,7 +50,7 @@ export const equal = {
     const flatL = put(PIC, 'div.small', { x: 900, y: GROUND + 14, html: L('进校后：差距大幅缩小', 'inside: the gap shrinks sharply') });
     const reL = put(PIC, 'div.small', { x: 1460, y: GROUND + 14, html: L('下一道关口：台阶再次升起', 'next gate: the steps rise again') });
     const e20 = put(PIC, 'div.chip.amber', { x: GATE2 + 60, y: GROUND - 300, anchor: 'bl', html: 'E20 · E51 · E77–E78', style: 'font-size:18px' });
-    const ill = put(PIC, 'div.chip.unk', { x: 1810, y: 420, anchor: 'tr', html: L('示意 · 台阶高度不是数据', 'illustration · step heights are not data'), style: 'font-size:17px' });
+    const ill = put(PIC, 'div.chip.unk', { x: 1810, y: 420, anchor: 'tr', html: L('示意 · 台阶高度不是数据', 'illustration · step heights are not data'), style: 'font-size:18px' });
 
     // crowd: left stairs -> flat behind the gate -> stairs again at the next gate
     const crowd = dots.group('crowd', CROWD);
@@ -146,14 +146,14 @@ export const end = {
     const RY = 400, GXm = { will: 734, prep: 846, apply: 958, offer: 1070, enroll: 1182, end: 1286 };
     const uBox = rect(msv, 596, 312, 728, 168, { rx: 18, fill: 'rgba(251,248,242,.35)', stroke: C.ink, 'stroke-width': 2.5 });
     const uLbl = put(MD, 'div.kick', { x: 960, y: 284, anchor: 'tc', html: L('<b>本人教育 · U</b> · 放大成五道关口', '<b>OWN EDUCATION · U</b> · OPENED INTO FIVE GATES') });
-    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:${EN ? '16px 18px' : '18px 20px'};text-align:center"><div style="font:700 ${EN ? 27 : 32}px/1.15 var(--serif)">${title}</div><div class="mono" style="font-size:17px;color:#56606C;margin-top:${EN ? 8 : 10}px;letter-spacing:.06em">${sub}</div></div>` });
+    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:${EN ? '16px 18px' : '18px 20px'};text-align:center"><div style="font:700 ${EN ? 27 : 32}px/1.15 var(--serif)">${title}</div><div class="mono" style="font-size:18px;color:#56606C;margin-top:${EN ? 8 : 10}px;letter-spacing:.06em">${sub}</div></div>` });
     const oBox = box(110, L('家庭出身', 'Family origin'), L('V · X · 先赋', 'V · X · ascribed'));
     const dBox = box(1520, L('职业地位', 'Occupational status'), L('W · Y · 后致', 'W · Y · achieved'));
     const inArr = arrow(msv, 404, RY - 6, 590, RY - 6, { color: C.amber, bend: 0, width: 4 });
     const outArr = line(msv, 1330, RY - 6, 1512, RY - 6, { stroke: '#838A94', 'stroke-width': 3, 'stroke-dasharray': '6 7' });
     const outQ = put(MD, 'div', { x: 1421, y: 330, anchor: 'bc', html: L('<div style="text-align:center;font:500 19px/1.35 var(--sans);color:#56606C"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #838A94;font:700 19px/1 var(--num);margin-bottom:6px">?</b><br>超出本研究</div>', '<div style="text-align:center;font:500 19px/1.35 var(--sans);color:#56606C"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #838A94;font:700 19px/1 var(--num);margin-bottom:6px">?</b><br>beyond this study</div>') });
     const bus = path(msv, `M255,458 L255,540 L${GXm.enroll},540`, { stroke: '#9A5F0C', 'stroke-width': 2.5 });
-    const busL = put(MD, 'div', { x: 268, y: 498, html: L('<span style="font:500 17px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">出身在门后重新进入</span>', '<span style="font:500 17px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">ORIGIN RE-ENTERS BEHIND THE GATE</span>') });
+    const busL = put(MD, 'div', { x: 268, y: 498, html: L('<span style="font:500 18px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">出身在门后重新进入</span>', '<span style="font:500 18px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">ORIGIN RE-ENTERS BEHIND THE GATE</span>') });
     const up = (x, kind) => {
       const g = s('g', { style: 'visibility:hidden' });
       const col = kind === 'ns' ? '#9BA0A7' : C.amber;
@@ -162,7 +162,7 @@ export const end = {
       msv.append(g);
       return g;
     };
-    const tag = (x, code, word, cls) => put(MD, 'div', { x, y: 552, anchor: 'tc', html: `<div style="text-align:center"><div class="mono" style="font-size:12.5px;color:#56606C;letter-spacing:.02em">${code}</div><div style="font:700 18px/1.2 var(--sans);margin-top:4px" class="${cls}">${word}</div></div>` });
+    const tag = (x, code, word, cls) => put(MD, 'div', { x, y: 552, anchor: 'tc', html: `<div style="text-align:center"><div class="mono" style="font-size:15px;color:#56606C;letter-spacing:.02em">${code}</div><div style="font:700 18px/1.2 var(--sans);margin-top:4px" class="${cls}">${word}</div></div>` });
     const A1 = [up(GXm.apply, 'solid'), up(GXm.offer, 'solid'), up(GXm.enroll, 'ns')];
     const T1 = [tag(GXm.apply, 'E76–E77', L('显著', 'significant'), 'amber'), tag(GXm.offer, 'E20 E51 E78', L('显著', 'significant'), 'amber'), tag(GXm.enroll, 'E79', L('未检出', 'not detected'), 'muted')];
     const A2 = [up(GXm.will, 'dash'), up(GXm.prep, 'dash')];
@@ -171,14 +171,14 @@ export const end = {
     const cols = TIERS.map((t, k) => put(F, 'div', {
       x: 110 + k * 576, y: EN ? 622 : 640, w: 548, h: EN ? 330 : 296,
       style: `border-radius:14px;padding:${EN ? '16px 20px' : '18px 22px'};${k === 2 ? 'border:2px dashed #838A94;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
-      html: `<div style="display:flex;align-items:center;gap:${EN ? 10 : 12}px">${SW[k]}<b style="font:700 ${EN ? 23 : 28}px/1.1 var(--serif);white-space:nowrap">${t[0]}</b><span class="kick" style="${EN ? 'font-size:16px;letter-spacing:.06em;white-space:nowrap' : 'font-size:17px'}">${t[1]}</span></div>
+      html: `<div style="display:flex;align-items:center;gap:${EN ? 10 : 12}px">${SW[k]}<b style="font:700 ${EN ? 23 : 28}px/1.1 var(--serif);white-space:nowrap">${t[0]}</b><span class="kick" style="${EN ? 'font-size:18px;letter-spacing:.06em;white-space:nowrap' : 'font-size:18px'}">${t[1]}</span></div>
         <ul style="margin:${EN ? '12px' : '14px'} 0 0;padding-left:20px;font:400 ${EN ? 20 : 21}px/${EN ? 1.4 : 1.5} var(--sans);color:#333D4A">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
     }));
     const band = put(F, 'div', { x: 0, y: 596, w: 1920, h: 484, style: 'background:#11161D' });
     band.innerHTML = `<div style="padding:44px 110px 0"><div class="kick" style="color:#F0B95A">${L('一句话结论 · CENTRAL ARGUMENT', 'CENTRAL ARGUMENT')}</div>
       <div style="font:700 ${EN ? 45 : 52}px/${EN ? 1.28 : 1.4} var(--serif);color:#F3EEE4;margin-top:18px">${L('考进精英大学缩小了起点差距，但没有拉平出国深造的机会：<br>家庭背景的作用<span style="color:#F0B95A">前移到了申请与录取</span>，并与成绩<span style="color:#F0B95A">同时起作用</span>。', 'Getting into an elite university narrows the starting gap, but does not level access to study abroad:<br>family background <span style="color:#F0B95A">moves forward to applying and admission</span>, and works <span style="color:#F0B95A">alongside merit</span>.')}</div>
       <div style="font:400 ${EN ? 28 : 30}px/1.3 var(--hand);color:rgba(240,185,90,.88);margin-top:16px">${L('（李华是虚构的。他面前的那几道门，是真实的。）', '(Li Hua is fictional. The gates in front of him are real.)')}</div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px"><span class="mono" style="color:rgba(243,238,228,.6);font-size:17px;letter-spacing:.12em">${GROUP.en.toUpperCase()} · ${GROUP.course}</span><span style="font:700 40px/1 var(--serif);color:#F3EEE4;letter-spacing:${EN ? '.02em' : '.1em'}">${L('谢谢 · 欢迎提问', 'Thank you · Questions welcome')}</span></div></div>`;
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px"><span class="mono" style="color:rgba(243,238,228,.6);font-size:18px;letter-spacing:.12em">${GROUP.en.toUpperCase()} · ${GROUP.course}</span><span style="font:700 40px/1 var(--serif);color:#F3EEE4;letter-spacing:${EN ? '.02em' : '.1em'}">${L('谢谢 · 欢迎提问', 'Thank you · Questions welcome')}</span></div></div>`;
     return (T) => {
       view.alpha = 1;
       st(T, T.P('z5', 0, 0.3));
@@ -220,13 +220,13 @@ export const credits = {
     over.append(O);
     const S0 = [960, 396]; // the iris closes on the "education" box of the model
     const head = put(O, 'div', { x: 110, y: 84, html: `<div class="kick" style="color:#F0B95A">${L('REFERENCES · 参考文献与证据编号', 'REFERENCES · SOURCES AND EVIDENCE IDS')}</div><div style="font:700 40px/1.2 var(--serif);color:#F3EEE4;margin-top:12px">${L('门后的台阶', 'Steps Behind the Gate')}</div>` });
-    const col = (groups) => groups.map(([g, items]) => `<div style="margin-bottom:14px"><div class="mono" style="font-size:15px;letter-spacing:.16em;color:#F0B95A;margin-bottom:6px">${g}</div>${items.map(([sid, txt, eids]) => `<div style="font:400 13.5px/1.45 var(--sans);color:rgba(243,238,228,.86);margin-bottom:5px">${txt} <span class="mono" style="color:rgba(243,238,228,.45);font-size:11.5px">${sid} → ${eids}</span></div>`).join('')}</div>`).join('');
+    const col = (groups) => groups.map(([g, items]) => `<div style="margin-bottom:14px"><div class="mono" style="font-size:17px;letter-spacing:.16em;color:#F0B95A;margin-bottom:6px">${g}</div>${items.map(([sid, txt, eids]) => `<div style="font:400 16px/1.45 var(--sans);color:rgba(243,238,228,.86);margin-bottom:5px">${txt} <span class="mono" style="color:rgba(243,238,228,.45);font-size:14px">${sid} → ${eids}</span></div>`).join('')}</div>`).join('');
     const c1 = put(O, 'div', { x: 110, y: 200, w: 600, html: col(REFS.slice(0, 3)) });
     const c2 = put(O, 'div', { x: 750, y: 200, w: 600, html: col(REFS.slice(3)) });
-    const c3 = put(O, 'div', { x: 1410, y: 200, w: 400, html: `<div class="mono" style="font-size:15px;letter-spacing:.16em;color:#F0B95A;margin-bottom:10px">${L(`${GROUP.no} · ${GROUP.en}`, GROUP.en.toUpperCase())}</div>
-      ${TEAM.map((m) => `<div style="font:400 17px/1.5 var(--sans);color:rgba(243,238,228,.86);margin-bottom:8px"><b style="color:#F3EEE4">${memberLabel(m)}</b> ${m.name || `<span style="color:rgba(243,238,228,.4)">${L('（姓名）', '(name)')}</span>`} · ${m.module}<br><span class="mono" style="font-size:15px;color:rgba(243,238,228,.5)">${L('案例', 'cases')} ${m.cases}</span></div>`).join('')}
-      <div style="font:400 13.5px/1.6 var(--sans);color:rgba(243,238,228,.7);margin-top:22px">${L('证据库：evidence/evidence-master.md（E01–E123）<br>案例库：evidence/case-bank.md<br>来源索引：evidence/source-registry.md', 'Evidence: evidence/evidence-master.md (E01–E123)<br>Cases: evidence/case-bank.md<br>Sources: evidence/source-registry.md')}</div>
-      <div style="font:400 12.5px/1.6 var(--sans);color:rgba(243,238,228,.5);margin-top:22px">${L('字体：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC）· 霞鹜文楷 · Source Serif 4 · Inter · IBM Plex Mono（SIL OFL 1.1）<br>动画：MotionHarness · 一个点 = 一个学生', 'Fonts: Source Serif 4 · Inter · IBM Plex Mono · Noto Serif SC / Noto Sans SC · LXGW WenKai (SIL OFL 1.1)<br>Animation: MotionHarness · one dot = one student')}</div>` });
+    const c3 = put(O, 'div', { x: 1410, y: 200, w: 400, html: `<div class="mono" style="font-size:17px;letter-spacing:.16em;color:#F0B95A;margin-bottom:10px">${L(`${GROUP.no} · ${GROUP.en}`, GROUP.en.toUpperCase())}</div>
+      ${TEAM.map((m) => `<div style="font:400 18px/1.5 var(--sans);color:rgba(243,238,228,.86);margin-bottom:8px"><b style="color:#F3EEE4">${memberLabel(m)}</b> ${m.name || `<span style="color:rgba(243,238,228,.4)">${L('（姓名）', '(name)')}</span>`} · ${m.module}<br><span class="mono" style="font-size:17px;color:rgba(243,238,228,.5)">${L('案例', 'cases')} ${m.cases}</span></div>`).join('')}
+      <div style="font:400 16px/1.6 var(--sans);color:rgba(243,238,228,.7);margin-top:22px">${L('证据库：evidence/evidence-master.md（E01–E123）<br>案例库：evidence/case-bank.md<br>来源索引：evidence/source-registry.md', 'Evidence: evidence/evidence-master.md (E01–E123)<br>Cases: evidence/case-bank.md<br>Sources: evidence/source-registry.md')}</div>
+      <div style="font:400 15px/1.6 var(--sans);color:rgba(243,238,228,.5);margin-top:22px">${L('字体：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC）· 霞鹜文楷 · Source Serif 4 · Inter · IBM Plex Mono（SIL OFL 1.1）<br>动画：MotionHarness · 一个点 = 一个学生', 'Fonts: Source Serif 4 · Inter · IBM Plex Mono · Noto Serif SC / Noto Sans SC · LXGW WenKai (SIL OFL 1.1)<br>Animation: MotionHarness · one dot = one student')}</div>` });
     return (T) => {
       const p = T.P('c1', 0, 0.45, ease.inOut);
       night.set({ a: 1, x: S0[0], y: S0[1], r: (1 - p) * 2300 });

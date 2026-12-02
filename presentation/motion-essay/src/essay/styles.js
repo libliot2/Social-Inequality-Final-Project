@@ -36,8 +36,8 @@ export const CSS = FONT_FACES + `
 .essay *{box-sizing:border-box}
 .essay .layer{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
 .essay .paperbg{background:
-  radial-gradient(ellipse 70% 60% at 50% 45%,rgba(255,252,244,.55),rgba(255,252,244,0) 70%),
-  radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(70,50,20,.10) 100%),var(--paper)}
+  radial-gradient(ellipse 62% 56% at var(--lx,50%) var(--ly,45%),rgba(255,252,244,.66),rgba(255,252,244,0) 72%),
+  radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 52%,rgba(70,50,20,.15) 100%),var(--paper)}
 .essay .fibers{background-image:${noise(0.012, 3, 0.16, 600)};opacity:.4;mix-blend-mode:multiply}
 .essay .grain{background-image:${noise(0.85, 2, 0.5)};opacity:.07;mix-blend-mode:multiply}
 .essay .nightgrain{background-image:${noise(0.9, 2, 0.9)};opacity:.06;mix-blend-mode:screen}
@@ -105,6 +105,11 @@ export const CSS = FONT_FACES + `
 .essay .bubble{background:var(--ink);color:var(--paper);border-radius:28px;padding:30px 44px;font:700 58px/1.25 var(--serif)}
 .essay .bubble:after{content:"";position:absolute;left:90px;bottom:-30px;border:16px solid transparent;border-top:16px solid var(--ink);border-left:22px solid var(--ink)}
 
+/* dark interlude (sociological reading) */
+.essay .lensD .st mark,.essay .lensD .st em{background-image:linear-gradient(rgba(240,185,90,.32),rgba(240,185,90,.32));color:#F6C672}
+.essay .ghostN::before{content:attr(data-n);display:block;font:800 560px/0.8 var(--num);letter-spacing:-.06em;color:rgba(243,238,228,.045)}
+.essay .lensD b{color:#F6C672;font-weight:600}
+.essay .lensD .kick b{color:#F0B95A}
 /* HUD */
 .essay .hud-nav{position:absolute;left:52px;top:28px;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .essay .nv{position:relative;display:flex;align-items:center;height:48px;padding:0 17px 0 10px;border-radius:24px;font:600 21px/1 var(--sans);color:var(--ink4)}

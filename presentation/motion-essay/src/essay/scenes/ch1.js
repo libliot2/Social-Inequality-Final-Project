@@ -16,7 +16,7 @@ const [aR, tR, oR] = cells([E.E51.advantaged[1], E.E51.workerFarmer[1], 100 - E.
 const colAt = (k, a, o) => (k < a ? 'amber' : k < a + o ? '#B9B4AA' : 'teal');
 
 export const offer = {
-  id: 'offer', chapter: 'c1', speaker: 'M1', budget: 30, src: SRC51,
+  id: 'offer', chapter: 'c1', speaker: 'M1', budget: 30, src: SRC51, push: false,
   beats: [
     { id: 'a1', dur: 3.0, note: L('看北大 2017 届，1,417 名学生。整体来看，干部和专业人员家庭约占 70%，工农家庭约占 19%。', 'Look at Peking University, class of 2017, 1,417 students. Overall, official and professional families are about 70 percent; worker and farmer families, about 19.') },
     { id: 'a2', dur: 2.8, note: L('只看拿到海外 offer 的同学，优势家庭跳到 86.5%，工农家庭降到 7.3%。', 'Among overseas offer winners, advantaged families jump to 86.5 percent; worker and farmer families drop to 7.3.') },

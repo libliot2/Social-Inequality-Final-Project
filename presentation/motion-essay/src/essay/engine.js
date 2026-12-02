@@ -3,12 +3,12 @@
 //
 // z-order: paper · scene backs · evidence map · dots canvas · scene fronts ·
 //          HUD · night (iris / dark) · scene "over" layers · grain
-import { h, I, css, compose, driftM } from './core.js';
+import { h, I, css, compose, driftM, zoomAt, ease } from './core.js';
 import { CSS, FONT_LIST } from './styles.js';
 import { TL, frame } from './timeline.js';
 import { SCENES } from './scenes/index.js';
 import { createDots } from './dots.js';
-import { createMap } from './map.js';
+import { createMap, HUB_BEATS } from './map.js';
 import { createHud } from './hud.js';
 import { FX } from './fx.js';
 import { LANG } from './lang.js';
@@ -22,7 +22,7 @@ export function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
   E.setAttribute('lang', LANG === 'en' ? 'en' : 'zh-CN');
   root.append(style, E);
   const layer = (cls, z) => { const d = h('div.layer' + (cls ? '.' + cls : '')); d.style.zIndex = z; E.append(d); return d; };
-  layer('paperbg', 0);
+  const paperL = layer('paperbg', 0);
   layer('fibers', 1);
   const backs = layer('', 10);
   const mapL = layer('', 20);
@@ -67,8 +67,15 @@ export function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
     const win = TL.scenes[i];
     const ctx = { back, front, over, view, dots, map, night, tl: TL, win, lite, next: win.nextFirst };
     const update = sc.mount(ctx) || (() => {});
-    return { sc, els: [back, front, over], view, update, win, shown: false };
+    const first = TL.beats[win.first].id;
+    // scene-to-scene dolly: unless a map hand-off or the scene's own camera
+    // carries the cut, the camera keeps moving forward through it (the old
+    // scene grows past the lens while the new one approaches)
+    const pushIn = i > 0 && sc.push !== false && !HUB_BEATS.includes(first);
+    const pushOut = sc.push !== false && win.nextFirst && !HUB_BEATS.includes(win.nextFirst) && SCENES[i + 1].push !== false;
+    return { sc, els: [back, front, over], view, update, win, shown: false, first, pushIn, pushOut };
   });
+  const frameP = (T, id, a, b, fn) => T.P(id, a, b, fn);
   const hud = createHud(hudL, SCENES, TL);
 
   function render(t, amb = t) {
@@ -81,11 +88,19 @@ export function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
       S.view.m = I;
       S.view.alpha = 1;
       S.update(T);
+      if (S.view.m === I) {
+        if (S.pushOut && T.started(S.win.nextFirst)) S.view.m = zoomAt([960, 540], 1 + 0.07 * frameP(T, S.win.nextFirst, 0, 0.5, ease.in));
+        else if (S.pushIn && !T.done(S.first)) S.view.m = zoomAt([960, 540], 0.955 + 0.045 * frameP(T, S.first, 0, 0.6, ease.out));
+      }
       // idle drift on every scene (a scene can opt out with drift: false); dots read view.m after this
       if (S.sc.drift !== false) S.view.m = compose(driftM(T.amb), S.view.m);
       const tr = css(S.view.m), op = String(Math.max(0, Math.min(1, S.view.alpha)));
       S.els.forEach((c) => { c.style.transform = tr; c.style.opacity = op; });
     }
+    // a soft light drifts slowly across the paper (ambient clock: alive while a stop is held)
+    const TAU = Math.PI * 2;
+    paperL.style.setProperty('--lx', (50 + 9 * Math.sin((T.amb * TAU) / 37)).toFixed(2) + '%');
+    paperL.style.setProperty('--ly', (45 + 7 * Math.sin((T.amb * TAU) / 31 + 2)).toFixed(2) + '%');
     map.update(T);
     dots.render(T, TL);
     hud.update(T);

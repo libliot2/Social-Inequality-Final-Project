@@ -72,6 +72,7 @@ export function createHud(layer, scenes, tl) {
     const key = sc.speaker + '@' + sc.chapter;
     if (!(key in spkStart)) spkStart[key] = b.id;
   });
+  const TL_INDEX = (id) => { const x = tl.byId[id]; return x ? x.index : 0; };
   const srcOf = (b) => { const v = b.def.src !== undefined ? b.def.src : scenes[b.scene].src || ''; return PRINT ? v : shortSrc(v); };
   const paper = C.paper;
 
@@ -152,6 +153,16 @@ export function createHud(layer, scenes, tl) {
       lastSpk = sc.speaker;
     }
     rise(spk, T.P(spkStart[sc.speaker + '@' + sc.chapter], 0.3, 0.9), { dy: -8, blur: 0 });
+    // resting state: nav and speaker chip are bright for a chapter's first two
+    // beats and when the speaker changes, then settle back so the frame belongs
+    // to the content (still readable for "where are we")
+    const cur = items[curIdx];
+    const since = cur ? b.index - cur.expBeat.index : 9;
+    const spkSince = b.index - TL_INDEX(spkStart[sc.speaker + '@' + sc.chapter]);
+    const wake = (k) => (k <= 0 ? 1 : k === 1 ? 1 - T.P(b.id, 0.3, 1) : 0);
+    const restA = lerp(0.5, 1, Math.max(wake(since), wake(spkSince)));
+    nav.style.opacity = restA.toFixed(3);
+    spk.style.opacity = String(+spk.style.opacity * restA);
 
     // ---- source line: fades in when it changes
     const sv = srcOf(b);

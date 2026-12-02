@@ -69,6 +69,52 @@ export function reveal(e, p, { dy = 14, feather = 28 } = {}) {
   e.style.webkitMaskImage = m; e.style.maskImage = m;
   e.style.filter = '';
 }
+// kinetic headline: words (Chinese: characters) rise into place one after
+// another, each from a little below and soft; highlights sweep afterwards.
+// Text nodes are wrapped once; inline markup (<em>, <mark>, <br>) is kept.
+const CJK = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
+function splitWords(e) {
+  const ws = [];
+  const walk = (n) => {
+    [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        // a word, or one CJK character with any punctuation that must stay with it
+        const parts = c.textContent.match(/[\u3400-\u9fff][\u3000-\u303f\uff00-\uffef“”‘’]*|[“‘（(《][\u3400-\u9fff]|\s+|[^\s\u3400-\u9fff]+/g) || [];
+        parts.forEach((w) => {
+          if (/^\s+$/.test(w)) { frag.append(w); return; }
+          const sp = document.createElement('span');
+          sp.textContent = w;
+          sp.style.display = 'inline-block';
+          frag.append(sp);
+          ws.push(sp);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+  };
+  walk(e);
+  return ws;
+}
+export function cascade(e, p, { dy = 0.5, blur = 6, spread = 0.55 } = {}) {
+  if (!e._ws) { e._ws = splitWords(e); e._wp = -1; }
+  if (!vis(e, p)) { e._wp = -1; return; }
+  e.style.opacity = '1';
+  e.style.webkitMaskImage = e.style.maskImage = '';
+  e.style.filter = '';
+  tf(e, '');
+  if (p === e._wp) return;
+  e._wp = p;
+  const n = e._ws.length, st = n > 1 ? spread / (n - 1) : 0, d = 1 - spread;
+  e._ws.forEach((w, i) => {
+    const u = clamp((p - i * st) / d);
+    if (u >= 1) { w.style.opacity = ''; w.style.transform = ''; w.style.filter = ''; return; }
+    const k = 1 - ease.out(u);
+    w.style.opacity = String(clamp(u * 1.8));
+    w.style.transform = `translate(0,${(dy * k).toFixed(3)}em)`;
+    w.style.filter = FX.blur && k > 0.02 ? `blur(${(blur * k * FX.blur).toFixed(2)}px)` : '';
+  });
+}
 // focus pull: push an element (usually a full-frame sub-layer) into the
 // background so the beat's subject reads first. p = 0 sharp, 1 receded.
 export function recede(e, p, { o = 0.32, blur = 1.6, s = 0.985 } = {}) {

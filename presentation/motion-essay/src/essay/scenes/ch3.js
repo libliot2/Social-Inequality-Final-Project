@@ -159,8 +159,8 @@ export const fork = {
     const exitRoad = path(sv, 'M550,560 L640,560', { stroke: C.ink, 'stroke-width': 4 });
     const up = path(sv, UPD, { stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
     const lo = path(sv, LOD, { stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    const upL = put(F, 'div', { x: 1780, y: 250, anchor: 'br', html: `<span style="font:700 34px/1 var(--serif)">${L('海外方向', 'Abroad')}</span> <span class="num" style="font-size:40px;margin-left:10px">13</span>` });
-    const loL = put(F, 'div', { x: 1780, y: 862, anchor: 'tr', html: `<span style="font:700 34px/1 var(--serif)">${L('境内', 'In China')}</span> <span class="num" style="font-size:40px;margin:0 10px">10</span><span class="lbl s">${L('合作办学 5 · 其他 5', 'joint programmes 5 · other 5')}</span>` });
+    const upL = put(F, 'div', { x: 1780, y: 250, anchor: 'br', html: `<span style="font:700 34px/1 var(--serif)">${L('海外方向', 'Abroad')}</span> <span class="num" style="font-size:76px;margin-left:12px">13</span>` });
+    const loL = put(F, 'div', { x: 1780, y: 862, anchor: 'tr', html: `<span style="font:700 34px/1 var(--serif)">${L('境内', 'In China')}</span> <span class="num" style="font-size:76px;margin:0 12px">10</span><span class="lbl s">${L('合作办学 5 · 其他 5', 'joint programmes 5 · other 5')}</span>` });
     const choice = put(F, 'div.chip.unk', { x: 110, y: 760, html: L('选择方向 ≠ 录取结果', 'chosen direction ≠ admission result'), style: 'font-size:18px' });
     const voice = (x, y, w, id, html) => put(F, 'div.card', { x, y, w, html: `<div style="padding:18px 22px"><div class="kick"><b>${id}</b> · ${L('本人叙述（大意）', 'OWN ACCOUNT (PARAPHRASED)')}</div><div style="font:500 ${EN ? 19 : 22}px/1.5 var(--sans);margin-top:10px;color:#17202B">${html}</div></div>` });
     const v1 = voice(1020, 330, 560, 'C030', L('把在合办校学习和自己的<b>海外竞争力</b>联系起来 → 拿到美国常春藤院校 offer', 'Linked the joint university to their <b>competitiveness abroad</b> → offer from a US Ivy League school'));
@@ -193,6 +193,8 @@ export const fork = {
     });
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'will', 5); view.m = c.m; view.alpha = c.a; }
+      // r1 frames the campus close; r2 follows the students out along the fork; r3 opens wide for the voices
+      else view.m = rig(T, [['r1', 0, 0.6, [350, 560], 1.05], ['r2', 0.05, 0.9, [1080, 560], 1], ['r3', 0, 0.5, [960, 540], 1]]);
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kick, T.P('r1', 0.4, 0.8), exit, { blur: 0 });

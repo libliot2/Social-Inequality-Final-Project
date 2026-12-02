@@ -27,8 +27,8 @@ Member 2 核对了[地位获得与经济资本的讲义](../evidence/source-regi
 | 理论 | 课程或首发定位 | 目前对应证据与可检验命题 |
 | --- | --- | --- |
 | Blau–Duncan 地位获得；Wisconsin 模型 | Lecture 4 pp.3–5、8–12 | [E18](../evidence/evidence-master.md#e18) [E20](../evidence/evidence-master.md#e20) [E61](../evidence/evidence-master.md#e61) 支持分阶段考察。重要他人、教学或榜样改变抱负的具体影响仍待测 |
-| 人力资本、成就与先赋 | Lecture 4 pp.14–16，人力资本；pp.3–12，家庭与学业路径 | [E20](../evidence/evidence-master.md#e20) [E68](../evidence/evidence-master.md#e68) [E87](../evidence/evidence-master.md#e87)。同一指标可能是技能、累积投入或评估凭据；分别检验表现形成、材料入选与实际能力 |
+| 人力资本、成就与先赋 | Lecture 4 pp.14–16，人力资本；pp.3–12，家庭与学业路径 | [E20](../evidence/evidence-master.md#e20) [E68](../evidence/evidence-master.md#e68) [E87](../evidence/evidence-master.md#e87) [E114–E118](../evidence/evidence-master.md#e114) [E121–E122](../evidence/evidence-master.md#e121)。同一指标可能是技能、累积投入或评估凭据；上游英语门槛（E115）、重考机会（E118）与整体评估非学术评分（E117）提示“学业成就”本身已被前置资源和评审规则塑造 |
 | Nan Lin 社会资本 | Lecture 4 pp.18–23、27；[Lin 1999](https://doi.org/10.1146/annurev.soc.25.1.467) | [E84/E85](../evidence/evidence-master.md#e84) [E58](../evidence/evidence-master.md#e58) 将网络入口和信息动员拆开；下一步链接具体行动与录取，不从家庭人数推断关系质量 |
-| Bourdieu 文化资本 | Lecture 4 pp.28–30，三种形式在 p.29 | [E84/E85](../evidence/evidence-master.md#e84) 给出具身语言、学校规则和制度化凭证叙事。家庭客体化资源实际使用及其独立作用无直接本地证据 |
-| 机会平等 | 专项操作化为知晓、资格、获给付、使用与结果；讨论不同起点 | [E90](../evidence/evidence-master.md#e90) [E97](../evidence/evidence-master.md#e97) 支持资格与覆盖观察；[E104–E107](../evidence/evidence-master.md#e104) 约束干预外推 |
+| Bourdieu 文化资本 | Lecture 4 pp.28–30，三种形式在 p.29 | [E84/E85](../evidence/evidence-master.md#e84) [E115](../evidence/evidence-master.md#e115) [E117](../evidence/evidence-master.md#e117) 给出具身语言、非学术评价规则与制度化凭证线索。家庭客体化资源实际使用及其独立作用无直接本地证据 |
+| 机会平等 | 专项操作化为知晓、资格、获给付、使用与结果；讨论不同起点 | [E90](../evidence/evidence-master.md#e90) [E97](../evidence/evidence-master.md#e97) 支持资格与覆盖观察；[E104–E107](../evidence/evidence-master.md#e104) [E119–E120](../evidence/evidence-master.md#e119) [E123](../evidence/evidence-master.md#e123) 区分需求型、前置保障、择优绑定与轻量提醒的设计效果，约束外推 |
 | MMI 与 EMI | Lecture 4 pp.35–37 与 pp.38–40 | [E77](../evidence/evidence-master.md#e77) 阶段选择、[E67](../evidence/evidence-master.md#e67) 目的地模拟、[E84](../evidence/evidence-master.md#e84) 质性区分、[E94](../evidence/evidence-master.md#e94) 项目成本类型是待验线索。MMI 要有扩张和饱和资料；EMI 要有可比层级内质量、课程、学位及资助轨道。 |

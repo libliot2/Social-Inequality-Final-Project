@@ -22,7 +22,8 @@
 | 考虑相同学历阶段，交换经历、父母资源和更强的申请准备可能共同出现 | 北大既往短期出国与海外 offer 的条件关联 [E20](../evidence/evidence-master.md#e20)；北大获 offer 者借同学、校友和代理筛选院校 [E84](../evidence/evidence-master.md#e84) | 前者未测网络，中介次序不能识别；后者有机制观察，但向全体北大学生推广受成功筛选限制 |
 | 校内制度能供给知识和接触，也能使某些路径更习以为常 | 精英高校出国读博访谈 [E83](../evidence/evidence-master.md#e83)；中美合作校校友信息、英语与实验室经历 [E85](../evidence/evidence-master.md#e85) | 质性机制有原文支撑。谁能实际动员、是否补偿家庭差异，缺对照 |
 | 同学、成本、语言和目的校声誉可在同一个决策中并存 | [E86](../evidence/evidence-master.md#e86) 的访谈摘要，搭配 Lan [E58](../evidence/evidence-master.md#e58) 和独立合办校的升学倾向 [E65](../evidence/evidence-master.md#e65) | 研究环境和结果不同，机制可以对照，效应大小无法合并 |
-| 申请前已经出现家庭背景梯度 | [E76–E79](../evidence/evidence-master.md#e76)；父母教育与读研路径见 [E61](../evidence/evidence-master.md#e61)；Liu 等 [E18](../evidence/evidence-master.md#e18) 区分意愿和实现 | 直接支持阶段分层，社会和文化资本净效应仍不可分离 |
+| 申请前已经出现家庭背景梯度 | [E76–E79](../evidence/evidence-master.md#e76)；父母教育与读研路径见 [E61](../evidence/evidence-master.md#e61)；Liu 等 [E18](../evidence/evidence-master.md#e18) 区分意愿和实现（注意 BCSPS 2006 级重叠，非独立复制） | 直接支持阶段分层，社会和文化资本净效应仍不可分离 |
+| 上游语言文化资本与整体评估规则对照（边界参照） | 中国 1,600 万高考生英语听力改革扩大城乡入学差距约 30% [E115](../evidence/evidence-master.md#e115)；美国 Ivy-Plus 整体评估中非学术评分与关系偏好驱动同分高收入优势 [E117](../evidence/evidence-master.md#e117) | 说明语言文化资本在入校前即已分化，且非标准化整体评估易奖励隐性社会/文化资本；属上游与国际对照，不直接估计中国海外硕博效应量 |
 
 ## Real-life Cases
 

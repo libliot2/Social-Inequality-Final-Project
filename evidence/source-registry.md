@@ -1,6 +1,6 @@
 # Source Registry
 
-[返回项目首页](../README.md) · [证据库](evidence-master.md)
+[返回项目首页](../README.md) · [证据库](evidence-master.md) · [历史编号对照](historical-identifiers.md)
 
 一个 Source ID 对应一份可辨识的作品或一套行政/数据库产品。出版版本、权威摘要和本地副本随同一条登记。单独发布但复述同一研究的新闻稿保留出处，并注明共同证据。引用线索以 DOI 或规范化 URL 去重，仍待辨识的不同 URL 可能是同一作品的载体。固定版本后再合并，保留旧 ID 为重定向。
 
@@ -787,7 +787,7 @@
 **上海交通大学 2023–2024 学年本科教学质量报告** · 上海交通大学 · 2024 · 校方报告
 
 - **出版标识与原址**　DOI — · [校方报告](https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20241217/20241217100740133.pdf)
-- **本地与可得性**　— · 校方 PDF 可读，比例确切分母待核。
+- **本地与可得性**　— · 校方 PDF 可读；2026-11-30 复核公开摘录确认升学 3,097 人（81.95%）与总体就业率 95.19%，提示 22.18% 可能以落实毕业去向人数为分母，确切分母整数仍待直接核表。
 - **证据与报告**　[E81](evidence-master.md#e81) · [SR12](#sr12)
 
 ### S098
@@ -803,7 +803,7 @@
 **北京大学本科教学质量报告（2023–2024 学年）** · 北京大学 · 2024 · 校方报告线索
 
 - **出版标识与原址**　DOI — · [教务部信息公开](https://dean.pku.edu.cn/web/openinfo.php)
-- **本地与可得性**　— · 校方列有报告，下载入口未能取回原件。
+- **本地与可得性**　— · 校方列有报告，下载入口未能取回原件；2026-11-30 检索显示多家媒体转述 641 人（18.38%）、升学 84.23%、就业率 93.81%（截至 2024-08-31），但未取得校方原件前不升级为 Verified 证据条目。
 - **证据与报告**　— · [SR12](#sr12)
 
 ### S100
@@ -978,9 +978,9 @@
 
 **Hoxby & Turner (2013), Expanding College Opportunities for High-Achieving, Low-Income Students** · Randomized experiment
 
-- **出版标识与原址**　DOI — · <https://eml.berkeley.edu/~saez/course131/Hoxby-Turner13.pdf>
+- **出版标识与原址**　DOI — · <https://eml.berkeley.edu/~saez/course131/Hoxby-Turner13.pdf> · Education Next 摘要版（13(4):66–73）<https://www.educationnext.org/expanding-college-opportunities/>
 - **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
-- **证据与报告**　[E104](evidence-master.md#e104) · [SR15](#sr15)
+- **证据与报告**　[E104](evidence-master.md#e104) · [SR15](#sr15)、[SR16](#sr16)
 
 ### S122
 
@@ -996,7 +996,7 @@
 
 - **出版标识与原址**　DOI 10.1257/aer.20200451 · <https://www.aeaweb.org/articles?id=10.1257/aer.20200451>
 - **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
-- **证据与报告**　[E106](evidence-master.md#e106) · [SR15](#sr15)
+- **证据与报告**　[E106](evidence-master.md#e106) · [SR15](#sr15)、[SR16](#sr16)
 
 ### S124
 
@@ -1054,22 +1054,103 @@
 - **本地与可得性**　— · 在线原文、作者版或官方文本，定位见对应证据。
 - **证据与报告**　[E113](evidence-master.md#e113) · [SR15](#sr15)
 
+### S131
+
+**Jia, Li & Meng (2025), Elite College Education and Social Mobility in China** · Quasi-experimental
+
+- **出版标识与原址**　DOI 10.1086/730493 · <https://www.journals.uchicago.edu/doi/abs/10.1086/730493> · *Economic Development and Cultural Change*, 73(3):1145–1186
+- **本地与可得性**　— · 出版商摘要及公开索引可核核心数据；完整表格受订阅限制。
+- **证据与报告**　[E114](evidence-master.md#e114) · [SR16](#sr16)
+
+### S132
+
+**Li, Meng, Mu & Wang (2024), English Language Requirement and Educational Inequality: Evidence from 16 Million College Applicants in China** · Quasi-experimental
+
+- **出版标识与原址**　DOI 10.1016/j.jdeveco.2024.103271 · <https://www.nber.org/papers/w32162> · *Journal of Development Economics*, 168:103271
+- **本地与可得性**　— · NBER 工作稿摘要与期刊元数据公开可核。
+- **证据与报告**　[E115](evidence-master.md#e115) · [SR16](#sr16)
+
+### S133
+
+**Loyalka et al. (2017), Inequalities in the Pathway to College in China: When Do Students from Poor Areas Fall Behind?** · Descriptive / Administrative
+
+- **出版标识与原址**　DOI 10.1017/S0305741016001594 · <https://doi.org/10.1017/S0305741016001594> · *The China Quarterly*, 229:172–194
+- **本地与可得性**　— · Cambridge 出版商摘要公开可核。
+- **证据与报告**　[E116](evidence-master.md#e116) · [SR16](#sr16)
+
+### S134
+
+**Chetty, Deming & Friedman (2026), Diversifying Society's Leaders? The Determinants and Causal Effects of Admission to Highly Selective Private Colleges** · Quasi-experimental
+
+- **出版标识与原址**　DOI — · <https://opportunityinsights.org/paper/collegeadmissions/> · *The Quarterly Journal of Economics*, 141(1)（另见 NBER 工作稿版本）
+- **本地与可得性**　— · Opportunity Insights 与 NBER 公开页面及摘要可核。
+- **证据与报告**　[E117](evidence-master.md#e117) · [SR16](#sr16)
+
+### S135
+
+**Goodman, Gurantz & Smith (2020), Take Two! SAT Retaking and College Enrollment Gaps** · Quasi-experimental
+
+- **出版标识与原址**　DOI 10.1257/pol.20170503 · <https://www.aeaweb.org/articles?id=10.1257/pol.20170503> · *American Economic Journal: Economic Policy*, 12(2):115–158
+- **本地与可得性**　— · AEA 出版页面及公开工作稿可核。
+- **证据与报告**　[E118](evidence-master.md#e118) · [SR16](#sr16)
+
+### S136
+
+**Cohodes & Goodman (2014), Merit Aid, College Quality, and College Completion: Massachusetts' Adams Scholarship as an In-Kind Subsidy** · Quasi-experimental
+
+- **出版标识与原址**　DOI 10.1257/app.6.4.251 · <https://www.aeaweb.org/articles?id=10.1257/app.6.4.251> · *American Economic Journal: Applied Economics*, 6(4):251–285
+- **本地与可得性**　— · AEA 出版页面公开可核。
+- **证据与报告**　[E119](evidence-master.md#e119) · [SR16](#sr16)
+
+### S137
+
+**Denning, Marx & Turner (2019), ProPelled: The Effects of Grants on Graduation, Earnings, and Welfare** · Quasi-experimental
+
+- **出版标识与原址**　DOI 10.1257/app.20180100 · <https://www.aeaweb.org/articles?id=10.1257/app.20180100> · *American Economic Journal: Applied Economics*, 11(3):193–224
+- **本地与可得性**　— · AEA 出版页面公开可核。
+- **证据与报告**　[E120](evidence-master.md#e120) · [SR16](#sr16)
+
+### S138
+
+**OECD (2023), Equity in Education in PISA 2022** · International assessment
+
+- **出版标识与原址**　DOI 10.1787/53f23881-en · <https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/equity-in-education-in-pisa-2022_4008c06e.html> · *PISA 2022 Results (Volume I)*
+- **本地与可得性**　— · OECD 公开报告页面可核核心指标。
+- **证据与报告**　[E121](evidence-master.md#e121) · [SR16](#sr16)
+
+### S139
+
+**Chetty, Friedman, Saez, Turner & Yagan (2020), Income Segregation and Intergenerational Mobility Across Colleges in the United States** · Descriptive / Administrative
+
+- **出版标识与原址**　DOI 10.1093/qje/qjaa005 · <https://academic.oup.com/qje/article/135/3/1567/5741707> · *The Quarterly Journal of Economics*, 135(3):1567–1633
+- **本地与可得性**　— · 期刊页面及 RePEc 摘要可核。
+- **证据与报告**　[E122](evidence-master.md#e122) · [SR16](#sr16)
+
+### S140
+
+**Oreopoulos, Petronijevic, Logel & Beattie (2020), Improving Non-Academic Student Outcomes Using Online and Text-Message Coaching** · Randomized experiment
+
+- **出版标识与原址**　DOI 10.1016/j.jebo.2020.01.009 · <https://www.sciencedirect.com/science/article/pii/S016726812030010X> · *Journal of Economic Behavior & Organization*, 171:342–360
+- **本地与可得性**　— · 期刊摘要及作者机构页面公开可核。
+- **证据与报告**　[E123](evidence-master.md#e123) · [SR16](#sr16)
+
 ## 仓库内二次材料与贡献记录
 
 | Source ID | 材料 | 作者或贡献 | 归属与用途 |
 | --- | --- | --- | --- |
-| SR01 | [R10](<contributions/留学机会、资本转换与社会流动.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
-| SR02 | [R11](<contributions/留学成本、家庭资源与就业回报.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
-| SR03 | [R12](<contributions/留学参与、海归就业与展示证据.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
-| SR04 | [R13](<contributions/留学大众化、家庭融资与阶层优势.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
-| SR05 | [R14](<contributions/四份留学研究报告的证据审计.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
-| SR06 | [MR](<../analysis/working-notes/海外留学、社会不平等与社会流动的方法论审查与证据综合.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
-| SR07 | [成员汇编](<contributions/study-abroad-evidence.md>) | 提交作者记录为 mio，a6de8aa | 成员综合材料；和原件分别引用 |
-| SR08 | [原归档索引](<original-materials/README.md>) | 提交作者记录为 mio，a6de8aa | 二次归档说明；本地全文；无 DOI/原始外部 URL |
-| SR09 | [Member 2 原报告](contributions/member-2-economic-capital-original.md) | Member 2；个人姓名 unknown | 第一轮 Targeted Research 原件，按提供版本完整归档；内部引文为原稿记录。 |
-| SR10 | [Member 2 专项综合](contributions/member-2-economic-capital.md) | Member 2 研究；仓库核查与综合 | 二次综合，逐项回链 E/S/C；见 [方法核查](../analysis/methodological-review.md#member-2-专项核查)。 |
-| SR11 | [Member 2 补充材料](contributions/member-2-abandoned-study-abroad-source-note.md) | 用户提供，归入 Member 2 专项 | 保留收到的 16 号交接说明。说明所指向的会话附件在当前环境不可访问。E74/E75 和 C028/C029 依据两份原始来源整合。 |
+| <a name="sr01"></a>SR01 | [R10](<contributions/留学机会、资本转换与社会流动.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
+| <a name="sr02"></a>SR02 | [R11](<contributions/留学成本、家庭资源与就业回报.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
+| <a name="sr03"></a>SR03 | [R12](<contributions/留学参与、海归就业与展示证据.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
+| <a name="sr04"></a>SR04 | [R13](<contributions/留学大众化、家庭融资与阶层优势.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
+| <a name="sr05"></a>SR05 | [R14](<contributions/四份留学研究报告的证据审计.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
+| <a name="sr06"></a>SR06 | [MR](<../analysis/working-notes/海外留学、社会不平等与社会流动的方法论审查与证据综合.md>) | AI 辅助整理，具体成员身份 unknown | 二次研究或审查材料；本地全文；无 DOI/原始外部 URL |
+| <a name="sr07"></a>SR07 | [成员汇编](<contributions/study-abroad-evidence.md>) | 提交作者记录为 mio，a6de8aa | 成员综合材料；和原件分别引用 |
+| <a name="sr08"></a>SR08 | [原归档索引](<original-materials/README.md>) | 提交作者记录为 mio，a6de8aa | 二次归档说明；本地全文；无 DOI/原始外部 URL |
+| <a name="sr09"></a>SR09 | [Member 2 原报告](contributions/member-2-economic-capital-original.md) | Member 2；个人姓名 unknown | 第一轮 Targeted Research 原件，按提供版本完整归档；内部引文为原稿记录。 |
+| <a name="sr10"></a>SR10 | [Member 2 专项综合](contributions/member-2-economic-capital.md) | Member 2 研究；仓库核查与综合 | 二次综合，逐项回链 E/S/C；见 [方法核查](../analysis/methodological-review.md#member-2-专项核查)。 |
+| <a name="sr11"></a>SR11 | [Member 2 补充材料](contributions/member-2-abandoned-study-abroad-source-note.md) | 用户提供，归入 Member 2 专项 | 保留收到的 16 号交接说明。说明所指向的会话附件在当前环境不可访问。E74/E75 和 C028/C029 依据两份原始来源整合。 |
 | <a name="sr12"></a>SR12 | [背景与现象调研原稿](contributions/精英大学海外深造机会-背景与现象原稿.md) | 用户提供，原稿署名 unknown | 本地原文；[核查与展示稿](../modules/elite-university-overseas-access.md)列出核查范围与待办；外部原址 unknown |
 | <a name="sr13"></a>SR13 | [Member 3 原研究报告](contributions/member-3-social-cultural-capital-original.md) | Member 3 · 个人姓名 unknown | 用户提供原件，含原工具引用；正式用途及核查见[整合审计](../analysis/targeted-research-integration.md)。 |
 | <a name="sr14"></a>SR14 | [Member 4 原研究报告](contributions/member-4-academic-merit-original.md) | Member 4 · 个人姓名 unknown | 用户提供原件，含原工具引用；正式用途及核查见[整合审计](../analysis/targeted-research-integration.md)。 |
 | <a name="sr15"></a>SR15 | [Member 5 原研究报告](contributions/member-5-equalizing-opportunities-original.md) | Member 5 · 个人姓名 unknown | 用户提供原件，含原工具引用；正式用途及核查见[整合审计](../analysis/targeted-research-integration.md)。 |
+| <a name="sr16"></a>SR16 | [Member 4 英文扩展报告](<contributions/Member 4 - Academic Merit and Family Advantage - Expanded Research.docx>) | Member 4 · 个人姓名 unknown | 由提交 `3020d75` 上传的英文 Word 原件，范围含学业表现、教育机会与长期回报（19 篇参考文献）。2026-11-30 已完成逐项文献核查与去重映射（2 篇回链 S121/S123，10 篇新登记 S131–S140，7 篇泛背景留档于[方法审查](../analysis/methodological-review.md#sr16-逐项核查与核心缺口复核)）。 |

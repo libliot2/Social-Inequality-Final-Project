@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Group 6 · Team Briefing &amp; Q&amp;A War Room · UCUG3801</title>
+<meta name="description" content="UCUG3801 Group 6 最终展示成员手册与 Q&A 实战知识库：涵盖全部 123 条证据（E01–E123）、32 个案例（C001–C032）、156 条来源索引、14 题 Q&A 防御预案、三层结论与五位成员专属讲稿/证据/红线包。" />
+<style>
+:root {
+  --bg: #F4EFE6;
+  --bg-subtle: #EAE3D5;
+  --surface: #FBF8F2;
+  --surface-2: #FFFFFF;
+  --border: #DFD6C5;
+  --border-strong: #C9BDAA;
+  --ink: #17202B;
+  --ink-2: #394350;
+  --ink-3: #6A7380;
+  --amber: #C27A12;
+  --amber-d: #9A5F0C;
+  --amber-soft: rgba(194, 122, 18, .11);
+  --amber-line: rgba(194, 122, 18, .34);
+  --teal: #2A7585;
+  --teal-soft: rgba(42, 117, 133, .10);
+  --teal-line: rgba(42, 117, 133, .30);
+  --red: #B4412E;
+  --red-soft: rgba(180, 65, 46, .09);
+  --red-line: rgba(180, 65, 46, .30);
+  --green: #246A4C;
+  --green-soft: rgba(36, 106, 76, .10);
+  --green-line: rgba(36, 106, 76, .30);
+  --head-bg: rgba(244, 239, 230, .92);
+  --shadow: 0 1px 2px rgba(23, 32, 43, .05), 0 12px 28px -22px rgba(23, 32, 43, .22);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #11151B;
+  --bg-subtle: #181E27;
+  --surface: #1A2029;
+  --surface-2: #212834;
+  --border: #2B3442;
+  --border-strong: #3E4A5E;
+  --ink: #F2EDE4;
+  --ink-2: #C8C2B7;
+  --ink-3: #929AA6;
+  --amber: #E9A640;
+  --amber-d: #F0B95A;
+  --amber-soft: rgba(233, 166, 64, .14);
+  --amber-line: rgba(233, 166, 64, .35);
+  --teal: #62B9CB;
+  --teal-soft: rgba(98, 185, 203, .13);
+  --teal-line: rgba(98, 185, 203, .34);
+  --red: #EE7E6E;
+  --red-soft: rgba(238, 126, 110, .14);
+  --red-line: rgba(238, 126, 110, .34);
+  --green: #69CA9D;
+  --green-soft: rgba(105, 202, 157, .13);
+  --green-line: rgba(105, 202, 157, .34);
+  --head-bg: rgba(17, 21, 27, .92);
+  --shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 16px 32px -22px rgba(0, 0, 0, .65);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden;
+  font: 14.5px/1.65 -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.serif { font-family: "Iowan Old Style", "Source Serif 4", Georgia, "Songti SC", "Noto Serif SC", serif; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { font: inherit; color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+@media (max-width: 640px) { .wrap { padding: 0 14px; } }
+
+/* Header & Nav */
+.topbar { border-bottom: 1px solid var(--border); background: var(--bg); }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1 1 320px; }
+.brand > div { min-width: 0; }
+.badge-g6 {
+  width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--bg);
+  display: grid; place-items: center; font: 700 12px/1.05 ui-monospace, Menlo, monospace; flex: none;
+}
+.brand-t { font-weight: 700; font-size: 15.5px; }
+.brand-s { font-size: 12px; color: var(--ink-3); }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.global-search {
+  position: relative; display: flex; align-items: center;
+}
+.global-search input {
+  width: 260px; max-width: 52vw; height: 34px; padding: 0 34px 0 12px;
+  border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface);
+  font-size: 13px; color: var(--ink);
+}
+.global-search input:focus { outline: 2px solid var(--amber); border-color: transparent; }
+.global-search kbd {
+  position: absolute; right: 8px; font: 600 11px ui-monospace, Menlo, monospace;
+  color: var(--ink-3); background: var(--bg-subtle); border: 1px solid var(--border);
+  border-radius: 5px; padding: 1px 5px; pointer-events: none;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+  border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface);
+  cursor: pointer; font-size: 13px; color: var(--ink-2); white-space: nowrap; text-decoration: none;
+}
+.btn:hover { border-color: var(--amber); color: var(--ink); text-decoration: none; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+.btn.primary:hover { opacity: .9; }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: #fff; font-weight: 600; }
+.btn.sm { height: 28px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+
+.nav-wrap {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--head-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; border: 0; background: none; cursor: pointer; padding: 12px 13px 10px;
+  font-size: 13.5px; color: var(--ink-3); border-bottom: 2.5px solid transparent;
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+}
+.tab .idx { font: 700 11px ui-monospace, Menlo, monospace; opacity: .75; }
+.tab .cnt { font: 600 11px ui-monospace, Menlo, monospace; background: var(--bg-subtle); color: var(--ink-2); padding: 1px 6px; border-radius: 999px; }
+.tab:hover { color: var(--ink); }
+.tab.on { color: var(--ink); border-bottom-color: var(--amber); font-weight: 700; }
+.tab.on .idx { color: var(--amber-d); }
+.tab.on .cnt { background: var(--amber-soft); color: var(--amber-d); }
+
+main { padding: 24px 0 72px; }
+.panel { display: none; flex-direction: column; gap: 18px; }
+.panel.on { display: flex; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.card.flat { box-shadow: none; background: var(--surface-2); }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.kick { font: 700 11px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-d); }
+.muted { color: var(--ink-3); }
+.ink2 { color: var(--ink-2); }
+.small { font-size: 13px; }
+.xs { font-size: 12px; }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .g3 { grid-template-columns: minmax(0, 1fr); } .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .g2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Chips & Badges */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  background: var(--bg-subtle); color: var(--ink-2); border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.chip.btn-chip { cursor: pointer; }
+.chip.btn-chip:hover { border-color: var(--amber); color: var(--ink); }
+.chip.amber { background: var(--amber-soft); color: var(--amber-d); border-color: var(--amber-line); }
+.chip.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-line); }
+.chip.red { background: var(--red-soft); color: var(--red); border-color: var(--red-line); }
+.chip.green { background: var(--green-soft); color: var(--green); border-color: var(--green-line); }
+.chip.ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* Stats banner */
+.stats-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 820px) { .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats-bar .stat:last-child { grid-column: 1 / -1; } }
+.stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.stat b { font: 700 22px/1.15 ui-monospace, Menlo, monospace; color: var(--ink); }
+.stat span { font-size: 12px; color: var(--ink-3); }
+
+/* Member selector */
+.member-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 920px) { .member-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .member-bar { grid-template-columns: minmax(0, 1fr); }
+  .top-actions { width: 100%; }
+  .global-search { flex: 1 1 100%; }
+  .global-search input { width: 100%; max-width: 100%; }
+}
+.m-btn {
+  text-align: left; cursor: pointer; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 13px; padding: 12px 14px; transition: border-color .15s, transform .15s;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.m-btn:hover { border-color: var(--amber); transform: translateY(-1px); }
+.m-btn.on { border-color: var(--amber); background: var(--amber-soft); box-shadow: var(--shadow); }
+.m-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.m-no {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--bg);
+  display: inline-grid; place-items: center; font: 700 12px/1 ui-monospace, Menlo, monospace;
+}
+.m-btn.on .m-no { background: var(--amber); color: #fff; }
+.m-name { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+.m-role { font-size: 12px; color: var(--ink-2); }
+.m-time { font: 600 11.5px ui-monospace, Menlo, monospace; color: var(--ink-3); }
+
+/* Gates strip */
+.gates-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.gate-pill {
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border-strong); color: var(--ink-3);
+}
+.gate-pill.hit { background: var(--amber); border-color: var(--amber); color: #fff; }
+
+/* Member sub-sections */
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.pill-btn {
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+}
+.pill-btn:hover { border-color: var(--amber); color: var(--ink); }
+.pill-btn.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* Script beat list */
+.scene-box { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.scene-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 11px 15px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+}
+.beat-row { padding: 11px 15px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+.beat-row:first-child { border-top: 0; }
+@media (max-width: 640px) { .beat-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.beat-en { color: var(--ink); font-size: 14px; line-height: 1.6; }
+.beat-zh { color: var(--ink-3); font-size: 12.5px; margin-top: 4px; line-height: 1.55; }
+.beat-src { color: var(--ink-3); font-size: 11.5px; margin-top: 5px; font-family: ui-monospace, Menlo, monospace; }
+
+.redline-box {
+  background: var(--red-soft); border: 1px solid var(--red-line); border-radius: 11px;
+  padding: 12px 15px; color: var(--red); font-size: 13.5px; line-height: 1.55;
+}
+.callout {
+  background: var(--amber-soft); border: 1px solid var(--amber-line); border-radius: 11px;
+  padding: 12px 15px; font-size: 13.5px; line-height: 1.6;
+}
+.callout.teal { background: var(--teal-soft); border-color: var(--teal-line); }
+
+/* Filter toolbar */
+.filter-bar { display: flex; flex-direction: column; gap: 10px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.search-in {
+  flex: 1 1 260px; height: 36px; padding: 0 13px; border: 1px solid var(--border-strong);
+  border-radius: 9px; background: var(--surface-2); font-size: 13.5px;
+}
+.search-in:focus { outline: 2px solid var(--amber); border-color: transparent; }
+
+/* Evidence & Case cards */
+.ev-list { display: flex; flex-direction: column; gap: 10px; }
+details.ev {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden; transition: border-color .15s;
+}
+details.ev[open] { border-color: var(--amber-line); box-shadow: var(--shadow); }
+details.ev summary {
+  list-style: none; cursor: pointer; padding: 12px 15px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+details.ev summary::-webkit-details-marker { display: none; }
+.ev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ev-id { font: 700 13.5px/1 ui-monospace, Menlo, monospace; color: var(--amber-d); min-width: 44px; }
+.ev-sum { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.ev-val { font-size: 12.8px; color: var(--ink-2); }
+.ev-body {
+  padding: 12px 15px 15px; border-top: 1px solid var(--border); background: var(--surface-2);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; font-size: 13px;
+}
+@media (max-width: 760px) { .ev-body { grid-template-columns: minmax(0, 1fr); } }
+.ev-kv { display: flex; flex-direction: column; gap: 2px; }
+.ev-kv.full { grid-column: 1 / -1; }
+.ev-kv label { font: 700 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; }
+.ev-kv div { color: var(--ink-2); line-height: 1.55; }
+.ev-kv.lim div { color: var(--red); }
+
+/* Q&A cards */
+.qa-timer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--ink); color: var(--bg); border-radius: 13px; padding: 13px 18px;
+}
+.qa-clock { font: 700 28px/1 ui-monospace, Menlo, monospace; letter-spacing: .02em; }
+.qa-clock.warn { color: #F5C04A; }
+.qa-clock.over { color: #FF7A6E; }
+.qa-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+}
+.qa-q-en { font: 700 16px/1.4 "Source Serif 4", Georgia, serif; color: var(--ink); }
+.qa-q-zh { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.qa-ans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 820px) { .qa-ans { grid-template-columns: minmax(0, 1fr); } }
+.qa-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-size: 13.5px; line-height: 1.62; color: var(--ink-2); }
+.qa-col b { display: block; font-size: 11px; font-family: ui-monospace, Menlo, monospace; letter-spacing: .08em; color: var(--amber-d); margin-bottom: 4px; text-transform: uppercase; }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+th { background: var(--bg-subtle); font-weight: 700; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.say-cell { color: var(--green); }
+.not-cell { color: var(--red); }
+
+/* Drawer / Modal */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 90; background: rgba(12, 16, 22, .58);
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+.modal-bg.on { display: flex; }
+.modal {
+  width: min(760px, 100%); max-height: 86vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px;
+  padding: 20px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.modal-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* Global search overlay */
+.search-pop {
+  position: fixed; top: 62px; right: 22px; width: min(560px, calc(100vw - 28px)); max-height: 76vh;
+  overflow-y: auto; z-index: 80; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.25); padding: 10px; display: none;
+}
+.search-pop.on { display: block; }
+.sr-item {
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 9px;
+  cursor: pointer; border-bottom: 1px solid var(--border);
+}
+.sr-item:last-child { border-bottom: 0; }
+.sr-item:hover { background: var(--amber-soft); }
+
+ul.clean { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+ul.clean li { color: var(--ink-2); line-height: 1.6; }
+.empty { padding: 28px; text-align: center; color: var(--ink-3); font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <div class="brand">
+      <div class="badge-g6">G6<br>3801</div>
+      <div>
+        <div class="brand-t">Steps Behind the Gate · 团队备战与 Q&amp;A 知识库</div>
+        <div class="brand-s">UCUG3801 Group 6 · 全部 123 条证据 · 32 个案例 · 14 题 Q&amp;A · 五人专属讲稿与红线 · 同步至 2026-12-02 正式英文版</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="global-search">
+        <input id="gsearch" type="search" placeholder="全库瞬搜 E20 / C028 / Turing / PhD…" autocomplete="off" />
+        <kbd>/</kbd>
+      </div>
+      <a class="btn primary" href="presentation/Steps-Behind-the-Gate-EN.html" target="_blank" rel="noopener">打开英文放映版 ↗</a>
+      <button class="btn" id="theme-btn" type="button" title="切换深浅色模式">☾ 深色</button>
+    </div>
+  </div>
+</header>
+
+<div id="search-pop" class="search-pop" role="listbox" aria-label="快速搜索结果"></div>
+
+<nav class="nav-wrap" aria-label="主导航">
+  <div class="wrap tabs" id="main-tabs">
+    <button class="tab on" data-tab="members"><span class="idx">01</span>成员专属包 <span class="cnt">M1–M5</span></button>
+    <button class="tab" data-tab="qa"><span class="idx">02</span>Q&amp;A 实战防线 <span class="cnt" id="cnt-qa">14</span></button>
+    <button class="tab" data-tab="synthesis"><span class="idx">03</span>论点 · 分析 · 三层结论</button>
+    <button class="tab" data-tab="evidence"><span class="idx">04</span>全量证据库 <span class="cnt" id="cnt-e">123</span></button>
+    <button class="tab" data-tab="cases"><span class="idx">05</span>全量案例与来源 <span class="cnt" id="cnt-c">32</span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- TAB 1: MEMBERS -->
+  <section id="tab-members" class="panel on">
+    <div class="stats-bar" id="top-stats"></div>
+    <div class="member-bar" id="member-bar"></div>
+    <div id="member-detail"></div>
+  </section>
+
+  <!-- TAB 2: Q&A WAR ROOM -->
+  <section id="tab-qa" class="panel">
+    <div class="qa-timer">
+      <div>
+        <div class="kick" style="color:#F0B95A">LIVE Q&amp;A DEFENCE FORMULA · 35–45s PER QUESTION</div>
+        <div style="font-size:13.5px;opacity:.9;margin-top:3px">先认边界（Concede limit）→ 再给证据锚点（Cite E/C ID）→ 一句落点（One-line takeaway）</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="qa-clock" id="qa-clock">0:00</span>
+        <button class="btn amber sm" id="qa-start" type="button">开始计时</button>
+        <button class="btn sm" id="qa-reset" type="button" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">重置</button>
+      </div>
+    </div>
+
+    <div class="card filter-bar">
+      <div class="filter-row">
+        <input id="qa-search" class="search-in" type="search" placeholder="筛选 Q&A 关键词（如 E79、GPA、PhD、Turing、EMI、就业、数据过时…）" />
+      </div>
+      <div class="filter-row" id="qa-filters"></div>
+    </div>
+
+    <div id="qa-list" class="grid" style="gap:14px"></div>
+
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="kick">METHODOLOGICAL GUARDRAILS</div>
+          <h3 style="margin-top:4px">八条硬性红线：✅ Say This vs. ❌ Not That</h3>
+        </div>
+        <span class="chip red">全员共同遵守</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:40px">#</th><th style="width:190px">陷阱点 / 负责</th><th>✅ 允许表述（Say This）</th><th>❌ 禁用表述（Not That）</th></tr></thead>
+          <tbody id="redlines-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: THESIS, ANALYSIS & CONCLUSIONS -->
+  <section id="tab-synthesis" class="panel">
+    <div id="syn-root" class="grid" style="gap:18px"></div>
+  </section>
+
+  <!-- TAB 4: ALL 123 EVIDENCES -->
+  <section id="tab-evidence" class="panel">
+    <div class="card filter-bar">
+      <div class="filter-row">
+        <input id="ev-search" class="search-in" type="search" placeholder="搜索编号、数字、论文作者、样本、理论或局限（如 E20 / 1.755 / BCSPS / Turing / 回报…）" />
+        <button class="btn sm" id="ev-expand-all" type="button">全部展开 / 收起</button>
+      </div>
+      <div class="filter-row" id="ev-usage-pills"></div>
+      <div class="filter-row" id="ev-member-pills"></div>
+      <div class="filter-row" id="ev-cat-pills"></div>
+      <div class="filter-row" id="ev-status-pills"></div>
+      <div class="xs muted" id="ev-count-lbl"></div>
+    </div>
+    <div id="ev-list" class="ev-list"></div>
+  </section>
+
+  <!-- TAB 5: ALL 32 CASES & SOURCES -->
+  <section id="tab-cases" class="panel">
+    <div class="card filter-bar">
+      <div class="filter-row">
+        <input id="cs-search" class="search-in" type="search" placeholder="搜索案例编号、姓名、学校或机制（如 C028 / Yuan / Aron / Casper / 麦考瑞 / 债务…）" />
+      </div>
+      <div class="filter-row" id="cs-usage-pills"></div>
+      <div class="filter-row" id="cs-member-pills"></div>
+      <div class="xs muted" id="cs-count-lbl"></div>
+    </div>
+    <div id="cs-list" class="ev-list"></div>
+
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <div class="kick">SOURCE REGISTRY · S001–S140 &amp; SR01–SR16</div>
+          <h3 style="margin-top:4px">全量文献与来源速查索引</h3>
+        </div>
+        <input id="sr-search" class="search-in" style="max-width:320px" type="search" placeholder="搜 S 编号 / 作者 / 期刊 / 标题…" />
+      </div>
+      <div id="sr-list" class="tbl-wrap" style="max-height:460px;overflow-y:auto"></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal-bg" class="modal-bg" role="dialog" aria-modal="true">
+  <div class="modal" id="modal-box"></div>
+</div>
+
+<script id="briefing-data" type="application/json">__BRIEFING_DATA__</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('briefing-data').textContent);
+  const EV_MAP = Object.fromEntries(DATA.evidences.map((e) => [e.id, e]));
+  const CS_MAP = Object.fromEntries(DATA.cases.map((c) => [c.id, c]));
+  const SR_MAP = DATA.sources;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtSec = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+  const USAGE_LBL = {
+    deck: ['核心上屏', 'amber'],
+    backup: ['主研究备查', 'teal'],
+    early: ['前期就业/回报拓展', ''],
+    restricted: ['受限 / 不入主干', 'red'],
+  };
+  const STATUS_LBL = {
+    Verified: ['Verified', 'green'],
+    'Partially Verified': ['Partially Verified', 'amber'],
+    Unverified: ['Unverified', 'red'],
+  };
+  const GATES_DEF = [
+    ['will', '意愿 Aspire'],
+    ['prep', '准备 Prepare'],
+    ['apply', '申请 Apply'],
+    ['offer', '录取 Offer'],
+    ['enroll', '入学 Enroll'],
+  ];
+
+  // Theme toggle
+  const applyTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    $('theme-btn').textContent = t === 'dark' ? '☀ 浅色' : '☾ 深色';
+    try { localStorage.setItem('g6.briefing.theme', t); } catch (e) {}
+  };
+  const savedTheme = (() => { try { return localStorage.getItem('g6.briefing.theme'); } catch (e) { return null; } })();
+  if (savedTheme) applyTheme(savedTheme);
+  $('theme-btn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  // Main tabs
+  function setTab(name) {
+    document.querySelectorAll('#main-tabs .tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+    document.querySelectorAll('main .panel').forEach((p) => p.classList.toggle('on', p.id === 'tab-' + name));
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  $('main-tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.tab');
+    if (b) setTab(b.dataset.tab);
+  });
+
+  // Modal viewer for clicking any E / C / S chip anywhere
+  const openModal = (html) => {
+    $('modal-box').innerHTML = html;
+    $('modal-bg').classList.add('on');
+  };
+  const closeModal = () => $('modal-bg').classList.remove('on');
+  $('modal-bg').addEventListener('click', (e) => { if (e.target === $('modal-bg') || e.target.closest('[data-close]')) closeModal(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); $('search-pop').classList.remove('on'); } });
+
+  function badgeHtml(id) {
+    if (id.startsWith('E')) {
+      const ev = EV_MAP[id];
+      const cls = ev && ev.usage === 'deck' ? 'amber' : ev && ev.usage === 'restricted' ? 'red' : 'teal';
+      return `<button type="button" class="chip btn-chip ${cls}" data-inspect="${id}">${id}</button>`;
+    }
+    if (id.startsWith('C')) {
+      const cs = CS_MAP[id];
+      const cls = cs && cs.usage === 'deck' ? 'amber' : cs && cs.usage === 'restricted' ? 'red' : '';
+      return `<button type="button" class="chip btn-chip ${cls}" data-inspect="${id}">${id}</button>`;
+    }
+    if (id.startsWith('S')) {
+      return `<button type="button" class="chip btn-chip" data-inspect="${id}">${id}</button>`;
+    }
+    return `<span class="chip">${esc(id)}</span>`;
+  }
+
+  function inspectId(id) {
+    if (id.startsWith('E') && EV_MAP[id]) {
+      const e = EV_MAP[id];
+      const [uLbl, uCls] = USAGE_LBL[e.usage] || ['备查', ''];
+      const [sLbl, sCls] = STATUS_LBL[e.status] || [e.status, ''];
+      openModal(`
+        <div class="modal-h">
+          <div class="chips">
+            <span class="chip ink mono">${e.id}</span>
+            <span class="chip ${uCls}">${uLbl}</span>
+            <span class="chip ${sCls}">${sLbl}</span>
+            <span class="chip">${esc(e.module)}</span>
+            ${e.members.map((m) => `<span class="chip">${m}</span>`).join('')}
+          </div>
+          <button class="btn sm" data-close>关闭 Esc</button>
+        </div>
+        <h3 class="serif" style="font-size:18px">${esc(e.summary)}</h3>
+        <div class="ev-body" style="border:1px solid var(--border);border-radius:11px">
+          ${e.values ? `<div class="ev-kv full"><label>数值与单位</label><div>${esc(e.values)}</div></div>` : ''}
+          ${e.sample ? `<div class="ev-kv"><label>总体 · 样本 · 时间</label><div>${esc(e.sample)}</div></div>` : ''}
+          ${e.design ? `<div class="ev-kv"><label>研究设计</label><div>${esc(e.design)}</div></div>` : ''}
+          ${e.inference ? `<div class="ev-kv full"><label>支持的推断</label><div>${esc(e.inference)}</div></div>` : ''}
+          ${e.limits ? `<div class="ev-kv full lim"><label>⚠ 局限与边界</label><div>${esc(e.limits)}</div></div>` : ''}
+          ${e.theory ? `<div class="ev-kv"><label>相关理论</label><div>${esc(e.theory)}</div></div>` : ''}
+          ${e.sourceText ? `<div class="ev-kv"><label>来源与定位</label><div>${esc(e.sourceText)}</div></div>` : ''}
+          ${e.sources.length ? `<div class="ev-kv full"><label>关联来源编号</label><div class="chips" style="margin-top:4px">${e.sources.map(badgeHtml).join('')}</div></div>` : ''}
+        </div>
+      `);
+    } else if (id.startsWith('C') && CS_MAP[id]) {
+      const c = CS_MAP[id];
+      const [uLbl, uCls] = USAGE_LBL[c.usage] || ['备查', ''];
+      openModal(`
+        <div class="modal-h">
+          <div class="chips">
+            <span class="chip ink mono">${c.id}</span>
+            <span class="chip ${uCls}">${uLbl}</span>
+            <span class="chip">${esc(c.group)}</span>
+            ${c.members.map((m) => `<span class="chip">${m}</span>`).join('')}
+          </div>
+          <button class="btn sm" data-close>关闭 Esc</button>
+        </div>
+        <h3 class="serif" style="font-size:18px">${esc(c.title)}</h3>
+        <div class="card flat small" style="line-height:1.7">${esc(c.text)}</div>
+        ${(c.evidences.length || c.sources.length) ? `<div class="chips">${c.evidences.map(badgeHtml).join('')}${c.sources.map(badgeHtml).join('')}</div>` : ''}
+      `);
+    } else if (SR_MAP[id]) {
+      const s = SR_MAP[id];
+      openModal(`
+        <div class="modal-h">
+          <div class="chips"><span class="chip ink mono">${s.id}</span><span class="chip">${esc(s.meta)}</span></div>
+          <button class="btn sm" data-close>关闭 Esc</button>
+        </div>
+        <h3 class="serif" style="font-size:18px">${esc(s.title)}</h3>
+        <div class="card flat small" style="display:flex;flex-direction:column;gap:8px">
+          <div><b>定位 / 原址：</b>${esc(s.locator)}</div>
+          ${s.avail ? `<div><b>本地与可得性：</b>${esc(s.avail)}</div>` : ''}
+          ${s.urls.length ? `<div class="chips">${s.urls.map((u) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">打开原链 ↗</a>`).join('')}</div>` : ''}
+          ${s.evidences.length ? `<div><b>关联证据：</b><div class="chips" style="margin-top:6px">${s.evidences.map(badgeHtml).join('')}</div></div>` : ''}
+        </div>
+      `);
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-inspect]');
+    if (b) { e.preventDefault(); e.stopPropagation(); inspectId(b.dataset.inspect); }
+  });
+
+  // Top stats
+  $('cnt-qa').textContent = DATA.counts.qas;
+  $('cnt-e').textContent = DATA.counts.evidences;
+  $('cnt-c').textContent = DATA.counts.cases;
+  $('top-stats').innerHTML = [
+    ['16:00', '英文正式总时长 · 135 wpm'],
+    [`${DATA.counts.evidences}`, `全量证据（${DATA.counts.deckE} 条核心上屏 · ${DATA.counts.verified} Verified）`],
+    [`${DATA.counts.cases}`, `全量案例（${DATA.counts.deckC} 个核心上屏）`],
+    [`${DATA.counts.qas}`, 'Q&A 预案（8 核心 + 6 延伸）'],
+    [`${DATA.counts.sources}`, '来源索引（S001–S140 + SR01–SR16）'],
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  // Reusable Evidence card HTML
+  function renderEvidenceCard(e, openByDefault = false) {
+    const [uLbl, uCls] = USAGE_LBL[e.usage] || ['备查', ''];
+    const [sLbl, sCls] = STATUS_LBL[e.status] || [e.status, ''];
+    return `<details class="ev"${openByDefault ? ' open' : ''}>
+      <summary>
+        <div class="ev-top">
+          <div class="chips">
+            <span class="ev-id">${e.id}</span>
+            <span class="chip ${uCls}">${uLbl}</span>
+            <span class="chip">${esc(e.cat)}</span>
+            <span class="chip ${sCls}">${sLbl}</span>
+            ${e.designType ? `<span class="chip">${esc(e.designType)}</span>` : ''}
+          </div>
+          <div class="chips">${e.members.length ? e.members.map((m) => `<span class="chip ${e.primaryMembers.includes(m) ? 'ink' : ''}">${m}</span>`).join('') : '<span class="chip">前期/通用</span>'}</div>
+        </div>
+        <div class="ev-sum">${esc(e.summary)}</div>
+        ${e.values ? `<div class="ev-val"><b>关键数值：</b>${esc(e.values)}</div>` : ''}
+      </summary>
+      <div class="ev-body">
+        ${e.sample ? `<div class="ev-kv"><label>总体 · 样本 · 时间</label><div>${esc(e.sample)}</div></div>` : ''}
+        ${e.design ? `<div class="ev-kv"><label>研究设计</label><div>${esc(e.design)}</div></div>` : ''}
+        ${e.inference ? `<div class="ev-kv full"><label>支持的推断</label><div>${esc(e.inference)}</div></div>` : ''}
+        ${e.limits ? `<div class="ev-kv full lim"><label>⚠ 局限与边界</label><div>${esc(e.limits)}</div></div>` : ''}
+        ${e.theory ? `<div class="ev-kv"><label>相关理论</label><div>${esc(e.theory)}</div></div>` : ''}
+        ${e.sourceText ? `<div class="ev-kv"><label>来源与定位</label><div>${esc(e.sourceText)}</div></div>` : ''}
+        ${e.audit ? `<div class="ev-kv full"><label>贡献与核查记录</label><div>${esc(e.audit)}</div></div>` : ''}
+        ${e.sources.length ? `<div class="ev-kv full"><label>点击查原文献</label><div class="chips" style="margin-top:4px">${e.sources.map(badgeHtml).join('')}</div></div>` : ''}
+      </div>
+    </details>`;
+  }
+
+  function renderCaseCard(c, openByDefault = false) {
+    const [uLbl, uCls] = USAGE_LBL[c.usage] || ['备查', ''];
+    return `<details class="ev"${openByDefault ? ' open' : ''}>
+      <summary>
+        <div class="ev-top">
+          <div class="chips">
+            <span class="ev-id">${c.id}</span>
+            <span class="chip ${uCls}">${uLbl}</span>
+            <span class="chip">${esc(c.group)}</span>
+          </div>
+          <div class="chips">${c.members.length ? c.members.map((m) => `<span class="chip ${c.primaryMembers.includes(m) ? 'ink' : ''}">${m}</span>`).join('') : '<span class="chip">返国就业拓展</span>'}</div>
+        </div>
+        <div class="ev-sum">${esc(c.title)}</div>
+        <div class="ev-val">${esc(c.text.slice(0, 150))}${c.text.length > 150 ? '…' : ''}</div>
+      </summary>
+      <div class="ev-body">
+        ${c.background ? `<div class="ev-kv"><label>背景与经历</label><div>${esc(c.background)}</div></div>` : ''}
+        ${c.observed ? `<div class="ev-kv"><label>观察结果</label><div>${esc(c.observed)}</div></div>` : ''}
+        ${c.mechanism ? `<div class="ev-kv full"><label>理论、机制与未知边界</label><div>${esc(c.mechanism)}</div></div>` : ''}
+        ${!c.background ? `<div class="ev-kv full"><label>完整记录（事实 · 机制 · unknown 边界）</label><div>${esc(c.text)}</div></div>` : ''}
+        ${c.locator ? `<div class="ev-kv full"><label>原件定位</label><div>${esc(c.locator)}</div></div>` : ''}
+        ${(c.evidences.length || c.sources.length) ? `<div class="ev-kv full"><label>关联证据与来源</label><div class="chips" style="margin-top:4px">${c.evidences.map(badgeHtml).join('')}${c.sources.map(badgeHtml).join('')}</div></div>` : ''}
+      </div>
+    </details>`;
+  }
+
+  function renderQaCard(q) {
+    return `<article class="qa-card">
+      <div class="ev-top">
+        <div class="chips">
+          <span class="chip ${q.tier === 'core' ? 'amber' : 'teal'}">${q.id} · ${q.tier === 'core' ? '核心 8 题' : '延伸高频'}</span>
+          <span class="chip ink">主答：${esc(q.who)}</span>
+          <span class="chip mono">定位场景：${esc(q.go)}</span>
+        </div>
+        <div class="chips">${q.eids.map(badgeHtml).join('')}${q.cids.map(badgeHtml).join('')}</div>
+      </div>
+      <div>
+        <div class="qa-q-en">${esc(q.qEn)}</div>
+        <div class="qa-q-zh">${esc(q.qZh)}</div>
+      </div>
+      <div class="qa-ans">
+        <div class="qa-col"><b>English Spoken Answer (35–45s)</b>${esc(q.aEn)}</div>
+        <div class="qa-col"><b>中文要点与防线逻辑</b>${esc(q.aZh)}</div>
+      </div>
+    </article>`;
+  }
+
+  // -------------------------------------------------------------------------
+  // TAB 1: MEMBER WORKSPACE
+  // -------------------------------------------------------------------------
+  let curMember = 'M1';
+  let curMemberSec = 'overview';
+
+  function renderMemberBar() {
+    $('member-bar').innerHTML = DATA.members.map((m) => `
+      <button type="button" class="m-btn ${m.id === curMember ? 'on' : ''}" data-m="${m.id}">
+        <div class="m-top">
+          <span class="m-no">${m.no}</span>
+          <span class="m-time">${fmtSec(m.totalSec)} · ${m.wpm} wpm</span>
+        </div>
+        <div class="m-name">${esc(m.name)}</div>
+        <div class="m-role">${esc(m.roleZh)} · ${esc(m.roleEn)}</div>
+        <div class="chips" style="margin-top:2px">
+          <span class="chip">${m.primaryE.length} 主干E</span>
+          <span class="chip">${m.primaryC.length} 主干C</span>
+          <span class="chip">${m.qaIds.length} Q&amp;A</span>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function renderMemberDetail() {
+    const m = DATA.members.find((x) => x.id === curMember);
+    const primEvs = m.primaryE.map((id) => EV_MAP[id]).filter(Boolean);
+    const backEvs = m.backupE.map((id) => EV_MAP[id]).filter(Boolean);
+    const primCs = m.primaryC.map((id) => CS_MAP[id]).filter(Boolean);
+    const backCs = m.backupC.map((id) => CS_MAP[id]).filter(Boolean);
+    const myQas = DATA.allQa.filter((q) => m.qaIds.includes(q.id));
+    const myRedlines = DATA.redlines.filter((r) => r.members.includes(m.id));
+
+    let bodyHtml = '';
+    if (curMemberSec === 'overview') {
+      bodyHtml = `
+        <div class="grid g2">
+          <div class="card">
+            <div class="kick">MY CORE ARGUMENT &amp; ANALYTICAL TASKS</div>
+            <h3 style="margin:6px 0 10px">我要讲透的核心分析</h3>
+            <ul class="clean">${m.mustProve.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+            <div style="margin-top:14px">
+              <div class="kick">THEORY ANCHORS</div>
+              <ul class="clean" style="margin-top:6px">${m.theoryLinks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="grid" style="gap:14px">
+            <div class="card">
+              <div class="kick" style="color:var(--teal)">COUNTER-EVIDENCE &amp; BOUNDARIES</div>
+              <h3 style="margin:6px 0 10px">必须主动承认的反证与边界</h3>
+              <ul class="clean">${m.counterEvidence.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+            </div>
+            <div class="callout teal">
+              <b>交棒口令（Hand-off）：</b>${esc(m.handoff)}
+            </div>
+            <div class="redline-box">
+              <b>⚠ 本人高危红线（Don’t Say）：</b>
+              <ul class="clean" style="margin-top:6px">
+                ${m.scenes.filter((s) => s.redline).map((s) => `<li style="color:var(--red)"><b>[${esc(s.title)}]</b> ${esc(s.redline)}<br><span class="xs" style="opacity:.85">${esc(s.redlineZh)}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h">
+            <div><div class="kick">QUICK LINKS · MY EVIDENCE &amp; CASES</div><h3 style="margin-top:4px">点击编号直接弹出详情卡片</h3></div>
+          </div>
+          <div class="grid g2">
+            <div>
+              <div class="xs muted" style="margin-bottom:6px"><b>核心上屏证据（${primEvs.length}）</b></div>
+              <div class="chips">${m.primaryE.map(badgeHtml).join('')}</div>
+              <div class="xs muted" style="margin:12px 0 6px"><b>备查/延伸证据（${backEvs.length}）</b></div>
+              <div class="chips">${m.backupE.map(badgeHtml).join('')}</div>
+            </div>
+            <div>
+              <div class="xs muted" style="margin-bottom:6px"><b>主讲真实案例（${primCs.length}）</b></div>
+              <div class="chips">${m.primaryC.map(badgeHtml).join('')}</div>
+              <div class="xs muted" style="margin:12px 0 6px"><b>对照/备查案例（${backCs.length}）</b></div>
+              <div class="chips">${m.backupC.map(badgeHtml).join('')}</div>
+            </div>
+          </div>
+        </div>
+        ${myRedlines.length ? `<div class="card">
+          <div class="kick" style="color:var(--red)">MY SAY-THIS VS NOT-THAT GUARDRAILS</div>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table><thead><tr><th>陷阱点</th><th>✅ Say This</th><th>❌ Not That</th></tr></thead>
+            <tbody>${myRedlines.map((r) => `<tr><td><b>${esc(r.topic)}</b><div class="chips" style="margin-top:4px">${r.eids.map(badgeHtml).join('')}</div></td><td class="say-cell">${esc(r.say)}</td><td class="not-cell">${esc(r.not)}</td></tr>`).join('')}</tbody></table>
+          </div>
+        </div>` : ''}
+      `;
+    } else if (curMemberSec === 'script') {
+      bodyHtml = `<div class="grid" style="gap:14px">${m.scenes.map((sc) => `
+        <div class="scene-box">
+          <div class="scene-head">
+            <div class="chips">
+              <span class="chip ink mono">${sc.timedIndex ? `Scene ${sc.timedIndex}/16` : 'References'}</span>
+              <b>${esc(sc.title)}</b>
+              <span class="muted small">${esc(sc.titleZh)}</span>
+            </div>
+            <div class="chips">
+              ${sc.budget ? `<span class="chip amber mono">预算 ${sc.budget}s</span>` : ''}
+              <span class="chip mono">${sc.beats.length} beats</span>
+            </div>
+          </div>
+          <div>
+            ${sc.beats.map((b) => `<div class="beat-row">
+              <div class="chips" style="align-content:flex-start">
+                <span class="chip mono">${b.id}</span>
+                ${b.pdf ? '<span class="chip amber">PDF</span>' : ''}
+              </div>
+              <div>
+                <div class="beat-en">${esc(b.note)}</div>
+                ${b.noteZh ? `<div class="beat-zh">${esc(b.noteZh)}</div>` : ''}
+                ${b.src ? `<div class="beat-src">Source: ${esc(b.src)}</div>` : ''}
+              </div>
+            </div>`).join('')}
+          </div>
+          ${sc.redline ? `<div style="padding:10px 15px;border-top:1px solid var(--red-line);background:var(--red-soft);color:var(--red);font-size:12.5px"><b>⚠ Don’t say:</b> ${esc(sc.redline)}</div>` : ''}
+        </div>
+      `).join('')}</div>`;
+    } else if (curMemberSec === 'evidence') {
+      bodyHtml = `
+        <div class="card">
+          <div class="card-h"><h3>核心上屏证据（${primEvs.length} 条）</h3><span class="chip amber">上台必熟</span></div>
+          <div class="ev-list">${primEvs.map((e) => renderEvidenceCard(e, false)).join('')}</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>本模块延伸与 Q&amp;A 备查证据（${backEvs.length} 条）</h3><span class="chip teal">Q&amp;A 弹药库</span></div>
+          <div class="ev-list">${backEvs.map((e) => renderEvidenceCard(e, false)).join('')}</div>
+        </div>
+      `;
+    } else if (curMemberSec === 'cases') {
+      bodyHtml = `
+        <div class="card">
+          <div class="card-h"><h3>我主讲的真实案例（${primCs.length} 个）</h3><span class="chip amber">核心故事线</span></div>
+          <div class="ev-list">${primCs.map((c) => renderCaseCard(c, true)).join('')}</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>对照与备查案例（${backCs.length} 个）</h3><span class="chip teal">跨案例比较</span></div>
+          <div class="ev-list">${backCs.map((c) => renderCaseCard(c, false)).join('')}</div>
+        </div>
+      `;
+    } else if (curMemberSec === 'qa') {
+      bodyHtml = `<div class="grid" style="gap:14px">${myQas.map(renderQaCard).join('')}</div>`;
+    }
+
+    $('member-detail').innerHTML = `
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-h">
+          <div>
+            <div class="kick">MEMBER ${m.no} PERSONAL BRIEFING · ${esc(m.roleEn)}</div>
+            <h2 class="serif" style="margin-top:4px;font-size:24px">${esc(m.name)} <span class="muted" style="font-size:16px;font-weight:500">· ${esc(m.roleZh)}</span></h2>
+          </div>
+          <div class="chips">
+            <span class="chip amber mono">时长 ${fmtSec(m.totalSec)}（${m.totalWordsEn} words · ${m.wpm} wpm）</span>
+            <span class="chip">${esc(m.scenesRange)}</span>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:6px">
+          <div><b>子研究问题：</b>${esc(m.subQZh)}</div>
+          <div class="small ink2" style="margin-top:4px">${esc(m.subQEn)}</div>
+        </div>
+        <div class="gates-row">
+          <span class="xs muted" style="align-self:center;margin-right:4px">负责关口：</span>
+          ${GATES_DEF.map(([k, lbl]) => `<span class="gate-pill ${m.gates.includes(k) ? 'hit' : ''}">${lbl}</span>`).join('')}
+        </div>
+        <div class="subtabs" id="m-subtabs" style="margin-top:16px">
+          ${[
+            ['overview', '核心分析与红线'],
+            ['script', `英文+中文讲稿（${m.scenes.length} 场景）`],
+            ['evidence', `我的证据包（${primEvs.length}+${backEvs.length}）`],
+            ['cases', `我的案例（${primCs.length}+${backCs.length}）`],
+            ['qa', `我主答的 Q&A（${myQas.length} 题）`],
+          ].map(([k, lbl]) => `<button type="button" class="pill-btn ${curMemberSec === k ? 'on' : ''}" data-ms="${k}">${lbl}</button>`).join('')}
+        </div>
+      </div>
+      ${bodyHtml}
+    `;
+  }
+
+  $('member-bar').addEventListener('click', (e) => {
+    const b = e.target.closest('.m-btn');
+    if (!b) return;
+    curMember = b.dataset.m;
+    renderMemberBar();
+    renderMemberDetail();
+  });
+  $('member-detail').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ms]');
+    if (!b) return;
+    curMemberSec = b.dataset.ms;
+    renderMemberDetail();
+  });
+
+  // -------------------------------------------------------------------------
+  // TAB 2: Q&A WAR ROOM
+  // -------------------------------------------------------------------------
+  let qaTimerOn = false, qaSec = 0, qaInt = null;
+  const updClock = () => {
+    const el = $('qa-clock');
+    el.textContent = fmtSec(qaSec);
+    el.className = 'qa-clock ' + (qaSec >= 45 ? 'over' : qaSec >= 35 ? 'warn' : '');
+  };
+  $('qa-start').addEventListener('click', () => {
+    qaTimerOn = !qaTimerOn;
+    $('qa-start').textContent = qaTimerOn ? '暂停' : '继续';
+    if (qaTimerOn) qaInt = setInterval(() => { qaSec += 1; updClock(); }, 1000);
+    else clearInterval(qaInt);
+  });
+  $('qa-reset').addEventListener('click', () => {
+    qaTimerOn = false; clearInterval(qaInt); qaSec = 0; updClock(); $('qa-start').textContent = '开始计时';
+  });
+
+  let qaFilterTier = 'all', qaFilterWho = 'all', qaQuery = '';
+  function renderQaFilters() {
+    const tierBtns = [['all', `全部 (${DATA.allQa.length})`], ['core', '核心 8 题（放映器同款）'], ['extended', '延伸高频追问（Q9–Q14）']];
+    const whoBtns = [['all', '所有主答人'], ...DATA.members.map((m) => [m.id, `${m.id} ${m.name.split(' ')[0]}`])];
+    $('qa-filters').innerHTML =
+      tierBtns.map(([k, l]) => `<button type="button" class="pill-btn ${qaFilterTier === k ? 'on' : ''}" data-qt="${k}">${l}</button>`).join('') +
+      '<span style="width:10px"></span>' +
+      whoBtns.map(([k, l]) => `<button type="button" class="pill-btn ${qaFilterWho === k ? 'on' : ''}" data-qw="${k}">${l}</button>`).join('');
+  }
+  function renderQaList() {
+    const q = qaQuery.trim().toLowerCase();
+    const list = DATA.allQa.filter((item) => {
+      if (qaFilterTier !== 'all' && item.tier !== qaFilterTier) return false;
+      if (qaFilterWho !== 'all' && !item.who.includes(qaFilterWho)) return false;
+      if (q) {
+        const hay = `${item.id} ${item.qEn} ${item.qZh} ${item.aEn} ${item.aZh} ${item.who} ${item.eids.join(' ')} ${item.cids.join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    $('qa-list').innerHTML = list.length ? list.map(renderQaCard).join('') : '<div class="empty">没有匹配的 Q&amp;A 题目，试试清空筛选。</div>';
+  }
+  $('qa-filters').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-qt]'); if (t) { qaFilterTier = t.dataset.qt; renderQaFilters(); renderQaList(); }
+    const w = e.target.closest('[data-qw]'); if (w) { qaFilterWho = w.dataset.qw; renderQaFilters(); renderQaList(); }
+  });
+  $('qa-search').addEventListener('input', (e) => { qaQuery = e.target.value; renderQaList(); });
+
+  $('redlines-tbody').innerHTML = DATA.redlines.map((r) => `
+    <tr>
+      <td class="mono"><b>${r.no}</b></td>
+      <td><b>${esc(r.topic)}</b><div class="chips" style="margin-top:5px">${r.members.map((m) => `<span class="chip ink">${m}</span>`).join('')}${r.eids.slice(0, 5).map(badgeHtml).join('')}</div></td>
+      <td class="say-cell">${esc(r.say)}</td>
+      <td class="not-cell">${esc(r.not)}</td>
+    </tr>
+  `).join('');
+
+  // -------------------------------------------------------------------------
+  // TAB 3: THESIS, ANALYSIS & CONCLUSIONS
+  // -------------------------------------------------------------------------
+  const syn = DATA.synthesis;
+  $('syn-root').innerHTML = `
+    <div class="card">
+      <div class="kick">RESEARCH QUESTION &amp; FINAL CENTRAL ARGUMENT</div>
+      <h2 class="serif" style="margin:6px 0 4px;font-size:21px">${esc(syn.rqZh)}</h2>
+      <p class="muted small" style="margin-bottom:14px">${esc(syn.rqEn)}</p>
+      <div class="grid g2">
+        <div class="callout">
+          <div class="kick" style="margin-bottom:6px">ENGLISH CORE THESIS（正式展示锚点）</div>
+          <div>${esc(syn.thesisEn)}</div>
+        </div>
+        <div class="callout teal">
+          <div class="kick" style="color:var(--teal);margin-bottom:6px">中文精炼中心论点（A+B 双支柱 + C 延伸 + D 制度启示）</div>
+          <div>${esc(syn.thesisZh)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      ${syn.concepts.map((c) => `<div class="card">
+        <div class="chips"><span class="chip ink mono">${c.no}</span><span class="chip amber">${esc(c.role)}</span><span class="chip mono">${esc(c.lec)}</span></div>
+        <h3 class="serif" style="margin:10px 0 6px">${esc(c.name)}</h3>
+        <p class="small ink2">${esc(c.desc)}</p>
+      </div>`).join('')}
+    </div>
+
+    <div class="grid g3">
+      ${syn.tiers.map((t) => `<div class="card">
+        <div class="chips"><span class="chip ${t.color === 'amber' ? 'amber' : t.color === 'teal' ? 'teal' : ''}">${esc(t.badge)}</span></div>
+        <h3 style="margin:8px 0 12px">${esc(t.level)}</h3>
+        <div class="grid" style="gap:10px">
+          ${t.items.map((it) => `<div class="card flat" style="padding:12px 14px">
+            <div style="font-weight:700;font-size:13.5px;margin-bottom:4px">${esc(it.title)}</div>
+            <div class="small ink2">${esc(it.text)}</div>
+            <div class="chips" style="margin-top:8px">${it.eids.map(badgeHtml).join('')}</div>
+          </div>`).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="kick">EXTENSIONS &amp; CRITIQUE（40% 内容分加分亮点 · Scene 15）</div>
+      <h3 style="margin:5px 0 12px">我们改写的三个常识迷思</h3>
+      <div class="grid g3">
+        ${syn.extensions.map((x) => `<div class="card flat" style="padding:14px 16px">
+          <div class="xs" style="color:var(--red);text-decoration:line-through">${esc(x.myth)}</div>
+          <div style="font-weight:700;font-size:15px;margin:6px 0">${esc(x.rewrite)}</div>
+          <div class="small ink2">${esc(x.proof)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kick">FIVE GATES + EXTENSIONS MATRIX</div>
+      <h3 style="margin:5px 0 12px">全阶段证据分布矩阵（从意愿到就业回报）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:170px">阶段 / 维度</th><th>核心直接证据</th><th>对照参照与证据缺口</th></tr></thead>
+          <tbody>${syn.gates.map((g) => `<tr><td><b>${esc(g.gate)}</b></td><td>${esc(g.core)}</td><td class="ink2">${esc(g.backup)}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  // -------------------------------------------------------------------------
+  // TAB 4: ALL 123 EVIDENCES
+  // -------------------------------------------------------------------------
+  const evState = { q: '', usage: 'all', member: 'all', cat: 'all', status: 'all', allOpen: false };
+  const ALL_CATS = [...new Set(DATA.evidences.map((e) => e.cat))].sort();
+
+  function renderEvPills() {
+    const usages = [['all', `全部用途 (${DATA.evidences.length})`], ['deck', '核心上屏'], ['backup', '主研究备查'], ['early', '前期就业/回报/流动'], ['restricted', '受限 / 未核']];
+    const mems = [['all', '所有成员'], ...DATA.members.map((m) => [m.id, `${m.id} ${m.name.split(' ')[0]}`]), ['none', '前期/通用']];
+    const stats = [['all', '全部状态'], ['Verified', 'Verified'], ['Partially Verified', 'Partially Verified'], ['Unverified', 'Unverified']];
+    $('ev-usage-pills').innerHTML = '<span class="xs muted">用途：</span>' + usages.map(([k, l]) => `<button type="button" class="pill-btn ${evState.usage === k ? 'on' : ''}" data-eu="${k}">${l}</button>`).join('');
+    $('ev-member-pills').innerHTML = '<span class="xs muted">成员：</span>' + mems.map(([k, l]) => `<button type="button" class="pill-btn ${evState.member === k ? 'on' : ''}" data-em="${k}">${l}</button>`).join('');
+    $('ev-cat-pills').innerHTML = '<span class="xs muted">类别：</span>' + [['all', '全部类别'], ...ALL_CATS.map((c) => [c, c])].map(([k, l]) => `<button type="button" class="pill-btn ${evState.cat === k ? 'on' : ''}" data-ec="${esc(k)}">${esc(l)}</button>`).join('');
+    $('ev-status-pills').innerHTML = '<span class="xs muted">核查：</span>' + stats.map(([k, l]) => `<button type="button" class="pill-btn ${evState.status === k ? 'on' : ''}" data-es="${k}">${l}</button>`).join('');
+  }
+
+  function renderEvList() {
+    const q = evState.q.trim().toLowerCase();
+    const list = DATA.evidences.filter((e) => {
+      if (evState.usage !== 'all' && e.usage !== evState.usage) return false;
+      if (evState.member === 'none' && e.members.length > 0) return false;
+      if (evState.member !== 'all' && evState.member !== 'none' && !e.members.includes(evState.member)) return false;
+      if (evState.cat !== 'all' && e.cat !== evState.cat) return false;
+      if (evState.status !== 'all' && e.status !== evState.status) return false;
+      if (q) {
+        const hay = `${e.id} ${e.module} ${e.summary} ${e.values} ${e.sample} ${e.design} ${e.sourceText} ${e.inference} ${e.limits} ${e.theory} ${e.audit}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    $('ev-count-lbl').textContent = `当前显示 ${list.length} / ${DATA.evidences.length} 条证据（点击任一卡片展开完整口径、局限与原文献链接）`;
+    $('ev-list').innerHTML = list.length ? list.map((e) => renderEvidenceCard(e, evState.allOpen)).join('') : '<div class="empty">没有匹配的证据条目，试试放宽筛选条件。</div>';
+  }
+
+  $('tab-evidence').addEventListener('click', (e) => {
+    const u = e.target.closest('[data-eu]'); if (u) { evState.usage = u.dataset.eu; renderEvPills(); renderEvList(); }
+    const m = e.target.closest('[data-em]'); if (m) { evState.member = m.dataset.em; renderEvPills(); renderEvList(); }
+    const c = e.target.closest('[data-ec]'); if (c) { evState.cat = c.dataset.ec; renderEvPills(); renderEvList(); }
+    const s = e.target.closest('[data-es]'); if (s) { evState.status = s.dataset.es; renderEvPills(); renderEvList(); }
+  });
+  $('ev-search').addEventListener('input', (e) => { evState.q = e.target.value; renderEvList(); });
+  $('ev-expand-all').addEventListener('click', () => { evState.allOpen = !evState.allOpen; renderEvList(); });
+
+  // -------------------------------------------------------------------------
+  // TAB 5: ALL 32 CASES & SOURCES
+  // -------------------------------------------------------------------------
+  const csState = { q: '', usage: 'all', member: 'all' };
+  function renderCsPills() {
+    const usages = [['all', `全部案例 (${DATA.cases.length})`], ['deck', '主干上屏'], ['backup', '融资/机制备查'], ['early', '返国就业拓展 (S032)'], ['restricted', '待核/排除主干']];
+    const mems = [['all', '所有成员'], ...DATA.members.map((m) => [m.id, `${m.id} ${m.name.split(' ')[0]}`])];
+    $('cs-usage-pills').innerHTML = '<span class="xs muted">分类：</span>' + usages.map(([k, l]) => `<button type="button" class="pill-btn ${csState.usage === k ? 'on' : ''}" data-cu="${k}">${l}</button>`).join('');
+    $('cs-member-pills').innerHTML = '<span class="xs muted">成员：</span>' + mems.map(([k, l]) => `<button type="button" class="pill-btn ${csState.member === k ? 'on' : ''}" data-cm="${k}">${l}</button>`).join('');
+  }
+  function renderCsList() {
+    const q = csState.q.trim().toLowerCase();
+    const list = DATA.cases.filter((c) => {
+      if (csState.usage !== 'all' && c.usage !== csState.usage) return false;
+      if (csState.member !== 'all' && !c.members.includes(csState.member)) return false;
+      if (q && !`${c.id} ${c.title} ${c.group} ${c.text}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    $('cs-count-lbl').textContent = `当前显示 ${list.length} / ${DATA.cases.length} 个真实案例`;
+    $('cs-list').innerHTML = list.length ? list.map((c) => renderCaseCard(c, false)).join('') : '<div class="empty">没有匹配的案例。</div>';
+  }
+  $('tab-cases').addEventListener('click', (e) => {
+    const u = e.target.closest('[data-cu]'); if (u) { csState.usage = u.dataset.cu; renderCsPills(); renderCsList(); }
+    const m = e.target.closest('[data-cm]'); if (m) { csState.member = m.dataset.cm; renderCsPills(); renderCsList(); }
+  });
+  $('cs-search').addEventListener('input', (e) => { csState.q = e.target.value; renderCsList(); });
+
+  const SR_ALL = Object.values(SR_MAP).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+  function renderSources(q = '') {
+    const kw = q.trim().toLowerCase();
+    const list = kw ? SR_ALL.filter((s) => `${s.id} ${s.title} ${s.meta} ${s.locator} ${s.evidences.join(' ')}`.toLowerCase().includes(kw)) : SR_ALL;
+    $('sr-list').innerHTML = `<table>
+      <thead><tr><th style="width:74px">ID</th><th>题名与作者</th><th style="width:170px">关联证据</th><th style="width:90px">链接</th></tr></thead>
+      <tbody>${list.map((s) => `<tr>
+        <td><button type="button" class="chip btn-chip mono" data-inspect="${s.id}">${s.id}</button></td>
+        <td><b>${esc(s.title)}</b><div class="xs muted">${esc(s.meta)}</div></td>
+        <td><div class="chips">${s.evidences.slice(0, 6).map(badgeHtml).join('')}${s.evidences.length > 6 ? `<span class="xs muted">+${s.evidences.length - 6}</span>` : ''}</div></td>
+        <td>${s.urls[0] ? `<a class="btn sm" href="${esc(s.urls[0])}" target="_blank" rel="noopener">原址 ↗</a>` : '<span class="xs muted">—</span>'}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  }
+  $('sr-search').addEventListener('input', (e) => renderSources(e.target.value));
+
+  // -------------------------------------------------------------------------
+  // GLOBAL INSTANT SEARCH ('/' or Cmd+K)
+  // -------------------------------------------------------------------------
+  const gs = $('gsearch'), pop = $('search-pop');
+  addEventListener('keydown', (e) => {
+    if ((e.key === '/' && document.activeElement.tagName !== 'INPUT') || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault(); gs.focus(); gs.select();
+    }
+  });
+  gs.addEventListener('input', () => {
+    const q = gs.value.trim().toLowerCase();
+    if (!q) { pop.classList.remove('on'); return; }
+    const hits = [];
+    for (const qa of DATA.allQa) {
+      if (`${qa.id} ${qa.qEn} ${qa.qZh} ${qa.aEn} ${qa.aZh} ${qa.who}`.toLowerCase().includes(q)) {
+        hits.push({ kind: 'Q&A', id: qa.id, title: qa.qZh, sub: `${qa.who} · ${qa.qEn}`, act: () => { setTab('qa'); $('qa-search').value = gs.value; qaQuery = gs.value; renderQaList(); } });
+      }
+    }
+    for (const ev of DATA.evidences) {
+      if (`${ev.id} ${ev.module} ${ev.summary} ${ev.values} ${ev.sourceText} ${ev.theory}`.toLowerCase().includes(q)) {
+        hits.push({ kind: '证据', id: ev.id, title: ev.summary, sub: ev.values || ev.sample, act: () => inspectId(ev.id) });
+      }
+    }
+    for (const cs of DATA.cases) {
+      if (`${cs.id} ${cs.title} ${cs.group} ${cs.text}`.toLowerCase().includes(q)) {
+        hits.push({ kind: '案例', id: cs.id, title: cs.title, sub: cs.group, act: () => inspectId(cs.id) });
+      }
+    }
+    for (const m of DATA.members) {
+      if (`${m.id} ${m.name} ${m.roleZh} ${m.roleEn}`.toLowerCase().includes(q)) {
+        hits.push({ kind: '成员', id: m.id, title: `${m.name} · ${m.roleZh}`, sub: m.scenesRange, act: () => { setTab('members'); curMember = m.id; renderMemberBar(); renderMemberDetail(); } });
+      }
+    }
+    const top = hits.slice(0, 14);
+    pop.innerHTML = top.length
+      ? top.map((h, i) => `<div class="sr-item" data-hit="${i}">
+          <div class="chips"><span class="chip amber">${h.kind}</span><b class="mono small">${esc(h.id)}</b><span class="small" style="font-weight:600">${esc(h.title.slice(0, 72))}</span></div>
+          <div class="xs muted">${esc((h.sub || '').slice(0, 96))}</div>
+        </div>`).join('')
+      : '<div class="empty" style="padding:14px">未找到匹配条目</div>';
+    pop._hits = top;
+    pop.classList.add('on');
+  });
+  pop.addEventListener('click', (e) => {
+    const it = e.target.closest('[data-hit]');
+    if (!it || !pop._hits) return;
+    pop._hits[+it.dataset.hit].act();
+    pop.classList.remove('on');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.global-search') && !e.target.closest('#search-pop')) pop.classList.remove('on');
+  });
+
+  // Initial render
+  renderMemberBar();
+  renderMemberDetail();
+  renderQaFilters();
+  renderQaList();
+  renderEvPills();
+  renderEvList();
+  renderCsPills();
+  renderCsList();
+  renderSources('');
+
+  const h = location.hash.replace('#', '');
+  if (['members', 'qa', 'synthesis', 'evidence', 'cases'].includes(h)) setTab(h);
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # UCUG3801 海外留学、社会不平等与社会流动
 
-HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研究库。小组已确定最终主题、核心研究问题和五人分工，现进入 **Focused Research & Targeted Research**。最终 Central Argument 和 Research Conclusions 将在五项专项研究完成后由小组共同形成。 [研究状态](research-status.md)
+HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研究库。小组已完成五项专项研究、证据核查（E01–E123 / S001–S140 / C001–C032）与跨模块综合，现已形成 **[小组综合与展示前置决策包](analysis/group-research-synthesis.md)**，待五人小组签核最终 Central Argument、Research Conclusions 与实名分工后进入 **Presentation Production**。 [研究状态](research-status.md)
 
 ## 最终研究主题
 
@@ -19,23 +19,27 @@ HKUST(GZ) UCUG3801 Social Inequality and Social Mobility 的 Final Project 研�
 ## 从这里开始
 
 1. 读[研究状态](research-status.md)和[研究计划](research-plan.md)，确认当前阶段、所负责的子问题及交付方式。
-2. 从下方五个专项进入，读[跨模块综合和候选论点](analysis/cross-module-synthesis.md)及[当前优先缺口](analysis/evidence-gaps.md#五个专项合并后的优先检验)。
+2. 直接审阅 **[小组综合决策包](analysis/group-research-synthesis.md)**（主推论点、三层结论、Q&A 防御与展示蓝图）；同步会可直接用浏览器打开单文件版 [团队汇报页](team-briefing.html)（待拍板事项、五张图表母版、Q&A 计时演练与实名分工表）；也可从下方五个专项与[跨模块综合](analysis/cross-module-synthesis.md)、[证据缺口](analysis/evidence-gaps.md)回溯细节。
 3. 用 [Evidence Master](evidence/evidence-master.md) 核对已有发现与分母，经 [Source Registry](evidence/source-registry.md) 回查原件，并在[真实案例库](evidence/case-bank.md)确认人物轨迹及其观察边界。
 4. 读[维护规则](AGENTS.md)，查看最近提交与开放 PR，按[专项研究交接](research-plan.md#专项研究交接)提交结果。
 
+## 课程交付
+
+每组 3–5 人，所有成员参与。选用 1–3 个课程概念分析真实案例，将每位成员收集的案例组织成一个中心论点，并用图表和规范引用支撑。每组在展示课前上传一套幻灯片。展示 15–17 分钟，问答 5–7 分钟。评分包括选题与背景 15%、分工与贡献 20%、展示内容 40%、个人展示 15% 和同伴评价 10%。 [课程说明，第 1、3–6 页](course/GroupPresentationInstruction202627Fall.pdf)
+
 ## 五人分工
 
-| 成员 | 专项 | 研究重点 |
+| 成员 | 专项成果 | 成员原稿与补充材料 |
 | --- | --- | --- |
-| Member 1 | [Phenomenon & Context](modules/elite-university-overseas-access.md) | 北大及其他高校的阶层差异与研究背景 |
-| Member 2 | [Economic Capital](evidence/contributions/member-2-economic-capital.md) | 申请与就读成本、家庭支付能力和路径选择 |
-| Member 3 | [Social & Cultural Capital](modules/social-cultural-capital.md) | 家庭网络、父母教育、申请知识和国际经历 |
-| Member 4 | [Academic Merit vs. Family Advantage](modules/academic-merit-family-advantage.md) | 学业、努力与家庭优势如何共同影响机会 |
-| Member 5 | [Equalizing Opportunities](modules/equalizing-opportunities.md) | 资助与校内支持能否缩小差距，以及支持如何分配 |
+| Member 1 | [Phenomenon & Context](modules/elite-university-overseas-access.md) | [背景与现象原稿 SR12](evidence/source-registry.md#sr12) · 专项内含四页展示稿 |
+| Member 2 | [Economic Capital](evidence/contributions/member-2-economic-capital.md) | [原报告 SR09](evidence/source-registry.md#sr09) · [补充材料 SR11](evidence/source-registry.md#sr11) |
+| Member 3 | [Social & Cultural Capital](modules/social-cultural-capital.md) | [社会与文化资本原稿 SR13](evidence/source-registry.md#sr13) |
+| Member 4 | [Academic Merit vs. Family Advantage](modules/academic-merit-family-advantage.md) | [中文研究原稿 SR14](evidence/source-registry.md#sr14) · [英文扩展报告 SR16](evidence/source-registry.md#sr16) |
+| Member 5 | [Equalizing Opportunities](modules/equalizing-opportunities.md) | [制度支持原稿 SR15](evidence/source-registry.md#sr15) |
 
 [分工细则与统一研究框架](research-plan.md#五人分工)
 
-**五个模块的现有材料已接入。** Member 1 已进入背景与现象模块，Member 2 仍维护经济资本第一轮综合，Member 3–5 的原稿与正式专项已接入统一证据库。现有直接材料最一致地支持部分海外申请、offer 阶段的家庭梯度；院校制度的补偿效应、offer 后现金流与机会质量仍需验证。项目处于 Focused Research，最终论点及结论待小组讨论。[整合审计](analysis/targeted-research-integration.md) · [研究状态](research-status.md)
+**五个专项及 SR16 英文扩展报告已全部核查对齐并完成小组综合决策包。** 现有直接材料最一致地支持海外申请与录取阶段的家庭梯度以及学业与家庭并存的机制；项目质量分化（EMI）与国内高校资助的因果缩差效应仍作为结构性边界保留。请全组先审阅 [小组综合决策包](analysis/group-research-synthesis.md) 中的 Go/No-Go 清单，拍板最终论点与实名分工后启动 PPT 制作。[整合审计](analysis/targeted-research-integration.md) · [研究状态](research-status.md)
 
 ## 展示框架准备
 
@@ -60,6 +64,7 @@ Focused Research & Targeted Research → Evidence Verification & Integration →
 | 位置 | 用途 |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) · [research-status.md](research-status.md) · [research-plan.md](research-plan.md) | 维护规则、项目状态和分工 |
+| [team-briefing.html](team-briefing.html) | 团队备战与 Q&A 实战知识库（单文件离线版）：含五人专属包（讲稿/证据/案例/红线）、14 题 Q&A 防线、三层结论与全部 E01–E123 / C001–C032 / S001–S140 瞬搜，同步至 2026-12-02 正式英文版 |
 | [evidence/](evidence/) | 统一证据、来源登记、案例、研究贡献和原件 |
 | [modules/](modules/) | 专项综合、既有证据主题与历史研究模块 |
 | [analysis/](analysis/) | [研究问题](analysis/research-questions.md)、[证据缺口](analysis/evidence-gaps.md)、[跨研究矩阵](analysis/cross-study-matrix.md)、[理论图谱](analysis/theory-evidence-map.md)、[方法审查](analysis/methodological-review.md)、[前期洞见](analysis/preliminary-insights.md)和[资料审计](analysis/repository-audit.md) |
@@ -69,4 +74,4 @@ Focused Research & Targeted Research → Evidence Verification & Integration →
 
 ## 核查与交接
 
-R14 的 E01–E48 沿用原编号。多份报告引用同一发现时，在贡献字段补记。同一论文的不同结局可分别给 Evidence ID，并共享 Source ID。Verified 表示原件支持条目的表述，因果推断仍取决于研究设计与样本。Partially Verified 和 Unverified 的具体缺口随条目保存。资料权限和归档范围见[资料审计](analysis/repository-audit.md#公开范围与权利复核)。
+R14 的 E01–E48 沿用原编号。引用已撤销 PR #6 的编号时，先按版本查[历史编号对照](evidence/historical-identifiers.md)。多份报告引用同一发现时，在贡献字段补记。同一论文的不同结局可分别给 Evidence ID，并共享 Source ID。Verified 表示原件支持条目的表述，因果推断仍取决于研究设计与样本。Partially Verified 和 Unverified 的具体缺口随条目保存。资料权限和归档范围见[资料审计](analysis/repository-audit.md#公开范围与权利复核)。

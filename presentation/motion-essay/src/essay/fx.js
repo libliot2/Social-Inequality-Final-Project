@@ -1,0 +1,167 @@
+// Layout + motion primitives for DOM/SVG elements. Each animator takes a
+// progress p in 0..1 and writes styles only (no reads), so frames stay cheap
+// and deterministic.
+import { h, s, clamp, lerp, ease, draw } from './core.js';
+
+// global switches (lite mode turns off blur for slow classroom machines)
+export const FX = { blur: 1 };
+
+const ANCH = {
+  tl: '', tc: 'translate(-50%,0)', tr: 'translate(-100%,0)',
+  cl: 'translate(0,-50%)', cc: 'translate(-50%,-50%)', cr: 'translate(-100%,-50%)',
+  bl: 'translate(0,-100%)', bc: 'translate(-50%,-100%)', br: 'translate(-100%,-100%)',
+};
+
+// absolutely positioned element. opt: x, y, w, h, anchor, html, text, style, rot
+export function put(parent, spec, opt = {}) {
+  const e = h(spec, { html: opt.html, text: opt.text });
+  const st = e.style;
+  st.position = 'absolute';
+  if (opt.w == null) st.whiteSpace = 'nowrap';
+  if (opt.x != null) st.left = opt.x + 'px';
+  if (opt.y != null) st.top = opt.y + 'px';
+  if (opt.w != null) st.width = opt.w + 'px';
+  if (opt.h != null) st.height = opt.h + 'px';
+  if (opt.style) Object.assign(st, typeof opt.style === 'string' ? cssObj(opt.style) : opt.style);
+  e._base = (ANCH[opt.anchor || 'tl'] || '') + (opt.rot ? ` rotate(${opt.rot}deg)` : '');
+  if (e._base) st.transform = e._base;
+  st.visibility = 'hidden';
+  parent.append(e);
+  return e;
+}
+function cssObj(str) {
+  const o = {};
+  str.split(';').forEach((d) => { const i = d.indexOf(':'); if (i > 0) o[d.slice(0, i).trim().replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = d.slice(i + 1).trim(); });
+  return o;
+}
+
+export function svgLayer(parent, w = 1920, hgt = 1080) {
+  const el = s('svg', { width: w, height: hgt, viewBox: `0 0 ${w} ${hgt}`, style: 'position:absolute;left:0;top:0;overflow:visible' });
+  parent.append(el);
+  return el;
+}
+
+const tf = (e, extra) => { e.style.transform = (e._base || '') + (extra ? ' ' + extra : ''); };
+export function vis(e, p) {
+  const on = p > 0.002;
+  e.style.visibility = on ? 'visible' : 'hidden';
+  // opacity 0 too: children that set their own visibility stay hidden with the parent
+  if (!on) e.style.opacity = '0';
+  return on;
+}
+
+// fade + rise + de-blur
+export function rise(e, p, { dy = 22, dx = 0, blur = 7, s0 = 1 } = {}) {
+  if (!vis(e, p)) return;
+  const k = 1 - p;
+  e.style.opacity = String(clamp(p * 1.15));
+  tf(e, (dx || dy ? `translate(${dx * k}px,${dy * k}px)` : '') + (s0 !== 1 ? ` scale(${lerp(s0, 1, p)})` : ''));
+  e.style.filter = blur && FX.blur && k > 0.01 ? `blur(${blur * k * FX.blur}px)` : '';
+}
+export function fade(e, p) {
+  if (!vis(e, p)) return;
+  e.style.opacity = String(p);
+}
+// in/out window: rise in with p, fade out with q (q = exit progress)
+export function io(e, p, q = 0, opt) {
+  const v = p * (1 - q);
+  if (q > 0 && p >= 1) { if (!vis(e, v)) return; e.style.opacity = String(v); tf(e, `translate(0,${-10 * q}px)`); e.style.filter = ''; return; }
+  rise(e, p, opt);
+  if (q > 0) e.style.opacity = String(v);
+}
+export function pop(e, p, { s0 = 0.4 } = {}) {
+  if (!vis(e, p)) return;
+  e.style.opacity = String(clamp(p * 3));
+  tf(e, `scale(${lerp(s0, 1, ease.back(p))})`);
+}
+// left-to-right reveal (handwriting, lines of text)
+export function wipe(e, p, dir = 'r') {
+  if (!vis(e, p)) return;
+  e.style.opacity = '1';
+  const r = (1 - p) * 100;
+  e.style.clipPath = p >= 1 ? '' : dir === 'r' ? `inset(-20% ${r}% -20% -2%)` : dir === 'd' ? `inset(-2% -20% ${r}% -20%)` : `inset(-20% -2% -20% ${r}%)`;
+}
+// typewriter: e._full holds the final text
+export function type(e, p, caret = true) {
+  if (e._full == null) e._full = e.textContent;
+  if (!vis(e, p)) return;
+  e.style.opacity = '1';
+  const n = Math.round(e._full.length * clamp(p));
+  e.textContent = e._full.slice(0, n) + (caret && p > 0 && p < 1 ? '▍' : '');
+}
+// typewriter that keeps inline markup (underlines, bold): characters are
+// wrapped in spans once, then revealed in order
+export function typeRich(e, p) {
+  if (!e._chars) {
+    const chars = [];
+    const walk = (n) => {
+      [...n.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const ch of c.textContent) { const sp = document.createElement('span'); sp.textContent = ch; frag.append(sp); chars.push(sp); }
+          c.replaceWith(frag);
+        } else walk(c);
+      });
+    };
+    walk(e);
+    e._chars = chars; e._n = -1;
+  }
+  if (!vis(e, p)) return;
+  e.style.opacity = '1';
+  const n = Math.round(e._chars.length * clamp(p));
+  if (n === e._n) return;
+  e._n = n;
+  e._chars.forEach((sp, i) => { sp.style.visibility = i < n ? 'visible' : 'hidden'; });
+}
+export function count(e, p, v0, v1, f = (v) => Math.round(v).toLocaleString('en-US')) {
+  e.textContent = f(lerp(v0, v1, p));
+}
+// highlighter sweep on an element's <em>/<mark>/.tq children (or itself)
+export function hl(e, p) { e.style.setProperty('--hl', (clamp(p) * 100).toFixed(1) + '%'); }
+export function hls(e, p, n) {
+  const kids = e.querySelectorAll('em,mark,.tq,.hl');
+  kids.forEach((k, i) => hl(k, clamp((p - (i / Math.max(1, n || kids.length)) * 0.6) / 0.4)));
+}
+// rubber stamp: slams down with a little overshoot
+export function stamp(e, p, rot = -7) {
+  if (!vis(e, p)) return;
+  const q = ease.spring(clamp(p));
+  e.style.opacity = String(clamp(p * 4));
+  tf(e, `rotate(${rot}deg) scale(${lerp(1.9, 1, q)})`);
+}
+// strike-through drawn over text (needs a child .strk line)
+export function strike(e, p) { e.style.setProperty('--st', (clamp(p) * 100).toFixed(1) + '%'); }
+
+export { draw };
+
+// SVG helpers
+export const line = (svg, x1, y1, x2, y2, attrs = {}) => { const l = s('line', { x1, y1, x2, y2, ...attrs }); svg.append(l); return l; };
+export const path = (svg, d, attrs = {}) => { const p = s('path', { d, pathLength: 1, fill: 'none', ...attrs }); svg.append(p); return p; };
+export const circ = (svg, cx, cy, r, attrs = {}) => { const c = s('circle', { cx, cy, r, ...attrs }); svg.append(c); return c; };
+export const rect = (svg, x, y, w, hh, attrs = {}) => { const r = s('rect', { x, y, width: w, height: hh, ...attrs }); svg.append(r); return r; };
+export const text = (svg, x, y, str, attrs = {}) => { const t = s('text', { x, y, ...attrs }); t.textContent = str; svg.append(t); return t; };
+export function svis(e, p) { e.style.opacity = String(clamp(p)); e.style.visibility = p > 0.002 ? 'visible' : 'hidden'; }
+
+// hand-drawn arrow (quadratic curve + head); returns {g, set(p)}
+export function arrow(svg, x1, y1, x2, y2, { bend = 0.25, color = '#B4412E', width = 3 } = {}) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const dx = x2 - x1, dy = y2 - y1;
+  const cx = mx - dy * bend, cy = my + dx * bend;
+  const g = s('g', { style: 'visibility:hidden' });
+  const body = s('path', { d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, pathLength: 1, fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linecap': 'round' });
+  const ang = Math.atan2(y2 - cy, x2 - cx);
+  const L = 16;
+  const hx1 = x2 - L * Math.cos(ang - 0.45), hy1 = y2 - L * Math.sin(ang - 0.45);
+  const hx2 = x2 - L * Math.cos(ang + 0.45), hy2 = y2 - L * Math.sin(ang + 0.45);
+  const head = s('path', { d: `M${hx1},${hy1} L${x2},${y2} L${hx2},${hy2}`, pathLength: 1, fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  g.append(body, head);
+  svg.append(g);
+  return {
+    g,
+    set(p) {
+      g.style.visibility = p > 0.002 ? 'visible' : 'hidden';
+      draw(body, clamp(p / 0.8));
+      draw(head, clamp((p - 0.8) / 0.2));
+    },
+  };
+}

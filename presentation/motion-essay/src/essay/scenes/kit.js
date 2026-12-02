@@ -1,0 +1,104 @@
+// Shared building blocks for scenes.
+import { I, zoomAt, ease, smooth, clamp } from '../core.js';
+import { h } from '../core.js';
+import { L } from '../lang.js';
+import { put, io, hls, rise, fade } from '../fx.js';
+import { gateXY, DIVE_END, diveP, pullP } from '../map.js';
+
+export * from '../core.js';
+export { L, EN, LANG } from '../lang.js';
+export * from '../fx.js';
+export { form } from '../dots.js';
+export { gateXY, GATES, ROAD_Y, LAYOUT, DIVE_END, PULL_START, diveP, pullP } from '../map.js';
+export { E, SIM, cells } from '../data.js';
+
+// Camera: this scene's content dives in from a map gate during beat `id`.
+// Must use the same k as the map key for that beat.
+export function camDiveIn(T, id, gate, k = 6, layout = 'full') {
+  const p = T.L(id);
+  if (p >= DIVE_END) return { m: I, a: 1 };
+  const F = gateXY(gate, layout);
+  return { m: zoomAt(F, k ** (ease.inOut(diveP(p)) - 1)), a: smooth(0.3, 0.62, p) };
+}
+// Camera: this scene shrinks back into a map gate while the map pulls out.
+export function camPullOut(T, id, gate, k = 5) {
+  const p = T.L(id);
+  const F = gateXY(gate, 'full');
+  return { m: zoomAt(F, k ** -pullP(p)), a: 1 - smooth(0.28, 0.62, p) };
+}
+
+// A statement slot: one headline at a time, cross-fading on each listed beat.
+// entries: [[beatId, html, {opts}], ...]
+export function slot(parent, entries, { x = 110, y = 112, w = 1700, cls = 'div.st', anchor = 'tl', style } = {}) {
+  const els = entries.map(([, html, o = {}]) => put(parent, (o.cls || cls), { x: o.x ?? x, y: o.y ?? y, w: o.w ?? w, anchor: o.anchor || anchor, html, style: o.style || style }));
+  return (T, exit = 0) => {
+    entries.forEach(([id, , o = {}], i) => {
+      const nx = entries[i + 1];
+      const a = o.a ?? 0.18, b = o.b ?? 0.68;
+      const pin = T.P(id, a, b);
+      const out = nx ? T.P(nx[0], 0, 0.28) : 0;
+      io(els[i], pin, Math.max(out, exit), { dy: 20, blur: 6 });
+      hls(els[i], T.P(id, Math.min(0.98, b - 0.1), 1));
+    });
+  };
+}
+
+// small caption with a left rule (source-style note next to a figure)
+export function note(parent, x, y, html, w = 520) {
+  return put(parent, 'div.small', { x, y, w, html, style: 'border-left:2px solid var(--rule);padding-left:12px' });
+}
+
+// show an element during [inBeat, outBeat) with rise
+export function win(el, T, inId, outId, a = 0.2, b = 0.7, o) {
+  const p = T.P(inId, a, b);
+  const q = outId ? T.P(outId, 0, 0.3) : 0;
+  io(el, p, q, o);
+}
+
+export { rise, clamp };
+
+// "Sociological reading": a pause at the end of each chapter. One headline,
+// then four rows that keep apart what the data show, which course concept is
+// used, whose interpretation it is (the authors' or ours), and what is still
+// unknown. The scene behind is veiled, not removed, so the frame stays in place.
+const LENS_ROWS = {
+  see: [L('看到', 'We see'), L('DATA · 数据事实', 'DATA · FACTS')],
+  concept: [L('概念', 'Concept'), L('CONCEPT · 课程概念', 'CONCEPT · FROM CLASS')],
+  read: [L('解释', 'Reading'), 'READING'],
+  open: [L('未知', 'Still open'), L('OPEN · 待检验', 'OPEN · TO BE TESTED')],
+};
+export function lens(parent, id, { ch, title, see, concept, read, readBy = L('我们的理论联系', 'OUR THEORETICAL LINK'), open }) {
+  const Ly = h('div.layer');
+  parent.append(Ly);
+  const veil = put(Ly, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:rgba(233,226,212,.9)' });
+  const panel = put(Ly, 'div', { x: 104, y: 92, w: 1712, h: 830, style: 'background:#F7F3EB;border-radius:20px;border:1px solid rgba(60,45,20,.12);box-shadow:0 30px 60px -40px rgba(50,35,10,.5)' });
+  const head = put(Ly, 'div', { x: 160, y: 140, w: 1600, html: `<div class="kick"><b>${L('社会学读法', 'Sociological reading')}</b>${L(' · SOCIOLOGICAL READING', '')} · ${ch}</div><div class="st m" style="margin-top:20px">${title}</div>` });
+  const rows = [['see', see], ['concept', concept], ['read', read], ['open', open]].map(([k, txt], i) => put(Ly, 'div', {
+    x: 160, y: 318 + i * 150, w: 1600,
+    html: `<div style="display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;border-top:${k === 'open' ? '2px dashed #C9C0B0' : '1.5px solid #D9D0C1'};padding-top:22px">
+      <div><div style="font:700 32px/1 var(--serif);color:${k === 'open' ? '#6A7380' : '#17202B'}">${LENS_ROWS[k][0]}</div>
+      <div style="font:500 13px/1.3 var(--mono);letter-spacing:.12em;color:#9A5F0C;margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
+      <div style="font:400 25px/1.5 var(--sans);color:${k === 'open' ? '#6A7380' : '#394350'}">${txt}</div></div>`,
+  }));
+  return (T, out = 0) => {
+    const v = T.P(id, 0, 0.35) * (1 - out);
+    fade(veil, v);
+    io(panel, T.P(id, 0.04, 0.4), out, { dy: 24, blur: 0, s0: 0.985 });
+    io(head, T.P(id, 0.12, 0.5), out, { dy: 18 });
+    hls(head, T.P(id, 0.45, 0.8));
+    rows.forEach((r, i) => io(r, T.P(id, 0.28 + i * 0.12, 0.6 + i * 0.12), out, { dy: 16, blur: 4 }));
+  };
+}
+
+// A family-SES coefficient redrawn from a published figure: point = estimate,
+// bar = 95% CI, vertical line = 0. Values are read off the figure, so no number
+// is printed. Returns an inline SVG string.
+export function forest([est, lo, hi], { w = 250, max = 1.5, min = 0, hgt = 34, color = '#C27A12' } = {}) {
+  const x = (v) => 14 + ((v - min) / (max - min)) * (w - 28);
+  return `<svg width="${w}" height="${hgt}" style="display:block;overflow:visible">
+    <line x1="${x(min)}" y1="${hgt / 2}" x2="${x(max)}" y2="${hgt / 2}" stroke="#D9D0C1" stroke-width="1.5"/>
+    <line x1="${x(0)}" y1="3" x2="${x(0)}" y2="${hgt - 3}" stroke="#17202B" stroke-width="2"/>
+    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="12" fill="#6A7380" font-family="Essay Mono">0</text>
+    <line x1="${x(lo)}" y1="${hgt / 2}" x2="${x(hi)}" y2="${hgt / 2}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="${x(est)}" cy="${hgt / 2}" r="7.5" fill="${color}" stroke="#FBF8F2" stroke-width="2"/></svg>`;
+}

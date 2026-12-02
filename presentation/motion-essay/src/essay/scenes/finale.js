@@ -1,6 +1,6 @@
 // 终章 · 台阶搬到了哪里（成员 5）——部分均衡器（拓展与批判）→ 三层结论 → 片尾
 import {
-  h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow,
+  h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow, cascade,
   C, ease, clamp, lerp, smooth, zoomAt, form, slot, note, LAYOUT, apply, E, L, EN,
 } from './kit.js';
 import { CROWD, crowdCol, crowdStep, stairsForm } from './open.js';
@@ -174,11 +174,14 @@ export const end = {
       html: `<div style="display:flex;align-items:center;gap:${EN ? 10 : 12}px">${SW[k]}<b style="font:700 ${EN ? 23 : 28}px/1.1 var(--serif);white-space:nowrap">${t[0]}</b><span class="kick" style="${EN ? 'font-size:18px;letter-spacing:.06em;white-space:nowrap' : 'font-size:18px'}">${t[1]}</span></div>
         <ul style="margin:${EN ? '12px' : '14px'} 0 0;padding-left:20px;font:400 ${EN ? 20 : 21}px/${EN ? 1.4 : 1.5} var(--sans);color:#333D4A">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
     }));
-    const band = put(F, 'div', { x: 0, y: 596, w: 1920, h: 484, style: 'background:#11161D' });
-    band.innerHTML = `<div style="padding:44px 110px 0"><div class="kick" style="color:#F0B95A">${L('一句话结论 · CENTRAL ARGUMENT', 'CENTRAL ARGUMENT')}</div>
-      <div style="font:700 ${EN ? 45 : 52}px/${EN ? 1.28 : 1.4} var(--serif);color:#F3EEE4;margin-top:18px">${L('考进精英大学缩小了起点差距，但没有拉平出国深造的机会：<br>家庭背景的作用<span style="color:#F0B95A">前移到了申请与录取</span>，并与成绩<span style="color:#F0B95A">同时起作用</span>。', 'Getting into an elite university narrows the starting gap, but does not level access to study abroad:<br>family background <span style="color:#F0B95A">moves forward to applying and admission</span>, and works <span style="color:#F0B95A">alongside merit</span>.')}</div>
-      <div style="font:400 ${EN ? 28 : 30}px/1.3 var(--hand);color:rgba(240,185,90,.88);margin-top:16px">${L('（李华是虚构的。他面前的那几道门，是真实的。）', '(Li Hua is fictional. The gates in front of him are real.)')}</div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px"><span class="mono" style="color:rgba(243,238,228,.6);font-size:18px;letter-spacing:.12em">${GROUP.en.toUpperCase()} · ${GROUP.course}</span><span style="font:700 40px/1 var(--serif);color:#F3EEE4;letter-spacing:${EN ? '.02em' : '.1em'}">${L('谢谢 · 欢迎提问', 'Thank you · Questions welcome')}</span></div></div>`;
+    // z5: the closing frame (held through Q&A) is a full dark card; the
+    // argument lands word by word, its two key phrases in amber
+    const band = put(F, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:radial-gradient(ellipse 85% 75% at 40% 45%,#1D2631 0%,#141A22 55%,#0E1218 100%)' });
+    band.innerHTML = `<div style="position:absolute;left:150px;top:${EN ? 250 : 290}px;width:1640px"><div class="kick" style="color:#F0B95A">${L('一句话结论 · CENTRAL ARGUMENT', 'CENTRAL ARGUMENT')}</div>
+      <div class="arg" style="font:700 ${EN ? 58 : 58}px/${EN ? 1.24 : 1.42} var(--serif);color:#F3EEE4;margin-top:26px;letter-spacing:${EN ? '-.005em' : '.01em'}">${L('考进精英大学缩小了起点差距，但没有拉平出国深造的机会：<br>家庭背景的作用<span style="color:#F0B95A">前移到了申请与录取</span>，并与成绩<span style="color:#F0B95A">同时起作用</span>。', 'Getting into an elite university narrows the starting gap, but does not level access to study abroad: family background <span style="color:#F0B95A">moves forward to applying and admission</span>, and works <span style="color:#F0B95A">alongside merit</span>.')}</div>
+      <div class="li" style="font:400 ${EN ? 32 : 34}px/1.3 var(--hand);color:rgba(240,185,90,.88);margin-top:34px">${L('（李华是虚构的。他面前的那几道门，是真实的。）', '(Li Hua is fictional. The gates in front of him are real.)')}</div></div>
+      <div class="ty" style="position:absolute;left:150px;right:150px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid rgba(243,238,228,.18);padding-top:26px"><span class="mono" style="color:rgba(243,238,228,.6);font-size:18px;letter-spacing:.12em">${GROUP.en.toUpperCase()} · ${GROUP.course}</span><span style="font:700 44px/1 var(--serif);color:#F3EEE4;letter-spacing:${EN ? '.02em' : '.1em'}">${L('谢谢 · 欢迎提问', 'Thank you · Questions welcome')}</span></div>`;
+    const argE = band.querySelector('.arg'), liE = band.querySelector('.li'), tyE = band.querySelector('.ty'), kE = band.querySelector('.kick');
     return (T) => {
       view.alpha = 1;
       st(T, T.P('z5', 0, 0.3));
@@ -202,9 +205,12 @@ export const end = {
       outArr.style.opacity = String(q); outArr.style.visibility = q > 0 ? 'visible' : 'hidden';
       io(outQ, T.P('z4', 0.2, 0.6), 0, { blur: 0, s0: 0.8 });
       io(emiQ, T.P('z4', 0.3, 0.7), 0, { blur: 0, s0: 0.8 });
-      const bz = T.P('z5', 0, 0.55, ease.inOut);
-      fade(band, bz > 0 ? 1 : 0); band.style.transform = `translateY(${(1 - bz) * 484}px)`;
-      const inner = band.firstChild; inner.style.opacity = String(T.P('z5', 0.4, 0.9));
+      const bz = T.P('z5', 0, 0.45, ease.inOut);
+      fade(band, bz > 0 ? 1 : 0); band.style.transform = `translateY(${((1 - bz) * 1080).toFixed(1)}px)`;
+      kE.style.opacity = String(T.P('z5', 0.3, 0.5));
+      cascade(argE, T.L('z5', 0.35, 0.85)); argE.style.visibility = 'visible';
+      liE.style.opacity = String(T.P('z5', 0.75, 1));
+      tyE.style.opacity = String(T.P('z5', 0.8, 1));
     };
   },
 };

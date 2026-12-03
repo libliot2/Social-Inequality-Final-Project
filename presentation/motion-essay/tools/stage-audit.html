@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage audit · Steps Behind the Gate</title>
+<style>
+  body{margin:0;font:15px/1.5 -apple-system,"PingFang SC",sans-serif;background:#F3EEE4;color:#17202B}
+  #out{position:fixed;inset:0;overflow:auto;padding:24px 32px;background:#F3EEE4;z-index:100000;white-space:pre-wrap;font:13px/1.5 Menlo,monospace}
+</style>
+</head>
+<body>
+<!--
+  Stage legibility audit. Serve the project (python3 tools/serve.py) and open
+    http://127.0.0.1:8766/tools/stage-audit.html            Chinese film
+    http://127.0.0.1:8766/tools/stage-audit.html?lang=en    English film
+  It renders every stop frame, then lists type-size shares, text-on-text
+  overlaps and text that runs off the canvas. Run it after layout changes.
+-->
+<div id="out">Rendering every stop frame…</div>
+<script type="module">
+  import { audit } from './stage-audit.js';
+  const out = document.getElementById('out');
+  out.style.display = 'none'; // the panel would cover the stage during hit-testing
+  const r = await audit();
+  out.style.display = '';
+  const row = (o) => Object.entries(o).map(([k, v]) => `${k.padStart(6)} px  ${String(v).padStart(5)}%`).join('\n');
+  out.textContent = [
+    'CONTENT TEXT (share of visible characters by effective size)', row(r.content), '',
+    'HUD · SOURCE · NAV', row(r.hud), '',
+    `TEXT OVERLAPS (${r.overlaps.length})`, ...r.overlaps.map((o) => `  ${o.beat.padEnd(4)} «${o.a}» × «${o.b}»  ${o.area}px²`), '',
+    `OFF CANVAS (${r.offCanvas.length})`, ...r.offCanvas.map((o) => `  ${o.beat.padEnd(4)} ${o.text} @ ${o.x},${o.y}`), '',
+    'BEATS WITH THE MOST TEXT UNDER 20 px', ...r.smallByBeat.slice(0, 20).map(([id, n]) => `  ${id.padEnd(4)} ${n} chars`),
+  ].join('\n');
+  console.log(r);
+</script>
+</body>
+</html>

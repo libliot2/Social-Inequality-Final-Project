@@ -8,6 +8,7 @@
 import { h, s, clamp, lerp, ease, smooth, I, zoomAt, compose, apply, css, lerpView, draw } from './core.js';
 import { put, rise, svis } from './fx.js';
 import { L, EN } from './lang.js';
+import { CHAPTERS } from './team.js';
 
 export const ROAD_Y = 560;
 export const START_X = 150;
@@ -64,26 +65,26 @@ const KEYS = [
 const BANDS = [
   { from: 'a1', to: 'm0', g: ['apply', 'enroll'], hub: null },
   { from: 'm0', to: 's0', g: ['prep', 'enroll'], hub: 'm0', no: 2,
-    title: L('第二章 · 钱：一次备齐', 'Chapter 2 · Money, all at once'),
     ask: L('出身会不会经由<b>家庭的钱</b>，从“准备”到“入学”重新起作用？', 'Does origin re-enter through <b>family money</b>, from “prepare” to “enroll”?'),
     concept: L('经济资本', 'Economic capital'),
     lh: L('签证要我证明账上<b>现在</b>就有钱……我的存款：一本翻烂的单词书。', 'The visa wants proof the money is in my account <b>now</b>. My savings: one dog-eared vocabulary book.') },
   { from: 's0', to: 'g0', g: ['will', 'apply'], hub: 's0', no: 3,
-    title: L('第三章 · 接触得到，用得上吗', 'Chapter 3 · Within reach, but usable?'),
     ask: L('出身会不会经由<b>认识谁、知道什么</b>，影响“意愿”到“申请”？', 'Does origin shape “aspire” to “apply” through <b>who and what you know</b>?'),
     concept: L('社会资本 · 文化资本', 'Social · cultural capital'),
     lh: L('学长说“去问中介”，学姐说“千万别问中介”……那我问谁？', 'One senior says “ask an agent.” Another says “never ask an agent.” So… who do I ask?') },
   { from: 'g0', to: 'i0', g: ['prep', 'offer'], hub: 'g0', no: 4,
-    title: L('第四章 · 是成绩，还是家庭', 'Chapter 4 · Merit or family?'),
     ask: L('到了 offer：看的是<b>成绩（后致）</b>，还是<b>出身（先赋）</b>？', 'At the offer gate: is it <b>merit (achieved)</b> or <b>origin (ascribed)</b>?'),
     concept: L('先赋与后致 · 人力资本', 'Ascribed vs achieved · human capital'),
     lh: L('GPA 我卷到了。可申请表上“海外交流经历”那一栏……空着。', 'My GPA is fine. The “overseas exchange” box on the form, though… is empty.') },
   { from: 'i0', to: 'x1', g: ['prep', 'prep'], hub: 'i0', no: 5,
-    title: L('第五章 · 钱什么时候到', 'Chapter 5 · When does the money arrive?'),
     ask: L('学校的资助，能不能<b>截断</b>这些箭头？', 'Can university aid <b>cut</b> these arrows?'),
     concept: L('制度与机会结构', 'Institutions & opportunity structure'),
     lh: L('学校说交流资助“回国后发放”——那出发前的机票钱，先找谁借？', 'The school says exchange aid is paid “after you return.” So who lends me the plane fare?') },
 ];
+
+// beats where the map opens full-screen for a chapter hand-off (the HUD nav
+// flies the chapter title from here into its pill on the following beat)
+export const HUB_BEATS = BANDS.filter((b) => b.hub).map((b) => b.hub);
 
 // evidence pins (above the road) and case pins (below)
 const PINS = [
@@ -145,9 +146,9 @@ export function createMap(layer, tl) {
   svg.append(ticks);
 
   // S branch (drawn from k3 on) and S marker
-  const sBranch = s('path', { d: `M${S_PATH[1]} C${S_PATH[2]} ${S_PATH[3]} ${S_PATH[4]}`, pathLength: 1, fill: 'none', stroke: '#9AA0A8', 'stroke-width': 3, 'stroke-dasharray': '1 1' });
+  const sBranch = s('path', { d: `M${S_PATH[1]} C${S_PATH[2]} ${S_PATH[3]} ${S_PATH[4]}`, pathLength: 1, fill: 'none', stroke: '#838A94', 'stroke-width': 3, 'stroke-dasharray': '1 1' });
   const sRed = s('path', { d: S_D, pathLength: 1, fill: 'none', stroke: '#B4412E', 'stroke-width': 5, 'stroke-linecap': 'round' });
-  const sLbl = s('text', { x: S_PATH[4][0] + 24, y: S_PATH[4][1] + 8, 'font-size': 22, fill: '#394350', 'font-weight': 500 });
+  const sLbl = s('text', { x: S_PATH[4][0] + 24, y: S_PATH[4][1] + 8, 'font-size': 22, fill: '#333D4A', 'font-weight': 500 });
   sLbl.textContent = L('本校推免', 'Home-school place');
   svg.append(sBranch, sRed, sLbl);
 
@@ -211,15 +212,17 @@ export function createMap(layer, tl) {
   });
 
   // chapter title shown at each hand-off
-  const ctitle = put(root, 'div.st.m', { x: 960, y: 162, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
-  const ckick = put(root, 'div.kick', { x: 960, y: 122, anchor: 'tc' });
-  const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#394350` });
+  // chapter card: a large faint numeral behind a big question
+  const cnum = put(root, 'div.ghostN.cnum', { x: 960, y: 206, anchor: 'cc' });
+  const ctitle = put(root, 'div.st.xl', { x: 960, y: 150, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
+  const ckick = put(root, 'div.kick', { x: 960, y: 112, anchor: 'tc' });
+  const cask = put(root, 'div', { x: 960, y: 262, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#333D4A` });
   // Li Hua (fictional) leaves a note at every hand-off: the chapter question in a student's words
   const lhNote = put(root, 'div', { x: EN ? 1468 : 1450, y: EN ? 804 : 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
   lhNote.innerHTML = `<div class="tape" style="left:128px;top:-13px;transform:rotate(-4deg);width:110px;height:26px"></div>
-    <div style="font:500 13px/1 var(--mono);letter-spacing:.14em;color:#8A6A10">${L('李华的小纸条', 'A NOTE FROM LI HUA')}</div>
+    <div style="font:500 15px/1 var(--mono);letter-spacing:.14em;color:#8A6A10">${L('李华的小纸条', 'A NOTE FROM LI HUA')}</div>
     <div class="lht" style="font:${EN ? 'italic ' : ''}400 ${EN ? 21 : 25}px/1.42 var(--hand);color:#2B2A26;margin-top:10px;white-space:normal"></div>
-    <div style="font:400 13px/1 var(--mono);color:#8A6A10;margin-top:10px;text-align:right">${L('— 李华（虚构人物）', '— Li Hua (fictional)')}</div>`;
+    <div style="font:400 15px/1 var(--mono);color:#8A6A10;margin-top:10px;text-align:right">${L('— 李华（虚构人物）', '— Li Hua (fictional)')}</div>`;
   const lhText = lhNote.querySelector('.lht');
 
   let lastTitle = -1;
@@ -296,14 +299,17 @@ export function createMap(layer, tl) {
     let hub = null;
     for (const b of bands) if (b.hub && T.started(b.hub)) hub = b;
     const nx = hub ? nextOf(hub.hub) : null;
-    const tv = hub ? T.P(hub.hub, 0.45, 0.85) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0;
+    // the title hands over to the HUD flyer the moment the next beat starts
+    const tv = hub ? T.P(hub.hub, 0.45, 0.85) * (nx !== hub.hub && T.started(nx) ? 0 : 1) : 0;
     if (hub && hub.no !== lastTitle) {
-      ctitle.innerHTML = hub.title;
+      ctitle.innerHTML = CHAPTERS[`c${hub.no}`].q;
       ckick.innerHTML = L(`CHAPTER 0${hub.no} · 第${'一二三四五'[hub.no - 1]}章`, `CHAPTER 0${hub.no}`);
-      cask.innerHTML = `<span style="font:500 15px/1 var(--mono);letter-spacing:.14em;color:#9A5F0C;margin-right:14px">${L('地位获得模型 · 本章追问', 'STATUS ATTAINMENT · THIS CHAPTER ASKS')}</span>${hub.ask}<span class="chip amber" style="font-size:16px;margin-left:16px;padding:5px 12px">${hub.concept}</span>`;
+      cask.innerHTML = `<span style="font:500 17px/1 var(--mono);letter-spacing:.14em;color:#9A5F0C;margin-right:14px">${L('地位获得模型 · 本章追问', 'STATUS ATTAINMENT · THIS CHAPTER ASKS')}</span>${hub.ask}<span class="chip amber" style="font-size:18px;margin-left:16px;padding:5px 12px">${hub.concept}</span>`;
       lhText.innerHTML = hub.lh || '';
+      cnum.dataset.n = '0' + hub.no;
       lastTitle = hub.no;
     }
+    rise(cnum, hub ? T.P(hub.hub, 0.3, 0.9) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 40, blur: 12, s0: 1.08 });
     rise(ctitle, tv, { dy: 16 });
     rise(ckick, tv, { dy: 10, blur: 0 });
     rise(cask, hub ? T.P(hub.hub, 0.6, 0.95) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 8, blur: 0 });

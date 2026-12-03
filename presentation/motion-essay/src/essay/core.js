@@ -8,7 +8,9 @@ export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return 
 
 export const ease = {
   linear: (p) => p,
-  out: (p) => 1 - (1 - p) ** 3,
+  // motion tokens: entrances land softly (quartic out); camera moves use inOut
+  out: (p) => 1 - (1 - p) ** 4,
+  out3: (p) => 1 - (1 - p) ** 3,
   out5: (p) => 1 - (1 - p) ** 5,
   in: (p) => p ** 3,
   inOut: (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2),
@@ -86,11 +88,11 @@ function append(el, children) {
 
 /* ------------------------------------------------------------------ colour */
 export const C = {
-  ink: '#17202B', ink2: '#394350', ink3: '#6A7380', ink4: '#9AA0A8', rule: '#D9D0C1',
+  ink: '#17202B', ink2: '#333D4A', ink3: '#56606C', ink4: '#838A94', rule: '#D2C8B6',
   paper: '#F3EEE4', paper2: '#E9E2D4', card: '#FBF8F2', night: '#11161D',
   amber: '#C27A12', amberD: '#9A5F0C', amberS: '#F2DDB6',
   teal: '#2A7585', tealD: '#1D5966', tealS: '#D3E6E8',
-  grey: '#A9AEB4', light: '#D9D3C8', red: '#B4412E', redS: '#F3D9D2', hi: '#F7E27A',
+  grey: '#9BA0A7', light: '#D9D3C8', red: '#B4412E', redS: '#F3D9D2', hi: '#F7E27A',
 };
 
 export function rgb(hex) {
@@ -109,6 +111,14 @@ export const zoomAt = (F, k) => ({ a: k, e: F[0] * (1 - k), f: F[1] * (1 - k) })
 export const compose = (m1, m2) => ({ a: m1.a * m2.a, e: m1.a * m2.e + m1.e, f: m1.a * m2.f + m1.f });
 export const apply = (m, x, y) => [m.a * x + m.e, m.a * y + m.f];
 export const css = (m) => `matrix(${m.a},0,0,${m.a},${m.e},${m.f})`;
+// idle drift: a slow, tiny camera float (≤ 0.8 % scale, ≤ 3 px) on the ambient
+// clock, so a held frame breathes while the speaker talks. w fades it in/out.
+export function driftM(amb, w = 1) {
+  if (w <= 0.001) return I;
+  const TAU = Math.PI * 2;
+  const m = zoomAt([960, 540], 1 + w * 0.004 * (1 + Math.sin((amb * TAU) / 41)));
+  return { a: m.a, e: m.e + w * 3 * Math.sin((amb * TAU) / 29), f: m.f + w * 2 * Math.sin((amb * TAU) / 23 + 1) };
+}
 // interpolate two views; scale moves geometrically, the screen point under the
 // scale pivot moves linearly, so the move reads as a camera glide
 export function lerpView(m1, m2, p) {

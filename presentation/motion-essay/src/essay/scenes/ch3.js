@@ -1,7 +1,7 @@
 // 第三章 · 接触得到，用得上吗（成员 3）——Aron 的关系网 → 校园网络与惯习 → 合办校的分流
 import {
   h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, circ, arrow,
-  C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E, lens, L, EN,
+  C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E, lens, L, EN, css, rig,
 } from './kit.js';
 
 const SRC_ARON = L('<b>C005</b> Aron（Lan 2019 化名，S046）· 小城市出身；融资、录用与长期结果 unknown · 概念：Nan Lin（社会资本）', '<b>C005</b> Aron (pseudonym in Lan 2019, S046) · from a small city; funding, admission and long-run outcomes unknown · concept: Nan Lin (social capital)');
@@ -57,7 +57,7 @@ export const net = {
     const weak = put(ARON, 'div.hand.s', { x: 520, y: 690, html: L('信息弱', 'weak info'), rot: -28 });
     const lP = put(ARON, 'div.lbl', { x: PEER[0], y: PEER[1] - 32, anchor: 'bc', html: L('语言学校的同伴', 'Peers at language school') });
     const info = put(ARON, 'div.hand.s', { x: 990, y: 520, html: L('具体的申报信息', 'concrete application advice'), rot: -24 });
-    const lin = put(F, 'div.card', { x: EN ? 1230 : 1260, y: 600, w: EN ? 570 : 540, h: 190, html: `<div style="padding:24px 28px"><div class="kick" style="${EN ? 'font-size:15.5px;letter-spacing:.09em' : ''}"><b>${L('课程概念 · 社会资本', 'COURSE CONCEPT · SOCIAL CAPITAL')}</b> · Nan Lin</div><div style="font:700 ${EN ? 27 : 36}px/1.3 var(--serif);margin-top:14px">${L('社会资本 = 网络中<br><span style="color:#9A5F0C">可被动员</span>的资源', 'Social capital = resources in a network<br>that can be <span style="color:#9A5F0C">mobilized</span>')}</div></div>` });
+    const lin = put(F, 'div.card', { x: EN ? 1230 : 1260, y: 600, w: EN ? 570 : 540, h: 190, html: `<div style="padding:24px 28px"><div class="kick" style="${EN ? 'font-size:17px;letter-spacing:.09em' : ''}"><b>${L('课程概念 · 社会资本', 'COURSE CONCEPT · SOCIAL CAPITAL')}</b> · Nan Lin</div><div style="font:700 ${EN ? 27 : 36}px/1.3 var(--serif);margin-top:14px">${L('社会资本 = 网络中<br><span style="color:#9A5F0C">可被动员</span>的资源', 'Social capital = resources in a network<br>that can be <span style="color:#9A5F0C">mobilized</span>')}</div></div>` });
 
     // campus network
     const csv = svgLayer(B);
@@ -65,14 +65,14 @@ export const net = {
     const cen = put(F, 'div.chip.ink', { x: CEN[0], y: CEN[1], anchor: 'cc', html: L('精英校园', 'Elite campus'), style: 'font-size:22px;padding:12px 22px' });
     const clL = CL.map((c) => put(F, 'div.lbl', { x: c.x, y: c.y + (c.y < 560 ? -96 : 86), anchor: 'cc', html: c.name }));
     const blob = put(B, 'div', { x: 960, y: 250, w: 760, h: 640, style: 'border-radius:46% 54% 50% 50% / 52% 46% 54% 48%;background:radial-gradient(closest-side,rgba(242,221,182,.85),rgba(242,221,182,.35));border:2px dashed #C27A12' });
-    const blobL = put(F, 'div.chip.amber', { x: 1340, y: 236, anchor: 'tc', html: L('升学脚本：同伴 · 校友 · 规范', 'The script: peers · alumni · norms'), style: 'font-size:17px' });
+    const blobL = put(F, 'div.chip.amber', { x: 1340, y: 236, anchor: 'tc', html: L('升学脚本：同伴 · 校友 · 规范', 'The script: peers · alumni · norms'), style: 'font-size:19px' });
     const bour = put(F, 'div.card', { x: 110, y: 640, w: 680, h: 200, html: `<div style="padding:24px 28px"><div class="kick"><b>${L('课程概念 · 文化资本', 'COURSE CONCEPT · CULTURAL CAPITAL')}</b> · Bourdieu</div><div style="font:700 ${EN ? 26 : 34}px/1.3 var(--serif);margin-top:14px">${L('制度惯习：学校在告诉你<br>“应该去哪里、去哪种学校”', 'Institutional habitus: the school tells you<br>where to go, and to which kind of school')}</div></div>` });
     const e84 = note(F, 110, 870, L('北大 36 名已获无条件 offer 者 + 11 场活动观察 · 只有成功者、均来自优势家庭 → 说明机制，不说明比例', '36 PKU students with unconditional offers + 11 events · successful, advantaged students only → a mechanism, not a proportion'), 680);
     const hs = put(F, 'div.hand.s', { x: 110, y: 560, html: L('用不用得上，取决于是否被带进这套脚本', 'usable only if you are drawn into the script') });
 
     const camp = dots.group('campus', NC);
-    const cOn = form(NC, (i) => ({ x: campusPts[i][0], y: campusPts[i][1], r: 6, c: '#394350' }));
-    const cStart = form(NC, (i) => ({ x: CEN[0], y: CEN[1], r: 2, c: '#394350', a: 0 }));
+    const cOn = form(NC, (i) => ({ x: campusPts[i][0], y: campusPts[i][1], r: 6, c: '#333D4A' }));
+    const cStart = form(NC, (i) => ({ x: CEN[0], y: CEN[1], r: 2, c: '#333D4A', a: 0 }));
     const cScript = form(NC, (i) => ({ x: campusPts[i][0], y: campusPts[i][1], r: inScript[i] ? 6.5 : 5.5, c: inScript[i] ? C.ink : '#B9B4AA' }));
     camp.key('s3', cStart, { a: 0, b: 0.01, view }).key('s3', cOn, { a: 0.3, b: 0.85, stagger: 0.5, view, arc: 40 })
       .key('s4', (prev) => {
@@ -93,9 +93,12 @@ export const net = {
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       // Aron network
+      // camera on Aron's network: a slow push onto the peer edge in s2, then the
+      // whole network steps back into the corner (soft, faded) as the campus opens
       const shrink = T.P('s3', 0, 0.5, ease.inOut);
-      ARON.style.transform = shrink ? `matrix(${lerp(1, 0.62, shrink)},0,0,${lerp(1, 0.62, shrink)},${lerp(0, -40, shrink)},${lerp(0, 40, shrink)})` : '';
+      ARON.style.transform = css(rig(T, [['s2', 0.1, 0.95, [955, 490], 1.04], ['s3', 0, 0.5, [-105, 105], 0.62]]));
       ARON.style.opacity = String(lerp(1, 0.35, shrink) * (1 - T.P('s4', 0, 0.4)) * (1 - exit));
+      ARON.style.filter = shrink > 0.001 ? `blur(${(1.6 * shrink).toFixed(2)}px) saturate(${(1 - 0.5 * shrink).toFixed(3)})` : '';
       const p1 = (a, b) => T.P('s1', a, b, ease.inOut);
       fade(nA, p1(0.35, 0.6)); fade(nF, p1(0.45, 0.65)); fade(nG, p1(0.6, 0.8));
       [eFam, eAg, eAgA].forEach((e, i) => { const p = p1(0.45 + i * 0.12, 0.7 + i * 0.1); draw(e, p); e.style.visibility = p > 0 ? 'visible' : 'hidden'; });
@@ -151,21 +154,21 @@ export const fork = {
     const kick = put(F, 'div.kick', { x: 110, y: 196, html: L('单所中美合作高校 · <b>23</b> 名有深造计划的本科生 · 选择方向', 'ONE SINO-US JOINT UNIVERSITY · <b>23</b> UNDERGRADUATES PLANNING FURTHER STUDY · CHOSEN DIRECTION') });
     const campus = put(B, 'div', { x: 150, y: 400, w: 400, h: 320, style: 'border:2.5px solid #17202B;border-radius:28px;background:rgba(251,248,242,.75)' });
     const campusL = put(F, 'div.lbl', { x: 350, y: 380, anchor: 'bc', html: L('一所中美合作高校', 'A Sino-US joint university') });
-    const emptied = put(F, 'div', { x: 350, y: 560, anchor: 'cc', html: `<div style="font:700 30px/1.4 var(--serif);color:#9AA0A8;text-align:center">${L('23 人<br>→ 两个方向', '23 students<br>→ two directions')}</div>` });
+    const emptied = put(F, 'div', { x: 350, y: 560, anchor: 'cc', html: `<div style="font:700 30px/1.4 var(--serif);color:#838A94;text-align:center">${L('23 人<br>→ 两个方向', '23 students<br>→ two directions')}</div>` });
     const sv = svgLayer(B);
     const exitRoad = path(sv, 'M550,560 L640,560', { stroke: C.ink, 'stroke-width': 4 });
     const up = path(sv, UPD, { stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
     const lo = path(sv, LOD, { stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    const upL = put(F, 'div', { x: 1780, y: 250, anchor: 'br', html: `<span style="font:700 34px/1 var(--serif)">${L('海外方向', 'Abroad')}</span> <span class="num" style="font-size:40px;margin-left:10px">13</span>` });
-    const loL = put(F, 'div', { x: 1780, y: 862, anchor: 'tr', html: `<span style="font:700 34px/1 var(--serif)">${L('境内', 'In China')}</span> <span class="num" style="font-size:40px;margin:0 10px">10</span><span class="lbl s">${L('合作办学 5 · 其他 5', 'joint programmes 5 · other 5')}</span>` });
-    const choice = put(F, 'div.chip.unk', { x: 110, y: 760, html: L('选择方向 ≠ 录取结果', 'chosen direction ≠ admission result'), style: 'font-size:16px' });
+    const upL = put(F, 'div', { x: 1780, y: 250, anchor: 'br', html: `<span style="font:700 34px/1 var(--serif)">${L('海外方向', 'Abroad')}</span> <span class="num" style="font-size:76px;margin-left:12px">13</span>` });
+    const loL = put(F, 'div', { x: 1780, y: 862, anchor: 'tr', html: `<span style="font:700 34px/1 var(--serif)">${L('境内', 'In China')}</span> <span class="num" style="font-size:76px;margin:0 12px">10</span><span class="lbl s">${L('合作办学 5 · 其他 5', 'joint programmes 5 · other 5')}</span>` });
+    const choice = put(F, 'div.chip.unk', { x: 110, y: 760, html: L('选择方向 ≠ 录取结果', 'chosen direction ≠ admission result'), style: 'font-size:18px' });
     const voice = (x, y, w, id, html) => put(F, 'div.card', { x, y, w, html: `<div style="padding:18px 22px"><div class="kick"><b>${id}</b> · ${L('本人叙述（大意）', 'OWN ACCOUNT (PARAPHRASED)')}</div><div style="font:500 ${EN ? 19 : 22}px/1.5 var(--sans);margin-top:10px;color:#17202B">${html}</div></div>` });
     const v1 = voice(1020, 330, 560, 'C030', L('把在合办校学习和自己的<b>海外竞争力</b>联系起来 → 拿到美国常春藤院校 offer', 'Linked the joint university to their <b>competitiveness abroad</b> → offer from a US Ivy League school'));
     const v2 = voice(860, 620, 440, 'C031', L('计算机方向：和<b>传统高校的朋友</b>比较课程，觉得方向不够匹配 → 倾向国内', 'Computing: compared courses with <b>friends at traditional universities</b>, found a poor fit → leaned domestic'));
     const v3 = voice(1330, 620, 440, 'C032', L('想学翻译：比较中文教学、<b>成本效益</b>、国内认可 → 倾向国内硕士', 'Translation: weighed Chinese-medium teaching, <b>value for money</b>, recognition at home → domestic master’s'));
-    const unk = [v1, v2, v3].map((v) => put(v, 'div.stamp.grey', { html: L('unknown<small>家庭 · GPA · 奖助</small>', 'unknown<small>family · GPA · aid</small>'), style: 'font-size:16px;right:-14px;bottom:-30px;background:rgba(243,238,228,.85)' }));
+    const unk = [v1, v2, v3].map((v) => put(v, 'div.stamp.grey', { html: L('unknown<small>家庭 · GPA · 奖助</small>', 'unknown<small>family · GPA · aid</small>'), style: 'font-size:18px;right:-14px;bottom:-30px;background:rgba(243,238,228,.85)' }));
     const not985 = put(F, 'div.hand.s.ink', { x: 110, y: 820, html: L('合办校，不是传统 985', 'a joint university, not a traditional 985') });
-    const lat = put(F, 'div.chip.amber', { x: 110, y: 880, html: L('→ 横向分化（EMI）的提示', '→ a hint of horizontal differentiation (EMI)'), style: 'font-size:17px' });
+    const lat = put(F, 'div.chip.amber', { x: 110, y: 880, html: L('→ 横向分化（EMI）的提示', '→ a hint of horizontal differentiation (EMI)'), style: 'font-size:19px' });
 
     // dots: campus network -> 23 students -> two roads
     const camp = dots.group('campus', NC);
@@ -190,6 +193,8 @@ export const fork = {
     });
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'will', 5); view.m = c.m; view.alpha = c.a; }
+      // r1 frames the campus close; r2 follows the students out along the fork; r3 opens wide for the voices
+      else view.m = rig(T, [['r1', 0, 0.6, [350, 560], 1.05], ['r2', 0.05, 0.9, [1080, 560], 1], ['r3', 0, 0.5, [960, 540], 1]]);
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kick, T.P('r1', 0.4, 0.8), exit, { blur: 0 });

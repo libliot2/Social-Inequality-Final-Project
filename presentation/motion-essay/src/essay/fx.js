@@ -51,12 +51,82 @@ export function vis(e, p) {
 }
 
 // fade + rise + de-blur
-export function rise(e, p, { dy = 22, dx = 0, blur = 7, s0 = 1 } = {}) {
+export function rise(e, p, { dy = 18, dx = 0, blur = 5, s0 = 0.985 } = {}) {
   if (!vis(e, p)) return;
   const k = 1 - p;
   e.style.opacity = String(clamp(p * 1.15));
   tf(e, (dx || dy ? `translate(${dx * k}px,${dy * k}px)` : '') + (s0 !== 1 ? ` scale(${lerp(s0, 1, p)})` : ''));
   e.style.filter = blur && FX.blur && k > 0.01 ? `blur(${blur * k * FX.blur}px)` : '';
+  // panels (cards, case files) unfold top-down as they rise instead of only fading
+  if (e._panel === undefined) e._panel = e.classList.contains('card') || e.classList.contains('file');
+  if (e._panel) e.style.clipPath = p >= 1 ? '' : `inset(-40px -40px ${((1 - ease.inOut(clamp(p))) * 100).toFixed(2)}% -40px)`;
+}
+// headline reveal: a soft-edged mask sweeps left to right while the line
+// settles upward (reads as the line being "written in", not faded in)
+export function reveal(e, p, { dy = 14, feather = 28 } = {}) {
+  if (!vis(e, p)) return;
+  const a = p * (100 + feather) - feather;
+  e.style.opacity = String(clamp(p * 2.2));
+  tf(e, dy && p < 1 ? `translate(0,${(dy * (1 - p)).toFixed(2)}px)` : '');
+  const m = p >= 1 ? '' : `linear-gradient(90deg,#000 ${a.toFixed(2)}%,transparent ${(a + feather).toFixed(2)}%)`;
+  e.style.webkitMaskImage = m; e.style.maskImage = m;
+  e.style.filter = '';
+}
+// kinetic headline: words (Chinese: characters) rise into place one after
+// another, each from a little below and soft; highlights sweep afterwards.
+// Text nodes are wrapped once; inline markup (<em>, <mark>, <br>) is kept.
+const CJK = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
+function splitWords(e) {
+  const ws = [];
+  const walk = (n) => {
+    [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        // a word, or one CJK character with any punctuation that must stay with it
+        const parts = c.textContent.match(/[\u3400-\u9fff][\u3000-\u303f\uff00-\uffef“”‘’]*|[“‘（(《][\u3400-\u9fff]|\s+|[^\s\u3400-\u9fff]+/g) || [];
+        parts.forEach((w) => {
+          if (/^\s+$/.test(w)) { frag.append(w); return; }
+          const sp = document.createElement('span');
+          sp.textContent = w;
+          sp.style.display = 'inline-block';
+          frag.append(sp);
+          ws.push(sp);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+  };
+  walk(e);
+  return ws;
+}
+export function cascade(e, p, { dy = 0.5, blur = 6, spread = 0.55 } = {}) {
+  if (!e._ws) { e._ws = splitWords(e); e._wp = -1; }
+  if (!vis(e, p)) { e._wp = -1; return; }
+  e.style.opacity = '1';
+  e.style.webkitMaskImage = e.style.maskImage = '';
+  e.style.filter = '';
+  tf(e, '');
+  if (p === e._wp) return;
+  e._wp = p;
+  const n = e._ws.length, st = n > 1 ? spread / (n - 1) : 0, d = 1 - spread;
+  e._ws.forEach((w, i) => {
+    const u = clamp((p - i * st) / d);
+    if (u >= 1) { w.style.opacity = ''; w.style.transform = ''; w.style.filter = ''; return; }
+    const k = 1 - ease.out(u);
+    w.style.opacity = String(clamp(u * 1.8));
+    w.style.transform = `translate(0,${(dy * k).toFixed(3)}em)`;
+    w.style.filter = FX.blur && k > 0.02 ? `blur(${(blur * k * FX.blur).toFixed(2)}px)` : '';
+  });
+}
+// focus pull: push an element (usually a full-frame sub-layer) into the
+// background so the beat's subject reads first. p = 0 sharp, 1 receded.
+export function recede(e, p, { o = 0.32, blur = 1.6, s = 0.985 } = {}) {
+  if (p <= 0.001) { if (e._rc) { e.style.opacity = ''; e.style.filter = ''; e.style.transform = e._base || ''; e._rc = false; } return; }
+  e._rc = true;
+  e.style.opacity = String(lerp(1, o, p));
+  e.style.filter = `${FX.blur ? `blur(${(blur * p).toFixed(2)}px) ` : ''}saturate(${(1 - 0.55 * p).toFixed(3)})`;
+  if (!e.style.transformOrigin) e.style.transformOrigin = '960px 540px';
+  tf(e, `scale(${lerp(1, s, p).toFixed(4)})`);
 }
 export function fade(e, p) {
   if (!vis(e, p)) return;
@@ -65,7 +135,14 @@ export function fade(e, p) {
 // in/out window: rise in with p, fade out with q (q = exit progress)
 export function io(e, p, q = 0, opt) {
   const v = p * (1 - q);
-  if (q > 0 && p >= 1) { if (!vis(e, v)) return; e.style.opacity = String(v); tf(e, `translate(0,${-10 * q}px)`); e.style.filter = ''; return; }
+  // exit: the element steps back (slightly smaller and soft) rather than sliding away
+  if (q > 0 && p >= 1) {
+    if (!vis(e, v)) return;
+    e.style.opacity = String(v);
+    tf(e, `translate(0,${(-6 * q).toFixed(2)}px) scale(${(1 - 0.025 * q).toFixed(4)})`);
+    e.style.filter = FX.blur && q > 0.01 ? `blur(${(3.5 * q * FX.blur).toFixed(2)}px)` : '';
+    return;
+  }
   rise(e, p, opt);
   if (q > 0) e.style.opacity = String(v);
 }

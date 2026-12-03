@@ -37,13 +37,13 @@ const SRC_C028 = L('<b>C028</b> · 华中科技大学 OEI&SES 飞跃手册（202
 export default {
   id: 'open', chapter: 'pro', speaker: 'M1', budget: 62,
   beats: [
-    { id: 'o0', dur: 1.6, hud: false, note: L('（全黑，一个光点）大家好，我们是第六组。先请出一位老朋友。', '(Dark screen) Hi everyone, we’re Group 6. First, an old friend.') },
-    { id: 'oL', dur: 3.0, hud: false, pdf: true, src: L('李华：高考英语书面表达题里的常客，虚构人物，不设案例号；本片用他串联叙事，所有证据另有出处', 'Li Hua: the stock name in Chinese English-exam writing prompts; fictional, no case number. He threads the story; all evidence has its own source'), note: L('（举手，停 3 秒）大家高中都帮李华写过信吧？今天他想自己出国读研。李华是虚构的，但我们的数据全是真的。', '(Raise hand, pause 3s) You all wrote letters for Li Hua in high school, right? Today, he wants to study abroad himself. Li Hua is fictional — our data are real.') },
-    { id: 'o1', dur: 2.6, src: SRC_C028, note: L('看看现实里的“李华”：华科的 S 同学。成绩好、英语好、还交换过一学期——完全准备好了。', 'Meet a real “Li Hua”: Student S from HUST. Great grades, good English, one exchange abroad — totally ready.') },
-    { id: 'o2', dur: 3.4, src: SRC_C028, note: L('但他最后留在了国内。一个大原因是不想让家里花太多钱，他也权衡了申博机会，最后留在华科读研。', 'Yet he stayed home. One big reason was not putting a big cost on his family. He also weighed PhD chances, and stayed at HUST.') },
-    { id: 'o3', dur: 2.0, pdf: true, src: SRC_C028, note: L('他的家庭收入和是否申请都未知。一个故事只想问：成绩已经很好了，家庭还重要吗？', 'His income and application are unknown. One story just asks: when grades are great, does family still matter?') },
-    { id: 'o4', dur: 3.6, hud: false, pdf: true, note: L('（片名）S 只是这里的一个点：《门后的台阶》。', '(Title) S is one dot here: Steps Behind the Gate.') },
-    { id: 'o5', dur: 2.8, src: L('示意图：点的颜色代表家庭背景（琥珀 = 优势家庭，青蓝 = 工农家庭，墨色 = 其他 / 未分类）；台阶高度不是数据，下面逐章用证据检验', 'Illustration: dot colour = family background (amber = advantaged, teal = worker or farmer families, ink = other / unclassified). Step heights are not data; each chapter tests this with evidence'), note: L('同一扇门，台阶并不齐平。我们看数据。', 'Same gate, unequal steps. Let’s check the data.') },
+    { id: 'o0', dur: 1.6, hud: false, note: L('（全黑，一个光点）大家好，我们是第六组。首先，让我们欢迎一位老朋友。', '(Dark screen) Hi everyone, we’re Group 6. First, let’s welcome an old friend.') },
+    { id: 'oL', dur: 3.0, hud: false, pdf: true, src: L('李华：高考英语书面表达题里的常客，虚构人物，不设案例号；本片用他串联叙事，所有证据另有出处', 'Li Hua: the stock name in Chinese English-exam writing prompts; fictional, no case number. He threads the story; all evidence has its own source'), note: L('（举手，停 3 秒）大家高中有多少人帮李华写过信？今天，他想自己出国。', '(Raise hand, pause 3s) How many of you wrote letters for Li Hua in high school? Today, he wants to go abroad himself.') },
+    { id: 'o1', dur: 2.6, src: SRC_C028, note: L('这里有一位现实里的“李华”：华科的 S 同学。他成绩优秀、英语很好，还交换过一学期，出国留学看起来不是问题。', 'Here is a real “Li Hua”: Student S from HUST. He had great grades, good English, and one semester abroad, so going abroad seemed like no problem for him.') },
+    { id: 'o2', dur: 3.4, src: SRC_C028, note: L('但他最后留在了国内。一个主要原因是不想让家里背上沉重费用，他也权衡了申博机会，最后留在华科读研。', 'Yet he stayed in China. One big reason was avoiding a heavy cost for his family. He also weighed PhD chances, and stayed at HUST.') },
+    { id: 'o3', dur: 2.0, pdf: true, src: SRC_C028, note: L('我们不知道他的家庭收入，也不知道他有没有正式申请。他的故事想问：当成绩已经很好，家庭还重要吗？', 'We don’t know his income, or if he applied. His story asks: when grades are great, does family still matter?') },
+    { id: 'o4', dur: 3.6, hud: false, pdf: true, note: L('（等片名）S 只是这群学生中的一个。我们今天的题目是：《门后的台阶》。', '(Pause for title) S is just one student in this crowd. Our topic is Steps Behind the Gate.') },
+    { id: 'o5', dur: 2.8, src: L('示意图：点的颜色代表家庭背景（琥珀 = 优势家庭，青蓝 = 工农家庭，墨色 = 其他 / 未分类）；台阶高度不是数据，下面逐章用证据检验', 'Illustration: dot colour = family background (amber = advantaged, teal = worker or farmer families, ink = other / unclassified). Step heights are not data; each chapter tests this with evidence'), note: L('进了同一扇校门，后面的台阶并不齐平。我们来看看数据。', 'Behind the same school gate, the steps are not equal. Let’s check the data.') },
   ],
   redline: L('别说“他因为穷才没出国”：家庭收入 unknown，只能说“他把家庭费用列为重要理由之一”。李华是虚构的，不能当证据。台阶是示意，不是数据。', 'Do not say “he stayed because he was poor”: family income is unknown; say he listed family cost as one main reason. Li Hua is fictional, never evidence. The steps are an illustration, not data.'),
   mount(ctx) {
@@ -70,7 +70,7 @@ export default {
     const who = put(aF, 'div', { x: 500, y: 360, html: L('<div class="st xl">S 同学</div><div class="lbl l" style="margin-top:6px">华中科技大学 · 光电本科</div>', '<div class="st xl">Student S</div><div class="lbl l" style="margin-top:6px">HUST · optoelectronics undergraduate</div>') });
     const CREDS = L(['专业加权排名约<b class="hl" style="--hl:0%;background-image:linear-gradient(#F7E27A,#F7E27A)"> 前 10% </b>', '参加过语言考试', '海外交流一学期'],
       ['Ranked about <b class="hl" style="--hl:0%;background-image:linear-gradient(#F7E27A,#F7E27A)"> top 10% </b> of his major', 'Language test taken', 'One semester on exchange abroad']);
-    const creds = CREDS.map((c, i) => put(aF, 'div.chip', { x: 1060, y: 360 + i * 78, html: `<span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#17202B;color:#F3EEE4;font:700 16px/1 var(--num)">✓</span>${c}`, style: 'font-size:26px;padding:12px 22px 12px 12px;transform-origin:0 50%' }));
+    const creds = CREDS.map((c, i) => put(aF, 'div.chip', { x: 1060, y: 360 + i * 78, html: `<span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#17202B;color:#F3EEE4;font:700 18px/1 var(--num)">✓</span>${c}`, style: 'font-size:26px;padding:12px 22px 12px 12px;transform-origin:0 50%' }));
     const credPos = creds.map((_, i) => [1060, 360 + i * 78]);
 
     // S: lives in the "over" layer so it can glow on the dark opening
@@ -78,17 +78,17 @@ export default {
     S.style.cssText += ';width:22px;height:22px';
     S.innerHTML = '<i style="position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(240,185,90,.55),rgba(240,185,90,0) 70%)"></i><b style="position:absolute;inset:0;border-radius:50%;background:#F0B95A"></b><em style="position:absolute;inset:-10px;border-radius:50%;border:2.5px solid #17202B;opacity:0"></em><span style="position:absolute;left:50%;top:-44px;transform:translateX(-50%);font:500 20px/1 var(--mono);color:#17202B;opacity:0">S</span>';
     const [Sglow, Sdot, Sring, Stag] = S.children;
-    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 15px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
+    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 18px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
 
     // oL: Li Hua's exam prompt, lit on the dark stage (fictional framing device)
     const LH = h('div.layer');
     over.append(LH);
-    const lhK = put(LH, 'div', { x: 1210, y: 226, anchor: 'tc', html: `<div style="font:500 16px/1 var(--mono);letter-spacing:.22em;color:#F0B95A;text-align:center">${L('全中国最有名的同学', 'THE MOST FAMOUS STUDENT IN CHINA')}</div>` });
+    const lhK = put(LH, 'div', { x: 1210, y: 226, anchor: 'tc', html: `<div style="font:500 18px/1 var(--mono);letter-spacing:.22em;color:#F0B95A;text-align:center">${L('全中国最有名的同学', 'THE MOST FAMOUS STUDENT IN CHINA')}</div>` });
     const paper = put(LH, 'div', { x: 800, y: 270, w: 820, h: 470, rot: -1.4, style: 'background:#FBF7EC;border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04);background-image:repeating-linear-gradient(transparent 0 47px,rgba(120,150,190,.22) 47px 48px);background-position:0 150px' });
     paper.innerHTML = `<div style="padding:30px 46px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 15px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 18px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
       <div class="pq" style="font:500 ${EN ? 27 : 30}px/1.6 var(--serif);color:#17202B;margin-top:26px">${L('假如你是<u style="text-decoration-color:#B4412E;text-underline-offset:6px">李华</u>，刚刚考进一所精英大学。你的外国笔友 Peter 来信，问你毕业后要不要去他的国家读研。请给他回信。', 'Suppose you are <u style="text-decoration-color:#B4412E;text-underline-offset:6px">Li Hua</u>. You have just entered an elite university. Your pen pal Peter writes to ask whether you will come to his country for graduate school. Write him a reply.')}</div>
-      <div style="font:400 18px/1 var(--sans);color:#6A7380;margin-top:18px">${L('注意：词数 80 左右。', 'Note: about 80 words.')}</div></div>`;
+      <div style="font:400 18px/1 var(--sans);color:#56606C;margin-top:18px">${L('注意：词数 80 左右。', 'Note: about 80 words.')}</div></div>`;
     const pq = paper.querySelector('.pq');
     const lhHand = put(LH, 'div.hand', { x: 836, y: 776, rot: -2, html: L('李华：给 Peter 写了十几年信，这次想自己去一趟。', 'Li Hua: “Years of letters to Peter. This time I’d like to go myself.”'), style: 'color:#F0B95A' });
     const lhStamp = put(LH, 'div.stamp', { x: 1430, y: 640, html: L('虚构人物<small>FICTIONAL · 不作证据</small>', 'FICTIONAL<small>NOT EVIDENCE</small>') });
@@ -113,7 +113,7 @@ export default {
         </div></div>`;
     const st1 = put(file, 'div.stamp.grey', { x: 230, y: 268, html: 'UNKNOWN' });
     const st2 = put(file, 'div.stamp.grey', { x: 230, y: 336, html: 'UNKNOWN' });
-    const q3 = put(aFix, 'div.st.l', { x: 1080, y: 300, w: 720, html: L('成绩够了，<mark>家庭背景</mark>还会起作用吗？', 'Grades were enough. Does <mark>family background</mark> still matter?') });
+    const q3 = put(aFix, 'div.st.l', { x: 1060, y: 236, w: 760, html: L('成绩够了，<mark>家庭背景</mark>还会起作用吗？', 'Grades were enough. Does <mark>family background</mark> still matter?') });
     const q3n = put(aFix, 'div.hand.s.ink', { x: 150, y: 690, html: L('个案只说明机制，不代表比例', 'one case shows a mechanism, not a proportion') });
 
     // ---------------- B: wide shot (crowd, gate, title, stairs)
@@ -132,12 +132,12 @@ export default {
     const stairs = path(gSvg, stairsPath(890, 860), { stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' });
     const lineStart = line(gSvg, 870, 860, 1790, 860, { stroke: C.ink, 'stroke-width': 3 });
     const title = put(bF, 'div', { x: 960, y: 92, anchor: 'tc', html: L(`<div style="font:900 156px/1 var(--serif);letter-spacing:.06em;text-align:center">门后的台阶</div>`, `<div style="font:900 118px/1 var(--serif);letter-spacing:-.01em;text-align:center">Steps Behind the Gate</div>`) });
-    const sub = put(bF, 'div', { x: 960, y: 250, anchor: 'tc', w: 1600, html: L('<div style="font:500 34px/1.3 var(--sans);text-align:center;color:#394350">进了精英大学，出国深造的起跑线就拉平了吗？</div>', '<div style="font:500 32px/1.3 var(--sans);text-align:center;color:#394350">Once you are in an elite university, is the starting line for study abroad level?</div>') });
-    const en = put(bF, 'div.kick', { x: 960, y: 322, anchor: 'tc', html: L('Does getting into an elite university level the playing field? — Family background &amp; overseas postgraduate access', '门后的台阶 · Family background and access to overseas postgraduate study'), style: 'letter-spacing:.08em;text-transform:none;font-size:17px' });
-    const grp = put(bF, 'div.chip.ink', { x: 960, y: 368, anchor: 'tc', html: `${GROUP.no} · ${GROUP.course}`, style: 'font-size:17px' });
+    const sub = put(bF, 'div', { x: 960, y: 250, anchor: 'tc', w: 1600, html: L('<div style="font:500 34px/1.3 var(--sans);text-align:center;color:#333D4A">进了精英大学，出国深造的起跑线就拉平了吗？</div>', '<div style="font:500 32px/1.3 var(--sans);text-align:center;color:#333D4A">Once you are in an elite university, is the starting line for study abroad level?</div>') });
+    const en = put(bF, 'div.kick', { x: 960, y: 322, anchor: 'tc', html: L('Does getting into an elite university level the playing field? — Family background &amp; overseas postgraduate access', '门后的台阶 · Family background and access to overseas postgraduate study'), style: 'letter-spacing:.08em;text-transform:none;font-size:19px' });
+    const grp = put(bF, 'div.chip.ink', { x: 960, y: 368, anchor: 'tc', html: `${GROUP.no} · ${GROUP.course}`, style: 'font-size:19px' });
     const stmt = put(bF, 'div.st.xl', { x: 960, y: 150, anchor: 'tc', html: L('同一扇校门 <mark>≠</mark> 同一级台阶', 'Same gate <mark>≠</mark> same step'), style: 'white-space:nowrap' });
     const lineLbl = put(bF, 'div.lbl', { x: 880, y: 880, html: L('门后：同一条起跑线？', 'Behind the gate: one starting line?') });
-    const ill = put(bF, 'div.chip.unk', { x: 1790, y: 930, anchor: 'tr', html: L('示意 · 不是数据 · 下面逐章检验', 'Illustration · not data · tested chapter by chapter'), style: 'font-size:16px' });
+    const ill = put(bF, 'div.chip.unk', { x: 1790, y: 930, anchor: 'tr', html: L('示意 · 不是数据 · 下面逐章检验', 'Illustration · not data · tested chapter by chapter'), style: 'font-size:18px' });
 
     // ---------------- crowd dots
     const viewB = { m: I };
@@ -235,8 +235,9 @@ export default {
       // ---------- o3 overlays + dim
       const dim = T.P('o3', 0, 0.5);
       const zout = T.P('o4', 0, 0.22);
-      [aB, aF].forEach((e) => { e.style.opacity = String(lerp(1, 0.2, dim)); });
-      [hand1, hand1b, hand2].forEach((e) => { if (dim) e.style.opacity = String(lerp(1, 0.2, dim)); });
+      // focus pull: the road scene falls back (fainter and soft) behind the case file
+      [aB, aF].forEach((e) => { e.style.opacity = String(lerp(1, 0.14, dim)); e.style.filter = dim ? `blur(${(2 * dim).toFixed(2)}px)` : ''; });
+      [hand1, hand1b, hand2].forEach((e) => { if (dim) e.style.opacity = String(lerp(1, 0.14, dim)); });
       io(file, T.P('o3', 0.05, 0.6), zout, { dx: -40, dy: 0 });
       stamp(st1, T.P('o3', 0.45, 0.75)); stamp(st2, T.P('o3', 0.55, 0.85), -4);
       io(q3, T.P('o3', 0.3, 0.85), zout, { dy: 24 });
@@ -251,7 +252,7 @@ export default {
       aB.style.transform = aF.style.transform = aO.style.transform = `${Am} ${panT}`;
       const aAlpha = 1 - T.P('o4', 0.32, 0.7);
       aO.style.opacity = String(aAlpha);
-      if (T.started('o4')) { aB.style.opacity = String(0.2 * aAlpha); aF.style.opacity = String(0.2 * aAlpha); }
+      if (T.started('o4')) { aB.style.opacity = String(0.14 * aAlpha); aF.style.opacity = String(0.14 * aAlpha); aB.style.filter = aF.style.filter = `blur(${(2 * (1 - zq)).toFixed(2)}px)`; }
       viewB.m = compose(A, M_B);
       const bShow = T.P('o4', 0.1, 0.5);
       bB.style.transform = bF.style.transform = css(viewB.m);

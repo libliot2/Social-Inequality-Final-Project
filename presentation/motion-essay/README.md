@@ -91,24 +91,26 @@ python3 presentation/motion-essay/tools/serve.py
 1. `node tools/timeline.mjs`：同步总时长。
 2. `node tools/check-data.mjs`：核对数字。
 3. `mh preview --times '[…]' --contact-sheet --output-dir .tmp/previews/新目录`：看画面（英文先 `node tools/lang.mjs en`，看完切回 `zh`）。
+4. 起本地服务后打开 `tools/stage-audit.html`（英文加 `?lang=en`）：逐拍检查字号分布、文字遮挡与出画。观众需要读的字不小于 20px，遮挡与出画应为 0。
 
 也可以 `mh open` 在 Studio 里拖时间轴逐帧检查。
 
 ```
 src/scene.js · scene-en.js MotionHarness 入口（中文 / 英文；整部短片 = 一个场景）
+src/scene-print.js · scene-en-print.js  导出 PDF 用的入口（来源行保留全文，export-pdf.mjs 自动切换）
 src/essay/lang.js         语言开关与 L('中文', 'English')
 src/essay/timeline.js     场景 → 拍 → 时间轴；P('拍id') 给出该拍的动画进度
 src/essay/engine.js       图层：纸面 · 场景后层 · 证据地图 · 粒子 · 场景前层 · HUD · 暗场/光圈 · 颗粒
 src/essay/map.js          证据地图（一条路、五道门）：全屏 / 底部进度路 / 全景 / 模型框；证据针、案例针、李华的小纸条
 src/essay/dots.js         “一个点 = 一个学生”的粒子系统：按拍变换队形，走弧线、错峰、方格 ↔ 圆点
-src/essay/fx.js           上浮去模糊、手写擦除、打字机、计数、荧光笔、印章、箭头
-src/essay/hud.js          章节角标、讲者、来源、场景编号、进度条、交棒名条
+src/essay/fx.js           上浮去模糊、柔和揭开、焦点拉远、手写擦除、打字机、计数、荧光笔、印章、箭头
+src/essay/hud.js          顶部章节导航、讲者、来源（放映简写 / PDF 全文）、场景编号、进度条、交棒名条
 src/essay/data.js         所有上屏数字（逐项标 Evidence ID）与参考文献
 src/essay/team.js         组号、五人信息、章节名
 src/essay/qa.js           Q&A 七题
 src/essay/scenes/         open · intro · ch1–ch5 · finale（kit.js：社会学读法卡、系数小图）
 player/                   现场放映与演讲者视图
-tools/                    serve.py · timeline.mjs · check-data.mjs · export-pdf.mjs · lang.mjs · subset-fonts.py · bundle-single.mjs
+tools/                    serve.py · timeline.mjs · check-data.mjs · export-pdf.mjs · lang.mjs · subset-fonts.py · bundle-single.mjs · stage-audit.html
 assets/fonts/             子集化后的 WOFF2 字体与 OFL 许可
 ```
 

@@ -14,3 +14,12 @@ function pick() {
 export const LANG = pick() === 'en' ? 'en' : 'zh';
 export const EN = LANG === 'en';
 export const L = (zh, en) => (EN ? en : zh);
+
+// Print mode (uploaded PDF): the stage shows a short citation under each frame;
+// the PDF keeps the full source line with sample, model and caveats.
+//   browser: player/?print     MotionHarness: entry src/scene-print.js / scene-en-print.js
+function pickPrint() {
+  if (globalThis.ESSAY_PRINT) return true;
+  try { return new URLSearchParams(globalThis.location ? globalThis.location.search : '').has('print'); } catch (e) { return false; }
+}
+export const PRINT = pickPrint();

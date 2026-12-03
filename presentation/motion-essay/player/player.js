@@ -114,8 +114,8 @@ function broadcast() {
 addEventListener('message', (e) => {
   const d = e.data;
   if (!d || typeof d.type !== 'string' || !d.type.startsWith('essay:')) return;
-  if (d.type === 'essay:state') goStop(d.k, { play: MODE === 'main' && d.k === cur + 1, silent: true });
-  else if (d.type === 'essay:goto') goStop(d.k, { silent: true });
+  if (d.type === 'essay:state') { if (d.k !== cur) goStop(d.k, { play: MODE === 'main' && d.k === cur + 1, silent: true }); }
+  else if (d.type === 'essay:goto') { if (d.k !== cur) goStop(d.k, { silent: true }); }
   else if (d.type === 'essay:hello' && MODE === 'main') { presenterWin = e.source; post(presenterWin, { type: 'essay:ack' }); post(presenterWin, { type: 'essay:state', k: cur }); }
   else if (d.type === 'essay:black' && MODE === 'main') setBlack(d.on);
   else if (d.type === 'essay:lang' && MODE !== 'embed') setLang(!!d.en, { tell: false });
@@ -345,7 +345,7 @@ function buildPresenter() {
     else if (a === 'reset-scene') {
       sc.beats.forEach((x) => delete customNotes[x.id]);
       saveNotes();
-      update();
+      update(true);
       toast(L('已还原当前场景默认讲稿', 'Restored default script for this scene'));
     } else if (a === 'copy-all') {
       const keys = Object.keys(customNotes);
@@ -356,7 +356,8 @@ function buildPresenter() {
       } else window.prompt(L('复制以下改稿：', 'Copy edits:'), txt);
     }
   });
-  function update() {
+  let renderedScene = -1, renderedEdit = false;
+  function update(forceNotes = false) {
     const b = BEATS[cur], sc = SCENES[b.scene];
     post(curF.contentWindow, { type: 'essay:goto', k: cur });
     const nk = Math.min(LAST, cur + 1);
@@ -373,25 +374,36 @@ function buildPresenter() {
     const nxt = SCENES[b.scene + 1];
     const ho = $('pv-handoff');
     if (nxt && nxt.speaker !== sc.speaker && b.step === sc.beats.length - 1) { ho.textContent = L(`本拍讲完交给 ${spkLabel(nxt.speaker)}（交棒后按 → 进入本章地图）`, `After this beat, hand over to ${spkLabel(nxt.speaker)} — press → for their map`); ho.classList.add('on'); } else ho.classList.remove('on');
-    const words = countWords(sc);
-    const edBar = editMode ? `<div class="edbar"><span>${L('编辑模式 · 自动保存在本机（输入时翻页快捷键暂停）', 'Edit mode · auto-saved locally (hotkeys paused while typing)')}</span><span class="edbtns"><button type="button" data-ed="reset-scene">${L('还原本页', 'Reset scene')}</button><button type="button" data-ed="copy-all">${L('复制改稿', 'Copy edits')}</button><button type="button" class="primary" data-ed="done">${L('完成', 'Done')}</button></span></div>` : '';
-    notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span id="pv-wc">${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
-      edBar +
-      sc.beats.map((x, k) => {
-        const isMod = Object.prototype.hasOwnProperty.call(customNotes, x.id);
-        const txt = getNote(x);
-        const tag = `<span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}${isMod ? `<em class="edtag">${L('已改', 'edited')}</em>` : ''}</span>`;
-        const body = editMode ? `<textarea class="note-ed" data-bid="${x.id}" rows="2">${escHtml(txt)}</textarea>` : escHtml(txt);
-        return `<p class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}${editMode ? ' editing' : ''}">${tag}${body}</p>`;
-      }).join('') +
-      (sc.redline ? `<div class="red">⚠ ${L('别这样说', 'Don’t say')}: ${sc.redline}</div>` : '') +
-      (sc.id === 'end' ? `<p style="color:#8d949e;font-size:.7em">${L('讲完停在最后一拍进入 Q&amp;A · 按 Q 打开预案', 'Stay on the last beat for Q&amp;A · press Q for the prep')}</p>` : '');
-    if (editMode) notesEl.querySelectorAll('textarea.note-ed').forEach(fitTA);
+    const keepDom = !forceNotes && renderedScene === b.scene && renderedEdit === editMode && editMode;
+    if (keepDom) {
+      notesEl.querySelectorAll('p[data-step]').forEach((p) => {
+        const k = +p.dataset.step;
+        p.className = `${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'} editing`;
+      });
+    } else {
+      const words = countWords(sc);
+      const edBar = editMode ? `<div class="edbar"><span>${L('编辑模式 · 自动保存在本机（输入时翻页快捷键暂停）', 'Edit mode · auto-saved locally (hotkeys paused while typing)')}</span><span class="edbtns"><button type="button" data-ed="reset-scene">${L('还原本页', 'Reset scene')}</button><button type="button" data-ed="copy-all">${L('复制改稿', 'Copy edits')}</button><button type="button" class="primary" data-ed="done">${L('完成', 'Done')}</button></span></div>` : '';
+      notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span id="pv-wc">${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
+        edBar +
+        sc.beats.map((x, k) => {
+          const isMod = Object.prototype.hasOwnProperty.call(customNotes, x.id);
+          const txt = getNote(x);
+          const tag = `<span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}${isMod ? `<em class="edtag">${L('已改', 'edited')}</em>` : ''}</span>`;
+          const body = editMode ? `<textarea class="note-ed" data-bid="${x.id}" rows="2">${escHtml(txt)}</textarea>` : escHtml(txt);
+          return `<p data-step="${k}" class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}${editMode ? ' editing' : ''}">${tag}${body}</p>`;
+        }).join('') +
+        (sc.redline ? `<div class="red">⚠ ${L('别这样说', 'Don’t say')}: ${sc.redline}</div>` : '') +
+        (sc.id === 'end' ? `<p style="color:#8d949e;font-size:.7em">${L('讲完停在最后一拍进入 Q&amp;A · 按 Q 打开预案', 'Stay on the last beat for Q&amp;A · press Q for the prep')}</p>` : '');
+      if (editMode) notesEl.querySelectorAll('textarea.note-ed').forEach(fitTA);
+      renderedScene = b.scene;
+      renderedEdit = editMode;
+    }
     const c = notesEl.querySelector('p.cur'); if (c && !editMode) notesEl.scrollTo({ top: Math.max(0, c.offsetTop - notesEl.clientHeight * 0.2), behavior: 'smooth' });
     if (!T.on && !T.total && cur > 0) setTimer(true);
   }
-  document.addEventListener('essay:change', update);
-  curF.addEventListener('load', update); nextF.addEventListener('load', update);
+  document.addEventListener('essay:change', () => update());
+  curF.addEventListener('load', () => post(curF.contentWindow, { type: 'essay:goto', k: cur }));
+  nextF.addEventListener('load', () => post(nextF.contentWindow, { type: 'essay:goto', k: Math.min(LAST, cur + 1) }));
 
   let lastAck = 0;
   addEventListener('message', (e) => { if (e.data && e.data.type === 'essay:ack') lastAck = Date.now(); });

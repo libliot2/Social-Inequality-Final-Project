@@ -246,8 +246,8 @@ function broadcast() {
 addEventListener('message', (e) => {
   const d = e.data;
   if (!d || typeof d.type !== 'string' || !d.type.startsWith('essay:')) return;
-  if (d.type === 'essay:state') goStop(d.k, { play: MODE === 'main' && d.k === cur + 1, silent: true });
-  else if (d.type === 'essay:goto') goStop(d.k, { silent: true });
+  if (d.type === 'essay:state') { if (d.k !== cur) goStop(d.k, { play: MODE === 'main' && d.k === cur + 1, silent: true }); }
+  else if (d.type === 'essay:goto') { if (d.k !== cur) goStop(d.k, { silent: true }); }
   else if (d.type === 'essay:hello' && MODE === 'main') { presenterWin = e.source; post(presenterWin, { type: 'essay:ack' }); post(presenterWin, { type: 'essay:state', k: cur }); }
   else if (d.type === 'essay:black' && MODE === 'main') setBlack(d.on);
   else if (d.type === 'essay:lang' && MODE !== 'embed') setLang(!!d.en, { tell: false });
@@ -477,7 +477,7 @@ function buildPresenter() {
     else if (a === 'reset-scene') {
       sc.beats.forEach((x) => delete customNotes[x.id]);
       saveNotes();
-      update();
+      update(true);
       toast(L('已还原当前场景默认讲稿', 'Restored default script for this scene'));
     } else if (a === 'copy-all') {
       const keys = Object.keys(customNotes);
@@ -488,7 +488,8 @@ function buildPresenter() {
       } else window.prompt(L('复制以下改稿：', 'Copy edits:'), txt);
     }
   });
-  function update() {
+  let renderedScene = -1, renderedEdit = false;
+  function update(forceNotes = false) {
     const b = BEATS[cur], sc = SCENES[b.scene];
     post(curF.contentWindow, { type: 'essay:goto', k: cur });
     const nk = Math.min(LAST, cur + 1);
@@ -505,25 +506,36 @@ function buildPresenter() {
     const nxt = SCENES[b.scene + 1];
     const ho = $('pv-handoff');
     if (nxt && nxt.speaker !== sc.speaker && b.step === sc.beats.length - 1) { ho.textContent = L(`本拍讲完交给 ${spkLabel(nxt.speaker)}（交棒后按 → 进入本章地图）`, `After this beat, hand over to ${spkLabel(nxt.speaker)} — press → for their map`); ho.classList.add('on'); } else ho.classList.remove('on');
-    const words = countWords(sc);
-    const edBar = editMode ? `<div class="edbar"><span>${L('编辑模式 · 自动保存在本机（输入时翻页快捷键暂停）', 'Edit mode · auto-saved locally (hotkeys paused while typing)')}</span><span class="edbtns"><button type="button" data-ed="reset-scene">${L('还原本页', 'Reset scene')}</button><button type="button" data-ed="copy-all">${L('复制改稿', 'Copy edits')}</button><button type="button" class="primary" data-ed="done">${L('完成', 'Done')}</button></span></div>` : '';
-    notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span id="pv-wc">${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
-      edBar +
-      sc.beats.map((x, k) => {
-        const isMod = Object.prototype.hasOwnProperty.call(customNotes, x.id);
-        const txt = getNote(x);
-        const tag = `<span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}${isMod ? `<em class="edtag">${L('已改', 'edited')}</em>` : ''}</span>`;
-        const body = editMode ? `<textarea class="note-ed" data-bid="${x.id}" rows="2">${escHtml(txt)}</textarea>` : escHtml(txt);
-        return `<p class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}${editMode ? ' editing' : ''}">${tag}${body}</p>`;
-      }).join('') +
-      (sc.redline ? `<div class="red">⚠ ${L('别这样说', 'Don’t say')}: ${sc.redline}</div>` : '') +
-      (sc.id === 'end' ? `<p style="color:#8d949e;font-size:.7em">${L('讲完停在最后一拍进入 Q&amp;A · 按 Q 打开预案', 'Stay on the last beat for Q&amp;A · press Q for the prep')}</p>` : '');
-    if (editMode) notesEl.querySelectorAll('textarea.note-ed').forEach(fitTA);
+    const keepDom = !forceNotes && renderedScene === b.scene && renderedEdit === editMode && editMode;
+    if (keepDom) {
+      notesEl.querySelectorAll('p[data-step]').forEach((p) => {
+        const k = +p.dataset.step;
+        p.className = `${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'} editing`;
+      });
+    } else {
+      const words = countWords(sc);
+      const edBar = editMode ? `<div class="edbar"><span>${L('编辑模式 · 自动保存在本机（输入时翻页快捷键暂停）', 'Edit mode · auto-saved locally (hotkeys paused while typing)')}</span><span class="edbtns"><button type="button" data-ed="reset-scene">${L('还原本页', 'Reset scene')}</button><button type="button" data-ed="copy-all">${L('复制改稿', 'Copy edits')}</button><button type="button" class="primary" data-ed="done">${L('完成', 'Done')}</button></span></div>` : '';
+      notesEl.innerHTML = `<div class="hdr"><span>${L('讲稿', 'Script')} · ${sc.title} · ${spkLabel(sc.speaker)}</span><span id="pv-wc">${L('预算', 'budget')} ${sc.budget || 0}s · ${words} ${L('字', 'words')}</span></div>` +
+        edBar +
+        sc.beats.map((x, k) => {
+          const isMod = Object.prototype.hasOwnProperty.call(customNotes, x.id);
+          const txt = getNote(x);
+          const tag = `<span class="beat">${x.id} · ${k + 1} / ${sc.beats.length}${isMod ? `<em class="edtag">${L('已改', 'edited')}</em>` : ''}</span>`;
+          const body = editMode ? `<textarea class="note-ed" data-bid="${x.id}" rows="2">${escHtml(txt)}</textarea>` : escHtml(txt);
+          return `<p data-step="${k}" class="${k < b.step ? 'past' : k === b.step ? 'cur' : 'future'}${editMode ? ' editing' : ''}">${tag}${body}</p>`;
+        }).join('') +
+        (sc.redline ? `<div class="red">⚠ ${L('别这样说', 'Don’t say')}: ${sc.redline}</div>` : '') +
+        (sc.id === 'end' ? `<p style="color:#8d949e;font-size:.7em">${L('讲完停在最后一拍进入 Q&amp;A · 按 Q 打开预案', 'Stay on the last beat for Q&amp;A · press Q for the prep')}</p>` : '');
+      if (editMode) notesEl.querySelectorAll('textarea.note-ed').forEach(fitTA);
+      renderedScene = b.scene;
+      renderedEdit = editMode;
+    }
     const c = notesEl.querySelector('p.cur'); if (c && !editMode) notesEl.scrollTo({ top: Math.max(0, c.offsetTop - notesEl.clientHeight * 0.2), behavior: 'smooth' });
     if (!T.on && !T.total && cur > 0) setTimer(true);
   }
-  document.addEventListener('essay:change', update);
-  curF.addEventListener('load', update); nextF.addEventListener('load', update);
+  document.addEventListener('essay:change', () => update());
+  curF.addEventListener('load', () => post(curF.contentWindow, { type: 'essay:goto', k: cur }));
+  nextF.addEventListener('load', () => post(nextF.contentWindow, { type: 'essay:goto', k: Math.min(LAST, cur + 1) }));
 
   let lastAck = 0;
   addEventListener('message', (e) => { if (e.data && e.data.type === 'essay:ack') lastAck = Date.now(); });
@@ -593,12 +605,12 @@ void HOLD;
 //
 // z-order: paper · scene backs · evidence map · dots canvas · scene fronts ·
 //          HUD · night (iris / dark) · scene "over" layers · grain
-const { h, I, css } = require("src/essay/core.js");
+const { h, I, css, compose, driftM, zoomAt, ease } = require("src/essay/core.js");
 const { CSS, FONT_LIST } = require("src/essay/styles.js");
 const { TL, frame } = require("src/essay/timeline.js");
 const { SCENES } = require("src/essay/scenes/index.js");
 const { createDots } = require("src/essay/dots.js");
-const { createMap } = require("src/essay/map.js");
+const { createMap, HUB_BEATS } = require("src/essay/map.js");
 const { createHud } = require("src/essay/hud.js");
 const { FX } = require("src/essay/fx.js");
 const { LANG } = require("src/essay/lang.js");
@@ -612,7 +624,7 @@ function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
   E.setAttribute('lang', LANG === 'en' ? 'en' : 'zh-CN');
   root.append(style, E);
   const layer = (cls, z) => { const d = h('div.layer' + (cls ? '.' + cls : '')); d.style.zIndex = z; E.append(d); return d; };
-  layer('paperbg', 0);
+  const paperL = layer('paperbg', 0);
   layer('fibers', 1);
   const backs = layer('', 10);
   const mapL = layer('', 20);
@@ -657,8 +669,15 @@ function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
     const win = TL.scenes[i];
     const ctx = { back, front, over, view, dots, map, night, tl: TL, win, lite, next: win.nextFirst };
     const update = sc.mount(ctx) || (() => {});
-    return { sc, els: [back, front, over], view, update, win, shown: false };
+    const first = TL.beats[win.first].id;
+    // scene-to-scene dolly: unless a map hand-off or the scene's own camera
+    // carries the cut, the camera keeps moving forward through it (the old
+    // scene grows past the lens while the new one approaches)
+    const pushIn = i > 0 && sc.push !== false && !HUB_BEATS.includes(first);
+    const pushOut = sc.push !== false && win.nextFirst && !HUB_BEATS.includes(win.nextFirst) && SCENES[i + 1].push !== false;
+    return { sc, els: [back, front, over], view, update, win, shown: false, first, pushIn, pushOut };
   });
+  const frameP = (T, id, a, b, fn) => T.P(id, a, b, fn);
   const hud = createHud(hudL, SCENES, TL);
 
   function render(t, amb = t) {
@@ -671,9 +690,18 @@ function createEssay(root, { pixelRatio = 1, lite = false } = {}) {
       S.view.m = I;
       S.view.alpha = 1;
       S.update(T);
+      // composed with the scene's own camera, so it stays continuous whatever that camera does
+      if (S.pushOut && T.started(S.win.nextFirst)) S.view.m = compose(zoomAt([960, 540], 1 + 0.07 * frameP(T, S.win.nextFirst, 0, 0.5, ease.in)), S.view.m);
+      else if (S.pushIn && !T.done(S.first)) S.view.m = compose(zoomAt([960, 540], 0.955 + 0.045 * frameP(T, S.first, 0, 0.6, ease.out)), S.view.m);
+      // idle drift on every scene (a scene can opt out with drift: false); dots read view.m after this
+      if (S.sc.drift !== false) S.view.m = compose(driftM(T.amb), S.view.m);
       const tr = css(S.view.m), op = String(Math.max(0, Math.min(1, S.view.alpha)));
       S.els.forEach((c) => { c.style.transform = tr; c.style.opacity = op; });
     }
+    // a soft light drifts slowly across the paper (ambient clock: alive while a stop is held)
+    const TAU = Math.PI * 2;
+    paperL.style.setProperty('--lx', (50 + 9 * Math.sin((T.amb * TAU) / 37)).toFixed(2) + '%');
+    paperL.style.setProperty('--ly', (45 + 7 * Math.sin((T.amb * TAU) / 31 + 2)).toFixed(2) + '%');
     map.update(T);
     dots.render(T, TL);
     hud.update(T);
@@ -808,6 +836,14 @@ const zoomAt = (F, k) => ({ a: k, e: F[0] * (1 - k), f: F[1] * (1 - k) });
 const compose = (m1, m2) => ({ a: m1.a * m2.a, e: m1.a * m2.e + m1.e, f: m1.a * m2.f + m1.f });
 const apply = (m, x, y) => [m.a * x + m.e, m.a * y + m.f];
 const css = (m) => `matrix(${m.a},0,0,${m.a},${m.e},${m.f})`;
+// idle drift: a slow, tiny camera float (≤ 0.8 % scale, ≤ 3 px) on the ambient
+// clock, so a held frame breathes while the speaker talks. w fades it in/out.
+function driftM(amb, w = 1) {
+  if (w <= 0.001) return I;
+  const TAU = Math.PI * 2;
+  const m = zoomAt([960, 540], 1 + w * 0.004 * (1 + Math.sin((amb * TAU) / 41)));
+  return { a: m.a, e: m.e + w * 3 * Math.sin((amb * TAU) / 29), f: m.f + w * 2 * Math.sin((amb * TAU) / 23 + 1) };
+}
 // interpolate two views; scale moves geometrically, the screen point under the
 // scale pivot moves linearly, so the move reads as a camera glide
 function lerpView(m1, m2, p) {
@@ -848,6 +884,7 @@ exports.h = h;
 exports.s = s;
 exports.rgb = rgb;
 exports.mix = mix;
+exports.driftM = driftM;
 exports.lerpView = lerpView;
 exports.draw = draw;
 exports.clamp = clamp;
@@ -904,8 +941,8 @@ const CSS = FONT_FACES + `
 .essay *{box-sizing:border-box}
 .essay .layer{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
 .essay .paperbg{background:
-  radial-gradient(ellipse 70% 60% at 50% 45%,rgba(255,252,244,.55),rgba(255,252,244,0) 70%),
-  radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(70,50,20,.10) 100%),var(--paper)}
+  radial-gradient(ellipse 62% 56% at var(--lx,50%) var(--ly,45%),rgba(255,252,244,.66),rgba(255,252,244,0) 72%),
+  radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 52%,rgba(70,50,20,.15) 100%),var(--paper)}
 .essay .fibers{background-image:${noise(0.012, 3, 0.16, 600)};opacity:.4;mix-blend-mode:multiply}
 .essay .grain{background-image:${noise(0.85, 2, 0.5)};opacity:.07;mix-blend-mode:multiply}
 .essay .nightgrain{background-image:${noise(0.9, 2, 0.9)};opacity:.06;mix-blend-mode:screen}
@@ -973,6 +1010,12 @@ const CSS = FONT_FACES + `
 .essay .bubble{background:var(--ink);color:var(--paper);border-radius:28px;padding:30px 44px;font:700 58px/1.25 var(--serif)}
 .essay .bubble:after{content:"";position:absolute;left:90px;bottom:-30px;border:16px solid transparent;border-top:16px solid var(--ink);border-left:22px solid var(--ink)}
 
+/* dark interlude (sociological reading) */
+.essay .lensD .st mark,.essay .lensD .st em{background-image:linear-gradient(rgba(240,185,90,.32),rgba(240,185,90,.32));color:#F6C672}
+.essay .ghostN::before{content:attr(data-n);display:block;font:800 560px/0.8 var(--num);letter-spacing:-.06em;color:rgba(243,238,228,.045)}
+.essay .cnum::before{content:attr(data-n);display:block;font:800 380px/0.8 var(--num);letter-spacing:-.06em;color:rgba(194,122,18,.085)}
+.essay .lensD b{color:#F6C672;font-weight:600}
+.essay .lensD .kick b{color:#F0B95A}
 /* HUD */
 .essay .hud-nav{position:absolute;left:52px;top:28px;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .essay .nv{position:relative;display:flex;align-items:center;height:48px;padding:0 17px 0 10px;border-radius:24px;font:600 21px/1 var(--sans);color:var(--ink4)}
@@ -1140,7 +1183,7 @@ exports.SCENES = SCENES;
 },
 "src/essay/scenes/intro.js": function(require, exports) {
 // 序章 · 为什么值得问（规模 → 研究问题 → 地位获得模型放大成五道关口 → 三个课堂概念）与分工
-const { h, s, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, rect, text, arrow, count, C, ease, clamp, lerp, smooth, I, zoomAt, compose, form, slot, note, win, gateXY, GATES, E, cells, diveOuter, DIVE_END, diveP, L, EN } = require("src/essay/scenes/kit.js");
+const { h, s, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, rect, text, arrow, count, C, ease, clamp, lerp, smooth, I, zoomAt, compose, css, rig, form, slot, note, win, gateXY, GATES, E, cells, diveOuter, DIVE_END, diveP, L, EN } = require("src/essay/scenes/kit.js");
 const { CROWD } = require("src/essay/scenes/open.js");
 const { TEAM, memberLabel } = require("src/essay/team.js");
 
@@ -1153,12 +1196,12 @@ const why = {
   id: 'why', chapter: 'pro', speaker: 'M1', budget: 70,
   src: '',
   beats: [
-    { id: 'w1', dur: 2.8, pdf: true, strap: 'M1', src: L('<b>E80</b> 清华大学 2024 届本科毕业生出国（境）深造 18.4%（校方发布）· <b>E82</b> 北京交通大学 2024 届就业质量年度报告：625 / 3,840', '<b>E80</b> Tsinghua University: 18.4% of its 2024 bachelor’s graduates went on to study abroad (university release) · <b>E82</b> Beijing Jiaotong University 2024 employment report: 625 / 3,840'), note: L('我是 Zebin Chen。为什么关注出国？名校出国比例很高：清华 18.4%，北交大超 16%——但这是全校总数，没按家庭拆开。', 'I’m Zebin Chen. Why care? Study abroad is huge at top schools: 18.4 percent at Tsinghua, over 16 percent at Beijing Jiaotong — total numbers, not split by family.') },
-    { id: 'w2', dur: 2.0, pdf: true, src: L('研究问题 · 研究对象：中国精英高校本科生及毕业生', 'Research question · population: undergraduates and graduates of Chinese elite universities'), note: L('我们的问题：考进中国名校之后，家庭背景还会影响谁能出国吗？', 'Our question: after entering a top Chinese university, does family background still shape who studies abroad?') },
-    { id: 'w3', dur: 3.2, pdf: true, src: L('课程概念 · 地位获得模型：Blau &amp; Duncan (1967)，The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5', 'Course concept · status attainment model: Blau &amp; Duncan (1967), The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5'), note: L('我们用课上的地位获得模型。父母背景是起点，自己的学历和工作是终点。教育是在传递优势，还是在打破它？', 'From class, we use the status attainment model. Parents’ background is where you start; your own degree and job are what you earn. Does education pass on advantage, or break it?') },
-    { id: 'wq', dur: 2.8, pdf: true, src: L('课程概念 · Wisconsin 模型（Sewell 等）：在出身与教育之间加入学业成绩、重要他人、教育抱负 · UCUG3801 Lecture 4 pp.8–9', 'Course concept · Wisconsin model (Sewell et al.): adds academic performance, significant others and educational aspirations between origin and education · UCUG3801 Lecture 4 pp.8–9'), note: L('Wisconsin 模型加上了成绩、身边人和目标。今天大家站在同一扇名校起跑线——出身还会继续影响未来吗？', 'The Wisconsin model adds grades, people around you, and goals. Today, everyone starts at the same elite gate — does family still shape what comes next?') },
-    { id: 'wz', dur: 2.6, src: L('课程概念 · 地位获得模型 → 本研究把“本人教育”拆成五个教育转折点', 'Course concept · status attainment model → this study splits “education” into five transitions'), note: L('我们把“本人教育”拆成五道关口：意愿、准备、申请、offer、入学。', 'We split “own education” into five gates: aspire, prepare, apply, offer, enroll.') },
-    { id: 'w4', dur: 2.2, src: L('课程概念 · Lecture 4–5：人力资本（Becker）、社会资本（Lin）、文化资本（Bourdieu）；有效维持的不平等 EMI（Lucas）', 'Course concepts · Lectures 4–5: human capital (Becker), social capital (Lin), cultural capital (Bourdieu); effectively maintained inequality, EMI (Lucas)'), note: L('三个课堂概念串起全片：地位获得模型是骨架，三种资本是推手，EMI 追问你最终去到哪一档学校。', 'Three class concepts guide us: status attainment is the skeleton; human, social, and cultural capital are the drivers; and EMI asks which tier you reach.') },
+    { id: 'w1', dur: 2.8, pdf: true, strap: 'M1', src: L('<b>E80</b> 清华大学 2024 届本科毕业生出国（境）深造 18.4%（校方发布）· <b>E82</b> 北京交通大学 2024 届就业质量年度报告：625 / 3,840', '<b>E80</b> Tsinghua University: 18.4% of its 2024 bachelor’s graduates went on to study abroad (university release) · <b>E82</b> Beijing Jiaotong University 2024 employment report: 625 / 3,840'), note: L('我是 Zebin Chen。为什么这很重要？在顶尖高校，出国很常见：清华 18.4%，北交大超过 16%。', 'I’m Zebin Chen. Why does this matter? At top schools, study abroad is common: 18.4 percent at Tsinghua, and over 16 percent at Beijing Jiaotong.') },
+    { id: 'w2', dur: 2.0, pdf: true, src: L('研究问题 · 研究对象：中国精英高校本科生及毕业生', 'Research question · population: undergraduates and graduates of Chinese elite universities'), note: L('所以我们的问题很简单：考进中国名校之后，家庭背景还会继续影响谁能出国吗？', 'So our question is simple: after getting into a top Chinese university, does family background still shape who studies abroad?') },
+    { id: 'w3', dur: 3.2, pdf: true, src: L('课程概念 · 地位获得模型：Blau &amp; Duncan (1967)，The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5', 'Course concept · status attainment model: Blau &amp; Duncan (1967), The American Occupational Structure · UCUG3801 Lecture 4 pp.3–5'), note: L('我们用课上的地位获得模型。父母的背景是你的起点，自己的学历和工作是你的成就。教育是在传递优势，还是在打破它？', 'We use the status attainment model from class. Parents’ background is where you start; your own degree and job are what you earn. Does education pass on advantage, or break it?') },
+    { id: 'wq', dur: 2.8, pdf: true, src: L('课程概念 · Wisconsin 模型（Sewell 等）：在出身与教育之间加入学业成绩、重要他人、教育抱负 · UCUG3801 Lecture 4 pp.8–9', 'Course concept · Wisconsin model (Sewell et al.): adds academic performance, significant others and educational aspirations between origin and education · UCUG3801 Lecture 4 pp.8–9'), note: L('Wisconsin 模型加上了成绩、身边人和目标。这里的每个人都进了精英大学——那家庭还会继续影响我们的未来吗？', 'The Wisconsin model adds grades, people around you, and goals. Everyone here got into an elite school — so does family still influence our future?') },
+    { id: 'wz', dur: 2.6, src: L('课程概念 · 地位获得模型 → 本研究把“本人教育”拆成五个教育转折点', 'Course concept · status attainment model → this study splits “education” into five transitions'), note: L('我们把“本人教育”拆成五步：想不想去、准备、申请、拿 offer、入学。', 'We break that box into five steps: wanting to go, preparing, applying, getting an offer, and enrolling.') },
+    { id: 'w4', dur: 2.2, src: L('课程概念 · Lecture 4–5：人力资本（Becker）、社会资本（Lin）、文化资本（Bourdieu）；有效维持的不平等 EMI（Lucas）', 'Course concepts · Lectures 4–5: human capital (Becker), social capital (Lin), cultural capital (Bourdieu); effectively maintained inequality, EMI (Lucas)'), note: L('三个课堂概念带着我们看：地位获得模型是骨架，人力、社会、文化资本是推手，EMI 问的是你最终去到哪一档学校。', 'Three class concepts guide us: status attainment is the skeleton; human, social, and cultural capital are the drivers; and EMI asks which tier you reach.') },
   ],
   redline: L('18.4% 是清华总体比例，不分家庭背景；不能说“18.4% 的富家学生”。模型是分析框架，不是我们已经证实的因果路径。', '18.4% is Tsinghua’s overall share, not by family background; never “18.4% of rich students”. The model is an analytical frame, not a causal path we have proven.'),
   mount(ctx) {
@@ -1228,7 +1271,7 @@ const why = {
     // wq: the Wisconsin layer + our question
     const wis = put(BD, 'div', { x: 566, y: 445, anchor: 'cc', w: 200, html: `<div style="border:2px dashed #9A5F0C;border-radius:14px;background:rgba(251,248,242,.96);padding:14px 12px;display:flex;flex-direction:column;gap:10px;align-items:center">
       ${[L('学业成绩', 'Grades'), L('重要他人', 'Significant others'), L('教育抱负', 'Aspirations')].map((x) => `<span class="chip amber" style="font-size:19px">${x}</span>`).join('')}</div>` });
-    const wisK = put(BD, 'div', { x: 566, y: EN ? 338 : 300, w: EN ? 270 : undefined, anchor: 'bc', html: L('<div class="kick" style="text-align:center"><b>WISCONSIN 模型</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:19px">出身还经由社会心理因素起作用</div>', '<div class="kick" style="text-align:center"><b>WISCONSIN MODEL</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:16.5px;line-height:1.35">origin also works through<br>social-psychological factors</div>') });
+    const wisK = put(BD, 'div', { x: 566, y: EN ? 338 : 300, w: EN ? 270 : undefined, anchor: 'bc', html: L('<div class="kick" style="text-align:center"><b>WISCONSIN 模型</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:19px">出身还经由社会心理因素起作用</div>', '<div class="kick" style="text-align:center"><b>WISCONSIN MODEL</b></div><div class="small" style="text-align:center;margin-top:6px;font-size:18px;line-height:1.35">origin also works through<br>social-psychological factors</div>') });
     const uRing = rect(bsv, 960 - 228, 445 - 78, 456, 156, { rx: 18, fill: 'none', stroke: '#F7E27A', 'stroke-width': 10, opacity: 0 });
     const uNote = put(BD, 'div.hand', { x: 960, y: 546, anchor: 'tc', html: L('都进了精英高校：这一格的起点一样了？', 'everyone got into an elite university: an equal start?'), style: 'font-size:28px' });
     const ask = put(F, 'div', { x: 110, y: 772, w: 1700, html: `<div style="display:flex;gap:18px;align-items:center;font:500 24px/1.4 var(--sans);color:#333D4A"><span class="chip ink" style="font-size:18px">${L('我们的研究', 'Our study')}</span><span>${L('只看“本人教育”这一格内部：毕业后的<b>海外深造</b>，是否仍随家庭出身而不同', 'looks inside the “education” box only: does <b>study abroad</b> after graduation still vary with family origin?')}</span></div>` });
@@ -1237,7 +1280,7 @@ const why = {
     const msv = svgLayer(F);
     const bracket = path(msv, 'M330,348 L330,330 L1590,330 L1590,348', { stroke: '#9A5F0C', 'stroke-width': 3 });
     const engines = [0, 1, 2].map((k) => path(msv, `M300,${700 + k * 22} L1620,${700 + k * 22}`, { stroke: ['#9A5F0C', '#333D4A', '#56606C'][k], 'stroke-width': 3, 'stroke-dasharray': k ? '0.006 0.004' : '1 0' }));
-    const engL = [L('经济', 'economic'), L('社会', 'social'), L('文化', 'cultural')].map((t, k) => put(F, 'div.small', { x: 288, y: 700 + k * 22, anchor: 'cr', html: t, style: 'font-size:17px;line-height:1' }));
+    const engL = [L('经济', 'economic'), L('社会', 'social'), L('文化', 'cultural')].map((t, k) => put(F, 'div.small', { x: 288, y: 700 + k * 22, anchor: 'cr', html: t, style: 'font-size:18px;line-height:1' }));
     const ruler = [0, 1, 2].map((k) => rect(msv, 1828, 420 + k * 30, 46 - k * 12, 20, { fill: '#C27A12', opacity: 0.35 + k * 0.25, rx: 3 }));
     const CARDS = [
       [L('骨架', 'Skeleton'), L('地位获得模型', 'Status attainment model'), L('出身的箭头，会从哪一道门重新进来', 'through which gate does origin come back in?')],
@@ -1267,7 +1310,10 @@ const why = {
       const dp = T.L('wz', 0.05, 0.95);
       const zq = ease.inOut(dp);
       const kz = 4.2 ** zq;
-      BD.style.transform = dp > 0 ? `matrix(${kz},0,0,${kz},${960 * (1 - kz)},${445 * (1 - kz)})` : '';
+      // the model layer has its own slow camera: a gentle push toward origin → education while the
+      // Wisconsin layer arrives (wq), composed with the dive into "education" (wz)
+      const bdCam = rig(T, [['w3', 0.2, 1, [960, 300], 1.02], ['wq', 0.1, 0.9, [700, 300], 1.05]]);
+      BD.style.transform = css(compose(zoomAt([960, 445], kz), bdCam));
       BD.style.opacity = String(1 - smooth(0.12, 0.5, dp));
       BD.style.visibility = T.started('w3') && dp < 0.6 ? 'visible' : 'hidden';
       [V, X, U, W, Y].forEach((n, i) => { const p = T.P('w3', 0.04 + i * 0.04, 0.24 + i * 0.04); draw(n.r, p); n.r.style.visibility = p > 0 ? 'visible' : 'hidden'; n.r.style.fillOpacity = String(T.P('w3', 0.18, 0.32)); rise(n.t, T.P('w3', 0.12 + i * 0.04, 0.3 + i * 0.04), { dy: 8, blur: 0 }); });
@@ -1303,7 +1349,7 @@ const why = {
 const team = {
   id: 'team', chapter: 'pro', speaker: 'M1', budget: 25,
   beats: [
-    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('（手势示意队友）我们五人沿着这条路分工：我先讲现象；Zhiwei 讲钱；Qiuyu 讲人脉；Yueyang 对比成绩和家庭；Xiaoyu 讲资助并总结。', '(Gesture to teammates) Five of us split this road: I’ll show the pattern; Zhiwei covers money; Qiuyu covers networks; Yueyang tests grades versus family; and Xiaoyu covers aid and conclusions.') },
+    { id: 't1', dur: 2.8, src: L('分工依据 research-plan.md · 每人负责一个专项并收集真实案例（课程评分：分工 20%，按个人单独评分）', 'Division of labour per research-plan.md · each member led one strand and collected real cases (course rubric: division of labour 20%, graded individually)'), note: L('（手势示意队友）为了回答这个问题，我们五个人分工走完这条路。我先看整体现象；Zhiwei 会讲钱；Qiuyu 会讲人脉；Yueyang 会对比成绩和家庭；Xiaoyu 会讲资助并总结。', '(Gesture to teammates) To answer this, five of us split the road. I’ll show the pattern; Zhiwei will talk about money; Qiuyu will cover networks; Yueyang will compare grades and family; and Xiaoyu will cover aid and wrap up.') },
   ],
   redline: L('手势示意各位队友；其余四人在各章开头交棒时用一句实名自介交代自己收集的案例与核查范围。', 'Gesture to each teammate here; Members 2–5 introduce themselves by name and highlight their own strand at each chapter hand-off.'),
   mount(ctx) {
@@ -1322,8 +1368,8 @@ const team = {
           <div style="font:700 ${EN ? 24 : 30}px/1.2 var(--serif);margin-top:16px">${m.module}</div>
           <div style="margin-top:10px">${dotsHtml}</div>
           <div class="lbl s" style="margin-top:10px;line-height:1.36">${L('负责：', 'Presents: ')}${m.part}</div>
-          <div class="small" style="margin-top:10px;line-height:1.45"><span class="mono" style="font-size:14px;color:#9A5F0C;letter-spacing:.08em">${L('收集案例', 'CASES COLLECTED')}</span><br>${m.cases}</div>
-          <div class="small" style="margin-top:8px;line-height:1.45"><span class="mono" style="font-size:14px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
+          <div class="small" style="margin-top:10px;line-height:1.45"><span class="mono" style="font-size:16px;color:#9A5F0C;letter-spacing:.08em">${L('收集案例', 'CASES COLLECTED')}</span><br>${m.cases}</div>
+          <div class="small" style="margin-top:8px;line-height:1.45"><span class="mono" style="font-size:16px;color:#9A5F0C;letter-spacing:.08em">${L('核查证据', 'EVIDENCE CHECKED')}</span><br>${m.checked}</div></div>`,
       });
     });
     const shared = put(F, 'div.small', { x: 110, y: 866, html: L('<b>共同工作</b>：研究框架 · 跨案例整合 · 视觉与图表制作 · Q&amp;A 准备', '<b>Group tasks</b>: Research framing · Cross-case synthesis · Visual design · Q&amp;A prep'), style: 'font-size:18px' });
@@ -1350,14 +1396,14 @@ exports.team = team;
 },
 "src/essay/scenes/kit.js": function(require, exports) {
 // Shared building blocks for scenes.
-const { I, zoomAt, ease, smooth, clamp } = require("src/essay/core.js");
+const { I, zoomAt, ease, smooth, clamp, lerp, lerpView, compose, driftM } = require("src/essay/core.js");
 const { h } = require("src/essay/core.js");
 const { L } = require("src/essay/lang.js");
-const { put, io, hls, rise, fade, reveal } = require("src/essay/fx.js");
+const { put, io, hls, rise, fade, reveal, cascade, vis, FX } = require("src/essay/fx.js");
 const { gateXY, DIVE_END, diveP, pullP } = require("src/essay/map.js");
 
 Object.assign(exports, require("src/essay/core.js"));
-const __re_1 = require("src/essay/lang.js"); exports.L = __re_1.L; exports.EN = __re_1.EN; exports.LANG = __re_1.LANG;
+const __re_1 = require("src/essay/lang.js"); exports.L = __re_1.L; exports.EN = __re_1.EN; exports.LANG = __re_1.LANG; exports.PRINT = __re_1.PRINT;
 Object.assign(exports, require("src/essay/fx.js"));
 const __re_2 = require("src/essay/dots.js"); exports.form = __re_2.form;
 const __re_3 = require("src/essay/map.js"); exports.gateXY = __re_3.gateXY; exports.GATES = __re_3.GATES; exports.ROAD_Y = __re_3.ROAD_Y; exports.LAYOUT = __re_3.LAYOUT; exports.DIVE_END = __re_3.DIVE_END; exports.PULL_START = __re_3.PULL_START; exports.diveP = __re_3.diveP; exports.pullP = __re_3.pullP;
@@ -1378,6 +1424,52 @@ function camPullOut(T, id, gate, k = 5) {
   return { m: zoomAt(F, k ** -pullP(p)), a: 1 - smooth(0.28, 0.62, p) };
 }
 
+// ---- shot grammar ---------------------------------------------------------
+// Explainer-video rules: a scene keeps one continuous camera, shots hand over
+// without an empty frame, and a held frame never goes fully still.
+
+// Camera rig. keys: [[beatId, a, b, [x, y], k], ...] in time order; each key
+// glides the framing from the previous one to zoomAt([x, y], k) (k = 1 and any
+// point = back to the wide frame).
+function rig(T, keys) {
+  let m = I;
+  for (const [id, a, b, F, k] of keys) {
+    const p = T.P(id, a, b, ease.inOut);
+    if (p <= 0) break;
+    m = lerpView(m, zoomAt(F, k), p);
+  }
+  return m;
+}
+// Idle drift is applied to every scene by the engine (core.driftM); scenes that
+// keep their own sub-camera compose rig() only.
+const drift = (T, w = 1) => driftM(T.amb, w);
+const withDrift = (T, m, w = 1) => compose(m, drift(T, w));
+// Depth hand-off for a full-frame group: it arrives from slightly in front
+// (larger, soft) and leaves backwards (smaller, soft). Run the outgoing and the
+// incoming group over the same stretch of the next beat so they overlap.
+function depth(e, p, q = 0, { k = 0.045, blur = 7, origin = '960px 540px' } = {}) {
+  const v = clamp(p * 1.25) * (1 - q);
+  if (!vis(e, v)) return;
+  e.style.opacity = String(v);
+  e.style.transformOrigin = origin;
+  const sc = (1 + k * (1 - p)) * (1 - k * q);
+  e.style.transform = (e._base || '') + ` scale(${sc.toFixed(4)})`;
+  const b = blur * Math.max(1 - p, q) * FX.blur;
+  e.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : '';
+}
+
+// Focus pull for elements already animated this frame (call after io/rise):
+// they fall back (fainter, soft, desaturated) so the beat's subject reads first.
+function dim(els, p, { o = 0.42, blur = 1.3 } = {}) {
+  if (p <= 0.001) return;
+  (Array.isArray(els) ? els : [els]).forEach((e) => {
+    if (e.style.visibility === 'hidden') return;
+    const cur = e.style.opacity === '' ? 1 : +e.style.opacity;
+    e.style.opacity = String(cur * lerp(1, o, p));
+    e.style.filter = `${FX.blur ? `blur(${(blur * p).toFixed(2)}px) ` : ''}saturate(${(1 - 0.6 * p).toFixed(3)})`;
+  });
+}
+
 // A statement slot: one headline at a time, cross-fading on each listed beat.
 // entries: [[beatId, html, {opts}], ...]
 function slot(parent, entries, { x = 110, y = 112, w = 1700, cls = 'div.st', anchor = 'tl', style } = {}) {
@@ -1385,13 +1477,13 @@ function slot(parent, entries, { x = 110, y = 112, w = 1700, cls = 'div.st', anc
   return (T, exit = 0) => {
     entries.forEach(([id, , o = {}], i) => {
       const nx = entries[i + 1];
-      const a = o.a ?? 0.18, b = o.b ?? 0.68;
-      const pin = T.P(id, a, b);
+      const a = o.a ?? 0.12, b = o.b ?? 0.7;
+      const pin = T.L(id, a, b);
       const out = nx ? T.P(nx[0], 0, 0.28) : 0;
       const q = Math.max(out, exit);
-      if (q > 0 && pin >= 1) { els[i].style.webkitMaskImage = els[i].style.maskImage = ''; io(els[i], 1, q); }
-      else { reveal(els[i], pin); if (q > 0) els[i].style.opacity = String(pin * (1 - q)); }
-      hls(els[i], T.P(id, Math.min(0.98, b - 0.1), 1));
+      if (q > 0 && pin >= 1) io(els[i], 1, q);
+      else { cascade(els[i], pin); if (q > 0) els[i].style.opacity = String(pin * (1 - q)); }
+      hls(els[i], T.P(id, Math.min(0.98, b - 0.06), 1));
     });
   };
 }
@@ -1413,33 +1505,57 @@ exports.rise = rise; exports.clamp = clamp;
 // "Sociological reading": a pause at the end of each chapter. One headline,
 // then four rows that keep apart what the data show, which course concept is
 // used, whose interpretation it is (the authors' or ours), and what is still
-// unknown. The scene behind is veiled, not removed, so the frame stays in place.
+// unknown. Played as a dark interlude over the whole frame (HUD included):
+// the paper scenes carry the data, the dark pauses carry the argument.
 const LENS_ROWS = {
   see: [L('看到', 'We see'), L('DATA · 数据事实', 'DATA · FACTS')],
   concept: [L('概念', 'Concept'), L('CONCEPT · 课程概念', 'CONCEPT · FROM CLASS')],
   read: [L('解释', 'Reading'), 'READING'],
   open: [L('未知', 'Still open'), L('OPEN · 待检验', 'OPEN · TO BE TESTED')],
 };
+const CN_NUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5 };
+// the scene's own "over" layer (above the HUD); falls back to the parent
+function overOf(parent) {
+  let f = parent;
+  while (f.parentElement && !(f.parentElement.parentElement && f.parentElement.parentElement.classList.contains('essay'))) f = f.parentElement;
+  const E = f.parentElement && f.parentElement.parentElement;
+  if (!E) return parent;
+  const i = [...f.parentElement.children].indexOf(f);
+  const overs = [...E.children].find((c) => c.style.zIndex === '75');
+  return (overs && overs.children[i]) || parent;
+}
 function lens(parent, id, { ch, title, see, concept, read, readBy = L('我们的理论联系', 'OUR THEORETICAL LINK'), open }) {
-  const Ly = h('div.layer');
-  parent.append(Ly);
-  const veil = put(Ly, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:rgba(233,226,212,.9)' });
-  const panel = put(Ly, 'div', { x: 104, y: 92, w: 1712, h: 830, style: 'background:#F7F3EB;border-radius:20px;border:1px solid rgba(60,45,20,.12);box-shadow:0 30px 60px -40px rgba(50,35,10,.5)' });
-  const head = put(Ly, 'div', { x: 160, y: 140, w: 1600, html: `<div class="kick"><b>${L('社会学读法', 'Sociological reading')}</b>${L(' · SOCIOLOGICAL READING', '')} · ${ch}</div><div class="st m" style="margin-top:20px">${title}</div>` });
-  const rows = [['see', see], ['concept', concept], ['read', read], ['open', open]].map(([k, txt], i) => put(Ly, 'div', {
-    x: 160, y: 318 + i * 150, w: 1600,
-    html: `<div style="display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;border-top:${k === 'open' ? '2px dashed #C9C0B0' : '1.5px solid #D2C8B6'};padding-top:22px">
-      <div><div style="font:700 32px/1 var(--serif);color:${k === 'open' ? '#56606C' : '#17202B'}">${LENS_ROWS[k][0]}</div>
-      <div style="font:500 15px/1.3 var(--mono);letter-spacing:.12em;color:#9A5F0C;margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
-      <div style="font:400 25px/1.5 var(--sans);color:${k === 'open' ? '#56606C' : '#333D4A'}">${txt}</div></div>`,
-  }));
+  const Ly = h('div.layer.lensD');
+  overOf(parent).append(Ly);
+  const no = (String(ch).match(/\d/) || [])[0] || CN_NUM[(String(ch).match(/[一二三四五]/) || [])[0]] || '';
+  const veil = put(Ly, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:radial-gradient(ellipse 80% 70% at 38% 42%,#1D2631 0%,#141A22 55%,#0E1218 100%)' });
+  // decorative chapter numeral, drawn as a pseudo-element so it is not read as text
+  const ghost = put(Ly, 'div.ghostN', { x: 1880, y: 1040, anchor: 'br' });
+  ghost.dataset.n = no ? String(no).padStart(2, '0') : '';
+  const head = put(Ly, 'div', { x: 150, y: 118, w: 1640, html: `<div class="kick" style="color:#A9B0B8"><b style="color:#F0B95A">${L('社会学读法', 'Sociological reading')}</b>${L(' · SOCIOLOGICAL READING', '')} · ${ch}</div><div class="st" style="margin-top:22px;color:#F3EEE4">${title}</div>` });
+  const rows = [['see', see], ['concept', concept], ['read', read], ['open', open]].map(([k, txt], i) => {
+    const y = 360 + i * 156;
+    const rl = put(Ly, 'div', { x: 150, y, w: 1620, h: k === 'open' ? 0 : 1.5, style: k === 'open' ? 'border-top:2px dashed rgba(229,141,123,.55);transform-origin:0 50%' : 'background:rgba(243,238,228,.22);transform-origin:0 50%' });
+    const tx = put(Ly, 'div', {
+      x: 150, y: y + 24, w: 1620,
+      html: `<div style="display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start">
+      <div><div style="font:700 34px/1 var(--serif);color:${k === 'open' ? '#E58D7B' : '#F3EEE4'}">${LENS_ROWS[k][0]}</div>
+      <div style="font:500 16px/1.3 var(--mono);letter-spacing:.12em;color:${k === 'open' ? 'rgba(229,141,123,.8)' : '#D9A24B'};margin-top:10px">${k === 'read' ? 'READING · ' + readBy : LENS_ROWS[k][1]}</div></div>
+      <div style="font:400 26px/1.5 var(--sans);color:${k === 'open' ? '#C9CED4' : '#E4E0D8'}">${txt}</div></div>`,
+    });
+    return [rl, tx];
+  });
   return (T, out = 0) => {
-    const v = T.P(id, 0, 0.35) * (1 - out);
+    const v = T.P(id, 0, 0.3) * (1 - out);
     fade(veil, v);
-    io(panel, T.P(id, 0.04, 0.4), out, { dy: 24, blur: 0, s0: 0.985 });
-    io(head, T.P(id, 0.12, 0.5), out, { dy: 18 });
-    hls(head, T.P(id, 0.45, 0.8));
-    rows.forEach((r, i) => io(r, T.P(id, 0.28 + i * 0.12, 0.6 + i * 0.12), out, { dy: 16, blur: 4 }));
+    io(ghost, T.P(id, 0.05, 0.6), out, { dy: 40, blur: 10, s0: 1.04 });
+    io(head, T.P(id, 0.1, 0.45), out, { dy: 22 });
+    hls(head, T.P(id, 0.42, 0.75));
+    rows.forEach(([rl, tx], i) => {
+      const p = T.P(id, 0.26 + i * 0.12, 0.62 + i * 0.12, ease.inOut);
+      if (vis(rl, p * (1 - out))) { rl.style.opacity = String(1 - out); rl.style.transform = `scaleX(${p.toFixed(4)})`; }
+      io(tx, T.P(id, 0.32 + i * 0.12, 0.66 + i * 0.12), out, { dy: 18, blur: 5 });
+    });
   };
 }
 
@@ -1451,18 +1567,23 @@ function forest([est, lo, hi], { w = 250, max = 1.5, min = 0, hgt = 34, color = 
   return `<svg width="${w}" height="${hgt}" style="display:block;overflow:visible">
     <line x1="${x(min)}" y1="${hgt / 2}" x2="${x(max)}" y2="${hgt / 2}" stroke="#D2C8B6" stroke-width="1.5"/>
     <line x1="${x(0)}" y1="3" x2="${x(0)}" y2="${hgt - 3}" stroke="#17202B" stroke-width="2"/>
-    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="12" fill="#56606C" font-family="Essay Mono">0</text>
+    <text x="${x(0)}" y="${hgt + 13}" text-anchor="middle" font-size="15" fill="#56606C" font-family="Essay Mono">0</text>
     <line x1="${x(lo)}" y1="${hgt / 2}" x2="${x(hi)}" y2="${hgt / 2}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
     <circle cx="${x(est)}" cy="${hgt / 2}" r="7.5" fill="${color}" stroke="#FBF8F2" stroke-width="2"/></svg>`;
 }
 
 exports.camDiveIn = camDiveIn;
 exports.camPullOut = camPullOut;
+exports.rig = rig;
+exports.depth = depth;
+exports.dim = dim;
 exports.slot = slot;
 exports.note = note;
 exports.win = win;
 exports.lens = lens;
 exports.forest = forest;
+exports.drift = drift;
+exports.withDrift = withDrift;
 
 },
 "src/essay/fx.js": function(require, exports) {
@@ -1525,6 +1646,9 @@ function rise(e, p, { dy = 18, dx = 0, blur = 5, s0 = 0.985 } = {}) {
   e.style.opacity = String(clamp(p * 1.15));
   tf(e, (dx || dy ? `translate(${dx * k}px,${dy * k}px)` : '') + (s0 !== 1 ? ` scale(${lerp(s0, 1, p)})` : ''));
   e.style.filter = blur && FX.blur && k > 0.01 ? `blur(${blur * k * FX.blur}px)` : '';
+  // panels (cards, case files) unfold top-down as they rise instead of only fading
+  if (e._panel === undefined) e._panel = e.classList.contains('card') || e.classList.contains('file');
+  if (e._panel) e.style.clipPath = p >= 1 ? '' : `inset(-40px -40px ${((1 - ease.inOut(clamp(p))) * 100).toFixed(2)}% -40px)`;
 }
 // headline reveal: a soft-edged mask sweeps left to right while the line
 // settles upward (reads as the line being "written in", not faded in)
@@ -1536,6 +1660,52 @@ function reveal(e, p, { dy = 14, feather = 28 } = {}) {
   const m = p >= 1 ? '' : `linear-gradient(90deg,#000 ${a.toFixed(2)}%,transparent ${(a + feather).toFixed(2)}%)`;
   e.style.webkitMaskImage = m; e.style.maskImage = m;
   e.style.filter = '';
+}
+// kinetic headline: words (Chinese: characters) rise into place one after
+// another, each from a little below and soft; highlights sweep afterwards.
+// Text nodes are wrapped once; inline markup (<em>, <mark>, <br>) is kept.
+const CJK = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
+function splitWords(e) {
+  const ws = [];
+  const walk = (n) => {
+    [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        // a word, or one CJK character with any punctuation that must stay with it
+        const parts = c.textContent.match(/[\u3400-\u9fff][\u3000-\u303f\uff00-\uffef“”‘’]*|[“‘（(《][\u3400-\u9fff]|\s+|[^\s\u3400-\u9fff]+/g) || [];
+        parts.forEach((w) => {
+          if (/^\s+$/.test(w)) { frag.append(w); return; }
+          const sp = document.createElement('span');
+          sp.textContent = w;
+          sp.style.display = 'inline-block';
+          frag.append(sp);
+          ws.push(sp);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+  };
+  walk(e);
+  return ws;
+}
+function cascade(e, p, { dy = 0.5, blur = 6, spread = 0.55 } = {}) {
+  if (!e._ws) { e._ws = splitWords(e); e._wp = -1; }
+  if (!vis(e, p)) { e._wp = -1; return; }
+  e.style.opacity = '1';
+  e.style.webkitMaskImage = e.style.maskImage = '';
+  e.style.filter = '';
+  tf(e, '');
+  if (p === e._wp) return;
+  e._wp = p;
+  const n = e._ws.length, st = n > 1 ? spread / (n - 1) : 0, d = 1 - spread;
+  e._ws.forEach((w, i) => {
+    const u = clamp((p - i * st) / d);
+    if (u >= 1) { w.style.opacity = ''; w.style.transform = ''; w.style.filter = ''; return; }
+    const k = 1 - ease.out(u);
+    w.style.opacity = String(clamp(u * 1.8));
+    w.style.transform = `translate(0,${(dy * k).toFixed(3)}em)`;
+    w.style.filter = FX.blur && k > 0.02 ? `blur(${(blur * k * FX.blur).toFixed(2)}px)` : '';
+  });
 }
 // focus pull: push an element (usually a full-frame sub-layer) into the
 // background so the beat's subject reads first. p = 0 sharp, 1 receded.
@@ -1554,7 +1724,14 @@ function fade(e, p) {
 // in/out window: rise in with p, fade out with q (q = exit progress)
 function io(e, p, q = 0, opt) {
   const v = p * (1 - q);
-  if (q > 0 && p >= 1) { if (!vis(e, v)) return; e.style.opacity = String(v); tf(e, `translate(0,${-10 * q}px)`); e.style.filter = ''; return; }
+  // exit: the element steps back (slightly smaller and soft) rather than sliding away
+  if (q > 0 && p >= 1) {
+    if (!vis(e, v)) return;
+    e.style.opacity = String(v);
+    tf(e, `translate(0,${(-6 * q).toFixed(2)}px) scale(${(1 - 0.025 * q).toFixed(4)})`);
+    e.style.filter = FX.blur && q > 0.01 ? `blur(${(3.5 * q * FX.blur).toFixed(2)}px)` : '';
+    return;
+  }
   rise(e, p, opt);
   if (q > 0) e.style.opacity = String(v);
 }
@@ -1660,6 +1837,7 @@ exports.svgLayer = svgLayer;
 exports.vis = vis;
 exports.rise = rise;
 exports.reveal = reveal;
+exports.cascade = cascade;
 exports.recede = recede;
 exports.fade = fade;
 exports.io = io;
@@ -2060,9 +2238,11 @@ function createMap(layer, tl) {
   });
 
   // chapter title shown at each hand-off
-  const ctitle = put(root, 'div.st.m', { x: 960, y: 162, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
-  const ckick = put(root, 'div.kick', { x: 960, y: 122, anchor: 'tc' });
-  const cask = put(root, 'div', { x: 960, y: 236, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#333D4A` });
+  // chapter card: a large faint numeral behind a big question
+  const cnum = put(root, 'div.ghostN.cnum', { x: 960, y: 206, anchor: 'cc' });
+  const ctitle = put(root, 'div.st.xl', { x: 960, y: 150, anchor: 'tc', style: 'text-align:center;white-space:nowrap' });
+  const ckick = put(root, 'div.kick', { x: 960, y: 112, anchor: 'tc' });
+  const cask = put(root, 'div', { x: 960, y: 262, anchor: 'tc', style: `white-space:nowrap;font:400 ${EN ? 21 : 23}px/1.3 var(--sans);color:#333D4A` });
   // Li Hua (fictional) leaves a note at every hand-off: the chapter question in a student's words
   const lhNote = put(root, 'div', { x: EN ? 1468 : 1450, y: EN ? 804 : 784, w: 372, rot: 1.6, style: 'background:#F6E8A6;border-radius:3px;box-shadow:0 18px 30px -18px rgba(60,45,10,.55),0 1px 2px rgba(60,45,10,.15);padding:18px 22px 14px' });
   lhNote.innerHTML = `<div class="tape" style="left:128px;top:-13px;transform:rotate(-4deg);width:110px;height:26px"></div>
@@ -2152,8 +2332,10 @@ function createMap(layer, tl) {
       ckick.innerHTML = L(`CHAPTER 0${hub.no} · 第${'一二三四五'[hub.no - 1]}章`, `CHAPTER 0${hub.no}`);
       cask.innerHTML = `<span style="font:500 17px/1 var(--mono);letter-spacing:.14em;color:#9A5F0C;margin-right:14px">${L('地位获得模型 · 本章追问', 'STATUS ATTAINMENT · THIS CHAPTER ASKS')}</span>${hub.ask}<span class="chip amber" style="font-size:18px;margin-left:16px;padding:5px 12px">${hub.concept}</span>`;
       lhText.innerHTML = hub.lh || '';
+      cnum.dataset.n = '0' + hub.no;
       lastTitle = hub.no;
     }
+    rise(cnum, hub ? T.P(hub.hub, 0.3, 0.9) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 40, blur: 12, s0: 1.08 });
     rise(ctitle, tv, { dy: 16 });
     rise(ckick, tv, { dy: 10, blur: 0 });
     rise(cask, hub ? T.P(hub.hub, 0.6, 0.95) * (nx !== hub.hub ? 1 - T.P(nx, 0, 0.3) : 1) : 0, { dy: 8, blur: 0 });
@@ -2387,13 +2569,13 @@ const SRC_C028 = L('<b>C028</b> · 华中科技大学 OEI&SES 飞跃手册（202
 exports.default = {
   id: 'open', chapter: 'pro', speaker: 'M1', budget: 62,
   beats: [
-    { id: 'o0', dur: 1.6, hud: false, note: L('（全黑，一个光点）大家好，我们是第六组。先请出一位老朋友。', '(Dark screen) Hi everyone, we’re Group 6. First, an old friend.') },
-    { id: 'oL', dur: 3.0, hud: false, pdf: true, src: L('李华：高考英语书面表达题里的常客，虚构人物，不设案例号；本片用他串联叙事，所有证据另有出处', 'Li Hua: the stock name in Chinese English-exam writing prompts; fictional, no case number. He threads the story; all evidence has its own source'), note: L('（举手，停 3 秒）大家高中都帮李华写过信吧？今天他想自己出国读研。李华是虚构的，但我们的数据全是真的。', '(Raise hand, pause 3s) You all wrote letters for Li Hua in high school, right? Today, he wants to study abroad himself. Li Hua is fictional — our data are real.') },
-    { id: 'o1', dur: 2.6, src: SRC_C028, note: L('看看现实里的“李华”：华科的 S 同学。成绩好、英语好、还交换过一学期——完全准备好了。', 'Meet a real “Li Hua”: Student S from HUST. Great grades, good English, one exchange abroad — totally ready.') },
-    { id: 'o2', dur: 3.4, src: SRC_C028, note: L('但他最后留在了国内。一个大原因是不想让家里花太多钱，他也权衡了申博机会，最后留在华科读研。', 'Yet he stayed home. One big reason was not putting a big cost on his family. He also weighed PhD chances, and stayed at HUST.') },
-    { id: 'o3', dur: 2.0, pdf: true, src: SRC_C028, note: L('他的家庭收入和是否申请都未知。一个故事只想问：成绩已经很好了，家庭还重要吗？', 'His income and application are unknown. One story just asks: when grades are great, does family still matter?') },
-    { id: 'o4', dur: 3.6, hud: false, pdf: true, note: L('（片名）S 只是这里的一个点：《门后的台阶》。', '(Title) S is one dot here: Steps Behind the Gate.') },
-    { id: 'o5', dur: 2.8, src: L('示意图：点的颜色代表家庭背景（琥珀 = 优势家庭，青蓝 = 工农家庭，墨色 = 其他 / 未分类）；台阶高度不是数据，下面逐章用证据检验', 'Illustration: dot colour = family background (amber = advantaged, teal = worker or farmer families, ink = other / unclassified). Step heights are not data; each chapter tests this with evidence'), note: L('同一扇门，台阶并不齐平。我们看数据。', 'Same gate, unequal steps. Let’s check the data.') },
+    { id: 'o0', dur: 1.6, hud: false, note: L('（全黑，一个光点）大家好，我们是第六组。首先，让我们欢迎一位老朋友。', '(Dark screen) Hi everyone, we’re Group 6. First, let’s welcome an old friend.') },
+    { id: 'oL', dur: 3.0, hud: false, pdf: true, src: L('李华：高考英语书面表达题里的常客，虚构人物，不设案例号；本片用他串联叙事，所有证据另有出处', 'Li Hua: the stock name in Chinese English-exam writing prompts; fictional, no case number. He threads the story; all evidence has its own source'), note: L('（举手，停 3 秒）大家高中有多少人帮李华写过信？今天，他想自己出国。', '(Raise hand, pause 3s) How many of you wrote letters for Li Hua in high school? Today, he wants to go abroad himself.') },
+    { id: 'o1', dur: 2.6, src: SRC_C028, note: L('这里有一位现实里的“李华”：华科的 S 同学。他成绩优秀、英语很好，还交换过一学期，出国留学看起来不是问题。', 'Here is a real “Li Hua”: Student S from HUST. He had great grades, good English, and one semester abroad, so going abroad seemed like no problem for him.') },
+    { id: 'o2', dur: 3.4, src: SRC_C028, note: L('但他最后留在了国内。一个主要原因是不想让家里背上沉重费用，他也权衡了申博机会，最后留在华科读研。', 'Yet he stayed in China. One big reason was avoiding a heavy cost for his family. He also weighed PhD chances, and stayed at HUST.') },
+    { id: 'o3', dur: 2.0, pdf: true, src: SRC_C028, note: L('我们不知道他的家庭收入，也不知道他有没有正式申请。他的故事想问：当成绩已经很好，家庭还重要吗？', 'We don’t know his income, or if he applied. His story asks: when grades are great, does family still matter?') },
+    { id: 'o4', dur: 3.6, hud: false, pdf: true, note: L('（等片名）S 只是这群学生中的一个。我们今天的题目是：《门后的台阶》。', '(Pause for title) S is just one student in this crowd. Our topic is Steps Behind the Gate.') },
+    { id: 'o5', dur: 2.8, src: L('示意图：点的颜色代表家庭背景（琥珀 = 优势家庭，青蓝 = 工农家庭，墨色 = 其他 / 未分类）；台阶高度不是数据，下面逐章用证据检验', 'Illustration: dot colour = family background (amber = advantaged, teal = worker or farmer families, ink = other / unclassified). Step heights are not data; each chapter tests this with evidence'), note: L('进了同一扇校门，后面的台阶并不齐平。我们来看看数据。', 'Behind the same school gate, the steps are not equal. Let’s check the data.') },
   ],
   redline: L('别说“他因为穷才没出国”：家庭收入 unknown，只能说“他把家庭费用列为重要理由之一”。李华是虚构的，不能当证据。台阶是示意，不是数据。', 'Do not say “he stayed because he was poor”: family income is unknown; say he listed family cost as one main reason. Li Hua is fictional, never evidence. The steps are an illustration, not data.'),
   mount(ctx) {
@@ -2428,7 +2610,7 @@ exports.default = {
     S.style.cssText += ';width:22px;height:22px';
     S.innerHTML = '<i style="position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(240,185,90,.55),rgba(240,185,90,0) 70%)"></i><b style="position:absolute;inset:0;border-radius:50%;background:#F0B95A"></b><em style="position:absolute;inset:-10px;border-radius:50%;border:2.5px solid #17202B;opacity:0"></em><span style="position:absolute;left:50%;top:-44px;transform:translateX(-50%);font:500 20px/1 var(--mono);color:#17202B;opacity:0">S</span>';
     const [Sglow, Sdot, Sring, Stag] = S.children;
-    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 17px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
+    const o0txt = put(aO, 'div', { x: 64, y: 44, html: `<span style="font:500 18px/1 var(--mono);letter-spacing:.2em;color:rgba(243,238,228,.55)">UCUG3801 · ${L(GROUP.no + ' · ', '')}${GROUP.en.toUpperCase()}</span>` });
 
     // oL: Li Hua's exam prompt, lit on the dark stage (fictional framing device)
     const LH = h('div.layer');
@@ -2436,7 +2618,7 @@ exports.default = {
     const lhK = put(LH, 'div', { x: 1210, y: 226, anchor: 'tc', html: `<div style="font:500 18px/1 var(--mono);letter-spacing:.22em;color:#F0B95A;text-align:center">${L('全中国最有名的同学', 'THE MOST FAMOUS STUDENT IN CHINA')}</div>` });
     const paper = put(LH, 'div', { x: 800, y: 270, w: 820, h: 470, rot: -1.4, style: 'background:#FBF7EC;border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04);background-image:repeating-linear-gradient(transparent 0 47px,rgba(120,150,190,.22) 47px 48px);background-position:0 150px' });
     paper.innerHTML = `<div style="padding:30px 46px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 17px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font:500 18px/1 var(--mono);letter-spacing:.14em;color:#8C877E"><span>${L('第二节　书面表达（满分 25 分）', 'GAOKAO ENGLISH · WRITING (25 POINTS)')}</span><span>UCUG3801 · ${GROUP.en}</span></div>
       <div class="pq" style="font:500 ${EN ? 27 : 30}px/1.6 var(--serif);color:#17202B;margin-top:26px">${L('假如你是<u style="text-decoration-color:#B4412E;text-underline-offset:6px">李华</u>，刚刚考进一所精英大学。你的外国笔友 Peter 来信，问你毕业后要不要去他的国家读研。请给他回信。', 'Suppose you are <u style="text-decoration-color:#B4412E;text-underline-offset:6px">Li Hua</u>. You have just entered an elite university. Your pen pal Peter writes to ask whether you will come to his country for graduate school. Write him a reply.')}</div>
       <div style="font:400 18px/1 var(--sans);color:#56606C;margin-top:18px">${L('注意：词数 80 左右。', 'Note: about 80 words.')}</div></div>`;
     const pq = paper.querySelector('.pq');
@@ -2641,13 +2823,13 @@ exports.stairsPath = stairsPath;
 },
 "src/essay/scenes/ch1.js": function(require, exports) {
 // 第一章 · 门后还有差距吗：北大 offer 构成（E51）→ BCSPS 漏斗（E76–E79）
-const { h, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, arrow, count, text, C, ease, clamp, lerp, smooth, rng, form, slot, camDiveIn, camPullOut, E, cells, lens, forest, L, EN } = require("src/essay/scenes/kit.js");
+const { h, put, svgLayer, rise, fade, wipe, hls, io, draw, path, line, arrow, count, text, C, I, rig, ease, clamp, lerp, smooth, rng, form, slot, camDiveIn, camPullOut, E, cells, lens, forest, L, EN, PRINT } = require("src/essay/scenes/kit.js");
 
 const SRC51 = L('<b>E51</b> Shen et al. 2022, Table 2 · 北大 2017 届本科毕业生调查，有效问卷 1,417（应答率 46.1%）· 构成比：两列各自为分母 · 每格 ≈ 1%（最大余数法取整）', '<b>E51</b> Shen et al. 2022, Table 2 · PKU class-of-2017 graduate survey, 1,417 valid responses (response rate 46.1%) · composition shares: each column has its own denominator · one cell ≈ 1% (largest-remainder rounding)');
 const SRC76 = L('<b>E76–E79</b> Hu, Kao &amp; Wu 2020, Fig.4–5 · BCSPS 北京 15 校 2006 级，2011 年第三波追踪 1,926 人 · SES 关联为加权估计 · 与第四章 E61 同属 BCSPS 体系，不算独立复制', '<b>E76–E79</b> Hu, Kao &amp; Wu 2020, Fig. 4–5 · BCSPS, 15 Beijing universities, 2006 entry cohort, 1,926 tracked at wave 3 (2011) · SES associations are weighted estimates · same BCSPS panel as E61 in Ch. 4: not an independent replication');
 
 // waffle geometry
-const WL = 190, WR = 1330, WY = 300, SP = 34;
+const WL = 150, WR = 1410, WY = 300, SP = 34;
 const cellXY = (x0, k) => [x0 + (k % 10) * SP, WY + Math.floor(k / 10) * SP];
 const yOf = (v) => 640 - v * 3.4; // slope-chart scale: 0% at 640, 100% at 300
 const [aL, tL, oL] = cells([E.E51.advantaged[0], E.E51.workerFarmer[0], 100 - E.E51.advantaged[0] - E.E51.workerFarmer[0]]);
@@ -2655,11 +2837,11 @@ const [aR, tR, oR] = cells([E.E51.advantaged[1], E.E51.workerFarmer[1], 100 - E.
 const colAt = (k, a, o) => (k < a ? 'amber' : k < a + o ? '#B9B4AA' : 'teal');
 
 const offer = {
-  id: 'offer', chapter: 'c1', speaker: 'M1', budget: 30, src: SRC51,
+  id: 'offer', chapter: 'c1', speaker: 'M1', budget: 30, src: SRC51, push: false,
   beats: [
-    { id: 'a1', dur: 3.0, note: L('看北大 2017 届，1,417 名学生。整体来看，干部和专业人员家庭约占 70%，工农家庭约占 19%。', 'Look at Peking University, class of 2017, 1,417 students. Overall, official and professional families are about 70 percent; worker and farmer families, about 19.') },
-    { id: 'a2', dur: 2.8, note: L('只看拿到海外 offer 的同学，优势家庭跳到 86.5%，工农家庭降到 7.3%。', 'Among overseas offer winners, advantaged families jump to 86.5 percent; worker and farmer families drop to 7.3.') },
-    { id: 'a3', dur: 1.8, note: L('两组基数不同，但光是这样的对比，就已经是很强的线索，说明家庭背景与留学机会密切相关。', 'Yes, the two groups have different sizes — yet this contrast alone is a strong clue that family background matters.') },
+    { id: 'a1', dur: 3.0, note: L('我们先看北大 2017 届。整体来看，干部和专业人员家庭大约占 70%，工农家庭大约占 19%。', 'Let’s start with Peking University’s class of 2017. Overall, official and professional families make up about 70 percent, while worker and farmer families make up about 19.') },
+    { id: 'a2', dur: 2.8, note: L('现在只看拿到海外 offer 的同学。优势家庭跳到了 86.5%，工农家庭降到了 7.3%。', 'Now look only at students with overseas offers. Advantaged families jump to 86.5 percent, while worker and farmer families drop to 7.3.') },
+    { id: 'a3', dur: 1.8, note: L('当然，这两组人数基数不同——但光是这样的对比，就已经是一个强线索，说明家庭背景很重要。', 'Of course, these two groups have different sizes — yet this contrast alone is a strong clue that family background matters.') },
   ],
   redline: L('别说“86.5% 的精英家庭学生拿了 offer”，也别说“富家出国概率是农工的 N 倍”。', 'Do not say “86.5% of elite-family students got offers”, or “rich students are N times as likely to go abroad”.'),
   mount(ctx) {
@@ -2671,8 +2853,8 @@ const offer = {
       ['a2', L('同一届北大毕业生，海外 offer 向<em>优势家庭</em>集中', 'In one PKU class, overseas offers concentrate in <em>advantaged families</em>')],
     ]);
     const kick = put(F, 'div.kick', { x: 110, y: 196, html: L('北京大学 2017 届本科毕业生调查 · 有效问卷 <b>1,417</b> · 应答率 46.1%', 'PKU CLASS OF 2017 GRADUATE SURVEY · <b>1,417</b> VALID RESPONSES · RESPONSE RATE 46.1%') });
-    const lL = put(F, 'div.lbl.l', { x: WL - 14, y: 250, html: L('全体受访者', 'All respondents') });
-    const lR = put(F, 'div.lbl.l', { x: WR - 14, y: 250, html: L('获至少一个海外 offer 者', 'With ≥1 overseas offer') });
+    const lL = put(F, 'div.lbl.l', { x: WL - 14, y: 236, html: L('全体受访者', 'All respondents') });
+    const lR = put(F, 'div.lbl.l', { x: WR - 14, y: 236, html: L('获至少一个海外 offer 者', 'With ≥1 overseas offer') });
     const legend = put(F, 'div', { x: WL - 14, y: 652, html: L('<span class="chip amber" style="font-size:18px">■ 干部 · 管理 · 专业家庭</span> <span class="chip teal" style="font-size:18px;margin-left:8px">■ 城市工薪 · 农业家庭</span> <span class="chip" style="font-size:18px;margin-left:8px;color:#8C877E">■ 其他</span>', '<span class="chip amber" style="font-size:18px">■ cadre · managerial · professional</span> <span class="chip teal" style="font-size:18px;margin-left:8px">■ urban working class · farming</span> <span class="chip" style="font-size:18px;margin-left:8px;color:#8C877E">■ other</span>') });
 
     const wafL = dots.group('wafL', 100), wafR = dots.group('wafR', 100);
@@ -2685,23 +2867,25 @@ const offer = {
 
     // slope chart between the waffles
     const sv = svgLayer(F);
-    const X1 = 690, X2 = 1140;
+    const X1 = 700, X2 = 1060;
     const axis = line(sv, X1 - 20, 640, X2 + 20, 640, { stroke: C.rule, 'stroke-width': 2 });
     const la = path(sv, `M${X1},${yOf(69.7)} L${X2},${yOf(86.5)}`, { stroke: C.amber, 'stroke-width': 5, 'stroke-linecap': 'round' });
     const lt = path(sv, `M${X1},${yOf(18.6)} L${X2},${yOf(7.3)}`, { stroke: C.teal, 'stroke-width': 5, 'stroke-linecap': 'round' });
-    const num = (x, y, v, col, anchor) => put(F, 'div.num', { x, y, anchor, html: v.toFixed(1) + '%', style: `font-size:44px;color:${col}` });
-    const nA1 = num(X1 - 18, yOf(69.7), 69.7, C.amberD, 'cr'), nT1 = num(X1 - 18, yOf(18.6), 18.6, C.tealD, 'cr');
-    const nA2 = num(X2 + 18, yOf(86.5), 86.5, C.amberD, 'cl'), nT2 = num(X2 + 18, yOf(7.3), 7.3, C.tealD, 'cl');
+    // the overseas-offer column is the hero: its shares land big and count in
+    const num = (x, y, v, col, anchor, fs) => put(F, 'div.num', { x, y, anchor, html: v.toFixed(1) + '%', style: `font-size:${fs}px;color:${col}` });
+    const nA1 = num(X1 - 18, yOf(69.7), 69.7, C.amberD, 'cr', 58), nT1 = num(X1 - 18, yOf(18.6), 18.6, C.tealD, 'cr', 58);
+    const nA2 = num(X2 + 22, yOf(86.5), 86.5, C.amberD, 'cl', 90), nT2 = num(X2 + 22, yOf(7.3), 7.3, C.tealD, 'cl', 90);
 
     // honest-narrator notes
     const h1 = put(F, 'div.hand', { x: 1150, y: 730, html: L('构成比 ≠ 拿到 offer 的概率', 'share ≠ chance of an offer') });
     const h2 = put(F, 'div.hand.s', { x: 1150, y: 784, html: L('两列各自为分母：受访者 1,417 人 vs. 获 offer 者', 'different denominators: 1,417 respondents vs. offer holders') });
     const h3 = put(F, 'div.hand.s.ink', { x: 176, y: 742, html: L('应答率 46.1% → 当作强线索，不当作精确值', '46.1% response rate → a strong clue, not an exact value') });
-    const ar = arrow(svgLayer(F), 1300, 724, 1420, 652, { bend: -0.2 });
+    const ar = arrow(svgLayer(F), 1330, 722, 1430, 650, { bend: -0.2 });
 
     return (T) => {
       const cam = camDiveIn(T, 'a1', 'offer', 6, 'top');
-      view.m = cam.m; view.alpha = cam.a;
+      // after the dive the camera leans toward the offer column while its numbers land
+      view.m = cam.m === I ? rig(T, [['a2', 0.2, 1, [1120, 470], 1.045], ['a3', 0, 0.8, [1180, 560], 1.03]]) : cam.m; view.alpha = cam.a;
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kick, T.P('a1', 0.55, 0.9), exit, { blur: 0 });
@@ -2736,13 +2920,13 @@ const cluster = (x0, k) => { const c = k % 20, r = Math.floor(k / 20); return [x
 const funnel = {
   id: 'funnel', chapter: 'c1', speaker: 'M1', budget: 75, src: SRC76,
   beats: [
-    { id: 'f1', dur: 3.0, pdf: true, src: L('<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS（S051）：北京 15 校，按人口比例概率抽样，6 层（北大、清华、人大各成一层）· 2006 级基线 2,279 人，2011 年第三波 1,926 人', '<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS (S051): 15 Beijing universities, probability-proportional-to-size sampling in 6 strata (PKU, Tsinghua, Renmin each a stratum) · 2006 cohort: 2,279 at baseline, 1,926 at wave 3 (2011)'), note: L('接着看北京 15 所高校的 BCSPS 调查，从 2006 到 2011 年追踪了将近两千名学生。', 'Next, we zoom out to 15 Beijing universities using BCSPS, tracking nearly 2,000 students from 2006 to 2011.') },
-    { id: 'fm', dur: 3.0, pdf: true, src: L('<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · 家庭 SES 为验证性因子分析合成指数 · logit 与线性概率模型 · 按“是否寻求读研”的预测概率加权', '<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · family SES is a confirmatory-factor-analysis index · logit and linear probability models · weighted by the predicted probability of seeking graduate study'), note: L('研究把五项家庭条件合成一个分数，再比较高考、GPA、专业和读研意愿相近的人。橙色横线越靠 0 的右边，说明家庭关联越强。', 'This study combines five family traits into one score, and matches students with similar gaokao, GPA, major, and grad-school plans. The farther the orange bar sits right of zero, the stronger family’s link.') },
-    { id: 'f2', dur: 2.8, src: SRC76 + L(' · Appendix Table A4（平衡读研倾向）：logit β = 1.220***（OR ≈ 3.39），LPM +4.1 百分点', ' · Appendix Table A4 (balanced): logit β = 1.220*** (OR ≈ 3.39), LPM +4.1 pp'), note: L('第一关，申请：只有 277 人申请出国。成绩相近时，优势家庭学生也明显更可能申请。', 'Gate one, applying: only 277 applied abroad. Even with similar grades, advantaged students are clearly more likely to apply.') },
-    { id: 'f3', dur: 2.4, src: SRC76 + L(' · Appendix Table A5（联合序贯权重）：logit β = 0.826***（OR ≈ 2.28），LPM +13.8 百分点', ' · Appendix Table A5 (joint sequential weights): logit β = 0.826*** (OR ≈ 2.28), LPM +13.8 pp'), note: L('第二关，录取：251 人拿到 offer，超 90%。哪怕只在申请者里看，家庭背景依然有帮助。', 'Gate two, offers: 251 got in — over 90 percent. Even among applicants, family background still helps.') },
-    { id: 'f4', dur: 2.4, src: SRC76 + L(' · 入学模型见原文 §4.3 p.14：含 / 不含控制变量均不显著，未报系数', ' · enrollment model: §4.3 p.14, not significant with or without controls; no coefficient reported'), note: L('第三关，入学：216 人实际去了，占录取者的 86%。这一关没检出明显差距，所以没画点。', 'Gate three, enrolling: 216 went — 86 percent of those admitted. Here, no clear gap shows up, so no dot.') },
-    { id: 'f5', dur: 2.6, pdf: true, note: L('等等，“不显著”不代表钱不重要了。这里只剩 251 人，负担不起的人很可能在申请前就退出了。', 'Wait — “not significant” doesn’t mean money stopped mattering. Only 251 are left; students who couldn’t afford it likely quit before applying.') },
-    { id: 'f6', dur: 1.8, src: L('社会学读法 · 数据事实：E51 E76–E79 · 概念：UCUG3801 Lecture 4（地位获得模型）· 解释为本组的理论联系', 'Sociological reading · facts: E51 E76–E79 · concept: UCUG3801 Lecture 4 (status attainment model) · the reading is our theoretical link'), note: L('所以精英校门没有抹平家庭差异，只是把分化推到了申请和录取。为什么 1,600 多人没申请？交给 Zhiwei。', 'So the elite gate didn’t erase family — it moved sorting to applying and offers. Why did over 1,600 never apply? Over to Zhiwei.') },
+    { id: 'f1', dur: 3.0, pdf: true, src: L('<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS（S051）：北京 15 校，按人口比例概率抽样，6 层（北大、清华、人大各成一层）· 2006 级基线 2,279 人，2011 年第三波 1,926 人', '<b>E76</b> Hu, Kao &amp; Wu 2020 §3.1 p.8 · BCSPS (S051): 15 Beijing universities, probability-proportional-to-size sampling in 6 strata (PKU, Tsinghua, Renmin each a stratum) · 2006 cohort: 2,279 at baseline, 1,926 at wave 3 (2011)'), note: L('接着，我们看看北京 15 所高校。这项研究从 2006 到 2011 年追踪了将近两千名学生。', 'Next, let’s look at 15 Beijing universities. This study followed nearly 2,000 students from 2006 to 2011.') },
+    { id: 'fm', dur: 3.0, pdf: true, src: L('<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · 家庭 SES 为验证性因子分析合成指数 · logit 与线性概率模型 · 按“是否寻求读研”的预测概率加权', '<b>E77</b> Hu, Kao &amp; Wu 2020 §3.2–3.3 pp.9–11 · family SES is a confirmatory-factor-analysis index · logit and linear probability models · weighted by the predicted probability of seeking graduate study'), note: L('研究者把五项家庭因素合成一个分数，再拿高考分、GPA 和读研意愿相近的学生互相比较。橙点高于 0 越多，说明家庭关联越强。', 'Researchers put five family factors into one score, and compare students with similar gaokao scores, GPAs, and grad-school plans. The higher the orange dot is above zero, the stronger family’s link.') },
+    { id: 'f2', dur: 2.8, src: SRC76 + L(' · Appendix Table A4（平衡读研倾向）：logit β = 1.220***（OR ≈ 3.39），LPM +4.1 百分点', ' · Appendix Table A4 (balanced): logit β = 1.220*** (OR ≈ 3.39), LPM +4.1 pp'), note: L('在第一关，只有 277 名学生申请出国。就算成绩相近，家庭分数每高一级，申请的几率就会乘以 3.39 倍。', 'At the first gate, only 277 students applied abroad. Even with similar grades, each step up in family score multiplies the odds of applying by 3.39.') },
+    { id: 'f3', dur: 2.4, src: SRC76 + L(' · Appendix Table A5（联合序贯权重）：logit β = 0.826***（OR ≈ 2.28），LPM +13.8 百分点', ' · Appendix Table A5 (joint sequential weights): logit β = 0.826*** (OR ≈ 2.28), LPM +13.8 pp'), note: L('在第二关，251 人拿到了 offer，超过 90%。哪怕只在已经申请的人里，家庭分数每高一级，拿到 offer 的几率依然乘以 2.28 倍。', 'At the second gate, 251 students got offers — over 90 percent. Even among applicants, each step up still multiplies the odds of getting an offer by 2.28.') },
+    { id: 'f4', dur: 2.4, src: SRC76 + L(' · 入学模型见原文 §4.3 p.14：含 / 不含控制变量均不显著，未报系数', ' · enrollment model: §4.3 p.14, not significant with or without controls; no coefficient reported'), note: L('在第三关，216 人实际入学，占获录取者的 86%。这一关我们没看到明显差距，所以没有点。', 'At the third gate, 216 students enrolled — 86 percent of those admitted. Here, we don’t see a clear gap, so there’s no dot.') },
+    { id: 'f5', dur: 2.6, pdf: true, note: L('等等——这不代表钱不重要了。这里只剩 251 人，因为负担不起的人很可能在申请前就已经放弃了。', 'Wait — that doesn’t mean money stopped mattering. Only 251 students are left, because those who couldn’t afford it likely quit before applying.') },
+    { id: 'f6', dur: 1.8, src: L('社会学读法 · 数据事实：E51 E76–E79 · 概念：UCUG3801 Lecture 4（地位获得模型）· 解释为本组的理论联系', 'Sociological reading · facts: E51 E76–E79 · concept: UCUG3801 Lecture 4 (status attainment model) · the reading is our theoretical link'), note: L('所以精英校门没有抹平家庭差异，而是把差距推到了申请和录取。为什么 1,600 多人从没申请？下面交给 Zhiwei。', 'So an elite gate doesn’t erase family — it pushes the gap to applying and offers. Why did over 1,600 students never apply? Let’s pass it to Zhiwei.') },
   ],
   redline: L('别说“86.1% 的申请者入学了”（分母是获录取者，占申请者是 78.0%）；别说“拿到 offer 后家庭就不重要了”；Table A4/A5 里的 N 为加权后有效样本量，不要和原始人头数 1,926 / 277 混用。', 'Do not say “86.1% of applicants enrolled” (the denominator is admits; it is 78.0% of applicants); do not say family stops mattering after the offer; Table A4/A5 N values are weighted sample sizes, not raw headcounts 1,926 / 277.'),
   mount(ctx) {
@@ -2783,21 +2967,23 @@ const funnel = {
     G[1].n.innerHTML = `<div class="num" style="font-size:52px">251</div><div class="small" style="margin-top:6px">${L('/ 277 = <b>90.6%</b> 获录取', '/ 277 = <b>90.6%</b> admitted')}</div>`;
     G[2].n.innerHTML = `<div class="num" style="font-size:52px">216</div><div class="small" style="margin-top:6px">${L('/ 251 = <b>86.1%</b> 入学', '/ 251 = <b>86.1%</b> enrolled')}</div>`;
     // evidence widgets: the family-SES effect at each gate (exact Table A4 / A5, plain-language headline + forest plot)
-    const ev = (x, head, ok, big, sub, body, cap) => put(F, 'div.card', { x: x + 36, y: 694, w: 316, style: `min-height:192px;display:flex;flex-direction:column;justify-content:space-between;${ok ? 'border-left:5px solid #C27A12' : 'border-left:5px solid #9BA0A7'}`, html: `<div style="padding:12px 16px 10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font:700 19px/1.2 var(--sans);white-space:nowrap">${head}</b><span class="chip ${ok ? 'amber' : 'unk'}" style="font-size:15px;padding:2px 8px">${ok ? L('显著 &gt; 0', 'sig. &gt; 0') : L('不显著', 'n.s.')}</span></div>
-      <div style="margin-top:8px"><span class="num" style="font-size:28px;color:${ok ? '#9A5F0C' : '#56606C'}">${big}</span></div>
-      <div style="font:500 14.5px/1.35 var(--sans);color:#333D4A;margin-top:3px">${sub}</div>
-      <div style="margin:8px 0 8px">${body}</div>
-      <div class="mono" style="font-size:11.5px;color:#56606C;letter-spacing:.01em;white-space:nowrap">${cap}</div></div>` });
-    const nsAxis = `<svg width="276" height="30" style="display:block;overflow:visible"><line x1="12" y1="15" x2="264" y2="15" stroke="#D2C8B6" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="12" y1="3" x2="12" y2="27" stroke="#17202B" stroke-width="2"/><text x="12" y="40" text-anchor="middle" font-size="11" fill="#56606C" font-family="Essay Mono">0</text><text x="138" y="19" text-anchor="middle" font-size="15" fill="#7F858D" font-family="Essay Mono">${L('n.s. · 未报系数', 'n.s. · no estimate')}</text></svg>`;
+    // open type on the paper (a coloured rule, no box); table / CI details live in the
+    // source line on stage and print here only in the PDF
+    const ev = (x, head, ok, big, sub, body, cap) => put(F, 'div', { x: x + 30, y: 690, w: 326, html: `<div style="border-left:4px solid ${ok ? '#C27A12' : '#9BA0A7'};padding:2px 0 2px 16px">
+      <div style="display:flex;align-items:center;gap:10px"><b style="font:700 ${EN ? 21 : 23}px/1.2 var(--sans);white-space:nowrap">${head}</b><span class="chip ${ok ? 'amber' : 'unk'}" style="font-size:18px;padding:3px 10px">${ok ? L('显著 &gt; 0', 'sig. &gt; 0') : L('不显著', 'n.s.')}</span></div>
+      <div class="num" style="font-size:${ok ? 56 : 40}px;margin-top:10px;color:${ok ? '#9A5F0C' : '#56606C'}">${big}</div>
+      <div style="font:500 ${EN ? 18 : 19}px/1.35 var(--sans);color:#333D4A;margin-top:4px">${sub}</div>
+      <div style="margin-top:10px">${body}</div>
+      ${PRINT ? `<div class="mono" style="font-size:15px;color:#56606C;margin-top:8px;white-space:nowrap">${cap}</div>` : ''}</div>` });
+    const nsAxis = `<svg width="276" height="30" style="display:block;overflow:visible"><line x1="12" y1="15" x2="264" y2="15" stroke="#D2C8B6" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="12" y1="3" x2="12" y2="27" stroke="#17202B" stroke-width="2"/><text x="12" y="44" text-anchor="middle" font-size="17" fill="#56606C" font-family="Essay Mono">0</text><text x="138" y="20" text-anchor="middle" font-size="18" fill="#7F858D" font-family="Essay Mono">${L('n.s. · 未报系数', 'n.s. · no estimate')}</text></svg>`;
     const EV = [
       ev(GX[0], L('家庭 SES → 申请', 'SES → Apply'), true, L('3.39× 几率', '3.39× odds'), L('SES 每高 1 单位，申请率 +4.1 百分点', '+1 SES unit → +4.1 pp higher rate'), forest(E.E77.apply, { w: 276, hgt: 30 }), L('Table A4 · β = 1.220*** · CI [1.02, 1.42]', 'Table A4 · β = 1.220*** · CI [1.02, 1.42]')),
       ev(GX[1], L('家庭 SES → 录取', 'SES → Admitted'), true, L('2.28× 几率', '2.28× odds'), L('同为申请者，SES 每高 1 单位 +13.8 百分点', 'among applicants: +1 SES → +13.8 pp'), forest(E.E78.admit, { w: 276, hgt: 30 }), L('Table A5 · β = 0.826*** · CI [0.58, 1.07]', 'Table A5 · β = 0.826*** · CI [0.58, 1.07]')),
       ev(GX[2], L('家庭 SES → 入学', 'SES → Enrolled'), false, L('未检出差异', 'No clear gap'), L('获录取者中未见显著 SES 差异', 'no significant SES gap among admits'), nsAxis, L('§4.3 · 含/不含控制变量均不显著', '§4.3 · n.s. in both models')),
     ];
-    const hNs = put(F, 'div.hand', { x: EN ? 1810 : 1420, y: 872, anchor: EN ? 'tr' : 'tl', html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
+    const hNs = put(F, 'div.hand', { x: EN ? 1810 : 1420, y: 900, anchor: EN ? 'tr' : 'tl', html: L('不显著 ≠ 没影响（n = 251）', 'not significant ≠ no effect (n = 251)') });
     const hPre = put(F, 'div.hand', { x: 150, y: EN ? 792 : 806, html: L('负担不起的人，可能在申请前就退出', 'those who can’t afford it<br>may leave before applying'), style: EN ? 'font-size:24px;line-height:1.3' : undefined });
-    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:17px' });
+    const ill = put(F, 'div.chip.unk', { x: 150, y: EN ? 872 : 864, html: L('示意：淡青色点不是数据', 'illustration: pale teal dots are not data'), style: 'font-size:18px' });
 
     const coh = dots.group('cohort', N);
     const pos0 = form(N, (i) => {
@@ -2857,6 +3043,8 @@ const funnel = {
 
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'apply', 5); view.m = c.m; view.alpha = c.a; }
+      // the camera walks the three gates with the narration, then steps back for the summary
+      else view.m = rig(T, [['f2', 0.05, 0.6, [GX[0] + 150, 640], 1.035], ['f3', 0.05, 0.6, [GX[1] + 150, 640], 1.035], ['f4', 0.05, 0.6, [GX[2] + 150, 640], 1.035], ['f5', 0, 0.5, [960, 540], 1]]);
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kick, T.P('f1', 0.4, 0.8), exit, { blur: 0 });
@@ -2886,7 +3074,7 @@ exports.funnel = funnel;
 },
 "src/essay/scenes/ch2.js": function(require, exports) {
 // 第二章 · 钱：一次备齐（成员 2）——门槛 → 分档与出资 → 沿路的真实案例
-const { h, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, rect, arrow, count, C, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM, lens, L, EN } = require("src/essay/scenes/kit.js");
+const { h, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, rect, arrow, count, C, I, rig, ease, clamp, lerp, smooth, slot, note, camDiveIn, E, SIM, lens, dim, L, EN } = require("src/essay/scenes/kit.js");
 
 const SRC_M = L('<b>E71</b> 财政部等 2013（全日制学硕学费原则上限，2014 秋起）· <b>E70</b> UK Appendix Student（2026-11-30 起，伦敦 £1,570 / 月，最多 9 个月；CAS 所列未缴学费另计）· <b>E72</b> UK MAC 2024 · 首年合计为示意计算，不同币种未换汇',
   '<b>E71</b> Ministry of Finance et al. 2013 (fee cap for full-time academic master’s, from autumn 2014) · <b>E70</b> UK Appendix Student (from 2026-11-30: London £1,570 / month, up to 9 months; unpaid CAS fees on top) · <b>E72</b> UK MAC 2024 · first-year total is a simulation; currencies not converted');
@@ -2922,10 +3110,10 @@ const money1 = {
     // right: UK stack
     const kR = put(F, 'div.kick', { x: 880, y: 214, html: L('英国 · 授课型硕士 · 学生签证', 'UK · TAUGHT MASTER’S · STUDENT VISA') });
     const base2 = line(sv, 870, 800, 1800, 800, { stroke: C.ink, 'stroke-width': 2 });
-    const months = Array.from({ length: 9 }, (_, j) => put(B, 'div', { x: 880, y: 800 - (j + 1) * 40, w: 300, h: 36, html: `<span style="font:500 17px/36px var(--mono);color:#F3EEE4;padding-left:14px;letter-spacing:.06em">£1,570 · ${L(`第 ${j + 1} 月`, `month ${j + 1}`)}</span>`, style: 'background:#333D4A;border-radius:4px' }));
+    const months = Array.from({ length: 9 }, (_, j) => put(B, 'div', { x: 880, y: 800 - (j + 1) * 40, w: 300, h: 36, html: `<span style="font:500 18px/36px var(--mono);color:#F3EEE4;padding-left:14px;letter-spacing:.06em">£1,570 · ${L(`第 ${j + 1} 月`, `month ${j + 1}`)}</span>`, style: 'background:#333D4A;border-radius:4px' }));
     const mCount = put(F, 'div', { x: 1230, y: 560, html: `<div class="num" style="font-size:60px">£14,130</div><div class="lbl s" style="margin-top:10px">${L('伦敦生活费证明：£1,570 / 月 × 最多 9 个月', 'London living costs to prove: £1,570 / month × up to 9 months')}</div>` });
     const tuition = put(B, 'div', { x: 880, y: 316, w: 300, h: 116, html: `<div style="font:500 18px/1.3 var(--mono);color:#9A5F0C;padding:14px 16px;letter-spacing:.04em">${L('+ 首年学费', '+ first-year tuition')}<br><span style="font:700 26px/1.4 var(--num);color:#17202B">£8,480 – £24,040</span></div>`, style: 'border:2.5px solid #C27A12;border-radius:6px;background:repeating-linear-gradient(-45deg,#F2DDB6 0 10px,#F7E9CC 10px 20px)' });
-    const total = put(F, 'div', { x: 1230, y: 300, html: `<div class="kick">${L('首年须提前备齐 · 合计约', 'NEEDED UP FRONT FOR YEAR ONE · ABOUT')}</div><div class="num" style="font-size:62px;margin-top:12px">£${SIM.firstYearLow.toLocaleString('en-US')} – £${SIM.firstYearHigh.toLocaleString('en-US')}</div>` });
+    const total = put(F, 'div', { x: 1230, y: 300, html: `<div class="kick">${L('首年须提前备齐 · 合计约', 'NEEDED UP FRONT FOR YEAR ONE · ABOUT')}</div><div class="num" style="font-size:72px;margin-top:12px">£${SIM.firstYearLow.toLocaleString('en-US')} – £${SIM.firstYearHigh.toLocaleString('en-US')}</div>` });
     const sim = put(F, 'div.stamp', { x: 1240, y: 452, html: L('示意计算<small>SIMULATED</small>', 'SIMULATED<small>FROM THE RULES</small>') });
     // m4: account frame + mini timeline
     const acct = put(B, 'div', { x: 858, y: 282, w: 344, h: 534, style: 'border:3px dashed #B4412E;border-radius:14px' });
@@ -2937,7 +3125,9 @@ const money1 = {
 
     return (T) => {
       const cam = camDiveIn(T, 'm1', 'prep', 6);
-      view.m = cam.m; view.alpha = T.started('m1') ? cam.a : 0;
+      // after the dive: lean into the UK stack as it builds, then onto the account frame
+      view.m = cam.m === I ? rig(T, [['m2', 0.05, 0.9, [1180, 560], 1.035], ['m4', 0, 0.7, [1100, 560], 1.03]]) : cam.m;
+      view.alpha = T.started('m1') ? cam.a : 0;
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kL, T.P('m1', 0.5, 0.85), exit, { blur: 0 });
@@ -2964,6 +3154,8 @@ const money1 = {
       fade(acct, a4 > 0 ? 1 - exit : 0);
       io(acctL, T.P('m4', 0.4, 0.8), exit, { blur: 0 });
       io(tl, T.P('m4', 0.45, 1), exit, { blur: 0 });
+      // m4 focus pull: the China reference steps back so the red account frame reads first
+      dim([kL, nL, sL, brickL, hc], T.P('m4', 0.05, 0.5));
     };
   },
 };
@@ -3052,8 +3244,8 @@ const cases = {
     { id: 'k2', dur: 2.6, src: L('<b>C002 · C003</b> Lan 2019（S046）· 本科申请与航空项目的家庭投入，用作机制对照，不是精英校读研样本', '<b>C002 · C003</b> Lan 2019 (S046) · family spending on undergraduate applications and an aviation programme: a mechanism contrast, not elite-university postgraduates'), note: L('“准备”这一关，投入跨度已经很大：Lan 的研究里，一个家庭为语言课做了 5 万元预算，另一个家庭为美国航空项目花了 68 万元，显示出截然不同的家庭缓冲空间。', 'At “prepare”, spending already varies a lot. In Lan’s study, one family budgeted 50,000 yuan for a six-week language course, while another paid 680,000 yuan for a US aviation program.') },
     { id: 'k3', dur: 2.0, src: L('<b>C028</b> 华中科技大学 OEI&amp;SES 飞跃手册（2020 版）§1.4 pp.20–21 · 是否正式申请、家庭收入均 unknown', '<b>C028</b> HUST OEI &amp; SES Handbook (2020) §1.4 pp.20–21 · whether he formally applied and family income: unknown'), note: L('准备之后，开场的 S 同学权衡了家庭费用，转向本校推免。', 'Right after prepare, we see Student S again: grades were enough, yet he weighed family cost and turned to a home-school place.') },
     { id: 'k4', dur: 2.4, src: L('<b>C029</b> Thomas 2026（S094）p.1938（在线先行版 p.17 原话）· 本科院校、项目层次、学费金额与后续去向 unknown', '<b>C029</b> Thomas 2026 (S094) p.1938 (online first p.17 verbatim quote) · university, programme level, fee amount and later path unknown'), note: L('有人已经拿到了 offer。27 岁工程师 Yuan 向研究者原话讲述：“拿到录取后，父母了解到学费有多高，我只好把留学先放一边。”', 'Some even win an offer. In Thomas’s study, Yuan recalled: “After they admitted me, my parents learned how high the tuition fees were—so I had to put studying abroad aside.”') },
-    { id: 'k5', pdf: true, dur: 2.6, src: L('<b>C022–C026</b> Liu 2026（S035）Appendix A · 985/211 本科、英国硕士毕业者的主要资金来源；金额与份额 unknown', '<b>C022–C026</b> Liu 2026 (S035) Appendix A · main funding sources of UK master’s graduates from 985/211 universities; amounts and shares unknown'), note: L('走到入学的人也带着代价：Liu 访谈的五位 985、211 英国硕士毕业者里，三位主要靠借债，一位靠父母积蓄，一位靠自己工作储蓄。', 'Even enrolling carries a cost. Of five 985 and 211 UK master’s graduates Liu interviewed, three relied mainly on debt, one on parents’ savings, and one on his own savings.') },
-    { id: 'k6', dur: 1.8, src: L('社会学读法 · 数据事实：E70 E72 E73 · 案例 C022–C029 · 概念：Lecture 5 p.5（存量 / 流量）、Lecture 4（EMI）· 解释为本组的理论联系', 'Sociological reading · facts: E70 E72 E73 · cases C022–C029 · concepts: Lecture 5 p.5 (stock / flow), Lecture 4 (EMI) · the reading is our theoretical link'), note: L('用 Lecture 5 的存量与流量来读：出国读研考验的是一次能拿出的流动资产，而非年收入。下面交给 Qiuyu，看钱之外的机制。', 'Stepping back, study abroad first tests what a family can put down, not just what it can afford. Across our numbers and cases—the up-front visa cost, family funding, paused offers, and debt—two course concepts stand out: stock versus flow in economic capital, and EMI across price tiers. Because it tests stock—wealth you can use now—not just yearly income, family liquid assets become a threshold from “prepare” to “enroll”.') },
+    { id: 'k5', pdf: true, dur: 2.6, src: L('<b>C022–C026</b> Liu 2026（S035）Appendix A · 985/211 本科、英国硕士毕业者的主要资金来源；金额与份额 unknown', '<b>C022–C026</b> Liu 2026 (S035) Appendix A · main funding sources of UK master’s graduates from 985/211 universities; amounts and shares unknown'), note: L('走到入学的人也带着代价：Liu 访谈的五位 985、211 英国硕士毕业者里，三位主要靠借债，一位靠父母积蓄，一位靠自己工作储蓄。', 'Even for students who do enroll, the financial pressure doesn’t go away. Of five 985 and 211 UK master’s graduates Liu interviewed, three relied mainly on debt, one on parents’ savings, and one on his own savings.') },
+    { id: 'k6', dur: 1.8, src: L('社会学读法 · 数据事实：E70 E72 E73 · 案例 C022–C029 · 概念：Lecture 5 p.5（存量 / 流量）、Lecture 4（EMI）· 解释为本组的理论联系', 'Sociological reading · facts: E70 E72 E73 · cases C022–C029 · concepts: Lecture 5 p.5 (stock / flow), Lecture 4 (EMI) · the reading is our theoretical link'), note: L('用 Lecture 5 的存量与流量来读：出国读研考验的是一次能拿出的流动资产，而非年收入。下面交给 Qiuyu，看钱之外的机制。', 'Stepping back, study abroad first tests what a family can put down, not just what it can afford. Across our numbers and cases, two course concepts stand out: stock versus flow in economic capital, and EMI across price tiers. Because it tests stock—wealth you can use now—not just yearly income, family liquid assets become a threshold from “prepare” to “enroll”.') },
   ],
   redline: L('C002/C003 不是精英校研究生案例；C029 本科院校 unknown——要说明它们是“机制对照”。', 'C002 and C003 are not elite-university postgraduate cases; C029’s university is unknown — present them as mechanism contrasts.'),
   mount(ctx) {
@@ -3071,18 +3263,18 @@ const cases = {
     const receipt = (x, id, lines, amount, foot) => put(F, 'div', {
       x, y: EN ? 184 : 196, w: EN ? 214 : 196, h: rH,
       style: 'background:#FFFDF8;box-shadow:0 18px 30px -20px rgba(40,30,10,.5);clip-path:polygon(0 0,100% 0,100% 94%,92% 100%,84% 94%,76% 100%,68% 94%,60% 100%,52% 94%,44% 100%,36% 94%,28% 100%,20% 94%,12% 100%,4% 94%,0 100%)',
-      html: `<div style="padding:16px 16px 0;font:400 16px/1.5 var(--mono);color:#333D4A"><div style="letter-spacing:.12em;color:#56606C">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 ${EN ? 25 : 30}px/1 var(--num);color:#17202B;white-space:nowrap">${amount}</div><div style="margin-top:8px;font-size:15px;color:#56606C">${foot}</div></div>`,
+      html: `<div style="padding:16px 16px 0;font:400 16px/1.5 var(--mono);color:#333D4A"><div style="letter-spacing:.12em;color:#56606C">RECEIPT · ${id}</div><div style="border-top:1px dashed #C9C2B5;margin:8px 0"></div>${lines}<div style="border-top:1px dashed #C9C2B5;margin:10px 0 8px"></div><div style="font:800 ${EN ? 25 : 30}px/1 var(--num);color:#17202B;white-space:nowrap">${amount}</div><div style="margin-top:8px;font-size:17px;color:#56606C">${foot}</div></div>`,
     });
     const r1 = receipt(EN ? 452 : 466, 'C002', L('6 周语言强化<br>学费 + 食宿', '6-week language course<br>fees + board'), L('≈ ¥5 万', '≈ ¥50,000'), L('2015 预算 · 美国本科申请', '2015 budget · US undergrad'));
     const r2 = receipt(EN ? 682 : 690, 'C003', L('美国航空项目<br>学费 · 住宿 · 执照转换', 'US aviation programme<br>fees · housing · licence'), L('≈ ¥68 万', '≈ ¥680,000'), L('经中介 + 顾问核查', 'via agent + adviser'));
     const rn = note(F, 130, 236, L('本科申请 / 航空项目的家庭投入<br>用作机制对照，不是精英校读研样本', 'Family spending on undergrad / aviation<br>applications: a mechanism contrast,<br>not elite-university postgraduates'), 300);
     const sNote = put(F, 'div.hand.s.ink', { x: EN ? 740 : 846, y: EN ? 868 : 852, html: L('C028 · 考虑家庭费用后转向推免', 'C028 · turned to a home place over family cost') });
-    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:15px;color:#56606C;margin-top:34px">C029 · Yuan</div></div>` });
+    const letter = put(F, 'div.card', { x: 1100, y: 190, w: 280, h: 250, html: `<div style="padding:20px 22px"><div class="kick">OFFER OF ADMISSION</div><div style="margin-top:16px;display:grid;gap:10px">${'<i style="display:block;height:8px;border-radius:4px;background:#E3DDD2"></i>'.repeat(5)}</div><div class="mono" style="font-size:17px;color:#56606C;margin-top:34px">C029 · Yuan</div></div>` });
     const hold = put(F, 'div.stamp', { x: 1152, y: 256, html: L('搁置<small>ON HOLD</small>', 'ON HOLD<small>FEES</small>') });
-    const yuan = put(F, 'div.small', { x: 1150, y: 678, w: EN ? 360 : 340, html: L('<b style="color:#17202B">Yuan</b>：“拿到录取后，父母了解到学费有多高……我只好把留学先放一边。”<br><span class="mono" style="font-size:12.5px">引自 Thomas 2026, p. 1938（译文）</span>', '<b style="color:#17202B">Yuan</b>: “After [the university] admitted me, they learned how high the tuition fees were… I had to put studying abroad aside.”<br><span class="mono" style="font-size:12.5px">quoted in Thomas 2026, p. 1938</span>') });
-    const yuanU = put(F, 'div.chip.unk', { x: 1150, y: 822, html: L('本科院校 · 学费 · 后续 unknown', 'university · fees · later path: unknown'), style: 'font-size:17px' });
+    const yuan = put(F, 'div.small', { x: 1150, y: 678, w: EN ? 360 : 340, html: L('<b style="color:#17202B">Yuan</b>：“拿到录取后，父母了解到学费有多高……我只好把留学先放一边。”<br><span class="mono" style="font-size:15px">引自 Thomas 2026, p. 1938（译文）</span>', '<b style="color:#17202B">Yuan</b>: “After [the university] admitted me, they learned how high the tuition fees were… I had to put studying abroad aside.”<br><span class="mono" style="font-size:15px">quoted in Thomas 2026, p. 1938</span>') });
+    const yuanU = put(F, 'div.chip.unk', { x: 1150, y: 822, html: L('本科院校 · 学费 · 后续 unknown', 'university · fees · later path: unknown'), style: 'font-size:18px' });
     const fund = put(F, 'div.card', { x: 1546, y: 156, w: 320, h: 262, html: `<div style="padding:18px 20px"><div class="kick">${L('985/211 本科 → 英国硕士', '985/211 → UK MASTER’S')}</div><div class="small" style="margin:4px 0 12px">${L('主要资金来源（Appendix A）', 'main funding source (Appendix A)')}</div>
-      ${[['#B4412E', L('债务', 'Debt'), 'C022 · C023 · C026', 3], ['#C27A12', L('父母积蓄', 'Parents’ savings'), 'C025', 1], ['#17202B', L('个人储蓄', 'Own savings'), 'C024', 1]].map(([c, t, id, n]) => `<div style="display:flex;align-items:center;gap:10px;margin:10px 0"><span style="display:flex;gap:5px">${`<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`.repeat(n)}</span><b style="font:700 ${EN ? 19 : 22}px/1 var(--sans)">${t}</b><span class="mono" style="font-size:15px;color:#56606C">${id}</span></div>`).join('')}</div>` });
+      ${[['#B4412E', L('债务', 'Debt'), 'C022 · C023 · C026', 3], ['#C27A12', L('父母积蓄', 'Parents’ savings'), 'C025', 1], ['#17202B', L('个人储蓄', 'Own savings'), 'C024', 1]].map(([c, t, id, n]) => `<div style="display:flex;align-items:center;gap:10px;margin:10px 0"><span style="display:flex;gap:5px">${`<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`.repeat(n)}</span><b style="font:700 ${EN ? 19 : 22}px/1 var(--sans)">${t}</b><span class="mono" style="font-size:17px;color:#56606C">${id}</span></div>`).join('')}</div>` });
     const cost = put(F, 'div.hand.s', { x: 1560, y: 684, html: L('借债 · 积蓄 · 自己的储蓄', 'debt · savings · own earnings') });
     const lz = lens(F, 'k6', {
       ch: L('第二章', 'CHAPTER 2'),
@@ -3122,7 +3314,7 @@ exports.cases = cases;
 },
 "src/essay/scenes/ch3.js": function(require, exports) {
 // 第三章 · 接触得到，用得上吗（成员 3）——Aron 的关系网 → 校园网络与惯习 → 合办校的分流
-const { h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, circ, arrow, C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E, lens, L, EN } = require("src/essay/scenes/kit.js");
+const { h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, draw, path, line, circ, arrow, C, ease, clamp, lerp, smooth, rng, form, slot, note, camDiveIn, camPullOut, E, lens, L, EN, css, rig } = require("src/essay/scenes/kit.js");
 
 const SRC_ARON = L('<b>C005</b> Aron（Lan 2019 化名，S046）· 小城市出身；融资、录用与长期结果 unknown · 概念：Nan Lin（社会资本）', '<b>C005</b> Aron (pseudonym in Lan 2019, S046) · from a small city; funding, admission and long-run outcomes unknown · concept: Nan Lin (social capital)');
 const SRC_CAMPUS = L('<b>E84</b> Liu, Huang &amp; Shen 2022：北大 36 名已获无条件海外 offer 者访谈 + 11 场活动观察（受访者家庭均属优势阶层）· <b>E83</b> Li, Shen &amp; Xie 2021 · 概念：Bourdieu（文化资本、制度惯习）', '<b>E84</b> Liu, Huang &amp; Shen 2022: interviews with 36 PKU students holding unconditional overseas offers + 11 observed events (all from advantaged families) · <b>E83</b> Li, Shen &amp; Xie 2021 · concept: Bourdieu (cultural capital, institutional habitus)');
@@ -3177,7 +3369,7 @@ const net = {
     const weak = put(ARON, 'div.hand.s', { x: 520, y: 690, html: L('信息弱', 'weak info'), rot: -28 });
     const lP = put(ARON, 'div.lbl', { x: PEER[0], y: PEER[1] - 32, anchor: 'bc', html: L('语言学校的同伴', 'Peers at language school') });
     const info = put(ARON, 'div.hand.s', { x: 990, y: 520, html: L('具体的申报信息', 'concrete application advice'), rot: -24 });
-    const lin = put(F, 'div.card', { x: EN ? 1230 : 1260, y: 600, w: EN ? 570 : 540, h: 190, html: `<div style="padding:24px 28px"><div class="kick" style="${EN ? 'font-size:15.5px;letter-spacing:.09em' : ''}"><b>${L('课程概念 · 社会资本', 'COURSE CONCEPT · SOCIAL CAPITAL')}</b> · Nan Lin</div><div style="font:700 ${EN ? 27 : 36}px/1.3 var(--serif);margin-top:14px">${L('社会资本 = 网络中<br><span style="color:#9A5F0C">可被动员</span>的资源', 'Social capital = resources in a network<br>that can be <span style="color:#9A5F0C">mobilized</span>')}</div></div>` });
+    const lin = put(F, 'div.card', { x: EN ? 1230 : 1260, y: 600, w: EN ? 570 : 540, h: 190, html: `<div style="padding:24px 28px"><div class="kick" style="${EN ? 'font-size:17px;letter-spacing:.09em' : ''}"><b>${L('课程概念 · 社会资本', 'COURSE CONCEPT · SOCIAL CAPITAL')}</b> · Nan Lin</div><div style="font:700 ${EN ? 27 : 36}px/1.3 var(--serif);margin-top:14px">${L('社会资本 = 网络中<br><span style="color:#9A5F0C">可被动员</span>的资源', 'Social capital = resources in a network<br>that can be <span style="color:#9A5F0C">mobilized</span>')}</div></div>` });
 
     // campus network
     const csv = svgLayer(B);
@@ -3213,9 +3405,12 @@ const net = {
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       // Aron network
+      // camera on Aron's network: a slow push onto the peer edge in s2, then the
+      // whole network steps back into the corner (soft, faded) as the campus opens
       const shrink = T.P('s3', 0, 0.5, ease.inOut);
-      ARON.style.transform = shrink ? `matrix(${lerp(1, 0.62, shrink)},0,0,${lerp(1, 0.62, shrink)},${lerp(0, -40, shrink)},${lerp(0, 40, shrink)})` : '';
+      ARON.style.transform = css(rig(T, [['s2', 0.1, 0.95, [955, 490], 1.04], ['s3', 0, 0.5, [-105, 105], 0.62]]));
       ARON.style.opacity = String(lerp(1, 0.35, shrink) * (1 - T.P('s4', 0, 0.4)) * (1 - exit));
+      ARON.style.filter = shrink > 0.001 ? `blur(${(1.6 * shrink).toFixed(2)}px) saturate(${(1 - 0.5 * shrink).toFixed(3)})` : '';
       const p1 = (a, b) => T.P('s1', a, b, ease.inOut);
       fade(nA, p1(0.35, 0.6)); fade(nF, p1(0.45, 0.65)); fade(nG, p1(0.6, 0.8));
       [eFam, eAg, eAgA].forEach((e, i) => { const p = p1(0.45 + i * 0.12, 0.7 + i * 0.1); draw(e, p); e.style.visibility = p > 0 ? 'visible' : 'hidden'; });
@@ -3276,8 +3471,8 @@ const fork = {
     const exitRoad = path(sv, 'M550,560 L640,560', { stroke: C.ink, 'stroke-width': 4 });
     const up = path(sv, UPD, { stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
     const lo = path(sv, LOD, { stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    const upL = put(F, 'div', { x: 1780, y: 250, anchor: 'br', html: `<span style="font:700 34px/1 var(--serif)">${L('海外方向', 'Abroad')}</span> <span class="num" style="font-size:40px;margin-left:10px">13</span>` });
-    const loL = put(F, 'div', { x: 1780, y: 862, anchor: 'tr', html: `<span style="font:700 34px/1 var(--serif)">${L('境内', 'In China')}</span> <span class="num" style="font-size:40px;margin:0 10px">10</span><span class="lbl s">${L('合作办学 5 · 其他 5', 'joint programmes 5 · other 5')}</span>` });
+    const upL = put(F, 'div', { x: 1780, y: 250, anchor: 'br', html: `<span style="font:700 34px/1 var(--serif)">${L('海外方向', 'Abroad')}</span> <span class="num" style="font-size:76px;margin-left:12px">13</span>` });
+    const loL = put(F, 'div', { x: 1780, y: 862, anchor: 'tr', html: `<span style="font:700 34px/1 var(--serif)">${L('境内', 'In China')}</span> <span class="num" style="font-size:76px;margin:0 12px">10</span><span class="lbl s">${L('合作办学 5 · 其他 5', 'joint programmes 5 · other 5')}</span>` });
     const choice = put(F, 'div.chip.unk', { x: 110, y: 760, html: L('选择方向 ≠ 录取结果', 'chosen direction ≠ admission result'), style: 'font-size:18px' });
     const voice = (x, y, w, id, html) => put(F, 'div.card', { x, y, w, html: `<div style="padding:18px 22px"><div class="kick"><b>${id}</b> · ${L('本人叙述（大意）', 'OWN ACCOUNT (PARAPHRASED)')}</div><div style="font:500 ${EN ? 19 : 22}px/1.5 var(--sans);margin-top:10px;color:#17202B">${html}</div></div>` });
     const v1 = voice(1020, 330, 560, 'C030', L('把在合办校学习和自己的<b>海外竞争力</b>联系起来 → 拿到美国常春藤院校 offer', 'Linked the joint university to their <b>competitiveness abroad</b> → offer from a US Ivy League school'));
@@ -3310,6 +3505,8 @@ const fork = {
     });
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'will', 5); view.m = c.m; view.alpha = c.a; }
+      // r1 frames the campus close; r2 follows the students out along the fork; r3 opens wide for the voices
+      else view.m = rig(T, [['r1', 0, 0.6, [350, 560], 1.05], ['r2', 0.05, 0.9, [1080, 560], 1], ['r3', 0, 0.5, [960, 540], 1]]);
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       io(kick, T.P('r1', 0.4, 0.8), exit, { blur: 0 });
@@ -3334,7 +3531,7 @@ exports.fork = fork;
 },
 "src/essay/scenes/ch4.js": function(require, exports) {
 // 第四章 · 是成绩，还是家庭（成员 4）——三个几率比 → 锁定成绩 → BCSPS 分岔 → 成绩从哪里来
-const { h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, arrow, count, C, ease, clamp, lerp, smooth, slot, note, camDiveIn, camPullOut, E, lens, forest, L, EN } = require("src/essay/scenes/kit.js");
+const { h, s, put, svgLayer, rise, fade, wipe, hls, hl, io, vis, stamp, pop, draw, path, line, rect, circ, arrow, count, C, ease, clamp, lerp, smooth, mix, css, slot, note, camDiveIn, camPullOut, rig, withDrift, depth, E, lens, forest, L, EN, PRINT } = require("src/essay/scenes/kit.js");
 
 const SRC20 = L('<b>E20</b> Shen et al. 2022, Table 3 Model 5 · 北大 2017 届，N = 1,367 · 获至少一个海外 offer 的几率比（odds ratio），三项均 p &lt; 0.01 · 单校横截面 logit，自评经济档位', '<b>E20</b> Shen et al. 2022, Table 3 Model 5 · PKU class of 2017, N = 1,367 · odds ratios for at least one overseas offer, all three p &lt; 0.01 · cross-sectional logit, self-rated income tier');
 const SRC61 = L('<b>E61</b> 李忠路 2016, Table 7 Model 2 · BCSPS 2010 / 2012 届，N = 4,177 · 多分类 logit，参照组 = 国内读研，控制 211 与成绩 · 与第一章漏斗同属 BCSPS 体系（2006 级重叠）', '<b>E61</b> Li Zhonglu 2016, Table 7 Model 2 · BCSPS classes of 2010 / 2012, N = 4,177 · multinomial logit, reference = graduate study in China, controls for 211 status and grades · same BCSPS panel as the Ch. 1 funnel (2006 cohort overlaps)');
@@ -3354,9 +3551,14 @@ const coexist = {
   ],
   redline: L('别说“收入升一档，概率高 75.5%”（这是 odds，不是概率）；别比较 4.014 和 1.755 谁更重要。', 'Do not say “one income tier raises the probability by 75.5%” (these are odds); do not rank 4.014 against 1.755.'),
   mount(ctx) {
-    const { front, back, view } = ctx;
-    const F = h('div.layer'), B = h('div.layer');
-    front.append(F); back.append(B);
+    const { front, view } = ctx;
+    const F = h('div.layer');
+    front.append(F);
+    // one camera for the whole scene; each shot is a full-frame group that hands
+    // over to the next in depth (no empty frame between shots)
+    const Cm = h('div.layer'), G1 = h('div.layer'), G2 = h('div.layer'), G4 = h('div.layer'), G5 = h('div.layer');
+    F.append(Cm);
+    Cm.append(G1, G2, G4, G5);
     const st = slot(F, [
       ['g1', ''],
       ['g2', L('三样东西<mark>同时</mark>显著', 'Three factors, all significant <mark>at once</mark>')],
@@ -3364,99 +3566,245 @@ const coexist = {
       ['g4', L('海外这条路，比国内读研更<mark>放大家庭背景</mark>', 'Going abroad <mark>amplifies family background</mark> more than staying')],
       ['g5', L('考试为主 vs 整体评估：<mark>评审方式</mark>不同，家庭的影响也不同', 'Test or holistic review: <mark>how you are judged</mark> changes family’s weight')],
     ]);
-    const bubble = put(F, 'div.bubble', { x: 960, y: 520, anchor: 'cc', html: L('拿 offer，靠的不就是成绩吗？', 'Isn’t an offer just about grades?') });
-    const bubK = put(F, 'div.kick', { x: 960, y: 380, anchor: 'tc', html: L('最自然的反驳', 'THE OBVIOUS OBJECTION') });
-    const kick = put(F, 'div.kick', { x: 110, y: 196, html: L('北大 2017 届 · Table 3 Model 5 · N = 1,367 · 获海外 offer 的<b>几率比（odds ratio）</b>', 'PKU CLASS OF 2017 · TABLE 3 MODEL 5 · N = 1,367 · <b>ODDS RATIOS</b> FOR AN OVERSEAS OFFER') });
-    const card = (i, unit, illo, val, label) => put(F, 'div.card', {
-      x: 110 + i * 576, y: 260, w: 548, h: 400,
-      html: `<div style="padding:26px 30px;position:relative;height:100%"><div class="kick">${unit}</div><div style="height:120px;margin-top:16px">${illo}</div>
-        <div class="num" style="font-size:88px;margin-top:6px">× ${val}</div><div class="lbl" style="margin-top:12px">${label}</div>
-        <div class="lock" style="position:absolute;right:24px;top:20px;opacity:0;font:700 19px/1 var(--sans);color:#F3EEE4;background:#17202B;border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:7px"><svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="9" rx="2" fill="#F3EEE4"/><path d="M3.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#F3EEE4" stroke-width="2"/></svg>${L('控制住', 'held equal')}</div></div>`,
-    });
-    const ruler = `<svg width="480" height="110"><line x1="20" y1="70" x2="460" y2="70" stroke="#17202B" stroke-width="2"/>${[2, 2.5, 3, 3.5, 4].map((v, k) => `<line x1="${20 + k * 110}" y1="62" x2="${20 + k * 110}" y2="78" stroke="#17202B" stroke-width="2"/><text x="${20 + k * 110}" y="102" text-anchor="middle" font-size="18" fill="#56606C" font-family="Essay Num">${v.toFixed(1)}</text>`).join('')}<path d="M130,48 L130,40 L350,40 L350,48" fill="none" stroke="#C27A12" stroke-width="3"/><text x="240" y="30" text-anchor="middle" font-size="20" fill="#9A5F0C" font-weight="700">${L('+1 分', '+1 point')}</text></svg>`;
-    const toggle = `<div style="display:flex;align-items:center;gap:18px;margin-top:26px;font:500 22px/1 var(--sans);color:#333D4A"><span>${L('没有', 'No')}</span><span style="position:relative;width:96px;height:48px;border-radius:24px;background:#C27A12"><i style="position:absolute;right:5px;top:5px;width:38px;height:38px;border-radius:50%;background:#FBF8F2"></i></span><span style="font-weight:700;color:#17202B">${L('有', 'Yes')}</span></div>`;
-    const ladder = `<svg width="480" height="110">${[0, 1, 2, 3, 4].map((k) => `<rect x="${20 + k * 92}" y="${86 - k * 16}" width="84" height="${16 + k * 16}" rx="3" fill="${k === 2 ? '#C27A12' : k === 1 ? '#E3B977' : '#E9E2D4'}"/>`).join('')}<text x="${20 + 1.5 * 92 + 42}" y="22" text-anchor="middle" font-size="20" fill="#9A5F0C" font-weight="700">${L('+1 档', '+1 tier')}</text></svg>`;
-    const cards = [
-      card(0, 'GPA', ruler, E.E20.gpaOR.toFixed(3), L('本科 GPA 每高 1 分', 'per extra GPA point')),
-      card(1, L('短期海外经历', 'SHORT-TERM TIME ABROAD'), toggle, E.E20.abroadOR.toFixed(3), L('本科期间有过短期海外经历', 'has been abroad briefly as an undergraduate')),
-      card(2, L('家庭经济（自评五档）', 'FAMILY INCOME (SELF-RATED, 5 TIERS)'), ladder, E.E20.econOR.toFixed(3), L('自评家庭经济每高一档', 'per family income tier')),
-    ];
-    const units = put(F, 'div.hand', { x: 960, y: 690, anchor: 'tc', html: L('单位各不相同 → 不能比谁大谁小', 'different units → cannot be ranked') });
-    const pv = put(F, 'div.chip.unk', { x: 1810, y: 700, anchor: 'tr', html: L('横截面关联 · 自评经济档位', 'Cross-sectional logit · self-rated income'), style: 'font-size:17px' });
-    const cmp = put(F, 'div', { x: 110, y: 700, w: 1700, html: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-      ${[[L('同学甲', 'Student A'), 2], [L('同学乙', 'Student B'), 3]].map(([n, tier]) => `<div class="card" style="padding:18px 24px;display:flex;align-items:center;gap:18px;font:500 22px/1.3 var(--sans)"><b style="font:700 26px/1 var(--serif)">${n}</b><span class="chip">${L('GPA 相同', 'same GPA')}</span><span class="chip">${L('海外经历相同', 'same time abroad')}</span><span class="chip amber">${L(`家庭经济第 ${tier} 档`, `family tier ${tier}`)}</span></div>`).join('')}
-      </div><div style="display:flex;justify-content:space-between;margin-top:16px"><span class="small">${L('假设的两位同学（示意）', 'two hypothetical students (illustration)')}</span><span class="hand s">${L('几率（odds）× 1.755，不是“概率高 75.5%”', 'odds × 1.755 — not “75.5% more likely”')}</span></div>` });
-    // g4: BCSPS fork
-    const fsv = svgLayer(B);
-    const O = [420, 560];
-    const ends = [[1000, 330], [1000, 560], [1000, 790]];
-    const br = ends.map((e, j) => path(fsv, `M${O} C${O[0] + 280},${O[1]} ${e[0] - 300},${e[1]} ${e[0]},${e[1]}`, { stroke: j === 0 ? C.amber : j === 1 ? C.ink3 : C.grey, 'stroke-width': j === 0 ? 7 : 4, 'stroke-linecap': 'round' }));
-    const oN = put(F, 'div.card', { x: O[0], y: O[1], anchor: 'cr', w: 300, html: L('<div style="padding:18px 22px"><div class="kick">BCSPS 2010 / 2012 届</div><div style="font:700 28px/1.3 var(--serif);margin-top:8px">毕业去向</div><div class="small">N = 4,177</div></div>', '<div style="padding:18px 22px"><div class="kick">BCSPS · 2010 / 2012</div><div style="font:700 28px/1.3 var(--serif);margin-top:8px">After graduation</div><div class="small">N = 4,177</div></div>') });
-    const eN = [L('海外读研', 'Graduate study abroad'), L('国内读研 <span class="lbl s">（参照组）</span>', 'Graduate study in China <span class="lbl s">(reference)</span>'), L('直接工作', 'Straight to work')].map((t, j) => put(F, 'div', { x: ends[j][0] + 20, y: ends[j][1], anchor: 'cl', html: `<span style="font:700 ${EN ? 28 : 34}px/1 var(--serif)">${t}</span>` }));
-    const chipsUp = put(F, 'div', { x: EN ? 1420 : 1260, y: 330, anchor: 'cl', html: `<span class="chip amber">${L('家庭收入（对数）', 'family income (log)')} β = +${E.E61.incomeB.toFixed(3)}***</span><br><span class="chip amber" style="margin-top:10px">${L('父母大专及以上', 'parent with college degree')} β = +${E.E61.parentEduB.toFixed(3)}***</span>` });
-    const bRead = put(F, 'div.hand.s', { x: EN ? 1420 : 1260, y: 430, html: L('β &gt; 0：比起国内读研，更可能去海外', 'β &gt; 0: more likely abroad than at home') });
-    const chipsDn = put(F, 'div', { x: EN ? 1420 : 1260, y: 790, anchor: 'cl', html: L('<span class="chip unk">收入、父母教育：无显著梯度</span>', '<span class="chip unk">income, parents’ education: no significant gradient</span>') });
-    const fnote = note(F, 110, 870, L('多分类 logit，控制 211 与成绩 · 与第一章漏斗同属 BCSPS 体系 → 互补切片，不算独立复制', 'multinomial logit, controls for 211 and grades · same BCSPS panel as the Ch. 1 funnel → a complementary slice, not an independent replication'), 900);
-    // g5: exam route vs holistic route, redrawn from Hu, Kao & Wu Fig. 4
-    const FW = 620, fmin = -0.2, fmax = 1.5;
-    const frow = (lbl, sub, v, col, tag, tagCls) => `<div style="display:grid;grid-template-columns:300px ${FW}px 170px;align-items:center;gap:24px;padding:16px 0;border-top:1.5px solid #E2D9C6">
-      <div><div style="font:700 27px/1.2 var(--serif)">${lbl}</div><div class="small" style="font-size:19px;margin-top:4px">${sub}</div></div>
-      <div>${forest(v, { w: FW, min: fmin, max: fmax, color: col, hgt: 30 })}</div><span class="chip ${tagCls}" style="font-size:18px;justify-self:start">${tag}</span></div>`;
-    const fig = put(F, 'div.card', { x: 110, y: 216, w: 1180, html: `<div style="padding:22px 32px 26px"><div class="kick">${L('<b>同一批 BCSPS 学生</b> · 家庭 SES 的系数 · 平衡读研倾向后', '<b>ONE BCSPS COHORT</b> · FAMILY-SES COEFFICIENT · AFTER BALANCING THE PULL TO GRADUATE STUDY')}</div>
-      <div style="margin-top:14px"><div class="mono" style="font-size:16px;letter-spacing:.14em;color:#56606C;margin:6px 0 2px">${L('国内 · 考研（标准化考试为主）', 'IN CHINA · ENTRANCE EXAM (STANDARDIZED TEST)')}</div>
-      ${frow(L('报名考研', 'Registers for exam'), L('有读研意向者中', 'among those seeking grad study'), E.E77.gsee, '#7F858D', L('0.004 · 不显著', '0.004 · n.s.'), 'unk')}
-      ${frow(L('考研后录取', 'Admitted after exam'), L('参加考研者中', 'among exam takers'), E.E77.gseeAdmit, '#56606C', L('0.108* · 微弱正向', '0.108* · weak +'), '')}
-      <div class="mono" style="font-size:16px;letter-spacing:.14em;color:#9A5F0C;margin:18px 0 2px">${L('海外 · 申请（整体评估）', 'ABROAD · APPLICATION (HOLISTIC REVIEW)')}</div>
-      ${frow(L('申请海外项目', 'Applies abroad'), L('有读研意向者中', 'among those seeking grad study'), E.E77.apply, '#C27A12', L('1.220*** · 显著', '1.220*** · sig.'), 'amber')}
-      ${frow(L('海外获录取', 'Admitted abroad'), L('申请者中', 'among applicants'), E.E77.admit, '#C27A12', L('0.825*** · 显著', '0.825*** · sig.'), 'amber')}</div>
-      <div class="mono" style="font-size:15px;color:#56606C;margin-top:14px">${L('Appendix Table A4 精确 logit 系数与 95% 置信区间（点 = 估计值，横线 = 95% CI，竖线 = 0）', 'Appendix Table A4 exact logit coefficients & 95% CI (dot = estimate, bar = 95% CI, line = 0)')}</div></div>` });
-    const authorC = put(F, 'div.card', { x: 1320, y: 216, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>${L('作者解释', 'THE AUTHORS’ READING')}</b></div><div style="font:500 ${EN ? 21 : 23}px/1.5 var(--sans);margin-top:10px;color:#333D4A">${L('以考试为主的评审，可能<b>削弱</b>家庭背景的作用', 'Test-based admission may <b>weaken</b> the role of family background')}</div></div>` });
-    const ourC = put(F, 'div.card', { x: 1320, y: 410, w: 490, html: `<div style="padding:22px 26px"><div class="kick"><b>${L('我们的理论联系', 'OUR THEORETICAL LINK')}</b> · Bourdieu</div><div style="font:500 ${EN ? 21 : 23}px/1.5 var(--sans);margin-top:10px;color:#333D4A">${L('整体评估还看经历、推荐信与文书，更容易把家庭的<b class="amber">文化与经济资本</b>兑换成“优秀”', 'Holistic review also weighs experience, references and essays — easier ways to convert a family’s <b class="amber">cultural and economic capital</b> into “excellence”')}</div></div>` });
-    const capC = put(F, 'div', { x: 1320, y: 640, w: 490, html: `<div class="chip red" style="white-space:normal;line-height:1.45;font-size:18px;border-radius:12px;padding:12px 16px">${L('走哪条路是学生自己选的 → 这是路径比较，不是评审方式的因果效应', 'Students choose their route → a comparison of paths, not the causal effect of the admission method')}</div>` });
+    // method details stay in the source line on stage; the uploaded PDF keeps them here too
+    const kick2 = put(F, 'div.kick', { x: 110, y: 196, html: PRINT ? L('北大 2017 届 · Table 3 Model 5 · N = 1,367 · 获海外 offer 的<b>几率比（odds ratio）</b>', 'PKU CLASS OF 2017 · TABLE 3 MODEL 5 · N = 1,367 · <b>ODDS RATIOS</b> FOR AN OVERSEAS OFFER') : L('北大 2017 届 · 获海外 offer 的<b>几率比（odds ratio）</b>', 'PKU CLASS OF 2017 · <b>ODDS RATIOS</b> FOR AN OVERSEAS OFFER') });
+    const kick5 = put(F, 'div.kick', { x: 110, y: 196, html: PRINT ? L('<b>同一批 BCSPS 学生</b> · 家庭 SES 的系数 · 平衡读研倾向后', '<b>ONE BCSPS COHORT</b> · FAMILY-SES COEFFICIENT · AFTER BALANCING THE PULL TO GRADUATE STUDY') : L('<b>同一批 BCSPS 学生</b> · 家庭 SES 系数（logit）', '<b>ONE BCSPS COHORT</b> · FAMILY-SES COEFFICIENT (LOGIT)') });
 
+    // ---------- shot 1 · g1: the objection, as one big speech bubble
+    const BF = EN ? 76 : 84;
+    const bubble = put(G1, 'div.bubble', { x: 960, y: 520, anchor: 'cc', style: `font-size:${BF}px;text-align:center;padding:34px 56px`, html: L('拿 offer，靠的不就是<br><span class="gw">成绩吗？</span>', 'Isn’t an offer just about<br><span class="gw">grades?</span>') });
+    const gw = bubble.querySelector('.gw');
+    const bubK = put(G1, 'div.kick', { x: 960, y: 352, anchor: 'tc', html: L('最自然的反驳', 'THE OBVIOUS OBJECTION') });
+    // the word "grades" leaves the bubble and becomes the first factor's title
+    const flyer = put(Cm, 'div', { x: 0, y: 0, style: `display:grid;place-items:center;font:700 ${BF}px/1.25 var(--serif);transform-origin:0 0` });
+    flyer.innerHTML = `<span style="grid-area:1/1">${L('成绩吗？', 'grades?')}</span><span style="grid-area:1/1">GPA</span>`;
+    const [flyA, flyB] = flyer.children;
+
+    // ---------- shot 2 · g2–g3: three factors on open paper, then grades held equal
+    const ruler = `<svg width="440" height="120"><line x1="20" y1="80" x2="420" y2="80" stroke="#17202B" stroke-width="2.5"/>${[2, 2.5, 3, 3.5, 4].map((v, k) => `<line x1="${20 + k * 100}" y1="71" x2="${20 + k * 100}" y2="89" stroke="#17202B" stroke-width="2.5"/><text x="${20 + k * 100}" y="114" text-anchor="middle" font-size="20" fill="#56606C" font-family="Essay Num">${v.toFixed(1)}</text>`).join('')}<path d="M120,56 L120,46 L320,46 L320,56" fill="none" stroke="#C27A12" stroke-width="3.5"/><text x="220" y="32" text-anchor="middle" font-size="23" fill="#9A5F0C" font-weight="700">${L('+1 分', '+1 point')}</text></svg>`;
+    const toggle = `<div style="display:flex;align-items:center;justify-content:center;gap:20px;height:120px;font:500 26px/1 var(--sans);color:#333D4A"><span>${L('没有', 'No')}</span><span style="position:relative;width:112px;height:56px;border-radius:28px;background:#C27A12"><i style="position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:50%;background:#FBF8F2"></i></span><span style="font-weight:700;color:#17202B">${L('有', 'Yes')}</span></div>`;
+    const ladder = `<svg width="440" height="150" style="overflow:visible">${[0, 1, 2, 3, 4].map((k) => `<rect x="${12 + k * 84}" y="${124 - k * 20}" width="76" height="${22 + k * 20}" rx="3" fill="${k === 2 ? '#C27A12' : k === 1 ? '#E3B977' : '#E9E2D4'}"/>`).join('')}
+      <text x="${12 + 1.5 * 84 + 38}" y="40" text-anchor="middle" font-size="23" fill="#9A5F0C" font-weight="700">${L('+1 档', '+1 tier')}</text>
+      ${[[1, L('甲', 'A')], [2, L('乙', 'B')]].map(([k, t]) => `<g class="mk" style="opacity:0"><circle cx="${12 + k * 84 + 38}" cy="${124 - k * 20 - 26}" r="19" fill="#17202B"/><text x="${12 + k * 84 + 38}" y="${124 - k * 20 - 19}" text-anchor="middle" font-size="20" font-weight="700" fill="#F3EEE4" font-family="var(--sans)">${t}</text></g>`).join('')}</svg>`;
+    const FACT = [
+      [L('GPA', 'GPA'), L('本科 GPA 每高 1 分', 'per extra GPA point'), ruler, E.E20.gpaOR],
+      [L('短期海外经历', 'Time abroad'), L('本科期间有 vs 没有', 'some vs none, as an undergraduate'), toggle, E.E20.abroadOR],
+      [L('家庭经济', 'Family income'), L('自评五档，每高一档', 'per tier, self-rated (1–5)'), ladder, E.E20.econOR],
+    ];
+    const CX = [360, 960, 1560], CY = 258;
+    // where the three columns settle in g3: two held factors step back to the left, family income comes forward
+    const TO = [[330, 236, 0.6], [330, 520, 0.6], [1220, 232, 1.12]];
+    const cols = FACT.map(([t, u, illo, v], i) => {
+      const o = put(G2, 'div', { x: CX[i], y: CY, w: 540, anchor: 'tc', style: 'transform-origin:50% 0' });
+      o.innerHTML = `<div class="ci" style="text-align:center">
+        <div class="ct" style="font:700 ${EN ? 44 : 48}px/1.15 var(--serif)">${t}</div>
+        <div style="font:500 ${EN ? 23 : 25}px/1.3 var(--sans);color:#56606C;margin-top:10px">${u}</div>
+        <div style="height:150px;margin-top:20px;display:flex;justify-content:center;align-items:flex-end">${illo}</div>
+        <div class="num" style="font-size:124px;margin-top:24px;color:${i === 2 ? '#9A5F0C' : '#17202B'}"><span class="hl v" style="--hl:0%;background-image:linear-gradient(#F7E27A,#F7E27A)">× 1.000</span></div></div>`;
+      o.style.visibility = 'visible';
+      return { o, ci: o.querySelector('.ci'), ct: o.querySelector('.ct'), v: o.querySelector('.v'), mk: [...o.querySelectorAll('.mk')], val: v };
+    });
+    const rules = [660, 1260].map((x) => put(G2, 'div', { x, y: 290, w: 1.5, h: 390, style: 'background:#D2C8B6' }));
+    const units = put(G2, 'div.hand', { x: 960, y: 716, anchor: 'tc', html: L('单位各不相同 → 不能比谁大谁小', 'different units → cannot be ranked') });
+    const pv = put(G2, 'div.chip.unk', { x: 1810, y: 860, anchor: 'tr', html: L('横截面关联 · 自评经济档位', 'Cross-sectional logit · self-rated income'), style: 'font-size:19px' });
+    const lockB = put(G2, 'div.chip.ink', { x: 330, y: 806, anchor: 'tc', style: 'font-size:20px;padding:9px 18px', html: `<svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="9" rx="2" fill="#F3EEE4"/><path d="M3.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#F3EEE4" stroke-width="2"/></svg>${L('控制住 · 甲乙相同', 'held equal for A and B')}` });
+    const illus = put(G2, 'div.small', { x: 1220, y: 728, anchor: 'tc', html: L('甲、乙：两位假设的同学（示意）', 'A, B: two hypothetical students (illustration)') });
+    const oddsN = put(G2, 'div.hand', { x: 1220, y: 774, anchor: 'tc', html: L('几率（odds）× 1.755，不是“概率高 75.5%”', 'odds × 1.755 — not “75.5% more likely”') });
+
+    // ---------- shot 3 · g4: one cohort forks three ways (opens out from its origin)
+    const O = [400, 580];
+    const ends = [[1060, 330], [1060, 580], [1060, 830]];
+    const fsv = svgLayer(G4);
+    const br = ends.map((e, j) => path(fsv, `M${O} C${O[0] + 300},${O[1]} ${e[0] - 320},${e[1]} ${e[0]},${e[1]}`, { stroke: j === 0 ? C.amber : j === 1 ? C.ink3 : C.grey, 'stroke-width': j === 0 ? 10 : 5, 'stroke-linecap': 'round' }));
+    const ring = circ(fsv, O[0], O[1], 30, { fill: 'none', stroke: C.ink, 'stroke-width': 2 });
+    const node0 = circ(fsv, O[0], O[1], 15, { fill: C.ink });
+    const pulses = [0, 1, 2].map(() => circ(fsv, 0, 0, 7, { fill: '#F7E27A', stroke: C.amberD, 'stroke-width': 2 }));
+    const oN = put(G4, 'div', { x: O[0], y: O[1] - 52, anchor: 'bc', html: `<div style="text-align:center"><div class="kick">${L('BCSPS 2010 / 2012 届毕业生', 'BCSPS GRADUATES · 2010 / 2012')}</div><div style="font:700 ${EN ? 40 : 44}px/1.2 var(--serif);margin-top:10px">${L('毕业去向', 'After graduation')}</div>${PRINT ? '<div class="small">N = 4,177</div>' : ''}</div>` });
+    // branch labels live on the camera layer: two of them travel on into g5
+    const eN = [L('海外读研', 'Graduate study abroad'), L('国内读研<span class="ref" style="font:500 24px/1 var(--sans);color:#56606C">（参照组）</span>', 'Graduate study in China <span class="ref" style="font:500 24px/1 var(--sans);color:#56606C">(reference)</span>'), L('直接工作', 'Straight to work')]
+      .map((t, j) => put(Cm, 'div', { x: ends[j][0] + 28, y: ends[j][1] - 24, html: `<span style="font:700 ${EN ? 38 : 42}px/1.2 var(--serif)">${t}</span>` }));
+    const refSpan = eN[1].querySelector('.ref');
+    const up = put(G4, 'div', { x: 1088, y: 378, html: `<div style="font:600 ${EN ? 25 : 27}px/1.5 var(--sans);color:#9A5F0C">${L('家庭收入（对数）', 'family income (log)')} <span class="num" style="font-size:32px">β +${E.E61.incomeB.toFixed(3)}***</span></div><div style="font:600 ${EN ? 25 : 27}px/1.5 var(--sans);color:#9A5F0C">${L('父母大专及以上', 'parent with college degree')} <span class="num" style="font-size:32px">β +${E.E61.parentEduB.toFixed(3)}***</span></div>` });
+    const bRead = put(G4, 'div.hand.s', { x: 1088, y: 470, html: L('β &gt; 0：比起国内读研，更可能去海外', 'β &gt; 0: more likely abroad than at home') });
+    const flat = put(G4, 'div', { x: 1088, y: 874, html: `<span style="font:500 ${EN ? 23 : 25}px/1.3 var(--sans);color:#56606C">${L('收入、父母教育：无显著梯度', 'income, parents’ education: no significant gradient')}</span>` });
+    const ctrl = put(G4, 'div.small', { x: 150, y: 860, w: 640, html: `<b>${L('同时控制', 'Held constant')}</b>${L('：是否 211、学业成绩', ': 211 status · grades')}${PRINT ? L(' · 多分类 logit · 与第一章漏斗同属 BCSPS 体系 → 互补切片，不算独立复制', ' · multinomial logit · same BCSPS panel as the Ch. 1 funnel → a complementary slice, not an independent replication') : ''}` });
+
+    // ---------- shot 4 · g5: one wide coefficient axis; zero is the hero line
+    const fmin = -0.2, fmax = 1.5, X0 = 600, XW = 1040;
+    const X = (v) => X0 + ((v - fmin) / (fmax - fmin)) * XW;
+    const asv = svgLayer(G5);
+    const grid = [0.5, 1, 1.5].map((v) => line(asv, X(v), 316, X(v), 664, { stroke: C.rule, 'stroke-width': 1.5, 'stroke-dasharray': '5 7' }));
+    const zero = line(asv, X(0), 304, X(0), 672, { stroke: C.ink, 'stroke-width': 3.5 });
+    const ticks = put(G5, 'div', { x: 0, y: 678, html: [0, 0.5, 1, 1.5].map((v) => `<span style="position:absolute;left:${X(v)}px;transform:translateX(-50%);font:600 21px/1 var(--num);color:#56606C">${v === 0 ? '0' : v.toFixed(1)}</span>`).join('') });
+    const zeroL = put(G5, 'div', { x: X(0), y: 712, anchor: 'tc', html: `<span style="font:600 ${EN ? 21 : 22}px/1 var(--sans);color:#17202B">${L('0 = 家庭 SES 无差异', '0 = no family-SES gap')}</span>` });
+    const legend = put(G5, 'div', { x: X0 + XW, y: 712, anchor: 'tr', html: `<span class="mono" style="font-size:17px;color:#56606C">${PRINT ? L('Appendix Table A4 精确 logit 系数 · ', 'Appendix Table A4 exact logit coefficients · ') : ''}${L('点 = 估计值 · 横线 = 95% CI', 'dot = estimate · bar = 95% CI')}</span>` });
+    const subs = [[300, L('考研 · 标准化考试为主', 'ENTRANCE EXAM · STANDARDIZED TEST'), '#56606C'], [530, L('申请 · 整体评估', 'APPLICATION · HOLISTIC REVIEW'), '#9A5F0C']]
+      .map(([y, t, c]) => put(G5, 'div.kick', { x: 150, y, html: `<span style="color:${c}">${t}</span>` }));
+    const ROWS = [
+      [352, L('报名考研', 'Registers for exam'), L('有读研意向者中', 'among those seeking grad study'), E.E77.gsee, '#7F858D', L('0.004 · 不显著', '0.004 · n.s.')],
+      [420, L('考研后录取', 'Admitted after exam'), L('参加考研者中', 'among exam takers'), E.E77.gseeAdmit, '#56606C', L('0.108* · 微弱正向', '0.108* · weak +')],
+      [582, L('申请海外项目', 'Applies abroad'), L('有读研意向者中', 'among those seeking grad study'), E.E77.apply, C.amber, L('1.220*** · 显著', '1.220*** · sig.')],
+      [650, L('海外获录取', 'Admitted abroad'), L('申请者中', 'among applicants'), E.E77.admit, C.amber, L('0.825*** · 显著', '0.825*** · sig.')],
+    ].map(([y, lbl, sub, v, col, tag]) => ({
+      y, v, col,
+      lab: put(G5, 'div', { x: 150, y: y - 28, html: `<div style="font:700 ${EN ? 28 : 30}px/1.1 var(--serif)">${lbl}</div><div style="font:500 ${EN ? 18 : 19}px/1.3 var(--sans);color:#56606C;margin-top:4px">${sub}</div>` }),
+      ci: line(asv, X(0), y, X(0), y, { stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round' }),
+      dot: circ(asv, X(0), y, 13, { fill: col, stroke: '#FBF8F2', 'stroke-width': 3 }),
+      tag: put(G5, 'div', { x: X(v[2]) + 22, y, anchor: 'cl', html: `<span style="font:700 ${EN ? 23 : 24}px/1 var(--num);color:${col === C.amber ? '#9A5F0C' : col}">${tag}</span>` }),
+    }));
+    const noteCol = (x, w, head, body, red) => put(G5, 'div', { x, y: 772, w, html: red
+      ? `<div style="border-left:3px solid #B4412E;padding-left:16px;font:500 ${EN ? 21 : 22}px/1.45 var(--sans);color:#B4412E">${body}</div>`
+      : `<div class="kick">${head}</div><div style="font:500 ${EN ? 22 : 24}px/1.45 var(--sans);margin-top:10px;color:#333D4A">${body}</div>` });
+    const authorC = noteCol(150, 480, `<b>${L('作者解释', 'THE AUTHORS’ READING')}</b>`, L('以考试为主的评审，可能<b>削弱</b>家庭背景的作用', 'Test-based admission may <b>weaken</b> the role of family background'));
+    const ourC = noteCol(690, 600, `<b>${L('我们的理论联系', 'OUR THEORETICAL LINK')}</b> · Bourdieu`, L('整体评估还看经历、推荐信与文书，更容易把家庭的<b class="amber">文化与经济资本</b>兑换成“优秀”', 'Holistic review also weighs experience, references and essays — easier ways to convert a family’s <b class="amber">cultural and economic capital</b> into “excellence”'));
+    const capC = noteCol(1350, 440, '', L('走哪条路是学生自己选的 → 这是路径比较，不是评审方式的因果效应', 'Students choose their route → a comparison of paths, not the causal effect of the admission method'), true);
+    // g4 → g5: the two study-route labels travel to become the axis group headers
+    const MOVE = [[0, 150, 466], [1, 150, 236]];
+
+    let brLen = null;
     return (T) => {
       const cam = camDiveIn(T, 'g1', 'offer', 6);
       view.m = cam.m; view.alpha = T.started('g1') ? cam.a : 0;
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
-      const out5 = Math.max(exit, T.P('g5', 0, 0.3));
-      io(fig, T.P('g5', 0.15, 0.55), exit, { dy: 30 });
-      io(authorC, T.P('g5', 0.55, 0.8), exit, { dx: 24, dy: 0 });
-      io(ourC, T.P('g5', 0.7, 0.92), exit, { dx: 24, dy: 0 });
-      io(capC, T.P('g5', 0.85, 1), exit, { blur: 0 });
-      const bOut = T.P('g2', 0, 0.3);
-      io(bubble, T.P('g1', 0.45, 0.85), bOut, { dy: 30, s0: 0.9 });
-      io(bubK, T.P('g1', 0.6, 0.95), bOut, { blur: 0 });
-      const out4 = T.P('g4', 0, 0.3);
-      io(kick, T.P('g2', 0.15, 0.5), out4, { blur: 0 });
-      const lock = T.P('g3', 0.1, 0.5);
-      cards.forEach((c, i) => {
-        io(c, T.P('g2', 0.2 + i * 0.15, 0.55 + i * 0.15), out4, { dy: 40 });
-        if (T.started('g2') && !out4) {
-          // focus pull: the two held-equal factors recede, family income stays sharp
-          if (i < 2) { c.style.opacity = String(lerp(1, 0.42, lock)); c.style.filter = lock > 0.001 ? `blur(${(1.2 * lock).toFixed(2)}px) saturate(${(1 - 0.6 * lock).toFixed(3)})` : ''; c.querySelector('.lock').style.opacity = String(lock); }
-          else c.style.boxShadow = lock ? `0 0 0 ${4 * lock}px #F7E27A, 0 22px 44px -30px rgba(50,35,10,.45)` : '';
+      // scene camera: settle on the family-income column in g3, back to wide for the fork,
+      // a slow push along the axis in g5, (idle drift comes from the engine)
+      const m = rig(T, [
+        ['g3', 0.1, 0.9, [1220, 470], 1.025],
+        ['g4', 0, 0.45, [960, 540], 1],
+        ['g5', 0.3, 1, [1100, 480], 1.02],
+      ]);
+      Cm.style.transform = css(m);
+
+      // ---- shot 1
+      const g2in = T.P('g2', 0, 0.45);
+      depth(G1, 1, g2in);
+      io(bubble, T.P('g1', 0.45, 0.85), 0, { dy: 30, s0: 0.9 });
+      io(bubK, T.P('g1', 0.6, 0.95), 0, { blur: 0 });
+      const fu = T.L('g2', 0, 0.62);
+      gw.style.visibility = T.started('g2') ? 'hidden' : '';
+      if (T.started('g2') && fu < 1) {
+        vis(flyer, 1);
+        flyer.style.opacity = '1';
+        const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+        const sx = 960 - bw / 2 + gw.offsetLeft + gw.offsetWidth / 2, sy = 520 - bh / 2 + gw.offsetTop + gw.offsetHeight / 2;
+        const c0 = cols[0];
+        const tx = CX[0], ty = CY + c0.ct.offsetTop + c0.ct.offsetHeight / 2;
+        const e = ease.inOut(fu);
+        const sc = lerp(1, (EN ? 44 : 48) / BF, e);
+        const fw = flyer.offsetWidth, fh = flyer.offsetHeight;
+        const cx = lerp(sx, tx, e), cy = lerp(sy, ty, e) - 70 * Math.sin(Math.PI * e);
+        flyer.style.transform = `translate(${(cx - (fw * sc) / 2).toFixed(2)}px,${(cy - (fh * sc) / 2).toFixed(2)}px) scale(${sc.toFixed(4)})`;
+        // ink in step with the bubble fading away under it
+        flyer.style.color = mix(C.paper, C.ink, clamp(g2in * 1.15));
+        const sw = smooth(0.35, 0.75, fu);
+        flyA.style.opacity = String(1 - sw); flyB.style.opacity = String(sw);
+      } else vis(flyer, 0);
+
+      // ---- shot 2
+      const out4 = T.P('g4', 0, 0.4);
+      depth(G2, 1, out4);
+      io(kick2, T.P('g2', 0.15, 0.5), out4, { blur: 0 });
+      const lock = T.P('g3', 0.05, 0.6, ease.inOut);
+      cols.forEach((c, i) => {
+        // staggered so the two held columns do not cross
+        const lk = T.P('g3', [0.02, 0.14, 0.06][i], [0.5, 0.62, 0.6][i], ease.inOut);
+        io(c.ci, T.P('g2', 0.22 + i * 0.14, 0.58 + i * 0.14), 0, { dy: 36 });
+        // the first title arrives by flight
+        if (i === 0) c.ct.style.opacity = String(T.L('g2', 0, 0.62) >= 1 ? 1 : 0);
+        const [tx, ty, ts] = TO[i];
+        const sc = lerp(1, ts, lk);
+        c.o.style.transform = `translate(-50%,0) translate(${lerp(0, tx - CX[i], lk).toFixed(2)}px,${lerp(0, ty - CY, lk).toFixed(2)}px) scale(${sc.toFixed(4)})`;
+        if (i < 2) {
+          c.o.style.opacity = String(lerp(1, 0.5, lk));
+          c.o.style.filter = lk > 0.001 ? `blur(${(1.1 * lk).toFixed(2)}px) saturate(${(1 - 0.6 * lk).toFixed(3)})` : '';
         }
-        const n = c.querySelector('.num');
-        if (T.started('g2') && !T.done('g2')) count(n, T.P('g2', 0.35 + i * 0.15, 0.75 + i * 0.08), 1, [E.E20.gpaOR, E.E20.abroadOR, E.E20.econOR][i], (v) => '× ' + v.toFixed(3));
-        else if (T.done('g2')) n.textContent = '× ' + [E.E20.gpaOR, E.E20.abroadOR, E.E20.econOR][i].toFixed(3);
+        if (T.started('g2') && !T.done('g2')) count(c.v, T.P('g2', 0.35 + i * 0.14, 0.78 + i * 0.07), 1, c.val, (v) => '× ' + v.toFixed(3));
+        else c.v.textContent = '× ' + (T.done('g2') ? c.val : 1).toFixed(3);
+        if (i === 2) {
+          hl(c.v, T.P('g3', 0.55, 0.85));
+          c.mk.forEach((g, k) => { const p = T.P('g3', 0.4 + k * 0.1, 0.65 + k * 0.1, ease.back); g.style.opacity = String(clamp(p * 2)); g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 100%'; g.style.transform = `scale(${lerp(0.4, 1, p).toFixed(3)})`; });
+        }
       });
+      rules.forEach((r, i) => fade(r, T.P('g2', 0.3 + i * 0.1, 0.7) * (1 - lock)));
       wipe(units, T.P('g2', 0.75, 1, ease.linear) * (1 - T.P('g3', 0, 0.3)));
-      io(pv, T.P('g2', 0.8, 1), out4, { blur: 0 });
-      io(cmp, T.P('g3', 0.4, 0.9), out4, { dy: 30 });
-      br.forEach((b, j) => { const p = T.P('g4', 0.15 + j * 0.08, 0.6 + j * 0.08, ease.inOut); draw(b, p); b.style.visibility = p > 0 ? 'visible' : 'hidden'; b.style.opacity = String(1 - out5); });
-      io(oN, T.P('g4', 0.1, 0.4), out5, { dx: -20, dy: 0 });
-      eN.forEach((e, j) => io(e, T.P('g4', 0.5 + j * 0.06, 0.8 + j * 0.05), out5, { blur: 0 }));
-      io(chipsUp, T.P('g4', 0.7, 1), out5, { blur: 0 });
-      wipe(bRead, T.P('g4', 0.85, 1, ease.linear) * (1 - out5));
-      io(chipsDn, T.P('g4', 0.8, 1), out5, { blur: 0 });
-      io(fnote, T.P('g4', 0.8, 1), out5, { blur: 0 });
+      io(pv, T.P('g2', 0.8, 1), 0, { blur: 0 });
+      io(lockB, T.P('g3', 0.4, 0.75), 0, { dy: 12 });
+      io(illus, T.P('g3', 0.5, 0.8), 0, { blur: 0 });
+      wipe(oddsN, T.P('g3', 0.7, 1, ease.linear));
+
+      // ---- shot 3
+      const in4 = T.P('g4', 0.1, 0.55);
+      const out5 = Math.max(exit, T.P('g5', 0, 0.4));
+      depth(G4, in4, out5, { origin: `${O[0]}px ${O[1]}px`, k: 0.08 });
+      fade(node0, in4); fade(ring, in4 * (0.25 + 0.2 * Math.sin(T.amb * 2.4)));
+      ring.setAttribute('r', String(26 + 4 * Math.sin(T.amb * 2.4)));
+      br.forEach((b, j) => { const p = T.P('g4', 0.2 + j * 0.08, 0.66 + j * 0.08, ease.inOut); draw(b, p); b.style.visibility = p > 0 ? 'visible' : 'hidden'; });
+      io(oN, T.P('g4', 0.15, 0.5), 0, { blur: 0 });
+      io(up, T.P('g4', 0.68, 0.95), 0, { dx: -16, dy: 0, blur: 0 });
+      wipe(bRead, T.P('g4', 0.85, 1, ease.linear));
+      io(flat, T.P('g4', 0.78, 1), 0, { blur: 0 });
+      io(ctrl, T.P('g4', 0.8, 1), 0, { blur: 0 });
+      // the amber branch keeps flowing while the speaker holds the frame
+      const flow = T.P('g4', 0.7, 0.9) * (1 - out5);
+      if (flow > 0) {
+        if (brLen == null) brLen = br[0].getTotalLength();
+        pulses.forEach((pc, k) => {
+          const u = (T.amb * 0.32 + k / 3) % 1;
+          const pt = br[0].getPointAtLength(u * brLen);
+          pc.setAttribute('cx', pt.x); pc.setAttribute('cy', pt.y);
+          fade(pc, flow * smooth(0, 0.08, u) * (1 - smooth(0.9, 1, u)));
+        });
+      } else pulses.forEach((pc) => fade(pc, 0));
+      // branch labels: enter with the fork; two of them carry on into g5
+      // the two labels take curved, non-crossing paths: "abroad" slides left first,
+      // "in China" rises first
+      const mv = T.L('g5', 0, 0.6);
+      const fast = (u) => ease.inOut(clamp(u * 1.6)), slow = (u) => ease.inOut(clamp(u * 1.6 - 0.6));
+      eN.forEach((e, j) => {
+        const p = T.P('g4', 0.5 + j * 0.06, 0.8 + j * 0.05);
+        const mvd = MOVE.find(([k]) => k === j);
+        const q = mvd ? exit : out5;
+        if (!vis(e, p * (1 - q))) return;
+        e.style.opacity = String(clamp(p * 1.2) * (1 - q));
+        let dx = 0, dy = (1 - p) * 14;
+        if (mvd) { const [ex, ey] = j === 0 ? [fast(mv), slow(mv)] : [slow(mv), fast(mv)]; dx = lerp(0, mvd[1] - (ends[j][0] + 28), ex); dy += lerp(0, mvd[2] - (ends[j][1] - 24), ey); }
+        e.style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`;
+      });
+      refSpan.style.opacity = String(1 - smooth(0, 0.4, T.L('g5', 0, 0.55)));
+
+      // ---- shot 4
+      depth(G5, T.P('g5', 0.1, 0.5), exit);
+      io(kick5, T.P('g5', 0.2, 0.55), exit, { blur: 0 });
+      const ax = T.P('g5', 0.2, 0.55, ease.inOut);
+      zero.setAttribute('y1', String(lerp(488, 304, ax))); zero.setAttribute('y2', String(lerp(488, 672, ax)));
+      fade(zero, ax);
+      grid.forEach((g, i) => fade(g, T.P('g5', 0.3 + i * 0.05, 0.6 + i * 0.05)));
+      fade(ticks, T.P('g5', 0.35, 0.65));
+      io(zeroL, T.P('g5', 0.4, 0.7), 0, { blur: 0 });
+      io(legend, T.P('g5', 0.75, 1), 0, { blur: 0 });
+      subs.forEach((sb, i) => io(sb, T.P('g5', 0.4 + i * 0.08, 0.7 + i * 0.08), 0, { blur: 0 }));
+      ROWS.forEach((r, i) => {
+        io(r.lab, T.P('g5', 0.3 + i * 0.06, 0.6 + i * 0.06), 0, { dx: -14, dy: 0, blur: 0 });
+        // the estimate slides off the zero line to where the study puts it, then its CI opens
+        const p = T.P('g5', 0.38 + i * 0.08, 0.72 + i * 0.08, ease.out5);
+        const ci = T.P('g5', 0.5 + i * 0.08, 0.8 + i * 0.08);
+        const x = lerp(X(0), X(r.v[0]), p);
+        r.dot.setAttribute('cx', x.toFixed(2));
+        r.ci.setAttribute('x1', (x + (X(r.v[1]) - X(r.v[0])) * ci).toFixed(2));
+        r.ci.setAttribute('x2', (x + (X(r.v[2]) - X(r.v[0])) * ci).toFixed(2));
+        fade(r.dot, clamp(p * 4)); fade(r.ci, ci);
+        io(r.tag, T.P('g5', 0.72 + i * 0.06, 0.92 + i * 0.03), 0, { dx: -10, dy: 0, blur: 0 });
+      });
+      io(authorC, T.P('g5', 0.7, 0.9), 0, { dy: 16 });
+      io(ourC, T.P('g5', 0.8, 0.96), 0, { dy: 16 });
+      io(capC, T.P('g5', 0.88, 1), 0, { blur: 0 });
     };
   },
 };
 
 // ---- merit is pre-shaped ------------------------------------------------------
-const TANK = { x: 760, y: 520, w: 400, h: 340 };
+const TANK = { x: 690, y: 470, w: 540, h: 420 };
 const merit = {
   id: 'merit', chapter: 'c4', speaker: 'M4', budget: 65, src: SRCUP,
   beats: [
@@ -3468,9 +3816,10 @@ const merit = {
   redline: L('别说“美国研究证明中国也一样”——只说机制相同，不搬效应量。S 与 Casper 不是匹配对照。', 'Do not say US studies prove China is the same — say the mechanism is similar, without effect sizes. S and Casper are not a matched comparison.'),
   mount(ctx) {
     const { front, back, view } = ctx;
-    const F = h('div.layer'), B = h('div.layer');
-    front.append(F); back.append(B);
-    const st = slot(F, [
+    const F0 = h('div.layer'), B = h('div.layer'), F = h('div.layer');
+    front.append(F0); back.append(B);
+    F0.append(F);
+    const st = slot(F0, [
       ['h1', L('“成绩”本身是<mark>中立</mark>的吗？', 'Is “merit” itself <mark>neutral</mark>?')],
       ['h2', L('“成绩”本身，也被家庭资源<mark>提前浇灌</mark>', '“Merit” itself is <mark>watered early</mark> by family resources')],
       ['h3', L('“只看成绩”并不<mark>自动中立</mark>', '“Grades only” is not <mark>automatically neutral</mark>')],
@@ -3485,26 +3834,26 @@ const merit = {
     const wave = s('path', { fill: '#E3B977' });
     water.append(wRect, wave);
     sv.append(water);
-    const tankL = put(F, 'div', { x: TANK.x + TANK.w / 2, y: TANK.y + 40, anchor: 'tc', html: L('<div style="font:700 36px/1 var(--serif);text-align:center">成就信号</div>', '<div style="font:700 36px/1 var(--serif);text-align:center">Merit signals</div>') });
-    const sig = put(F, 'div', { x: TANK.x + TANK.w / 2, y: TANK.y + 110, anchor: 'tc', w: 340, html: `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${['GPA', L('语言', 'Languages'), L('科研', 'Research'), L('竞赛', 'Contests'), L('交换', 'Exchange')].map((t) => `<span class="chip">${t}</span>`).join('')}</div>` });
+    const tankL = put(F, 'div', { x: TANK.x + TANK.w / 2, y: TANK.y + 44, anchor: 'tc', html: L('<div style="font:700 48px/1 var(--serif);text-align:center">成就信号</div>', '<div style="font:700 46px/1 var(--serif);text-align:center">Merit signals</div>') });
+    const sig = put(F, 'div', { x: TANK.x + TANK.w / 2, y: TANK.y + 124, anchor: 'tc', w: 440, html: `<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">${['GPA', L('语言', 'Languages'), L('科研', 'Research'), L('竞赛', 'Contests'), L('交换', 'Exchange')].map((t) => `<span class="chip" style="font-size:24px;padding:8px 20px">${t}</span>`).join('')}</div>` });
     const CARDS = [
       [L('中国 · 高考英语听力', 'CHINA · GAOKAO ENGLISH LISTENING'), 'E115', L('城乡大学入学差距<br>相对扩大约 <b class="amber">30%</b>', 'urban–rural college gap<br>widened by about <b class="amber">30%</b>')],
       [L('美国 · SAT 重考', 'US · SAT RETAKES'), 'E118', L('重考差异可解释约<br><b class="amber">一成</b>收入入学差距', 'retake gaps explain about<br><b class="amber">a tenth</b> of the income gap')],
       [L('美国 · Ivy-Plus 录取', 'US · IVY-PLUS ADMISSION'), 'E117', L('同分时，前 1% 家庭入学率<br>是中产的 <b class="amber">2 倍以上</b>', 'same score: top-1% families attend<br><b class="amber">over 2×</b> as often as middle class')],
     ];
-    const cards = CARDS.map((c, i) => put(F, 'div.card', { x: 110 + i * 576, y: 210, w: 548, h: 170, html: `<div style="padding:20px 26px"><div class="kick"><b>${c[1]}</b> · ${c[0]}</div><div style="font:700 30px/1.35 var(--serif);margin-top:12px">${c[2]}</div></div>` }));
-    const pipes = [[384, 380, 860, 520], [960, 380, 960, 520], [1536, 380, 1060, 520]].map(([x1, y1, x2, y2]) => {
+    const cards = CARDS.map((c, i) => put(F, 'div', { x: 110 + i * 576, y: 214, w: 548, html: `<div style="border-top:2px solid #17202B;padding-top:16px"><div class="kick"><b>${c[1]}</b> · ${c[0]}</div><div style="font:700 ${EN ? 32 : 34}px/1.32 var(--serif);margin-top:12px">${c[2]}</div></div>` }));
+    const pipes = [[384, 392, TANK.x + 120, TANK.y], [960, 392, 960, TANK.y], [1536, 392, TANK.x + TANK.w - 120, TANK.y]].map(([x1, y1, x2, y2]) => {
       const d = `M${x1},${y1} C${x1},${y1 + 90} ${x2},${y2 - 90} ${x2},${y2}`;
-      const pipe = path(sv, d, { stroke: '#D2C8B6', 'stroke-width': 18, 'stroke-linecap': 'round' });
-      const flow = path(sv, d, { stroke: C.amber, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '0.04 0.05' });
+      const pipe = path(sv, d, { stroke: '#D2C8B6', 'stroke-width': 22, 'stroke-linecap': 'round' });
+      const flow = path(sv, d, { stroke: C.amber, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': '0.04 0.05' });
       return { pipe, flow };
     });
-    const mech = put(F, 'div.chip.unk', { x: 960, y: 900, anchor: 'tc', html: L('跨国、跨阶段：只比机制，不搬效应量', 'other countries and stages: compare mechanisms, not effect sizes'), style: 'font-size:18px' });
-    const pS = put(F, 'div.card', { x: 110, y: 540, w: 560, html: L('<div style="padding:22px 26px"><div class="kick"><b>C028</b> · S 同学</div><div style="font:500 22px/1.55 var(--sans);margin-top:10px">专业约前 10% · 语言考试 · 海外交流<br>→ 考虑家庭费用，转向<b>本校推免</b></div></div>', '<div style="padding:22px 26px"><div class="kick"><b>C028</b> · STUDENT S</div><div style="font:500 21px/1.55 var(--sans);margin-top:10px">top ~10% of major · language test · exchange abroad<br>→ weighed family cost, took a <b>home-school place</b></div></div>') });
-    const pC = put(F, 'div.card', { x: 1250, y: 540, w: 560, html: L('<div style="padding:22px 26px"><div class="kick"><b>C027</b> · Casper</div><div style="font:500 22px/1.55 var(--sans);margin-top:10px">职业院校背景 → 向亲友借款、动用家庭储蓄、留学期间兼职<br>→ 读完<b>英国硕士</b></div></div>', '<div style="padding:22px 26px"><div class="kick"><b>C027</b> · CASPER</div><div style="font:500 21px/1.55 var(--sans);margin-top:10px">vocational college → loans from relatives, family savings, part-time work abroad<br>→ finished a <b>UK master’s</b></div></div>') });
-    const pn = put(F, 'div.hand.s.ink', { x: 1250, y: 760, html: L('有人在付出更高的代价', 'some pay a higher price') });
+    const mech = put(F, 'div.chip.unk', { x: 960, y: 908, anchor: 'tc', html: L('跨国、跨阶段：只比机制，不搬效应量', 'other countries and stages: compare mechanisms, not effect sizes'), style: 'font-size:18px' });
+    const pS = put(F, 'div.card', { x: 100, y: 520, w: 560, html: L('<div style="padding:22px 26px"><div class="kick"><b>C028</b> · S 同学</div><div style="font:500 22px/1.55 var(--sans);margin-top:10px">专业约前 10% · 语言考试 · 海外交流<br>→ 考虑家庭费用，转向<b>本校推免</b></div></div>', '<div style="padding:22px 26px"><div class="kick"><b>C028</b> · STUDENT S</div><div style="font:500 21px/1.55 var(--sans);margin-top:10px">top ~10% of major · language test · exchange abroad<br>→ weighed family cost, took a <b>home-school place</b></div></div>') });
+    const pC = put(F, 'div.card', { x: 1260, y: 520, w: 560, html: L('<div style="padding:22px 26px"><div class="kick"><b>C027</b> · Casper</div><div style="font:500 22px/1.55 var(--sans);margin-top:10px">职业院校背景 → 向亲友借款、动用家庭储蓄、留学期间兼职<br>→ 读完<b>英国硕士</b></div></div>', '<div style="padding:22px 26px"><div class="kick"><b>C027</b> · CASPER</div><div style="font:500 21px/1.55 var(--sans);margin-top:10px">vocational college → loans from relatives, family savings, part-time work abroad<br>→ finished a <b>UK master’s</b></div></div>') });
+    const pn = put(F, 'div.hand.s.ink', { x: 1260, y: 760, html: L('有人在付出更高的代价', 'some pay a higher price') });
 
-    const lz = lens(F, 'h4', {
+    const lz = lens(F0, 'h4', {
       ch: L('第四章', 'CHAPTER 4'),
       title: L('成绩和家庭<mark>同时</mark>起作用，“成绩”本身也带着<mark>家庭的印记</mark>', 'Merit and family act <mark>together</mark> — and “merit” itself carries <mark>family marks</mark>'),
       see: L('北大：控制 GPA 与海外经历后，家庭经济每高一档，offer 几率 × 1.755（E20）<br>BCSPS：考研路径家庭 SES ≈ 0，海外路径显著（E77 E78）；上游研究：成绩信号受家庭资源影响（E115 E117 E118）', 'PKU: with GPA and time abroad held equal, each family income tier multiplies the odds of an offer by 1.755 (E20)<br>BCSPS: family SES ≈ 0 on the exam route, significant on the overseas route (E77 E78); upstream studies: merit signals reflect family resources (E115 E117 E118)'),
@@ -3515,6 +3864,9 @@ const merit = {
     return (T) => {
       if (T.started(ctx.next)) { const c = camPullOut(T, ctx.next, 'offer', 5); view.m = c.m; view.alpha = c.a; }
       const exit = T.P(ctx.next, 0, 0.3);
+      // the tank is the subject: a slight push in while it fills, the reading card (h4)
+      // stays outside this camera
+      F.style.transform = css(rig(T, [['h2', 0.3, 1, [960, 600], 1.025], ['h3', 0, 0.5, [960, 540], 1]]));
       st(T, exit);
       const tp = T.P('h1', 0.1, 0.6);
       fade(tankBody, tp * (1 - exit)); tankBody.style.transform = `translateY(${(1 - tp) * 60}px)`;
@@ -3553,7 +3905,7 @@ exports.merit = merit;
 },
 "src/essay/scenes/ch5.js": function(require, exports) {
 // 第五章 · 钱什么时候到（成员 5）——资助时间线与现金缺口 → 什么有效
-const { h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow, C, ease, clamp, lerp, smooth, slot, note, E, lens, L, EN } = require("src/essay/scenes/kit.js");
+const { h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow, C, rig, ease, clamp, lerp, smooth, slot, note, E, lens, L, EN } = require("src/essay/scenes/kit.js");
 
 const SRC_T = L('<b>E109</b> 北京大学 2026–27 海外学习项目资助通知 · <b>E92</b> 复旦鸿文赴美交流资助 2026 · 规则文本只证明“何时发放”，不证明本土缩差效果', '<b>E109</b> Peking University 2026–27 overseas study funding notice · <b>E92</b> Fudan Hongwen US exchange grant 2026 · the rules show when aid is paid, not whether it narrows gaps');
 const AX = 560; // timeline axis y (same as the map road)
@@ -3564,11 +3916,11 @@ const NODES = [
 const timing = {
   id: 'timing', chapter: 'c5', speaker: 'M5', budget: 65, src: SRC_T,
   beats: [
-    { id: 'i0', dur: 2.8, strap: 'M5', src: L('证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌', 'Evidence map · pinned from Ch. 4: <b>E20 · E61</b> merit and family coexist · <b>E115 E117 E118</b> merit shaped upstream'), note: L('（交棒）大家好，我是 Xiaoyu Fang，负责制度支持和终章总结——李华最后一张小纸条问：资助怎么回国后才发？高校支持能不能补上这个缺口？', '(Hand-off) Hi everyone, I’m Xiaoyu Fang, covering university aid and our conclusions — Li Hua’s last note: aid arrives after you fly back. Can institutional support close this gap?') },
-    { id: 'i1', dur: 2.6, note: L('（互动提问）先问大家一个问题：如果学校给你发了一笔交流资助，你觉得钱应该什么时候到账——买机票出发前，还是交流结束回国后？', 'Quick question for everyone: if your university awards you an exchange grant, when do you expect the money — before you buy your flight, or after you fly back?') },
-    { id: 'i2', dur: 3.0, note: L('看真实规则：北大在交流结束后发放，复旦在回国后评估发放且要求 GPA 3.8、托福 110。红色这段就是学生要先垫付的现金缺口——明确的流动性风险。', 'Look at actual rules: PKU pays after the exchange ends; Fudan pays after return, and requires a 3.8 GPA plus TOEFL 110. That red bar is cash students must front — a clear liquidity risk.') },
-    { id: 'i3', dur: 2.0, pdf: true, src: L('<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为高等教育阶段（HE）参与调查的学生口径', '<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% of surveyed higher-education student participants'), note: L('这并非中国独有：英国 Turing 计划首年评估里，96% 受访的高等教育学生依然动用了额外的计划外资金。', 'And it’s not just China: in the UK Turing Scheme’s first year, 96 percent of surveyed university students still had to rely on extra, unplanned funds.') },
-    { id: 'i4', dur: 3.0, src: L('<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量', '<b>E106</b> Dynarski et al. 2021 (HAIL: high-achieving low-income Michigan high-school students, school-level random assignment) · mechanism only; effect sizes not transferred to China'), note: L('把顺序反过来呢？密歇根 HAIL 实验在申请前就承诺免学费，申请率从 26% 跳到 68%，入学率从 12% 到 27%。跨国情境不同，但机制清楚：确定性与时间点本身就是公平问题。', 'Now flip the timeline. Michigan’s HAIL experiment promised free tuition before students even applied — applications jumped from 26 to 68 percent, enrollment from 12 to 27. Different country, clear mechanism: timing and certainty matter.') },
+    { id: 'i0', dur: 2.8, strap: 'M5', src: L('证据地图 · 第四章钉上：<b>E20 · E61</b> 成绩与家庭并存 · <b>E115 E117 E118</b> 成绩被提前浇灌', 'Evidence map · pinned from Ch. 4: <b>E20 · E61</b> merit and family coexist · <b>E115 E117 E118</b> merit shaped upstream'), note: L('（交棒）大家好，我是 Xiaoyu Fang，负责制度支持和终章总结——李华最后一张小纸条问：资助怎么回国后才发？高校支持能不能补上这个缺口？', 'I’m Xiaoyu. I will now discuss whether institutional support can help close these gaps.') },
+    { id: 'i1', dur: 2.6, note: L('（互动提问）先问大家一个问题：如果学校给你发了一笔交流资助，你觉得钱应该什么时候到账——买机票出发前，还是交流结束回国后？', 'Start with a question: if you receive an exchange grant, when would you expect the money: before departure, or after coming home?') },
+    { id: 'i2', dur: 3.0, note: L('看真实规则：北大在交流结束后发放，复旦在回国后评估发放且要求 GPA 3.8、托福 110。红色这段就是学生要先垫付的现金缺口——明确的流动性风险。', 'PKU pays after the exchange ends; and Fudan pays after return. (Point to the red bar) The red bar shows what students must pay first. Without enough savings, that could be a barrier.') },
+    { id: 'i3', dur: 2.0, pdf: true, src: L('<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% 为高等教育阶段（HE）参与调查的学生口径', '<b>E102</b> UK DfE 2024, Turing Scheme evaluation of year 1 · 96% of surveyed higher-education student participants'), note: L('这并非中国独有：英国 Turing 计划首年评估里，96% 受访的高等教育学生依然动用了额外的计划外资金。', 'Funding challenges also appear elsewhere. In the UK’s Turing Scheme evaluation, 96 percent of surveyed higher education institutions reported using additional funding.') },
+    { id: 'i4', dur: 3.0, src: L('<b>E106</b> Dynarski et al. 2021（HAIL，美国密歇根高成就低收入高中生，校级随机分派）· 只借机制，不外推中国效应量', '<b>E106</b> Dynarski et al. 2021 (HAIL: high-achieving low-income Michigan high-school students, school-level random assignment) · mechanism only; effect sizes not transferred to China'), note: L('把顺序反过来呢？密歇根 HAIL 实验在申请前就承诺免学费，申请率从 26% 跳到 68%，入学率从 12% 到 27%。跨国情境不同，但机制清楚：确定性与时间点本身就是公平问题。', 'What if help came earlier? In Michigan’s experiment, a tuition guarantee announced before application increased applications from 26 to 68 percent, and enrolment also increased. It shows that timing and certainty matter.') },
   ],
   redline: L('别说“复旦北大报销制导致大批贫困生放弃”——我们只有规则文本，没有放弃人数。别说“HAIL 证明中国提前承诺能让寒门出国翻倍”。', 'Do not say PKU’s and Fudan’s reimbursement rules made many poor students give up — we have rules, not dropout counts. Do not say HAIL proves an early guarantee would double study abroad for poor Chinese students.'),
   mount(ctx) {
@@ -3595,7 +3947,7 @@ const timing = {
     const fdu = put(F, 'div.card', { x: 760, y: 196, w: 585, h: 236, html: `<div style="padding:22px 26px"><div class="kick"><b>E92</b> · ${L('复旦 · 鸿文赴美交流资助 2026', 'FUDAN · HONGWEN US EXCHANGE GRANT 2026')}</div><div style="font:700 ${EN ? 27 : 30}px/1.4 var(--serif);margin-top:12px">${L('<span class="red">回国后</span>统一评估发放', 'Assessed and paid <span class="red">after return</span>')}</div><div class="lbl s" style="margin-top:8px">${L('门槛', 'Eligibility')}: GPA ≥ 3.8 · TOEFL ≥ 110 / IELTS ≥ 7.0</div></div>` });
     const risk = put(F, 'div.hand', { x: 150, y: 760, html: L('最缺现金的人，可能先退出', 'the most cash-poor may drop out first') });
     const risk2 = put(F, 'div.small', { x: 154, y: 812, html: L('机制风险，非实测：我们没有放弃人数', 'a mechanism risk, not measured: we have no dropout counts') });
-    const turing = put(F, 'div.card', { x: 1370, y: 196, w: 440, h: 236, html: `<div style="padding:20px 24px"><div class="kick"><b>E102</b> · ${L('英国 Turing 评估', 'UK TURING EVALUATION')}</div><div class="num" style="font-size:66px;margin-top:8px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px;line-height:1.38">${L('受访高等教育学生<br>动用了计划外资金', 'of surveyed university students used unplanned funds')}</div></div>` });
+    const turing = put(F, 'div.card', { x: 1370, y: 196, w: 440, h: 270, html: `<div style="padding:20px 24px"><div class="kick"><b>E102</b> · ${L('英国 Turing 评估', 'UK TURING EVALUATION')}</div><div class="num" style="font-size:104px;margin-top:6px;color:#B4412E">96%</div><div class="lbl s" style="margin-top:6px;line-height:1.38">${L('受访高等教育学生<br>动用了计划外资金', 'of surveyed university students used unplanned funds')}</div></div>` });
     const early = put(B, 'div', { x: 300, y: AX + 80, w: 300, h: 70, style: 'background:#2A7585;border-radius:6px;transform-origin:100% 50%' });
     const earlyL = put(F, 'div', { x: 450, y: AX + 115, anchor: 'cc', html: `<span style="font:700 24px/1 var(--sans);color:#fff">${L('出发前就到账', 'Paid before departure')}</span>` });
     const hail = put(F, 'div.card', { x: 1150, y: 730, w: 660, h: 190, html: `<div style="padding:20px 26px"><div class="kick"><b>E106</b> · HAIL · ${L('美国本科随机实验', 'US UNDERGRADUATE RCT')}</div><div style="font:700 26px/1.4 var(--serif);margin-top:10px">${L('申请前就承诺学费保障', 'Free tuition promised before applying')}</div><div style="display:flex;gap:30px;margin-top:10px;font:500 20px/1.2 var(--sans)"><span>${L('申请率', 'Applied')} <b class="num" style="font-size:34px">26% → 68%</b></span><span>${L('入学率', 'Enrolled')} <b class="num" style="font-size:34px">12% → 27%</b></span></div></div>` });
@@ -3606,6 +3958,8 @@ const timing = {
 
     return (T) => {
       view.alpha = T.started('i1') ? 1 : 0;
+      // i3 leans in on the Turing figure, i4 steps back out for the flipped timeline
+      view.m = rig(T, [['i3', 0, 0.8, [1590, 330], 1.06], ['i4', 0, 0.5, [960, 540], 1]]);
       const exit = T.P(ctx.next, 0, 0.3);
       st(T, exit);
       const ap = T.P('i1', 0.02, 0.4, ease.inOut);
@@ -3667,10 +4021,10 @@ const works = {
   id: 'works', chapter: 'c5', speaker: 'M5', budget: 58,
   src: L('有效：<b>E106</b> Dynarski 2021 · <b>E112</b> Burland 2023 · <b>E104</b> Hoxby &amp; Turner 2013 · <b>E120</b> Denning 2019 · <b>E111</b> Barr &amp; Castleman 2025 ｜ 总体无效 / 反效果：<b>E105</b> Gurantz 2021 · <b>E110</b> Bird 2021 · <b>E123</b> Oreopoulos 2020 · <b>E119</b> Cohodes &amp; Goodman 2014', 'Effective: <b>E106</b> Dynarski 2021 · <b>E112</b> Burland 2023 · <b>E104</b> Hoxby &amp; Turner 2013 · <b>E120</b> Denning 2019 · <b>E111</b> Barr &amp; Castleman 2025 ｜ no overall effect / backfired: <b>E105</b> Gurantz 2021 · <b>E110</b> Bird 2021 · <b>E123</b> Oreopoulos 2020 · <b>E119</b> Cohodes &amp; Goodman 2014'),
   beats: [
-    { id: 'j1', dur: 2.6, note: L('欧美实验里真正有效的支持有三个共性：提前承诺学费、清晰净价加免申请费、按需助学金，以及延续进大学的持续辅导。', 'Across Western experiments, what actually works shares three traits: early tuition guarantees, clear net-price info with fee waivers, need-based grants, and ongoing coaching into college.') },
-    { id: 'j2', dur: 2.6, pdf: true, note: L('总体无效的是规模大但太“轻”的干预：群发宣传、短信提醒、轻量线上模块。更需警惕的是绑定本地公立校的择优补贴，反而拉低了部分高分学生的毕业率。', 'What fails to move the needle is big but light: mass emails, text nudges, and short online modules. Worse, merit aid tied to local publics actually lowered graduation rates for some high scorers.') },
-    { id: 'j3', pdf: true, dur: 2.2, src: L('<b>C001</b> Macquarie University 校方报道（S047–S049）· 海外本科个案；实际岗位与工资 unknown', '<b>C001</b> Macquarie University reports (S047–S049) · an overseas undergraduate case; actual job and pay unknown'), note: L('只比机制，不搬效应量。正面个案是福建农家的 Xin Yang，凭麦考瑞全额资助加持续过渡与语言支持，2026 年顺利毕业。', 'Compare mechanisms, not effect sizes. One bright example is Xin Yang from rural Fujian, who won full funding plus ongoing bridging and language support at Macquarie and graduated in 2026.') },
-    { id: 'j4', dur: 1.8, src: L('社会学读法 · 数据事实：E92 E102 E106 E109 · 概念：Lecture 5 p.5（存量 / 流量）· 解释为本组的理论联系（机制推断）', 'Sociological reading · facts: E92 E102 E106 E109 · concept: Lecture 5 p.5 (stock / flow) · the reading is our theoretical link (a mechanism inference)'), note: L('对预算有限的中国高校，低成本的务实改进就是“减摩”：把回国后报销改为出发前预支，并提早告知困难生额度。先垫付可能先筛掉缺现金的学生，不过本土缩差幅度还缺实测评估。', 'So for Chinese universities on tight budgets, the low-cost fix is practical: advance grants before departure instead of paying after return, and tell low-income students their aid early. Pay-first rules risk screening out cash-poor students — though how much Chinese aid closes gaps still lacks evaluation data.') },
+    { id: 'j1', dur: 2.6, note: L('欧美实验里真正有效的支持有三个共性：提前承诺学费、清晰净价加免申请费、按需助学金，以及延续进大学的持续辅导。', 'So what works? Studies in Europe and the US point to early funding guarantees, clear cost information, fee waivers, need-based grants, and ongoing guidance.') },
+    { id: 'j2', dur: 2.6, pdf: true, note: L('总体无效的是规模大但太“轻”的干预：群发宣传、短信提醒、轻量线上模块。更需警惕的是绑定本地公立校的择优补贴，反而拉低了部分高分学生的毕业率。', 'Mass messages and short online modules generally did little. Some scholarships tied to particular universities even lowered graduation rates.') },
+    { id: 'j3', pdf: true, dur: 2.2, src: L('<b>C001</b> Macquarie University 校方报道（S047–S049）· 海外本科个案；实际岗位与工资 unknown', '<b>C001</b> Macquarie University reports (S047–S049) · an overseas undergraduate case; actual job and pay unknown'), note: L('只比机制，不搬效应量。正面个案是福建农家的 Xin Yang，凭麦考瑞全额资助加持续过渡与语言支持，2026 年顺利毕业。', 'A positive example is Xin Yang, from a farming family in Fujian. He received full funding and ongoing support at Macquarie. His story shows what support can look like.') },
+    { id: 'j4', dur: 1.8, src: L('社会学读法 · 数据事实：E92 E102 E106 E109 · 概念：Lecture 5 p.5（存量 / 流量）· 解释为本组的理论联系（机制推断）', 'Sociological reading · facts: E92 E102 E106 E109 · concept: Lecture 5 p.5 (stock / flow) · the reading is our theoretical link (a mechanism inference)'), note: L('对预算有限的中国高校，低成本的务实改进就是“减摩”：把回国后报销改为出发前预支，并提早告知困难生额度。先垫付可能先筛掉缺现金的学生，不过本土缩差幅度还缺实测评估。', 'So for Chinese universities on tight budgets, one option is to pay grants before departure and confirm support early.') },
   ],
   redline: L('别说“密歇根 HAIL 证明中国高校提前承诺就能让寒门出国翻倍”。C001 是海外本科个案，含竞赛与捐赠者接触。', 'Do not say Michigan’s HAIL proves early guarantees would double study abroad for poor Chinese students. C001 is an overseas undergraduate case with competition experience and donor contact.'),
   mount(ctx) {
@@ -3688,7 +4042,7 @@ const works = {
     const hN = put(BOARD, 'div', { x: 1020, y: 214, html: `<span class="kick">${L('总体无效 / 反效果', 'NO OVERALL EFFECT / BACKFIRED')}</span><span style="font:700 30px/1 var(--serif);margin-left:14px;color:#56606C">${L('规模大，但“轻”', 'big but light')}</span>` });
     const row = (x, k, t, id, right, kind) => put(BOARD, 'div.card', { x, y: 270 + k * 142, w: 760, h: 122, html: `<div style="display:flex;align-items:center;height:100%;padding:0 26px;gap:18px">
       <span style="display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;background:${kind === 'yes' ? '#17202B' : '#E9E2D4'};color:${kind === 'yes' ? '#F3EEE4' : '#56606C'};font:700 20px/1 var(--num)">${kind === 'yes' ? '✓' : '–'}</span>
-      <div style="flex:1"><div style="font:700 ${EN ? 25 : 28}px/1.25 var(--serif);color:${kind === 'yes' ? '#17202B' : '#333D4A'}">${t}</div><div class="mono" style="font-size:16px;color:#56606C;margin-top:6px">${id}</div></div>
+      <div style="flex:1"><div style="font:700 ${EN ? 25 : 28}px/1.25 var(--serif);color:${kind === 'yes' ? '#17202B' : '#333D4A'}">${t}</div><div class="mono" style="font-size:18px;color:#56606C;margin-top:6px">${id}</div></div>
       ${right ? `<span class="stamp ${right.includes('↓') ? '' : 'grey'}" style="font-size:22px">${right}</span>` : ''}</div>` });
     const yes = YES.map(([t, id], k) => row(140, k, t, id, null, 'yes'));
     const no = NO.map(([t, id, r], k) => row(1020, k, t, id, r, 'no'));
@@ -3721,7 +4075,9 @@ const works = {
       no.forEach((c, k) => { flipIn(c, T.P('j2', 0.15 + k * 0.15, 0.45 + k * 0.15, ease.out), 30); const sm = c.querySelector('.stamp'); if (sm) { const q = T.P('j2', 0.5 + k * 0.12, 0.7 + k * 0.1); sm.style.opacity = String(q); sm.style.transform = `rotate(-8deg) scale(${lerp(1.8, 1, ease.spring(q))})`; } });
       io(mech, T.P('j2', 0.8, 1), exit, { blur: 0 });
       const dim = T.P('j3', 0, 0.4);
+      // the board steps back (faint, soft) behind the case file
       BOARD.style.opacity = String(lerp(1, 0.18, dim));
+      BOARD.style.filter = dim > 0.001 ? `blur(${(2 * dim).toFixed(2)}px) saturate(${(1 - 0.5 * dim).toFixed(3)})` : '';
       io(file, T.P('j3', 0.1, 0.6), exit, { dx: 0, dy: 60 });
       lz(T, exit);
     };
@@ -3734,7 +4090,7 @@ exports.works = works;
 },
 "src/essay/scenes/finale.js": function(require, exports) {
 // 终章 · 台阶搬到了哪里（成员 5）——部分均衡器（拓展与批判）→ 三层结论 → 片尾
-const { h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow, C, ease, clamp, lerp, smooth, zoomAt, form, slot, note, LAYOUT, apply, E, L, EN } = require("src/essay/scenes/kit.js");
+const { h, s, put, svgLayer, rise, fade, wipe, hls, io, stamp, pop, draw, path, line, rect, circ, arrow, cascade, C, ease, clamp, lerp, smooth, zoomAt, form, slot, note, LAYOUT, apply, E, L, EN } = require("src/essay/scenes/kit.js");
 const { CROWD, crowdCol, crowdStep, stairsForm } = require("src/essay/scenes/open.js");
 const { REFS } = require("src/essay/data.js");
 const { TEAM, GROUP, memberLabel } = require("src/essay/team.js");
@@ -3745,9 +4101,9 @@ const equal = {
   id: 'equal', chapter: 'fin', speaker: 'M5', budget: 45,
   src: L('<b>E114</b> Jia, Li &amp; Meng 2025（中国，精英大学分数线断点回归）· <b>E122</b> Chetty et al. 2020（美国行政数据）· <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · 台阶为示意', '<b>E114</b> Jia, Li &amp; Meng 2025 (China, regression discontinuity at the elite-university cutoff) · <b>E122</b> Chetty et al. 2020 (US administrative data) · <b>E20 · E51</b> Shen et al. 2022 · <b>E77–E78</b> Hu, Kao &amp; Wu 2020 · steps are an illustration'),
   beats: [
-    { id: 'x1', dur: 3.0, pdf: true, note: L('收尾前做个批判反思：精英大学是“伟大的均衡器”吗？在进大学这一步，确实部分如此——刚过中国精英线成年收入排名升近 20 百分位，美国同校差距也远小于跨校。', 'Before we close, let’s critique a common myth: are elite universities great equalizers? At entry, partly yes — just crossing China’s elite cutoff boosts adult income rank by nearly 20 percentiles, and US gaps shrink sharply inside one college.') },
-    { id: 'x2', dur: 2.8, pdf: true, note: L('但台阶没有消失，而是搬到了门后的申请、录取与海外 offer。所以我们说，精英大学是部分均衡器，不是终点线。', 'Yet the steps didn’t disappear — they moved behind the gate, to applying, admission, and overseas offers. That’s why we call elite universities partial equalizers, not finish lines.') },
-    { id: 'x3', dur: 2.6, src: L('Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）', 'Extensions · basis: analysis/group-research-synthesis.md §3 (E114 E122 / E115 E117 E118 / E92 E102 E106 E109)'), note: L('因此我们改写三个常见说法：精英大学并非彻底拉平，而是不平等位移；成绩不是纯粹个人努力，家庭资源提前渗入；有资助项目还不够，先垫付后报销会造成二次筛选。', 'So we rewrite three everyday assumptions: elite universities don’t fully level the field — inequality relocates; merit isn’t pure effort — family resources seep in; and offering aid isn’t enough if pay-first timing creates a second screen.') },
+    { id: 'x1', dur: 3.0, pdf: true, note: L('收尾前做个批判反思：精英大学是“伟大的均衡器”吗？在进大学这一步，确实部分如此——刚过中国精英线成年收入排名升近 20 百分位，美国同校差距也远小于跨校。', 'Are elite universities, then, a great equaliser? At entry, partly yes — just crossing China’s elite cutoff boosts adult income rank by nearly 20 percentiles, and US gaps shrink sharply inside one college.') },
+    { id: 'x2', dur: 2.8, pdf: true, note: L('但台阶没有消失，而是搬到了门后的申请、录取与海外 offer。所以我们说，精英大学是部分均衡器，不是终点线。', 'But the barriers didn’t disappear — they moved behind the gate, to applying, admission, and overseas offers. That’s why we call elite universities “partial” equalizers.') },
+    { id: 'x3', dur: 2.6, src: L('Extensions · 依据：analysis/group-research-synthesis.md §三（E114 E122 / E115 E117 E118 / E92 E102 E106 E109）', 'Extensions · basis: analysis/group-research-synthesis.md §3 (E114 E122 / E115 E117 E118 / E92 E102 E106 E109)'), note: L('因此我们改写三个常见说法：精英大学并非彻底拉平，而是不平等位移；成绩不是纯粹个人努力，家庭资源提前渗入；有资助项目还不够，先垫付后报销会造成二次筛选。', 'So three assumptions need rethinking: admission doesn’t guarantee equal opportunities; grades reflect more than effort; and offering aid isn’t enough if it arrives too late.') },
   ],
   redline: L('别说“精英大学没用”；E114 是进入精英大学的收益，E122 是美国数据。', 'Never say elite universities are useless; E114 is the gain from entering one, and E122 is US data.'),
   mount(ctx) {
@@ -3782,7 +4138,7 @@ const equal = {
     const flatL = put(PIC, 'div.small', { x: 900, y: GROUND + 14, html: L('进校后：差距大幅缩小', 'inside: the gap shrinks sharply') });
     const reL = put(PIC, 'div.small', { x: 1460, y: GROUND + 14, html: L('下一道关口：台阶再次升起', 'next gate: the steps rise again') });
     const e20 = put(PIC, 'div.chip.amber', { x: GATE2 + 60, y: GROUND - 300, anchor: 'bl', html: 'E20 · E51 · E77–E78', style: 'font-size:18px' });
-    const ill = put(PIC, 'div.chip.unk', { x: 1810, y: 420, anchor: 'tr', html: L('示意 · 台阶高度不是数据', 'illustration · step heights are not data'), style: 'font-size:17px' });
+    const ill = put(PIC, 'div.chip.unk', { x: 1810, y: 420, anchor: 'tr', html: L('示意 · 台阶高度不是数据', 'illustration · step heights are not data'), style: 'font-size:18px' });
 
     // crowd: left stairs -> flat behind the gate -> stairs again at the next gate
     const crowd = dots.group('crowd', CROWD);
@@ -3859,11 +4215,11 @@ const end = {
   id: 'end', chapter: 'fin', speaker: 'M5', budget: 65,
   src: L('完整证据与分层依据：evidence/evidence-master.md（E01–E123）· analysis/group-research-synthesis.md §二', 'Full evidence and tiering: evidence/evidence-master.md (E01–E123) · analysis/group-research-synthesis.md §2'),
   beats: [
-    { id: 'z1', dur: 3.2, pdf: true, note: L('退后一步看整条路：所有证据、案例，以及 S 同学拐向国内的红线。', 'Let’s step back and see the full road with every piece of evidence, every case, and Student S’s red detour.') },
-    { id: 'z2', dur: 3.0, note: L('回到地位获得模型。第一层实线是直接证据：同校 offer 有家庭梯度，分化前置在申请和录取，控制成绩后家庭仍显著；入学关灰色，未检出。', 'Pull back into the status attainment model. Tier one, solid arrows — our strongest evidence: inside elite schools, overseas offers follow family background, sorting hits at applying and admission, and family stays significant alongside grades. Enrollment is grey: not detected.') },
-    { id: 'z3', dur: 2.0, note: L('第二层虚线是机制：流动资金门槛、网络动员、前置浇灌的成绩、资助到账时间，都在意愿和准备关口起作用。', 'Tier two, dashed arrows — mechanisms: up-front liquidity, mobilized networks, pre-invested merit, and aid timing. All enter early at aspire and prepare.') },
-    { id: 'z4', dur: 2.0, pdf: true, note: L('第三层问号是诚实边界：去哪一档（EMI）、社会文化资本的独立效应、本土资助缩差效果都待检验；职业地位也超出本研究。', 'Tier three, question marks — honest limits: which tier students reach (EMI), separate effects of social and cultural capital, and Chinese aid’s real impact. Career outcomes lie beyond our study.') },
-    { id: 'z5', dur: 2.8, hud: false, note: L('一句话收尾：精英大学缩小了起点差距，却没有拉平出国深造的机会——家庭优势前移到了申请与录取，并与成绩并存。至于李华？他是虚构的，但他面前的门是真实的。谢谢大家，欢迎提问！（停在此帧进入 Q&A）', 'In one sentence: entering an elite university narrows the start, but doesn’t level study abroad — family advantage moves to applying and admission, alongside merit. And Li Hua? He is fictional; the gates before him are real. Thank you — any questions? (Stay on this frame for Q&A.)') },
+    { id: 'z1', dur: 3.2, pdf: true, note: L('退后一步看整条路：所有证据、案例，以及 S 同学拐向国内的红线。', 'Finally, let’s return to the pathway. The red line shows Student S’s experience.') },
+    { id: 'z2', dur: 3.0, note: L('回到地位获得模型。第一层实线是直接证据：同校 offer 有家庭梯度，分化前置在申请和录取，控制成绩后家庭仍显著；入学关灰色，未检出。', 'Within our status attainment model, we have three levels of conclusions. Tier one, solid arrows: inside elite schools, overseas offers follow family background, sorting hits at applying and admission, and family stays significant alongside grades.') },
+    { id: 'z3', dur: 2.0, note: L('第二层虚线是机制：流动资金门槛、网络动员、前置浇灌的成绩、资助到账时间，都在意愿和准备关口起作用。', 'Tier two, dashed arrows: up-front liquidity, mobilized networks, pre-invested merit, and aid timing. All enter early at aspire and prepare.') },
+    { id: 'z4', dur: 2.0, pdf: true, note: L('第三层问号是诚实边界：去哪一档（EMI）、社会文化资本的独立效应、本土资助缩差效果都待检验；职业地位也超出本研究。', 'Tier three, question marks: which tier students reach, separate effects of social and cultural capital, and Chinese aid’s real impact.') },
+    { id: 'z5', dur: 2.8, hud: false, note: L('一句话收尾：精英大学缩小了起点差距，却没有拉平出国深造的机会——家庭优势前移到了申请与录取，并与成绩并存。至于李华？他是虚构的，但他面前的门是真实的。谢谢大家，欢迎提问！（停在此帧进入 Q&A）', 'In conclusion, entering an elite university can narrow gaps, but it doesn’t equalise opportunities for overseas postgraduate study. Family background continues to matter alongside academic achievement. Lihua is fictional, but the gates before him are real.') },
   ],
   redline: L('第三层只说“待检验”，不要说成“已经发现”。', 'Tier three is “to be tested” — never present it as a finding.'),
   mount(ctx) {
@@ -3878,14 +4234,14 @@ const end = {
     const RY = 400, GXm = { will: 734, prep: 846, apply: 958, offer: 1070, enroll: 1182, end: 1286 };
     const uBox = rect(msv, 596, 312, 728, 168, { rx: 18, fill: 'rgba(251,248,242,.35)', stroke: C.ink, 'stroke-width': 2.5 });
     const uLbl = put(MD, 'div.kick', { x: 960, y: 284, anchor: 'tc', html: L('<b>本人教育 · U</b> · 放大成五道关口', '<b>OWN EDUCATION · U</b> · OPENED INTO FIVE GATES') });
-    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:${EN ? '16px 18px' : '18px 20px'};text-align:center"><div style="font:700 ${EN ? 27 : 32}px/1.15 var(--serif)">${title}</div><div class="mono" style="font-size:17px;color:#56606C;margin-top:${EN ? 8 : 10}px;letter-spacing:.06em">${sub}</div></div>` });
+    const box = (x, title, sub) => put(MD, 'div.card', { x, y: 336, w: 290, h: 118, html: `<div style="padding:${EN ? '16px 18px' : '18px 20px'};text-align:center"><div style="font:700 ${EN ? 27 : 32}px/1.15 var(--serif)">${title}</div><div class="mono" style="font-size:18px;color:#56606C;margin-top:${EN ? 8 : 10}px;letter-spacing:.06em">${sub}</div></div>` });
     const oBox = box(110, L('家庭出身', 'Family origin'), L('V · X · 先赋', 'V · X · ascribed'));
     const dBox = box(1520, L('职业地位', 'Occupational status'), L('W · Y · 后致', 'W · Y · achieved'));
     const inArr = arrow(msv, 404, RY - 6, 590, RY - 6, { color: C.amber, bend: 0, width: 4 });
     const outArr = line(msv, 1330, RY - 6, 1512, RY - 6, { stroke: '#838A94', 'stroke-width': 3, 'stroke-dasharray': '6 7' });
     const outQ = put(MD, 'div', { x: 1421, y: 330, anchor: 'bc', html: L('<div style="text-align:center;font:500 19px/1.35 var(--sans);color:#56606C"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #838A94;font:700 19px/1 var(--num);margin-bottom:6px">?</b><br>超出本研究</div>', '<div style="text-align:center;font:500 19px/1.35 var(--sans);color:#56606C"><b style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #838A94;font:700 19px/1 var(--num);margin-bottom:6px">?</b><br>beyond this study</div>') });
     const bus = path(msv, `M255,458 L255,540 L${GXm.enroll},540`, { stroke: '#9A5F0C', 'stroke-width': 2.5 });
-    const busL = put(MD, 'div', { x: 268, y: 498, html: L('<span style="font:500 17px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">出身在门后重新进入</span>', '<span style="font:500 17px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">ORIGIN RE-ENTERS BEHIND THE GATE</span>') });
+    const busL = put(MD, 'div', { x: 268, y: 498, html: L('<span style="font:500 18px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">出身在门后重新进入</span>', '<span style="font:500 18px/1 var(--mono);letter-spacing:.1em;color:#9A5F0C">ORIGIN RE-ENTERS BEHIND THE GATE</span>') });
     const up = (x, kind) => {
       const g = s('g', { style: 'visibility:hidden' });
       const col = kind === 'ns' ? '#9BA0A7' : C.amber;
@@ -3894,7 +4250,7 @@ const end = {
       msv.append(g);
       return g;
     };
-    const tag = (x, code, word, cls) => put(MD, 'div', { x, y: 552, anchor: 'tc', html: `<div style="text-align:center"><div class="mono" style="font-size:12.5px;color:#56606C;letter-spacing:.02em">${code}</div><div style="font:700 18px/1.2 var(--sans);margin-top:4px" class="${cls}">${word}</div></div>` });
+    const tag = (x, code, word, cls) => put(MD, 'div', { x, y: 552, anchor: 'tc', html: `<div style="text-align:center"><div class="mono" style="font-size:15px;color:#56606C;letter-spacing:.02em">${code}</div><div style="font:700 18px/1.2 var(--sans);margin-top:4px" class="${cls}">${word}</div></div>` });
     const A1 = [up(GXm.apply, 'solid'), up(GXm.offer, 'solid'), up(GXm.enroll, 'ns')];
     const T1 = [tag(GXm.apply, 'E76–E77', L('显著', 'significant'), 'amber'), tag(GXm.offer, 'E20 E51 E78', L('显著', 'significant'), 'amber'), tag(GXm.enroll, 'E79', L('未检出', 'not detected'), 'muted')];
     const A2 = [up(GXm.will, 'dash'), up(GXm.prep, 'dash')];
@@ -3903,14 +4259,17 @@ const end = {
     const cols = TIERS.map((t, k) => put(F, 'div', {
       x: 110 + k * 576, y: EN ? 622 : 640, w: 548, h: EN ? 330 : 296,
       style: `border-radius:14px;padding:${EN ? '16px 20px' : '18px 22px'};${k === 2 ? 'border:2px dashed #838A94;background:rgba(251,248,242,.6)' : 'background:#FBF8F2;border:1px solid rgba(60,45,20,.14);box-shadow:0 18px 36px -28px rgba(50,35,10,.45)'}`,
-      html: `<div style="display:flex;align-items:center;gap:${EN ? 10 : 12}px">${SW[k]}<b style="font:700 ${EN ? 23 : 28}px/1.1 var(--serif);white-space:nowrap">${t[0]}</b><span class="kick" style="${EN ? 'font-size:16px;letter-spacing:.06em;white-space:nowrap' : 'font-size:17px'}">${t[1]}</span></div>
+      html: `<div style="display:flex;align-items:center;gap:${EN ? 10 : 12}px">${SW[k]}<b style="font:700 ${EN ? 23 : 28}px/1.1 var(--serif);white-space:nowrap">${t[0]}</b><span class="kick" style="${EN ? 'font-size:18px;letter-spacing:.06em;white-space:nowrap' : 'font-size:18px'}">${t[1]}</span></div>
         <ul style="margin:${EN ? '12px' : '14px'} 0 0;padding-left:20px;font:400 ${EN ? 20 : 21}px/${EN ? 1.4 : 1.5} var(--sans);color:#333D4A">${t[2].map((x) => `<li>${x}</li>`).join('')}</ul>`,
     }));
-    const band = put(F, 'div', { x: 0, y: 596, w: 1920, h: 484, style: 'background:#11161D' });
-    band.innerHTML = `<div style="padding:44px 110px 0"><div class="kick" style="color:#F0B95A">${L('一句话结论 · CENTRAL ARGUMENT', 'CENTRAL ARGUMENT')}</div>
-      <div style="font:700 ${EN ? 45 : 52}px/${EN ? 1.28 : 1.4} var(--serif);color:#F3EEE4;margin-top:18px">${L('考进精英大学缩小了起点差距，但没有拉平出国深造的机会：<br>家庭背景的作用<span style="color:#F0B95A">前移到了申请与录取</span>，并与成绩<span style="color:#F0B95A">同时起作用</span>。', 'Getting into an elite university narrows the starting gap, but does not level access to study abroad:<br>family background <span style="color:#F0B95A">moves forward to applying and admission</span>, and works <span style="color:#F0B95A">alongside merit</span>.')}</div>
-      <div style="font:400 ${EN ? 28 : 30}px/1.3 var(--hand);color:rgba(240,185,90,.88);margin-top:16px">${L('（李华是虚构的。他面前的那几道门，是真实的。）', '(Li Hua is fictional. The gates in front of him are real.)')}</div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px"><span class="mono" style="color:rgba(243,238,228,.6);font-size:17px;letter-spacing:.12em">${GROUP.en.toUpperCase()} · ${GROUP.course}</span><span style="font:700 40px/1 var(--serif);color:#F3EEE4;letter-spacing:${EN ? '.02em' : '.1em'}">${L('谢谢 · 欢迎提问', 'Thank you · Questions welcome')}</span></div></div>`;
+    // z5: the closing frame (held through Q&A) is a full dark card; the
+    // argument lands word by word, its two key phrases in amber
+    const band = put(F, 'div', { x: 0, y: 0, w: 1920, h: 1080, style: 'background:radial-gradient(ellipse 85% 75% at 40% 45%,#1D2631 0%,#141A22 55%,#0E1218 100%)' });
+    band.innerHTML = `<div style="position:absolute;left:150px;top:${EN ? 250 : 290}px;width:1640px"><div class="kick" style="color:#F0B95A">${L('一句话结论 · CENTRAL ARGUMENT', 'CENTRAL ARGUMENT')}</div>
+      <div class="arg" style="font:700 ${EN ? 58 : 58}px/${EN ? 1.24 : 1.42} var(--serif);color:#F3EEE4;margin-top:26px;letter-spacing:${EN ? '-.005em' : '.01em'}">${L('考进精英大学缩小了起点差距，但没有拉平出国深造的机会：<br>家庭背景的作用<span style="color:#F0B95A">前移到了申请与录取</span>，并与成绩<span style="color:#F0B95A">同时起作用</span>。', 'Getting into an elite university narrows the starting gap, but does not level access to study abroad: family background <span style="color:#F0B95A">moves forward to applying and admission</span>, and works <span style="color:#F0B95A">alongside merit</span>.')}</div>
+      <div class="li" style="font:400 ${EN ? 32 : 34}px/1.3 var(--hand);color:rgba(240,185,90,.88);margin-top:34px">${L('（李华是虚构的。他面前的那几道门，是真实的。）', '(Li Hua is fictional. The gates in front of him are real.)')}</div></div>
+      <div class="ty" style="position:absolute;left:150px;right:150px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid rgba(243,238,228,.18);padding-top:26px"><span class="mono" style="color:rgba(243,238,228,.6);font-size:18px;letter-spacing:.12em">${GROUP.en.toUpperCase()} · ${GROUP.course}</span><span style="font:700 44px/1 var(--serif);color:#F3EEE4;letter-spacing:${EN ? '.02em' : '.1em'}">${L('谢谢 · 欢迎提问', 'Thank you · Questions welcome')}</span></div>`;
+    const argE = band.querySelector('.arg'), liE = band.querySelector('.li'), tyE = band.querySelector('.ty'), kE = band.querySelector('.kick');
     return (T) => {
       view.alpha = 1;
       st(T, T.P('z5', 0, 0.3));
@@ -3934,9 +4293,12 @@ const end = {
       outArr.style.opacity = String(q); outArr.style.visibility = q > 0 ? 'visible' : 'hidden';
       io(outQ, T.P('z4', 0.2, 0.6), 0, { blur: 0, s0: 0.8 });
       io(emiQ, T.P('z4', 0.3, 0.7), 0, { blur: 0, s0: 0.8 });
-      const bz = T.P('z5', 0, 0.55, ease.inOut);
-      fade(band, bz > 0 ? 1 : 0); band.style.transform = `translateY(${(1 - bz) * 484}px)`;
-      const inner = band.firstChild; inner.style.opacity = String(T.P('z5', 0.4, 0.9));
+      const bz = T.P('z5', 0, 0.45, ease.inOut);
+      fade(band, bz > 0 ? 1 : 0); band.style.transform = `translateY(${((1 - bz) * 1080).toFixed(1)}px)`;
+      kE.style.opacity = String(T.P('z5', 0.3, 0.5));
+      cascade(argE, T.L('z5', 0.35, 0.85)); argE.style.visibility = 'visible';
+      liE.style.opacity = String(T.P('z5', 0.75, 1));
+      tyE.style.opacity = String(T.P('z5', 0.8, 1));
     };
   },
 };
@@ -3952,13 +4314,13 @@ const credits = {
     over.append(O);
     const S0 = [960, 396]; // the iris closes on the "education" box of the model
     const head = put(O, 'div', { x: 110, y: 84, html: `<div class="kick" style="color:#F0B95A">${L('REFERENCES · 参考文献与证据编号', 'REFERENCES · SOURCES AND EVIDENCE IDS')}</div><div style="font:700 40px/1.2 var(--serif);color:#F3EEE4;margin-top:12px">${L('门后的台阶', 'Steps Behind the Gate')}</div>` });
-    const col = (groups) => groups.map(([g, items]) => `<div style="margin-bottom:14px"><div class="mono" style="font-size:15px;letter-spacing:.16em;color:#F0B95A;margin-bottom:6px">${g}</div>${items.map(([sid, txt, eids]) => `<div style="font:400 13.5px/1.45 var(--sans);color:rgba(243,238,228,.86);margin-bottom:5px">${txt} <span class="mono" style="color:rgba(243,238,228,.45);font-size:11.5px">${sid} → ${eids}</span></div>`).join('')}</div>`).join('');
+    const col = (groups) => groups.map(([g, items]) => `<div style="margin-bottom:14px"><div class="mono" style="font-size:17px;letter-spacing:.16em;color:#F0B95A;margin-bottom:6px">${g}</div>${items.map(([sid, txt, eids]) => `<div style="font:400 16px/1.45 var(--sans);color:rgba(243,238,228,.86);margin-bottom:5px">${txt} <span class="mono" style="color:rgba(243,238,228,.45);font-size:14px">${sid} → ${eids}</span></div>`).join('')}</div>`).join('');
     const c1 = put(O, 'div', { x: 110, y: 200, w: 600, html: col(REFS.slice(0, 3)) });
     const c2 = put(O, 'div', { x: 750, y: 200, w: 600, html: col(REFS.slice(3)) });
-    const c3 = put(O, 'div', { x: 1410, y: 200, w: 400, html: `<div class="mono" style="font-size:15px;letter-spacing:.16em;color:#F0B95A;margin-bottom:10px">${L(`${GROUP.no} · ${GROUP.en}`, GROUP.en.toUpperCase())}</div>
-      ${TEAM.map((m) => `<div style="font:400 17px/1.5 var(--sans);color:rgba(243,238,228,.86);margin-bottom:8px"><b style="color:#F3EEE4">${memberLabel(m)}</b> ${m.name || `<span style="color:rgba(243,238,228,.4)">${L('（姓名）', '(name)')}</span>`} · ${m.module}<br><span class="mono" style="font-size:15px;color:rgba(243,238,228,.5)">${L('案例', 'cases')} ${m.cases}</span></div>`).join('')}
-      <div style="font:400 13.5px/1.6 var(--sans);color:rgba(243,238,228,.7);margin-top:22px">${L('证据库：evidence/evidence-master.md（E01–E123）<br>案例库：evidence/case-bank.md<br>来源索引：evidence/source-registry.md', 'Evidence: evidence/evidence-master.md (E01–E123)<br>Cases: evidence/case-bank.md<br>Sources: evidence/source-registry.md')}</div>
-      <div style="font:400 12.5px/1.6 var(--sans);color:rgba(243,238,228,.5);margin-top:22px">${L('字体：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC）· 霞鹜文楷 · Source Serif 4 · Inter · IBM Plex Mono（SIL OFL 1.1）<br>动画：MotionHarness · 一个点 = 一个学生', 'Fonts: Source Serif 4 · Inter · IBM Plex Mono · Noto Serif SC / Noto Sans SC · LXGW WenKai (SIL OFL 1.1)<br>Animation: MotionHarness · one dot = one student')}</div>` });
+    const c3 = put(O, 'div', { x: 1410, y: 200, w: 400, html: `<div class="mono" style="font-size:17px;letter-spacing:.16em;color:#F0B95A;margin-bottom:10px">${L(`${GROUP.no} · ${GROUP.en}`, GROUP.en.toUpperCase())}</div>
+      ${TEAM.map((m) => `<div style="font:400 18px/1.5 var(--sans);color:rgba(243,238,228,.86);margin-bottom:8px"><b style="color:#F3EEE4">${memberLabel(m)}</b> ${m.name || `<span style="color:rgba(243,238,228,.4)">${L('（姓名）', '(name)')}</span>`} · ${m.module}<br><span class="mono" style="font-size:17px;color:rgba(243,238,228,.5)">${L('案例', 'cases')} ${m.cases}</span></div>`).join('')}
+      <div style="font:400 16px/1.6 var(--sans);color:rgba(243,238,228,.7);margin-top:22px">${L('证据库：evidence/evidence-master.md（E01–E123）<br>案例库：evidence/case-bank.md<br>来源索引：evidence/source-registry.md', 'Evidence: evidence/evidence-master.md (E01–E123)<br>Cases: evidence/case-bank.md<br>Sources: evidence/source-registry.md')}</div>
+      <div style="font:400 15px/1.6 var(--sans);color:rgba(243,238,228,.5);margin-top:22px">${L('字体：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC）· 霞鹜文楷 · Source Serif 4 · Inter · IBM Plex Mono（SIL OFL 1.1）<br>动画：MotionHarness · 一个点 = 一个学生', 'Fonts: Source Serif 4 · Inter · IBM Plex Mono · Noto Serif SC / Noto Sans SC · LXGW WenKai (SIL OFL 1.1)<br>Animation: MotionHarness · one dot = one student')}</div>` });
     return (T) => {
       const p = T.P('c1', 0, 0.45, ease.inOut);
       night.set({ a: 1, x: S0[0], y: S0[1], r: (1 - p) * 2300 });
@@ -4030,7 +4392,7 @@ function createHud(layer, scenes, tl) {
     };
   });
   // the title that flies from the map into the nav pill
-  const flyer = put(layer, 'div.st.m', { x: 960, y: 162, anchor: 'tc', style: 'text-align:center;white-space:nowrap;transform-origin:0 0' });
+  const flyer = put(layer, 'div.st.xl', { x: 960, y: 150, anchor: 'tc', style: 'text-align:center;white-space:nowrap;transform-origin:0 0' });
   let flyFor = null;
 
   // ---- speaker chip
@@ -4050,6 +4412,7 @@ function createHud(layer, scenes, tl) {
     const key = sc.speaker + '@' + sc.chapter;
     if (!(key in spkStart)) spkStart[key] = b.id;
   });
+  const TL_INDEX = (id) => { const x = tl.byId[id]; return x ? x.index : 0; };
   const srcOf = (b) => { const v = b.def.src !== undefined ? b.def.src : scenes[b.scene].src || ''; return PRINT ? v : shortSrc(v); };
   const paper = C.paper;
 
@@ -4114,7 +4477,7 @@ function createHud(layer, scenes, tl) {
       const fs = parseFloat(getComputedStyle(flyer).fontSize) || 47;
       const S = lerp(1, (parseFloat(getComputedStyle(it.q).fontSize) || 20) / fs, fp);
       const X = lerp(0, tgt.x - 960 + fw / 2, fp);
-      const Y = lerp(0, tgt.y + tgt.h / 2 - (fh * S) / 2 - 162, fp);
+      const Y = lerp(0, tgt.y + tgt.h / 2 - (fh * S) / 2 - 150, fp);
       flyer.style.transform = `translate(-50%,0) translate(${X.toFixed(2)}px,${Y.toFixed(2)}px) scale(${S.toFixed(4)})`;
       flyer.style.opacity = String(1 - smooth(0.8, 1, u));
       flyer.style.color = mix(C.ink, paper, smooth(0.45, 0.85, u));
@@ -4130,6 +4493,16 @@ function createHud(layer, scenes, tl) {
       lastSpk = sc.speaker;
     }
     rise(spk, T.P(spkStart[sc.speaker + '@' + sc.chapter], 0.3, 0.9), { dy: -8, blur: 0 });
+    // resting state: nav and speaker chip are bright for a chapter's first two
+    // beats and when the speaker changes, then settle back so the frame belongs
+    // to the content (still readable for "where are we")
+    const cur = items[curIdx];
+    const since = cur ? b.index - cur.expBeat.index : 9;
+    const spkSince = b.index - TL_INDEX(spkStart[sc.speaker + '@' + sc.chapter]);
+    const wake = (k) => (k <= 0 ? 1 : k === 1 ? 1 - T.P(b.id, 0.3, 1) : 0);
+    const restA = lerp(0.5, 1, Math.max(wake(since), wake(spkSince)));
+    nav.style.opacity = restA.toFixed(3);
+    spk.style.opacity = String(+spk.style.opacity * restA);
 
     // ---- source line: fades in when it changes
     const sv = srcOf(b);
